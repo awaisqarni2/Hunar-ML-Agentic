@@ -31,6 +31,8 @@ from .views import (
     SubtopicView,
     TopicAddView,
     TopicStatusView,
+    VideoChoiceView,
+    VideoRecommendationsView,
 )
 
 urlpatterns = [
@@ -94,4 +96,8 @@ urlpatterns = [
          SubtopicAddView.as_view(), name="roadmap_subtopic_add"),
     path("roadmaps/<int:roadmap_id>/milestones/<int:milestone_id>/topics/<int:item_index>/subtopics/<int:sub_index>/",
          SubtopicView.as_view(), name="roadmap_subtopic"),
+    path("roadmaps/<int:roadmap_id>/videos/<str:target_type>/<str:target_id>/",
+         VideoRecommendationsView.as_view(), name="roadmap_videos"),
+    path("roadmaps/<int:roadmap_id>/videos/choice/",
+         VideoChoiceView.as_view(), name="roadmap_video_choice"),
 ]

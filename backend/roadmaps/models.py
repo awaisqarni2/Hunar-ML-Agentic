@@ -549,3 +549,27 @@ class TopicLessonCache(models.Model):
 
     def __str__(self):
         return f"{self.user.username}: {self.topic} ({self.milestone or 'general'})"
+
+
+class UserVideoChoice(models.Model):
+    """One learner's chosen video for one module/topic target."""
+
+    class TargetType(models.TextChoices):
+        MODULE = "module", "Module"
+        TOPIC = "topic", "Topic"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                             related_name="video_choices")
+    roadmap = models.ForeignKey(Roadmap, on_delete=models.CASCADE,
+                                related_name="video_choices")
+    target_type = models.CharField(max_length=10, choices=TargetType.choices)
+    target_id = models.CharField(max_length=80)
+    video_id = models.CharField(max_length=80)
+    chosen_at = models.DateTimeField(auto_now=True)
+    changed_count = models.IntegerField(default=0)
+
+    class Meta:
+        unique_together = ("user", "roadmap", "target_type", "target_id")
+
+    def __str__(self):
+        return f"{self.user.username} {self.target_type}:{self.target_id} -> {self.video_id}"

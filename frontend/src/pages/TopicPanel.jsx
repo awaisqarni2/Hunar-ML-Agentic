@@ -34,7 +34,7 @@ export function youtubeEmbedUrl(url) {
   return m ? `https://www.youtube.com/embed/${m[1]}` : null;
 }
 
-export default function TopicPanel({ panel, goal, onClose, onStatusChange, onOpenTopic, onOpenSubtopic }) {
+export default function TopicPanel({ panel, goal, roadmapId, onClose, onStatusChange, onOpenTopic, onOpenSubtopic }) {
   // AI Tutor chat for this topic: a small message list + input.
   // Reset whenever a different topic opens (keyed by the panel).
   const [tutorMsgs, setTutorMsgs] = useState([]);
@@ -44,6 +44,9 @@ export default function TopicPanel({ panel, goal, onClose, onStatusChange, onOpe
   // LLM + Tavily topic brief & deep-study resources.
   const [brief, setBrief] = useState(null);
   const [briefLoading, setBriefLoading] = useState(false);
+  const [videoChoices, setVideoChoices] = useState([]);
+  const [chosenVideoId, setChosenVideoId] = useState(null);
+  const [videoNote, setVideoNote] = useState('');
 
   // Close on Escape.
   useEffect(() => {
@@ -66,8 +69,22 @@ export default function TopicPanel({ panel, goal, onClose, onStatusChange, onOpe
     setTutorText('');
     setTutorError('');
     setBrief(null);
+    setVideoChoices([]);
+    setChosenVideoId(null);
+    setVideoNote('');
     if (panel?.kind !== 'topic' || !activeHeading || panel?.loading) return;
     let alive = true;
+    if (roadmapId && panel?.milestone?.id != null && panel?.ii != null) {
+      const targetId = `${panel.milestone.id}:${panel.ii}`;
+      api.get(`/roadmaps/${roadmapId}/videos/topic/${targetId}/`)
+        .then((r) => {
+          if (!alive) return;
+          setVideoChoices(Array.isArray(r.data?.videos) ? r.data.videos : []);
+          setChosenVideoId(r.data?.chosen_video_id || null);
+          setVideoNote(r.data?.note || '');
+        })
+        .catch(() => { if (alive) setVideoChoices([]); });
+    }
     setBriefLoading(true);
     api.post('/roadmaps/topic/explain/', {
       topic: activeHeading,
@@ -109,6 +126,20 @@ export default function TopicPanel({ panel, goal, onClose, onStatusChange, onOpe
       setTutorError(apiError(err));
     } finally {
       setTutorSending(false);
+    }
+  }
+
+  async function chooseVideo(video) {
+    if (!roadmapId || panel?.milestone?.id == null || panel?.ii == null) return;
+    const targetId = `${panel.milestone.id}:${panel.ii}`;
+    try {
+      const { data } = await api.put(`/roadmaps/${roadmapId}/videos/choice/`, {
+        target_type: 'topic', target_id: targetId, video_id: video.video_id,
+      });
+      setChosenVideoId(data.chosen_video_id || video.video_id);
+      setVideoNote(data.effect || '');
+    } catch (err) {
+      setVideoNote(apiError(err));
     }
   }
 
@@ -264,6 +295,22 @@ export default function TopicPanel({ panel, goal, onClose, onStatusChange, onOpe
                 {embedUrl && (
                   <p className="sub">{video.title}{video.channel ? ` • ${video.channel}` : ''}</p>
                 )}
+              </div>
+            )}
+
+            {videoChoices.length > 0 && (
+              <div className="tp-video-choices">
+                <h4>Choose a video</h4>
+                {videoChoices.map((choice) => (
+                  <div key={choice.video_id} className="tp-video-choice">
+                    <b>{choice.slot}</b>: {choice.title || choice.video_id}
+                    {choice.channel ? <> • {choice.channel}</> : null}
+                    <button type="button" onClick={() => chooseVideo(choice)} disabled={chosenVideoId === choice.video_id}>
+                      {chosenVideoId === choice.video_id ? 'Chosen' : 'Choose'}
+                    </button>
+                  </div>
+                ))}
+                {videoNote && <p className="sub">{videoNote}</p>}
               </div>
             )}
 

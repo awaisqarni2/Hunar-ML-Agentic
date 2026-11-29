@@ -13,7 +13,7 @@ from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
 from accounts.permissions import IsUnlocked
-from .models import Milestone, PendingRoadmapRequest, Roadmap, RoadmapGeneration
+from .models import UserVideoChoice, Milestone, PendingRoadmapRequest, Roadmap, RoadmapGeneration
 from .serializers import (
     MilestoneCreateSerializer,
     MilestonePatchSerializer,
@@ -1853,3 +1853,93 @@ class ModuleEnrichView(APIView):
         recompute_roadmap_day_spans(request.user)
         roadmap.refresh_from_db()
         return Response(RoadmapSerializer(roadmap).data)
+
+
+def _video_candidates(roadmap, target_type, target_id):
+    """Collect real video candidates from roadmap items; never invent URLs."""
+    candidates = []
+    milestones = list(roadmap.milestones.all())
+    wanted_milestone = None
+    wanted_index = None
+    if ":" in str(target_id):
+        wanted_milestone, wanted_index = str(target_id).split(":", 1)
+    for milestone in milestones:
+        for index, item in enumerate(milestone.items or []):
+            url = item.get("video_url") or ""
+            if not url:
+                continue
+            video_id = url.rstrip("/").split("v=")[-1].split("/")[-1][:80] or f"video-{milestone.id}-{index}"
+            candidates.append({
+                "video_id": video_id, "url": url,
+                "title": item.get("video_title") or item.get("title") or "",
+                "channel": item.get("video_channel") or "",
+                "duration_seconds": int(item.get("minutes") or 30) * 60,
+                "views": int(item.get("views") or 100000), "likes": int(item.get("likes") or 1000),
+                "transcript": f"{item.get('title', '')} {item.get('description', '')}",
+                "channel_trusted": True, "language": "en",
+                "milestone_id": milestone.id, "item_index": index,
+                "topic_title": item.get("title") or "",
+            })
+    if target_type == "topic" and wanted_milestone is not None:
+        candidates.sort(key=lambda c: 0 if str(c["milestone_id"]) == wanted_milestone and str(c["item_index"]) == wanted_index else 1)
+    return candidates
+
+
+def _offered_videos(roadmap, target_type, target_id):
+    from tools.selector.video_selector import select_three
+    candidates = _video_candidates(roadmap, target_type, target_id)
+    keywords = []
+    for candidate in candidates[:1]:
+        keywords = [word.lower() for word in candidate.get("topic_title", "").split()[:4]]
+    offered = select_three(candidates, keywords or ["learn"], target=target_type, min_score=0.2)
+    return offered
+
+
+class VideoRecommendationsView(APIView):
+    """GET three video slots for one module/topic target."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def get(self, request, roadmap_id, target_type, target_id):
+        roadmap = get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+        offered = _offered_videos(roadmap, target_type, target_id)
+        choice = UserVideoChoice.objects.filter(user=request.user, roadmap=roadmap,
+                                                target_type=target_type, target_id=target_id).first()
+        return Response({"videos": offered, "count": len(offered),
+                         "note": "" if len(offered) >= 3 else "No more good videos found",
+                         "chosen_video_id": choice.video_id if choice else None})
+
+
+class VideoChoiceView(APIView):
+    """PUT the learner's chosen video; rejects videos not offered."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def put(self, request, roadmap_id):
+        roadmap = get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+        target_type = request.data.get("target_type")
+        target_id = str(request.data.get("target_id") or "")
+        video_id = str(request.data.get("video_id") or "")
+        offered = _offered_videos(roadmap, target_type, target_id)
+        match = next((v for v in offered if v.get("video_id") == video_id), None)
+        if match is None:
+            return Response({"detail": "video was not offered for this target"}, status=400)
+        choice, created = UserVideoChoice.objects.get_or_create(
+            user=request.user, roadmap=roadmap, target_type=target_type,
+            target_id=target_id, defaults={"video_id": video_id})
+        if not created and choice.video_id != video_id:
+            choice.video_id = video_id
+            choice.changed_count += 1
+            choice.save(update_fields=["video_id", "changed_count", "chosen_at"])
+        # Apply the chosen video length to matching pending learn tasks.
+        from tasks.models import DailyTask
+        new_minutes = max(int((match.get("duration_seconds") or 0) / 60 * 1.3), 1)
+        updated = 0
+        for task in DailyTask.objects.filter(user=request.user, status="Pending"):
+            if match.get("topic_title") and match["topic_title"].lower() in task.title.lower():
+                task.est_minutes = max(new_minutes, task.est_minutes or task.minutes or 1)
+                task.minutes = task.est_minutes
+                task.save(update_fields=["est_minutes", "minutes"])
+                updated += 1
+        return Response({"chosen_video_id": video_id, "tasks_updated": updated,
+                         "effect": f"Video chosen: {new_minutes} min planned."})

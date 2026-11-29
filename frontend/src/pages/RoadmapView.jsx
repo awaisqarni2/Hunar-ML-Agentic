@@ -1917,6 +1917,7 @@ export default function RoadmapView({
         <TopicPanel
           panel={panel}
           goal={shown?.goal}
+          roadmapId={shown?.id}
           onClose={() => setPanel(null)}
           onStatusChange={setTopicStatus}
           onOpenTopic={openDetailTopic}
