@@ -1,0 +1,17 @@
+{
+  "model": "hunar-ml-intent-naive-bayes-v1",
+  "task": "Hunar chat intent classification",
+  "labels": [
+    "ROADMAP",
+    "TASKS",
+    "PROGRESS",
+    "PROFILE",
+    "SETTINGS",
+    "GENERAL"
+  ],
+  "training_examples": 39,
+  "held_out_examples": 8,
+  "held_out_accuracy": 0.625,
+  "runtime_external_apis": [],
+  "notes": "Trained locally from Hunar seed examples; retrain after adding examples."
+}

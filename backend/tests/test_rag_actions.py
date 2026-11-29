@@ -186,7 +186,7 @@ def test_nested_roadmap_api_five_levels():
     assert day["topics"], "day 1 has topics"
     topic = day["topics"][0]
     assert topic["index"] == 0
-    assert topic["title"] == milestone["items"][0]["title"]
+    assert topic["base_title"] == milestone["items"][0]["title"]
     assert topic["status"] in ("Done", "Learning")
     assert "video_url" in topic and "practice" in topic
     sub = topic["subtopics"][0]
@@ -203,7 +203,7 @@ def test_day_plan_matches_todays_tasks():
     roadmap = _build_frontend(user)
     client = _logged_in_client(user)
     resp = client.get(f"/api/v1/roadmaps/{roadmap.id}/")
-    day1_titles = [t["title"] for t in
+    day1_titles = [t.get("base_title") or t["title"] for t in
                    resp.data["milestones"][0]["days"][0]["topics"]]
     today = [row.title for row in DailyTask.objects.filter(
         user=user, status="Pending").order_by("date", "id")]

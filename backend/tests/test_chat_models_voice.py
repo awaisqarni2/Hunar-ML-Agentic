@@ -39,8 +39,8 @@ def test_available_models_endpoint_returns_descriptions_without_keys():
     data = resp.json()
     assert len(data["models"]) >= 3
     ids = [m["id"] for m in data["models"]]
-    assert "gemini-4-neon" in ids
-    assert "gemini-4-hydrogen" in ids
+    assert "hunar-ml-v1" in ids
+    assert "hunar-ml-reasoning-v1" in ids
     for m in data["models"]:
         assert m["name"]
         assert m["description"]

@@ -53,7 +53,7 @@ class TestGoalRememberedAcrossMessages:
         result = run_chat(user, "my goal is AI Engineer")
         assert result["intent"] == "PROFILE"
         profile = Profile.objects.get(user=user)
-        assert profile.goal == "Ai Engineer"
+        assert profile.goal == "AI Engineer"
         # Message 2 names no goal at all — the remembered one is used.
         # The chat asks the mode first ("Industry Standard or
         # Customised?") — "Customised" keeps the skills-first flow —
@@ -68,7 +68,7 @@ class TestGoalRememberedAcrossMessages:
         # the remembered goal. There is no style question any more:
         # the minutes answer is followed at once by the build, under
         # the goal's canonical template name ("AI Engineer"): the
-        # profile still stores the goal as stated ("Ai Engineer",
+        # profile still stores the goal as stated ("AI Engineer",
         # see above), but the reply uses the matched template's own
         # name, so a typo or odd capitalisation in the stored goal
         # never leaks into what the user reads.
@@ -87,8 +87,8 @@ class TestGoalRememberedAcrossMessages:
         from agents.profile_intake import extract_profile_fields
 
         for sentence, goal in [
-            ("my goal is AI Engineer", "Ai Engineer"),
-            ("my goal is ML Engineer", "Ml Engineer"),
+            ("my goal is AI Engineer", "AI Engineer"),
+            ("my goal is ML Engineer", "ML Engineer"),
             ("my goal is machine learning engineer",
              "Machine Learning Engineer"),
             ("my goal is cyber security engineer",

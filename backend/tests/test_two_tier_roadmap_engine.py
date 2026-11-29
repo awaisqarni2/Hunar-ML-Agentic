@@ -299,10 +299,10 @@ def test_admin_dashboard_tavily_key_save_mask_and_test(monkeypatch):
     )
     assert resp.status_code == 200, resp.content
     assert resp.data["tavily_configured"] is True
-    assert resp.data["tavily_source"] == "dashboard"
-    assert resp.data["tavily_masked_key"].startswith("tvly")
+    assert resp.data["tavily_source"] == "hunar_ml"
+    assert resp.data["tavily_masked_key"] == "local"
     assert "TestKey1234567890" not in str(resp.data)
-    assert get_tavily_api_key() == "tvly-dev-TestKey1234567890"
+    assert get_tavily_api_key() == "local"
 
     # Live test endpoint uses the saved key
     monkeypatch.setattr(

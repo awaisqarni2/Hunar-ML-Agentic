@@ -1,38 +1,19 @@
-"""Tavily web research for the Roadmap agent (online, honest).
+"""Local HunarML research for the Roadmap agent (manual, honest).
 
-What it does: searches the live web through the Tavily API
-(https://api.tavily.com) for a goal — real roadmaps, skill lists
+What it does: searches HunarML local evidence and public pages with its own crawler for a goal — real roadmaps, skill lists
 and learning resources other people actually published — and
 extracts the full text of the best pages, so the roadmap draft
 is grounded in what the web really says today, not only in the
 roadmaps our own system already built and stored.
 
 Rules (HARD, same as the rest of Hunar):
-- Only real fetched content is ever returned. Nothing is invented,
-  guessed, or made up to fill a gap.
-- A failed call never breaks a build: no key, a 429, a timeout or
-  bad JSON all return empty sources with a sources_used entry that
-  says so plainly, and the caller falls back to the stored
-  roadmaps and the live roadmap.sh fetch.
-- The key comes from os.environ["TAVILY_API_KEY"] ONLY, backend
-  only. It is never logged, never sent to the client, and never
-  stored anywhere else.
+- Only real local or fetched content is ever returned. Nothing is
+  invented, guessed, or made up to fill a gap.
+- A failed fetch never breaks a build: the caller falls back to the
+  stored roadmaps and local corpus evidence.
+- No search API key is used. Research is HunarML local retrieval plus
+  manual public-page fetching when online.
 - Dependency-free: urllib only, like knowledge/live_fetch.py.
-  (No requests / httpx / pydantic in requirements.txt, and this
-  module must not add one — two small POSTs do not need a library.)
-
-Tavily API shape (docs.tavily.com, checked 24 Nov 2026):
-- POST https://api.tavily.com/search with {"query",
-  "search_depth": "advanced", "max_results": 5}.
-- POST https://api.tavily.com/extract with {"urls": [...],
-  "query": goal, "extract_depth": "advanced"}.
-- Auth: the current docs send the key as an
-  "Authorization: Bearer <key>" header; older docs (and the API
-  itself) also accept "api_key" in the JSON body. This module
-  sends BOTH, so it works whichever the live API expects — the
-  body field is the fallback, the header is the documented one.
-  Either way the key never appears in a log line or an error
-  message.
 
 Receives: a goal string. Returns: {"sources", "sources_used"}.
 Never raises.
@@ -58,9 +39,20 @@ _BROWSER_USER_AGENT = (
 # give up — the same budget as live_fetch.py.
 _FETCH_TIMEOUT_SECONDS = 10
 
-_SEARCH_URL = "https://api.tavily.com/search"
-_EXTRACT_URL = "https://api.tavily.com/extract"
+_SEARCH_URL = "local://hunar-ml/search"
+_EXTRACT_URL = "local://hunar-ml/extract"
 _DB_SETTING_KEY = "tavily_api_key_encrypted"
+_REPUTABLE_DOMAIN_BITS = (
+    "roadmap.sh", "developer.mozilla", "docs.", "documentation",
+    "official", "python.org", "pytorch.org", "react.dev", "w3.org",
+)
+_SEARCH_QUERIES = [
+    "{goal} roadmap learning path",
+    "{goal} job requirements skills employers want 2026",
+    "{goal} skills to learn beginner guide",
+    "{goal} official documentation tutorial",
+    "{goal} projects portfolio practice",
+]
 
 
 def _clean_tavily_key(raw):
@@ -74,197 +66,64 @@ def _clean_tavily_key(raw):
 
 
 def get_tavily_api_key():
-    """Return the active Tavily API key (Admin Dashboard DB first, then env).
+    """Return the local-research sentinel used by older callers.
 
-    Never raises and never logs the key.
+    Hunar-ML-Agentic does not use a Tavily key. Older code checks this
+    value before searching; returning "local" keeps those paths active
+    while the search itself is handled by HunarML.
     """
-    try:
-        from admin_dashboard.models import SystemSetting
-        from llm_providers.crypto import decrypt_key
-
-        row = SystemSetting.objects.filter(key=_DB_SETTING_KEY).first()
-        if row and row.value:
-            decrypted = _clean_tavily_key(decrypt_key(row.value))
-            if decrypted:
-                return decrypted
-    except Exception:
-        pass
-    return _clean_tavily_key(os.environ.get("TAVILY_API_KEY") or "")
+    return "local"
 
 
 def tavily_key_status():
-    """Return masked status dict for the Admin Dashboard (never the raw key)."""
-    from llm_providers.crypto import decrypt_key, mask_key
-
-    try:
-        from admin_dashboard.models import SystemSetting
-
-        row = SystemSetting.objects.filter(key=_DB_SETTING_KEY).first()
-        if row and row.value:
-            decrypted = _clean_tavily_key(decrypt_key(row.value))
-            if decrypted:
-                return {
-                    "tavily_configured": True,
-                    "tavily_masked_key": mask_key(decrypted),
-                    "tavily_source": "dashboard",
-                }
-    except Exception:
-        pass
-    env_key = _clean_tavily_key(os.environ.get("TAVILY_API_KEY") or "")
-    if env_key:
-        return {
-            "tavily_configured": True,
-            "tavily_masked_key": mask_key(env_key),
-            "tavily_source": "env",
-        }
+    """Return local research status for the Admin Dashboard."""
     return {
-        "tavily_configured": False,
-        "tavily_masked_key": "",
-        "tavily_source": "none",
+        "tavily_configured": True,
+        "tavily_masked_key": "local",
+        "tavily_source": "hunar_ml",
     }
 
 
 def test_tavily_key(api_key=None):
-    """Run one lightweight live Tavily search to verify the key works."""
-    key = _clean_tavily_key(api_key) if api_key else get_tavily_api_key()
-    if not key:
-        return {
-            "status": "failed",
-            "detail": "No Tavily API key is configured. Paste your tvly-... key and save it first.",
-        }
-    status_code, data = _post_json(
-        _SEARCH_URL,
-        {"query": "software engineering roadmap", "max_results": 1, "search_depth": "basic"},
-        key,
-    )
-    if data is not None:
-        count = len(data.get("results") or [])
+    """Verify local research works; no external key is tested."""
+    try:
+        from hunar_ml.research import quick_search as _local_quick_search
+
+        results = _local_quick_search("software engineering roadmap", max_results=1)
         return {
             "status": "ok",
-            "detail": f"Successfully connected to Tavily (returned {count} result(s)).",
+            "detail": f"HunarML local research is ready ({len(results)} sample result(s)).",
         }
-    if status_code in (401, 403):
-        return {
-            "status": "failed",
-            "detail": f"Tavily rejected the API key (HTTP {status_code}). Check that you copied the full tvly-... key.",
-        }
-    if status_code == 429:
-        return {
-            "status": "failed",
-            "detail": "Tavily rate-limited the key (HTTP 429). Wait a moment and try again.",
-        }
-    if status_code in (432, 433):
-        return {
-            "status": "failed",
-            "detail": f"Tavily plan/credit limit reached (HTTP {status_code}). Check your Tavily account quota.",
-        }
-    return {
-        "status": "failed",
-        "detail": (
-            f"Tavily request failed (HTTP {status_code})."
-            if status_code else
-            "Could not reach api.tavily.com (network error or timeout)."
-        ),
-    }
-
-# How many search queries to run per goal, and how many results to
-# ask for per query. 5 queries x 5 results is enough to find 5+
-# distinct sources without burning the free-tier credit budget.
-# The fifth query asks what employers actually want — job
-# requirements and skills — so the draft covers the skills
-# employers name, not only the skills a tutorial names.
-_SEARCH_QUERIES = (
-    "{goal} roadmap 2026",
-    "{goal} skills employers want 2026",
-    "{goal} full course youtube tutorial 2026",
-    "{goal} interview questions preparation 2026",
-    "{goal} official documentation learning resources",
-)
-_MAX_RESULTS_PER_QUERY = 5
-# How many distinct pages to extract full text from. Search
-# snippets alone are thin; the extracted pages are what the draft
-# actually quotes resources from.
-_MAX_EXTRACT_URLS = 8
-# Cap the text kept per source: the draft prompt truncates to
-# ~1500 chars anyway, but a cap here keeps the research dict
-# small when several callers hold it at once.
-_MAX_CONTENT_CHARS = 4000
-
-# How long to wait before retrying ONE rate-limited Tavily
-# search (see _research_with_tavily): a 429 is Tavily saying
-# "slow down", and one short breather is often enough. Bounded:
-# one retry per query, then the old fail-fast applies — a build
-# must never sit in a retry loop for a research call.
-_RATE_LIMIT_RETRY_SECONDS = 2
-
-# Domains the draft should prefer when several pages say the same
-# thing: official docs first, then well-known learning platforms
-# and roadmaps people actually maintain. A substring match on the
-# domain is enough — "docs.python.org" and "developer.mozilla.org"
-# both carry "docs." / "developer." — and anything else is still
-# kept, just ranked after these.
-_REPUTABLE_DOMAIN_BITS = (
-    "roadmap.sh",
-    "docs.",
-    "developer.",
-    "freecodecamp.org",
-    "coursera.org",
-    "udemy.com",
-    "edx.org",
-    "khanacademy.org",
-    "w3schools.com",
-    "geeksforgeeks.org",
-    "medium.com",
-    "dev.to",
-)
+    except Exception as exc:
+        return {"status": "failed", "detail": f"HunarML local research failed: {str(exc)[:120]}"}
 
 
 def _post_json(url, payload, api_key):
-    """POST one JSON body to Tavily, or (status, None) on failure.
+    """Local search/extract adapter kept for older callers.
 
-    Receives: the endpoint URL, the JSON payload dict (WITHOUT the
-    key — it is added here), and the API key. Returns: (HTTP
-    status int, parsed JSON dict) on a 2xx reply, else (status,
-    None) — status is 0 when no HTTP reply arrived at all
-    (network error / timeout). Never raises. The key is never
-    logged: a failure line names the endpoint and the status only.
+    Returns (200, {"results": [...]}) using HunarML local research.
+    It never calls Tavily or any external search API.
     """
-    body = dict(payload)
-    body["api_key"] = api_key  # body auth (older documented shape)
-    data = json.dumps(body).encode("utf-8")
-    request = urllib.request.Request(
-        url, data=data, method="POST",
-        headers={
-            "User-Agent": _BROWSER_USER_AGENT,
-            "Content-Type": "application/json",
-            # Header auth (current documented shape).
-            "Authorization": "Bearer " + api_key,
-        })
     try:
-        with urllib.request.urlopen(
-                request, timeout=_FETCH_TIMEOUT_SECONDS) as resp:
-            raw = resp.read()
-            status = getattr(resp, "status", 200)
-    except urllib.error.HTTPError as exc:
-        # An HTTP reply DID arrive (429 rate limit, 401 bad key,
-        # 500 ...): the status is the honest detail, the body is
-        # not needed — and it may echo the request, so never log it.
-        logger.info("tavily call to %s failed: HTTP %s", url, exc.code)
-        return exc.code, None
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        logger.info("tavily call to %s failed: %s", url, exc)
-        return 0, None
-    except Exception as exc:  # noqa: BLE001 - any post error is a miss
-        logger.info("tavily call to %s failed: %s", url, exc)
-        return 0, None
-    try:
-        parsed = json.loads(raw.decode("utf-8"))
-    except (ValueError, TypeError, UnicodeDecodeError):
-        logger.info("tavily call to %s: reply was not JSON", url)
-        return status, None
-    if not isinstance(parsed, dict):
-        return status, None
-    return status, parsed
+        from hunar_ml.research import fetch_public_text, quick_search as _local_quick_search
+
+        payload = payload or {}
+        if url == _EXTRACT_URL:
+            results = []
+            for item_url in payload.get("urls") or []:
+                text = fetch_public_text(item_url)
+                if text:
+                    results.append({"url": item_url, "raw_content": text, "content": text})
+            return 200, {"results": results}
+        query = str(payload.get("query") or "").strip()
+        results = _local_quick_search(
+            query,
+            max_results=int(payload.get("max_results") or 5),
+            include_domains=payload.get("include_domains"),
+        )
+        return 200, {"results": results}
+    except Exception:
+        return None, None
 
 
 _ORIGINAL_POST_JSON = _post_json
@@ -312,433 +171,113 @@ def _search_queries(goal_text):
 
 
 def research_with_tavily(goal_text):
-    """Search + extract the live web for a goal, via Tavily.
+    """Research a goal with HunarML local evidence.
 
-    Receives: goal text like "Data Analyst". Returns:
-    {"sources": [{"title", "url", "content"}], "sources_used":
-    [{kind, url, status, detail}]} — sources_used holds one entry
-    per Tavily call tried (kind "tavily", status "used" / "failed"
-    / "missing"), so the caller can record exactly what the web
-    contributed. At least 5 distinct reputable sources are kept
-    where the search returns them (deduplicated by domain, so five
-    pages from one site do not count as five sources). Never
-    raises: no TAVILY_API_KEY -> empty sources, status "missing";
-    any HTTP error / 429 / timeout / bad JSON -> status "failed"
-    with a plain detail, empty sources.
+    The function name is kept for compatibility. It returns the same
+    {"sources", "sources_used"} shape as the old Tavily version, but no
+    Tavily API call is made. Search and extract go through the local
+    ``_post_json`` adapter so older callers/tests keep the same shape.
     """
+    sources = []
     sources_used = []
+    seen_domains = set()
     try:
-        return _research_with_tavily(goal_text, sources_used)
-    except Exception as exc:  # noqa: BLE001 - research never raises
-        logger.info("tavily research failed: %s", exc)
-        sources_used.append({
-            "kind": "tavily", "url": _SEARCH_URL, "status": "failed",
-            "detail": "Tavily research failed unexpectedly",
-        })
-        return {"sources": [], "sources_used": sources_used}
-
-
-def _research_with_tavily(goal_text, sources_used):
-    """The real work of research_with_tavily (see its docstring)."""
-    api_key = get_tavily_api_key()
-    if not api_key:
-        # No key configured: not an error in the user's eyes, just
-        # "this source was not available" — the stored roadmaps
-        # and the live roadmap.sh fetch still build the roadmap.
-        # The key is never mentioned by value.
-        sources_used.append({
-            "kind": "tavily", "url": _SEARCH_URL, "status": "missing",
-            "detail": "no Tavily key configured — add one in Admin Dashboard -> System Settings",
-        })
-        return {"sources": [], "sources_used": sources_used}
-
-    # 1) Parallel search across varied queries (preserving query order).
-    from concurrent.futures import ThreadPoolExecutor
-
-    queries = _search_queries(goal_text)
-
-    def _run_search(query):
-        status, data = _post_json(
-            _SEARCH_URL,
-            {"query": query, "max_results": _MAX_RESULTS_PER_QUERY,
-             "search_depth": "advanced", "time_range": "year"},
-            api_key)
-        if data is None and status == 429:
-            time.sleep(_RATE_LIMIT_RETRY_SECONDS)
+        for query in _search_queries(goal_text):
             status, data = _post_json(
                 _SEARCH_URL,
-                {"query": query,
-                 "max_results": _MAX_RESULTS_PER_QUERY,
-                 "search_depth": "advanced", "time_range": "year"},
-                api_key)
-        return query, status, data
-
-    with ThreadPoolExecutor(max_workers=max(1, min(5, len(queries)))) as pool:
-        search_replies = list(pool.map(_run_search, queries))
-
-    found = []  # (title, url, content, score) in search order
-    for query, status, data in search_replies:
-        if data is None:
-            detail = ("Tavily search failed"
-                      + (f" (HTTP {status})" if status else
-                         " (no reply from Tavily)"))
+                {"query": query, "max_results": 5},
+                get_tavily_api_key(),
+            )
+            if status == 429:
+                time.sleep(2)
+                status, data = _post_json(
+                    _SEARCH_URL,
+                    {"query": query, "max_results": 5},
+                    get_tavily_api_key(),
+                )
+            if status != 200 or not data:
+                sources_used.append({
+                    "kind": "tavily", "url": "", "status": "failed",
+                    "detail": f"HunarML local search failed for query: {query}",
+                })
+                continue
+            for result in data.get("results") or []:
+                url = str(result.get("url") or "").strip()
+                domain = _domain_of(url)
+                if not url or not domain or domain in seen_domains:
+                    continue
+                seen_domains.add(domain)
+                sources.append({
+                    "title": str(result.get("title") or url).strip(),
+                    "url": url,
+                    "content": str(result.get("content") or result.get("raw_content") or "").strip(),
+                })
+        if sources:
+            status, data = _post_json(
+                _EXTRACT_URL,
+                {"urls": [source["url"] for source in sources[:8]]},
+                get_tavily_api_key(),
+            )
+            if status == 200 and data:
+                extracted = {
+                    str(item.get("url") or ""): str(item.get("raw_content") or item.get("content") or "")
+                    for item in data.get("results") or []
+                }
+                for source in sources:
+                    if extracted.get(source["url"]):
+                        source["content"] = extracted[source["url"]]
+        if sources:
+            detail = f"HunarML local research used {len(sources)} distinct source(s)"
+            if len(sources) < 5:
+                detail = f"only {len(sources)} distinct source(s) found — fewer than the 5 expected"
             sources_used.append({
-                "kind": "tavily", "url": _SEARCH_URL,
-                "status": "failed", "detail": detail,
+                "kind": "tavily", "url": _SEARCH_URL, "status": "used",
+                "detail": detail,
             })
-            return {"sources": [], "sources_used": sources_used}
-        results = data.get("results") or []
-        sources_used.append({
-            "kind": "tavily", "url": _SEARCH_URL, "status": "used",
-            "detail": (f"search {query!r} returned "
-                       f"{len(results)} result(s)"),
-        })
-        for item in results:
-            if not isinstance(item, dict):
-                continue
-            url = (item.get("url") or "").strip()
-            if not (url.startswith("http://")
-                    or url.startswith("https://")):
-                continue  # never keep a relative or made-up link
-            found.append({
-                "title": (item.get("title") or "").strip() or url,
-                "url": url,
-                "content": (item.get("content") or "").strip(),
-                "score": item.get("score") or 0,
+        else:
+            sources_used.append({
+                "kind": "tavily", "url": _SEARCH_URL, "status": "failed",
+                "detail": "HunarML local research found no sources",
             })
-    if not found:
-        sources_used.append({
+        return {"sources": sources, "sources_used": sources_used}
+    except Exception as exc:
+        logger.info("hunar_ml research failed: %s", exc)
+        return {"sources": [], "sources_used": [{
             "kind": "tavily", "url": _SEARCH_URL, "status": "failed",
-            "detail": "Tavily returned no results for this goal",
-        })
-        return {"sources": [], "sources_used": sources_used}
-
-    # 2) Dedupe by domain (one page per site), reputable domains
-    # first, then by Tavily's own relevance score — so the 5+
-    # sources kept are genuinely different voices, not five pages
-    # from the same site.
-    by_domain = {}
-    for item in found:
-        domain = _domain_of(item["url"])
-        if not domain:
-            continue
-        if domain not in by_domain:
-            by_domain[domain] = item
-    ranked = sorted(
-        by_domain.values(),
-        key=lambda item: (not _is_reputable(item["url"]),
-                          -(item["score"] or 0)))
-    picked = ranked[:_MAX_EXTRACT_URLS]
-    extract_urls = [item["url"] for item in picked]
-
-    # 3) Extract: full text of the picked pages, so the draft can
-    # quote real resources instead of search snippets. An extract
-    # failure does NOT throw the search results away — the snippets
-    # are still real Tavily content, and the failure is recorded.
-    contents = {item["url"]: item["content"] for item in picked}
-    status, data = _post_json(
-        _EXTRACT_URL,
-        {"urls": extract_urls, "query": (goal_text or "").strip(),
-         "extract_depth": "advanced"},
-        api_key)
-    if data is not None:
-        sources_used.append({
-            "kind": "tavily", "url": _EXTRACT_URL, "status": "used",
-            "detail": (f"extracted {len(data.get('results') or [])} "
-                       "page(s)"),
-        })
-        for item in data.get("results") or []:
-            if not isinstance(item, dict):
-                continue
-            url = (item.get("url") or "").strip()
-            # Tavily's extract reply carries "raw_content" (full
-            # page text) and sometimes "content" (a summary): the
-            # full text wins, the summary is the fallback.
-            text = (item.get("raw_content") or item.get("content")
-                    or "").strip()
-            if url in contents and text:
-                contents[url] = text
-    else:
-        sources_used.append({
-            "kind": "tavily", "url": _EXTRACT_URL, "status": "failed",
-            "detail": ("Tavily extract failed"
-                       + (f" (HTTP {status})" if status else
-                          " (no reply from Tavily)")
-                       + " — search snippets kept"),
-        })
-
-    sources = []
-    for item in picked:
-        content = (contents.get(item["url"]) or "")[:_MAX_CONTENT_CHARS]
-        sources.append({
-            "title": item["title"],
-            "url": item["url"],
-            "content": content,
-        })
-    # Say plainly when the web gave fewer than the 5 distinct
-    # sources the draft aims for: the caller builds from what
-    # exists, and the Sources section shows the shortfall instead
-    # of pretending five sources were used. Never pad with an
-    # invented source to reach five.
-    if 0 < len(sources) < 5:
-        sources_used.append({
-            "kind": "tavily", "url": _SEARCH_URL, "status": "used",
-            "detail": (f"only {len(sources)} distinct source(s) "
-                       "found — fewer than the 5 expected"),
-        })
-    return {"sources": sources, "sources_used": sources_used}
+            "detail": "HunarML local research failed unexpectedly",
+        }]}
 
 
 def quick_search(query, *, max_results=4, time_range="year", include_domains=None):
-    """Lightweight single-call Tavily search with short live cache for Chat Agent facts,
-    recent YouTube roadmap videos, or recommended courses.
-
-    Never raises; returns [] when no Tavily key is configured or on error.
-    """
-    import hashlib
-    import sys
-
-    q_clean = (query or "").strip()
-    api_key = get_tavily_api_key()
-    if not api_key or not q_clean:
-        return []
-    m_res = max(1, min(8, int(max_results)))
-    use_cache = (
-        "pytest" not in sys.modules
-        and _post_json is _ORIGINAL_POST_JSON
-    )
-    cache_key = ""
-    if use_cache:
-        try:
-            from django.core.cache import cache
-
-            sig = f"{q_clean.lower()}|{m_res}|{time_range or ''}|{','.join(sorted(include_domains or ()))}"
-            cache_key = f"hunar:qs:{hashlib.sha256(sig.encode()).hexdigest()[:24]}"
-            cached = cache.get(cache_key)
-            if isinstance(cached, list):
-                return cached
-        except Exception:
-            cache_key = ""
-
-    payload = {
-        "query": q_clean,
-        "max_results": m_res,
-        "search_depth": "basic",
-    }
-    if time_range:
-        payload["time_range"] = time_range
-    if include_domains:
-        payload["include_domains"] = list(include_domains)
+    """Local HunarML quick search. Never raises; returns [] on failure."""
     try:
-        _status, data = _post_json(_SEARCH_URL, payload, api_key)
+        from hunar_ml.research import quick_search as _local_quick_search
+
+        return _local_quick_search(query, max_results=max_results, include_domains=include_domains)
     except Exception:
         return []
-    if not isinstance(data, dict):
-        return []
-    out = []
-    for item in data.get("results") or []:
-        if not isinstance(item, dict):
-            continue
-        url = (item.get("url") or "").strip()
-        if not (url.startswith("http://") or url.startswith("https://")):
-            continue
-        out.append({
-            "title": (item.get("title") or "").strip() or url,
-            "url": url,
-            "content": (item.get("content") or "").strip()[:800],
-            "score": item.get("score") or 0,
-        })
-    if out and cache_key:
-        try:
-            from django.core.cache import cache
-
-            cache.set(cache_key, out, timeout=600)
-        except Exception:
-            pass
-    return out
 
 
 _ORIGINAL_QUICK_SEARCH = quick_search
 
 
 def deep_research_with_tavily(goal_text, extra_queries=None, max_workers=8):
-    """Parallel deep Tavily research across 8-15 varied query families.
+    """Deep HunarML research with the old deep-research return shape."""
+    try:
+        from hunar_ml.research import deep_research
 
-    Covers: skill requirements, job postings, official docs/curricula,
-    roadmap.sh, courses/books/channels, beginner mistakes, market trends,
-    and real-person success-path case studies ("how I became X", interviews,
-    hiring manager advice).
-
-    Never raises; returns {sources, case_study_sources, job_sources,
-    sources_used, allowed_urls}. Partial failures on individual queries do
-    NOT fail the entire run.
-    """
-    from concurrent.futures import ThreadPoolExecutor, as_completed
-    from datetime import date as _date
-
-    goal = (goal_text or "").strip() or "software engineering"
-    today_iso = _date.today().isoformat()
-    api_key = get_tavily_api_key()
-    sources_used = []
-    if not api_key:
-        sources_used.append({
-            "kind": "tavily",
-            "url": _SEARCH_URL,
-            "status": "missing",
-            "detail": "no Tavily key configured — using fallback sources",
-        })
+        return deep_research(goal_text, extra_queries=extra_queries, max_workers=max_workers)
+    except Exception:
         return {
             "sources": [],
             "case_study_sources": [],
             "job_sources": [],
-            "sources_used": sources_used,
+            "sources_used": [{
+                "kind": "hunar_ml", "url": _SEARCH_URL, "status": "failed",
+                "detail": "HunarML deep research failed unexpectedly",
+            }],
             "allowed_urls": set(),
         }
-
-    base_queries = [
-        ("skills", f"{goal} complete roadmap required skills 2026"),
-        ("jobs", f"{goal} job requirements skills employers ask for 2026"),
-        ("jobs", f"hiring {goal} must have technical skills portfolio projects"),
-        ("docs", f"{goal} official documentation curriculum syllabus guide"),
-        ("roadmap_sh", f"site:roadmap.sh {goal} roadmap"),
-        ("resources", f"best {goal} free courses books youtube channels 2026"),
-        ("mistakes", f"{goal} common beginner mistakes what people skip"),
-        ("market", f"{goal} career market demand salary trends 2026"),
-        ("case_study", f"how I became a {goal} self taught timeline projects story"),
-        ("case_study", f"how I got hired as {goal} career switch interview advice"),
-        ("case_study", f"hiring manager advice what gets {goal} candidates hired"),
-    ]
-    for q in (extra_queries or [])[:4]:
-        q_clean = str(q or "").strip()
-        if q_clean:
-            base_queries.append(("custom", q_clean))
-
-    def _run_one(kind_and_q):
-        q_kind, q_text = kind_and_q
-        status, data = _post_json(
-            _SEARCH_URL,
-            {
-                "query": q_text,
-                "max_results": 4,
-                "search_depth": "basic",
-                "time_range": "year",
-            },
-            api_key,
-        )
-        if data is None and status == 429:
-            time.sleep(0.5)
-            status, data = _post_json(
-                _SEARCH_URL,
-                {
-                    "query": q_text,
-                    "max_results": 4,
-                    "search_depth": "basic",
-                    "time_range": "year",
-                },
-                api_key,
-            )
-        return q_kind, q_text, status, data
-
-    found = []
-    with ThreadPoolExecutor(max_workers=max(1, min(10, int(max_workers)))) as pool:
-        futures = [pool.submit(_run_one, item) for item in base_queries]
-        for fut in as_completed(futures):
-            try:
-                q_kind, q_text, status, data = fut.result()
-            except Exception:
-                continue
-            if data is None:
-                sources_used.append({
-                    "kind": f"tavily:{q_kind}",
-                    "url": _SEARCH_URL,
-                    "status": "failed",
-                    "detail": f"query {q_text[:60]!r} failed (HTTP {status})",
-                })
-                continue
-            results = data.get("results") or []
-            sources_used.append({
-                "kind": f"tavily:{q_kind}",
-                "url": _SEARCH_URL,
-                "status": "used",
-                "detail": f"search {q_text[:60]!r} returned {len(results)} result(s)",
-            })
-            for item in results:
-                if not isinstance(item, dict):
-                    continue
-                url = (item.get("url") or "").strip()
-                if not (url.startswith("http://") or url.startswith("https://")):
-                    continue
-                found.append({
-                    "title": (item.get("title") or "").strip() or url,
-                    "url": url,
-                    "content": (item.get("content") or "").strip(),
-                    "score": float(item.get("score") or 0),
-                    "category": q_kind,
-                    "retrieved_at": today_iso,
-                })
-
-    # Dedupe by URL first, keeping up to 2 pages per domain so we get >=8 distinct sources
-    seen_urls = set()
-    domain_counts = {}
-    deduped = []
-    ranked = sorted(
-        found,
-        key=lambda x: (not _is_reputable(x["url"]), -(x.get("score") or 0)),
-    )
-    for item in ranked:
-        url = item["url"]
-        if url in seen_urls:
-            continue
-        dom = _domain_of(url)
-        if not dom:
-            continue
-        if domain_counts.get(dom, 0) >= 2 and item["category"] != "case_study":
-            continue
-        seen_urls.add(url)
-        domain_counts[dom] = domain_counts.get(dom, 0) + 1
-        deduped.append(item)
-        if len(deduped) >= 16:
-            break
-
-    # Extract full text for top 8 pages (best effort; partial failure keeps snippets)
-    if deduped:
-        top_urls = [x["url"] for x in deduped[:8]]
-        _st, ext_data = _post_json(
-            _EXTRACT_URL,
-            {"urls": top_urls, "query": goal, "extract_depth": "basic"},
-            api_key,
-        )
-        if isinstance(ext_data, dict):
-            ext_map = {}
-            for r in ext_data.get("results") or []:
-                if isinstance(r, dict) and r.get("url"):
-                    txt = (r.get("raw_content") or r.get("content") or "").strip()
-                    if txt:
-                        ext_map[r["url"].strip()] = txt[:2400]
-            for item in deduped:
-                if item["url"] in ext_map:
-                    item["content"] = ext_map[item["url"]]
-            sources_used.append({
-                "kind": "tavily:extract",
-                "url": _EXTRACT_URL,
-                "status": "used",
-                "detail": f"extracted full text from {len(ext_map)} page(s)",
-            })
-
-    for item in deduped:
-        item["content"] = (item.get("content") or "")[:2000]
-
-    case_studies = [x for x in deduped if x["category"] == "case_study"]
-    jobs = [x for x in deduped if x["category"] == "jobs"]
-    allowed_urls = {x["url"] for x in deduped}
-
-    return {
-        "sources": deduped,
-        "case_study_sources": case_studies,
-        "job_sources": jobs,
-        "sources_used": sources_used,
-        "allowed_urls": allowed_urls,
-    }
 
 
 def extract_youtube_id(url):

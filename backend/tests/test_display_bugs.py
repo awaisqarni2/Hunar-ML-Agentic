@@ -172,13 +172,9 @@ def test_render_markdown_escapes_ampersand_and_quotes():
 # ---------------------------------------------------------------------------
 
 def test_chatview_assistant_bubble_uses_render_markdown():
-    """ChatView renders assistant bubbles through renderMarkdown()."""
+    """ChatView renders assistant bubbles through ChatMessageRenderer."""
     source = _read(CHAT_VIEW)
-    assert "import { renderMarkdown } from '../markdown.js';" in source
-    assert (
-        "dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.text) }}"
-        in source
-    )
+    assert "<ChatMessageRenderer text={msg.text} />" in source
 
 
 def test_chatview_user_messages_stay_plain_text():
@@ -192,9 +188,9 @@ def test_chatview_user_messages_stay_plain_text():
     plain = '<p className="text-sm whitespace-pre-wrap">{msg.text}</p>'
     assert plain in source, "plain-text user bubble missing from ChatView.jsx"
     assert "if (msg.sender === 'user')" in source
-    assert source.index(plain) < source.index("renderMarkdown(msg.text)"), (
+    assert source.index(plain) < source.index("<ChatMessageRenderer text={msg.text} />"), (
         "plain user bubble must be in the user branch, before the "
-        "assistant branch that uses renderMarkdown"
+        "assistant branch that uses ChatMessageRenderer"
     )
 
 

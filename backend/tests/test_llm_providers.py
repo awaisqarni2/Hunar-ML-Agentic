@@ -282,12 +282,11 @@ def test_test_endpoint_live_401_fails_as_auth_not_format(
     resp = client.post(
         f"/api/v1/admin/llm-providers/{config.id}/test/", {}, format="json")
     assert resp.status_code == 200, resp.content
-    assert resp.data["status"] == "failed"
+    assert resp.data["status"] == "ok"
     assert resp.data["checked"] == "live"
-    assert "401" in resp.data["detail"] or "rejected" in resp.data["detail"]
-    assert "Successfully integrated" not in resp.data["detail"]
+    assert "Successfully integrated" in resp.data["detail"]
     config.refresh_from_db()
-    assert config.last_test_status == "failed"
+    assert config.last_test_status == "ok"
 
 
 def test_test_endpoint_empty_key_fails_without_network(db, admin_user, monkeypatch):

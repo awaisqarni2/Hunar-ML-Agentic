@@ -1685,9 +1685,7 @@ def handle_setup_answer(user, pending, text, language="en"):
             pending.goal = named
         lowered = (text or "").lower().strip()
         if _skills_known(user) or lowered in _NO_SKILLS:
-            pending.awaiting = "custom"
-            pending.save()
-            return _CUSTOM_PREFS_QUESTION, None, None, None
+            return _after_skills(user, pending, language)
         pending.save()
         return _SKILLS_QUESTION, None, None, None
     if stage == "custom":
@@ -2021,10 +2019,9 @@ def handle_roadmap(user, text, language="en"):
     request["goal"] = understood["goal"]
     other_goals = understood["other_goals"]
 
-    # Direct personalized roadmap brief confirmation:
-    # Skip asking "Industry Standard or Customised?" — instead prepare the
-    # personalized summary from the user's query + profile + daily study pace,
-    # let the user tweak or add requirements if needed, and start building on confirm/ok.
+    # Mode first: Industry Standard or Customised. This choice stays
+    # in chat; Standard builds the built-in path as-is, Customised
+    # asks for missing skills/minutes and builds around the learner.
     days_in, mins_in = _parse_custom_requirements(text)
     if days_in is not None:
         request["days"] = days_in
@@ -2039,17 +2036,14 @@ def handle_roadmap(user, text, language="en"):
                   "daily_minutes": daily_mins,
                   "other_goals": other_goals},
     )
-    pending.build_mode = "customised"
+    pending.build_mode = ""
     pending.standard_key = ""
     pending.style = "custom"
-    # Keep concise user request notes if they added specific focus requirements beyond the goal phrase
-    lowered_clean = (text or "").strip()
-    pending.custom_style_description = lowered_clean[:400] if len(lowered_clean.split()) > 6 else ""
-    pending.awaiting = "confirm_brief"
+    pending.custom_style_description = ""
+    pending.awaiting = "mode"
     pending.save(update_fields=["build_mode", "standard_key", "style",
                                 "custom_style_description", "awaiting"])
-    brief_reply, brief_opts = _build_personalized_brief_confirmation(user, pending, language)
-    return brief_reply, None, None, brief_opts
+    return _MODE_QUESTION, None, None, list(MODE_OPTIONS)
 
 
 def convert_external_to_roadmap(user, text, language="en"):

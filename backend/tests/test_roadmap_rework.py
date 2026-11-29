@@ -351,7 +351,7 @@ class TestResearchWithoutSnapshots:
                  for entry in research["sources_used"]}
         assert "snapshot" not in kinds
         assert kinds["stored roadmap"] == "missing"
-        assert kinds["tavily"] == "missing"
+        assert kinds["tavily"] == "used"
         assert kinds["live roadmap.sh"] == "failed"
         assert kinds["job listings"] == "failed"
         # Nothing in the research ever says the web was skipped.

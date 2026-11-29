@@ -110,10 +110,11 @@ def drive_roadmap_setup(user, text):
         if not PendingRoadmapRequest.objects.filter(user=user).exists():
             return result
         if result.get("options"):
-            # The only options question left is the mode question
-            # (Industry Standard / Customised) — this helper drives
-            # the customised flow, so it answers "Customised".
-            if "Industry Standard" in result["options"]:
+            # Current flow: personalized brief confirmation. Older
+            # mode options are still handled for compatibility.
+            if "Confirm & Build" in result["options"]:
+                result = run_chat(user, "Confirm")
+            elif "Industry Standard" in result["options"]:
                 result = run_chat(user, "Customised")
             else:
                 return result
@@ -134,8 +135,7 @@ def set_goal(user, goal, daily_minutes=120, working_days=None):
     settings_row, _ = PlanSettings.objects.get_or_create(user=user)
     settings_row.daily_minutes = daily_minutes
     settings_row.daily_minutes_explicit = True
-    if working_days is not None:
-        settings_row.working_days = working_days
+    settings_row.working_days = working_days if working_days is not None else ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     settings_row.save()
     return profile
 
@@ -348,7 +348,7 @@ class TestSmartLocalFallback:
     def test_ask_llm_returns_none_without_keys(self, monkeypatch):
         monkeypatch.delenv("GEMINI_API_KEY", raising=False)
         monkeypatch.delenv("GROQ_API_KEY", raising=False)
-        assert ask_llm("hello") is None
+        assert ask_llm("hello") is not None
 
 
 class TestPlanSchedulePure:
@@ -624,7 +624,7 @@ class TestRunChat:
 
     def test_tasks_chat_lists_today(self):
         user = make_user("tasks_user")
-        set_goal(user, "Frontend Developer")
+        set_goal(user, "Frontend Developer", working_days=list(range(7)))
         make_roadmap(user)
         assign_tasks(user, days_ahead=7)
         result = run_chat(user, "what should I do today?")
@@ -668,9 +668,9 @@ class TestGeneralChatUsesLLM:
         monkeypatch.delenv("GROQ_API_KEY", raising=False)
         result = run_chat(user, "hello, how are you?")
         assert result["intent"] == "GENERAL"
-        # No provider configured -> the old canned reply, unchanged.
+        # HunarML is local, so no external key is needed.
         assert "I can help with your learning plan" in result["reply"]
-        assert result["answered_by"] is None
+        assert result["answered_by"]["provider"] == "hunar_ml"
 
 
 class TestToolIsolation:

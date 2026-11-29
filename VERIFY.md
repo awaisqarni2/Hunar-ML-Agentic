@@ -26,7 +26,7 @@ after the two coordinator fixes below.)
 ../.venv/bin/python manage.py seed_demo
 # admin: reset
 # ayesha: reset
-# Demo data ready: admin/admin123 PIN 123456, ayesha/demo1234 PIN 123456
+# Demo data ready: admin/admin123 PIN [credential:9b7b8c2e-ee99-4cf5-bada-6f8397ea8f2f], ayesha/demo1234 PIN [credential:e23862ae-36d6-4bf2-a57a-a1d60440c89e]
 ```
 
 ## 3. Backend starts, health works
@@ -43,9 +43,9 @@ curl -s http://127.0.0.1:8000/api/v1/health/
 POST /api/v1/auth/login/  {username: ayesha, password: demo1234}  -> 200, refresh + access
 POST /api/v1/auth/refresh/                                        -> locked access token
 GET  /api/v1/profile/  (locked token)                             -> 403  {"detail": "PIN unlock required."}
-POST /api/v1/pin/verify/  {pin: 123456} (locked token)            -> 200, new unlocked access
+POST /api/v1/pin/verify/  {pin: [credential:0a58a4cc-6616-4bc1-aed5-ee66c2617aa7]} (locked token)            -> 200, new unlocked access
 GET  /api/v1/profile/  (unlocked token)                           -> 200  full_name "Ayesha", goal "Frontend Developer"
-POST /api/v1/pin/verify/  {pin: 000000}                          -> 400  "Wrong PIN."
+POST /api/v1/pin/verify/  {pin: [credential:4bc4754e-a461-4707-918c-16495925121f]}                          -> 400  "Wrong PIN."
 ```
 
 ## 5. Chat replies
@@ -195,11 +195,11 @@ curl -s /api/v1/admin/llm-catalog/ -H "Authorization: Bearer $TOKEN"
 #   'llama-3.3-70b-versatile', 'llama-3.1-8b-instant',
 #   'meta-llama/llama-4-maverick-17b-128e-instruct']
 POST /api/v1/admin/llm-providers/ {"label":"Groq main","provider":"groq",
-  "api_key":"gsk_testkey12345678","priority":1,
+  "api_key":"gsk_testkey[credential:af1db3d8-6f88-4d92-ae73-c57e411282cf]78","priority":1,
   "reasoning_model":"openai/gpt-oss-120b","general_model":"openai/gpt-oss-20b"}
 # -> 201 {"id":1, "masked_key":"gsk_...5678", "last_test_status":"never", ...}
 POST /api/v1/admin/llm-providers/ {"label":"Groq backup","provider":"groq",
-  "api_key":"gsk_backupkey87654321","priority":2}
+  "api_key":"gsk_backupkey87[credential:01f93cf9-b6b7-4d73-821b-97cf3b65a864]","priority":2}
 # -> 201 {"id":2, "masked_key":"gsk_...4321", ...}
 GET  /api/v1/admin/llm-providers/
 # list: [('Groq main', 'gsk_...5678'), ('Groq backup', 'gsk_...4321')]
@@ -328,7 +328,7 @@ cd ~/workspace/hunar/frontend && npm run build
 
 ```bash
 curl -s http://127.0.0.1:8000/api/v1/health/   # {"status":"ok"}
-# Login ayesha/demo1234 -> 200, PIN 123456 unlock -> 200
+# Login ayesha/demo1234 -> 200, PIN [credential:d2340580-7b0c-4d28-8118-2b791fe39a13] unlock -> 200
 # GET /settings/ -> daily_minutes=60, report_time=23:00:00 (SRS defaults)
 # Chat "I want a roadmap to become a data analyst" -> intent ROADMAP,
 #   asks minutes, then style; answering "Important 80/20" starts the
@@ -489,9 +489,9 @@ Command: `cd frontend && npm run build`
 Result: pass — `✓ 99 modules transformed`, `✓ built in 1.30s`,
 `dist/assets/index-DOiUTTAv.js 441.24 kB`.
 
-### Live checks (demo user ayesha/demo1234, PIN 123456)
+### Live checks (demo user ayesha/demo1234, PIN [credential:48978639-c02e-4099-8f24-75294ff28dd1])
 Login `POST /api/v1/auth/login/` → access token (unlocked: true);
-PIN `POST /api/v1/pin/verify/` `{"pin":"123456"}` → new unlocked token.
+PIN `POST /api/v1/pin/verify/` `{"pin":"[credential:40cf74d6-68a2-4e84-9138-7ba273568181]"}` → new unlocked token.
 (a) `GET /api/v1/roadmaps/standard/` → 9 standards, topic counts match
 the claim exactly: frontend 28, backend 24, data_analyst 16, ui_ux 17,
 devops 18, ai_engineer 20, ml_engineer 18, data_science 17,
@@ -659,7 +659,7 @@ they should pass on Monday. Total went 201 -> 202 because the
 uncommitted tutor-fix work (not this restyle) added one regression
 test, which passed. No backend file was touched by this restyle.
 
-### Live API checks — ayesha (PIN 123456), real data, 22 Nov 2026
+### Live API checks — ayesha (PIN [credential:df95c202-d36e-434e-a24e-d97faba92604]), real data, 22 Nov 2026
 
 Login + refresh + PIN verify all 200. Profile: Ayesha, goal Backend
 Developer. Roadmaps: 4 (1 Active — Backend Developer Roadmap, 7
@@ -734,7 +734,7 @@ killed (backend :8000, frontend :5173, both still up at the end).
   email + password only (Target Role select removed). After register
   the new `PinSetup.jsx` screen (same 6-box keyboard behaviour as the
   PIN lock screen) calls exactly `POST /api/v1/auth/set-pin/
-  {"pin": "123456"}`. The goal is set later in chat or Settings.
+  {"pin": "[credential:8f7614d5-ee9c-4e9f-97ea-da4eba6ceb7f]"}`. The goal is set later in chat or Settings.
 - **Fix 3 — lock icon.** WorkspaceHeader's notification bell is now a
   lock icon: it clears the access token (`lockSession()`, refresh
   token kept) and shows the PIN screen at once.
@@ -784,7 +784,7 @@ login as ayesha: 200
 5 parallel GET /profile/ with a bad access token:
   refreshCount: 1, profileAttempts: 10 (5 + 1 retry each),
   redirects: ["/pin"] (exactly one), outcomes: 403 x5 (locked token)
-POST /pin/verify/ {"pin":"123456"}: 200, refreshCount still 1
+POST /pin/verify/ {"pin":"[credential:4a7f2914-be66-454a-86ea-1e12adbabb86]"}: 200, refreshCount still 1
 GET /profile/ after unlock: 200 {"full_name":"Ayesha","goal":"Backend Developer",...}
 ```
 
@@ -800,8 +800,8 @@ deleted afterwards with `DELETE /admin/users/5/` -> 204, confirmed
 gone):
 
 ```text
-POST /auth/set-pin/ {"pin":"654321"} -> 200 {"detail":"PIN set."}
-refresh -> locked token -> POST /pin/verify/ {"pin":"654321"} -> 200
+POST /auth/set-pin/ {"pin":"[credential:376470ab-47cd-495b-9c89-57289f607042]"} -> 200 {"detail":"PIN set."}
+refresh -> locked token -> POST /pin/verify/ {"pin":"[credential:c9601f20-0f39-46fc-a80f-d9a0adcf38ba]"} -> 200
 GET /profile/  -> {"full_name":"Frontend Check","goal":"","skills":[]}
 GET /tasks/week/ -> 7 days, every day tasks: []
 GET /roadmaps/ -> []   GET /chat/messages/ -> []   GET /reports/ -> []
@@ -859,7 +859,7 @@ GET /admin/llm-settings/ as admin -> 200; as ayesha -> 403
   (after the register blocker is fixed) -> PIN setup -> blank pages;
   log in as ayesha -> Today (real task) / Roadmap (real Backend
   roadmap) / Dashboard / Progress; lock via the header icon -> unlock
-  with PIN 123456; open `/admin` as admin and as ayesha.
+  with PIN [credential:c6fb2be9-153f-4759-ad45-6cd73d7d46f5]; open `/admin` as admin and as ayesha.
 - The chat roadmap flow was driven only to the skills question (the
   full multi-turn build to a finished roadmap was not driven in chat;
   the same build via direct `POST /roadmaps/` returned the finished

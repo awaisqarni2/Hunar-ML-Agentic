@@ -11,12 +11,10 @@ class DailyTask(models.Model):
     """One task on one day, linked to a milestone when it comes from one."""
 
     class Status(models.TextChoices):
-        # SRS v1.1 §3.3.1: Pending / Done / Dismissed (+ Skipped alias for
-        # tracker pace shifts; existing callers continue using Dismissed).
+        # SRS v1.1 §3.3.1: Pending / Done / Dismissed only.
         PENDING = "Pending", "Pending"
         DONE = "Done", "Done"
         DISMISSED = "Dismissed", "Dismissed"
-        SKIPPED = "Skipped", "Skipped"
 
     class Method(models.TextChoices):
         CALENDAR = "Calendar", "Calendar"

@@ -464,7 +464,7 @@ class TestPortfolioRemoved:
         )
 
         assert extract_profile_fields(
-            "my goal is AI Engineer")["goal"] == "Ai Engineer"
+            "my goal is AI Engineer")["goal"] == "AI Engineer"
         user = make_user("intake_user")
         from agents import _models
 

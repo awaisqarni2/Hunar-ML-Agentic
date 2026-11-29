@@ -219,7 +219,7 @@ def test_day_numbers_gapless_one_to_total_days():
                for d in m["days"]]
     assert numbers == list(range(1, roadmap.total_days + 1))
     # The dropped topics are visible again through the API too.
-    api_titles = {t["title"] for m in resp.data["milestones"]
+    api_titles = {t.get("base_title") or t["title"] for m in resp.data["milestones"]
                   for d in m["days"] for t in d["topics"]}
     for title in ("Tailwind CSS", "JWT Auth", "GitHub Actions"):
         assert title in api_titles, f"{title} still missing from the API"

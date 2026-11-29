@@ -42,6 +42,7 @@ TODAY = date.today()
 
 # The mode question the user used to see instead of an answer.
 MODE_MARKER = "Industry Standard roadmap or a Customised one"
+BRIEF_MARKER = "Confirm & Build"
 
 
 def _fake_llm(answer):
@@ -312,8 +313,7 @@ class TestRoadmapAsksStillStartInterview:
                             _fake_llm(None))
         first = run_chat(user, "build me a data analyst roadmap")
         assert MODE_MARKER in first["reply"]
-        # No Active roadmap yet, so "Industry Standard" builds it
-        # (or asks keep-both-or-replace when one already exists).
+        # No Active roadmap yet, so "Industry Standard" builds it.
         second = run_chat(user, "Industry Standard")
         assert second["intent"] == "ROADMAP"
         assert MODE_MARKER not in second["reply"]

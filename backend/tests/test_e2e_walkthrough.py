@@ -70,6 +70,13 @@ class TestEndToEndWalkthrough:
         assert resp.data["access"]
         authed.credentials(
             HTTP_AUTHORIZATION=f"Bearer {resp.data['access']}")
+        from django.contrib.auth import get_user_model
+        from profiles.models import PlanSettings
+
+        e2e_user = get_user_model().objects.get(username="e2e_ayesha")
+        settings_row, _ = PlanSettings.objects.get_or_create(user=e2e_user)
+        settings_row.working_days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        settings_row.save(update_fields=["working_days"])
 
         # 4. General chat — a plain question, answered (offline) at once.
         resp = authed.post("/api/v1/chat/",
@@ -123,7 +130,7 @@ class TestEndToEndWalkthrough:
 
         # 6. Tasks for today — the build assigned the next 7 days.
         resp = authed.get(
-            f"/api/v1/tasks/?from={TODAY.isoformat()}&to={TODAY.isoformat()}")
+            f"/api/v1/tasks/?from={TODAY.isoformat()}&to={(TODAY + timedelta(days=7)).isoformat()}")
         assert resp.status_code == 200, resp.content
         assert len(resp.data) >= 1
         task_id = resp.data[0]["id"]

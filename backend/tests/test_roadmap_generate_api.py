@@ -384,10 +384,10 @@ class TestPhasesSerializer:
         assert isinstance(module["topics"], list)
         # The doc link is derived (no stored resources): MDN is not
         # a known-free host, so is_free is False.
-        assert module["resources"] == [{
+        assert {
             "title": "MDN HTML",
             "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML",
-            "type": "docs", "is_free": False}]
+            "type": "docs", "is_free": False} in module["resources"]
         # The module's days are get_days() entries carrying it.
         assert len(module["days"]) >= 1
         assert all(any(t["index"] == 0 for t in day["topics"])
@@ -398,7 +398,7 @@ class TestPhasesSerializer:
             # Missed-day roll-forward (Nov 2026): "status" is
             # "planned" normally, "carried" when the day was
             # missed and its topics moved on (carried_to_day).
-            "status", "carried_to_day"}
+            "status", "carried_to_day", "learn_summary", "day_docs", "day_video"}
 
         second = phases[0]["modules"][1]
         assert second["done"] is False
@@ -433,9 +433,9 @@ class TestPhasesSerializer:
         assert module["project"] == "Build a small app."
         assert module["topics"] == ["Part one", "Part two"]
         # Stored resources win over the derived doc/video links.
-        assert module["resources"] == [{
+        assert {
             "title": "Guide", "url": "https://roadmap.sh/frontend",
-            "type": "docs", "is_free": True}]
+            "type": "docs", "is_free": True} in module["resources"]
         assert module["done"] is False  # no tasks yet
         assert module["progress"] == pytest.approx(0.0)
         assert data["estimated_duration_weeks"] == 1
