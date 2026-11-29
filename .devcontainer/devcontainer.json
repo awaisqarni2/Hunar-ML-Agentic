@@ -1,0 +1,26 @@
+{
+  // Hunar in a GitHub Codespace: open this repo in a codespace and the
+  // app starts by itself — backend on port 8000, frontend on 5173.
+  // Demo logins: ayesha / demo1234 and admin / admin123, PIN 123456.
+  "name": "Hunar",
+  "image": "mcr.microsoft.com/devcontainers/python:3.14-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "forwardPorts": [8000, 5173],
+  "portsAttributes": {
+    "8000": { "label": "Hunar API (Django)", "onAutoForward": "notify" },
+    "5173": { "label": "Hunar app (Vite)", "onAutoForward": "openPreview" }
+  },
+  // Install deps once, when the codespace is created.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  // Start (or restart) both servers on every codespace start.
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "dbaeumer.vscode-eslint"]
+    }
+  }
+}

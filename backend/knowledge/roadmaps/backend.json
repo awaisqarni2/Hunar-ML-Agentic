@@ -1,0 +1,2917 @@
+{
+ "key": "backend",
+ "roadmap_sh_slug": "backend",
+ "title": "Backend Developer",
+ "description": "Step by step guide to becoming a modern backend developer in @currentYear@",
+ "source_url": "https://roadmap.sh/backend",
+ "source_json_url": "https://roadmap.sh/backend.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/backend/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "SiYUdtYMDImRPmV2_XPkH",
+   "title": "Introduction",
+   "subtopics": [
+    {
+     "id": "yCnn-NfSxIybUQ2iTuUGq",
+     "title": "How does the internet work?",
+     "slug": "how-does-the-internet-work",
+     "links": [
+      {
+       "title": "How does the Internet Work?",
+       "url": "https://cs.fyi/guide/how-does-internet-work",
+       "kind": "article"
+      },
+      {
+       "title": "The Internet Explained",
+       "url": "https://www.vox.com/2014/6/16/18076282/the-internet",
+       "kind": "article"
+      },
+      {
+       "title": "How does the internet work? (Full Course)",
+       "url": "https://www.youtube.com/watch?v=zN8YNNHcaZc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "R12sArWVpbIs_PHxBqVaR",
+     "title": "What is HTTP?",
+     "slug": "what-is-http",
+     "links": [
+      {
+       "title": "What is HTTP?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ddos/glossary/hypertext-transfer-protocol-http/",
+       "kind": "article"
+      },
+      {
+       "title": "HTTP/3 From A To Z: Core Concepts",
+       "url": "https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/",
+       "kind": "article"
+      },
+      {
+       "title": "HTTP/1 to HTTP/2 to HTTP/3",
+       "url": "https://www.youtube.com/watch?v=a-sBfyiXysI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ZhSuu2VArnzPDp6dPQQSC",
+     "title": "What is Domain Name?",
+     "slug": "what-is-domain-name",
+     "links": [
+      {
+       "title": "What is a Domain Name?",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_is_a_domain_name",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Domain Name? | Domain name vs. URL",
+       "url": "https://www.cloudflare.com/en-gb/learning/dns/glossary/what-is-a-domain-name/",
+       "kind": "article"
+      },
+      {
+       "title": "A Beginners Guide to How Domain Names Work",
+       "url": "https://www.youtube.com/watch?v=Y4cRx19nhJk",
+       "kind": "video"
+      },
+      {
+       "title": "Everything You Need to Know About Domain Names",
+       "url": "https://www.youtube.com/watch?v=qO5qcQgiNX4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ANeSwxJDJyQ-49pO2-CCI",
+     "title": "Java",
+     "slug": "java",
+     "links": [
+      {
+       "title": "Complete Java course",
+       "url": "https://www.youtube.com/watch?v=xk4_1vDrzzo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "rImbMHLLfJwjf3l25vBkc",
+     "title": "C#",
+     "slug": "c",
+     "links": [
+      {
+       "title": "Learn C# Programming – Full Course with Mini-Projects",
+       "url": "https://www.youtube.com/watch?v=YrtFtdTTfv0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "aqMaEY8gkKMikiqleV5EP",
+     "title": "What is hosting?",
+     "slug": "what-is-hosting",
+     "links": [
+      {
+       "title": "What is the difference between Webpage, Website, Web server, and search engine?",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/Pages_sites_servers_and_search_engines",
+       "kind": "article"
+      },
+      {
+       "title": "What is a web server?",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/What_is_a_web_server",
+       "kind": "article"
+      },
+      {
+       "title": "What is Web Hosting and How Does It Work?",
+       "url": "https://www.youtube.com/watch?v=H8oAvyqQwew",
+       "kind": "video"
+      },
+      {
+       "title": "Different Types of Web Hosting Explained",
+       "url": "https://www.youtube.com/watch?v=AXVZYzw8geg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hkxw9jPGYphmjhTjw8766",
+     "title": "DNS and how it works?",
+     "slug": "dns-and-how-it-works",
+     "links": [
+      {
+       "title": "Everything You Need to Know About DNS",
+       "url": "https://cs.fyi/guide/everything-you-need-to-know-about-dns",
+       "kind": "article"
+      },
+      {
+       "title": "What is DNS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/dns/what-is-dns/",
+       "kind": "article"
+      },
+      {
+       "title": "How DNS works (comic)",
+       "url": "https://howdns.works/",
+       "kind": "article"
+      },
+      {
+       "title": "DNS and How does it Work?",
+       "url": "https://www.youtube.com/watch?v=Wj0od2ag5sk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "P82WFaTPgQEPNp5IIuZ1Y",
+     "title": "Browsers and how they work?",
+     "slug": "browsers-and-how-they-work",
+     "links": [
+      {
+       "title": "How Browsers Work",
+       "url": "https://www.ramotion.com/blog/what-is-web-browser/",
+       "kind": "article"
+      },
+      {
+       "title": "Populating the Page: How Browsers Work",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work",
+       "kind": "article"
+      },
+      {
+       "title": "How Do Web Browsers Work?",
+       "url": "https://www.youtube.com/watch?v=5rLFYtXHo9s",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "introduction",
+   "links": [
+    {
+     "title": "What is backend? A comprehensive intro to server-side development",
+     "url": "https://alokai.com/blog/what-is-backend",
+     "kind": "article"
+    },
+    {
+     "title": "What is Back-End Architecture?",
+     "url": "https://www.codecademy.com/article/what-is-back-end-architecture",
+     "kind": "article"
+    },
+    {
+     "title": "Backend web development - a complete overview",
+     "url": "https://www.youtube.com/watch?v=XBu54nfzxAQ",
+     "kind": "video"
+    },
+    {
+     "title": "How The Backend Works",
+     "url": "https://www.youtube.com/watch?v=4r6WdaY3SOA",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "oyg5g4-cY5EBEUgVkjnL3",
+   "title": "Frontend Basics",
+   "subtopics": [
+    {
+     "id": "l9Wrq_Ad9-Ju4NIB0m5Ha",
+     "title": "PHP",
+     "slug": "php",
+     "links": [
+      {
+       "title": "PHP - The Right Way",
+       "url": "https://phptherightway.com/",
+       "kind": "article"
+      },
+      {
+       "title": "PHP for Beginners",
+       "url": "https://www.youtube.com/watch?v=zZ6vybT1HQs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "CWwh2abwqx4hAxpAGvhIx",
+     "title": "Rust",
+     "slug": "rust",
+     "links": [
+      {
+       "title": "Rust vs. Go: Why They’re Better Together",
+       "url": "https://thenewstack.io/rust-vs-go-why-theyre-better-together/",
+       "kind": "article"
+      },
+      {
+       "title": "Learn Rust Programming",
+       "url": "https://www.youtube.com/watch?v=BpPEoZW5IiY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9-pCsW650T1mfj5dmRB9L",
+     "title": "HTML",
+     "slug": "html",
+     "links": [
+      {
+       "title": "Responsive Web Design Certification - Co-Learn HTML & CSS with guided projects",
+       "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+       "kind": "article"
+      },
+      {
+       "title": "HTML Full Course for Beginners",
+       "url": "https://www.youtube.com/watch?v=mJgBOIoGihA",
+       "kind": "video"
+      },
+      {
+       "title": "HTML Full Course - Build a Website Tutorial",
+       "url": "https://www.youtube.com/watch?v=pQN-pnXPaVg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "utA1W2O6pzoV_LbtDE5DN",
+     "title": "CSS",
+     "slug": "css",
+     "links": [
+      {
+       "title": "CSS MDN Docs",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS",
+       "kind": "article"
+      },
+      {
+       "title": "CSS Tutorial – Full Course for Beginners",
+       "url": "https://www.youtube.com/watch?v=OXGznpKZ_sA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "frontend-basics",
+   "links": [
+    {
+     "title": "What Is Front-End Development?",
+     "url": "https://cloudinary.com/guides/front-end-development/front-end-development-the-complete-guide",
+     "kind": "article"
+    },
+    {
+     "title": "Frontend web development - a complete overview",
+     "url": "https://www.youtube.com/watch?v=WG5ikvJ2TKA",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "2f0ZO6GJElfZ2Eis28Hzg",
+   "title": "Pick a Backend Language",
+   "subtopics": [
+    {
+     "id": "An2lMuJEkkpL0cfw4RrSl",
+     "title": "JavaScript",
+     "slug": "javascript",
+     "links": [
+      {
+       "title": "The Modern JavaScript Tutorial",
+       "url": "https://javascript.info/",
+       "kind": "article"
+      },
+      {
+       "title": "JavaScript Crash Course For Beginners",
+       "url": "https://www.youtube.com/watch?v=hdI2bqOjy3c&t=4s",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "pick-a-backend-language",
+   "links": []
+  },
+  {
+   "id": "ezdqQW9wTUw93F6kjOzku",
+   "title": "Version Control Systems",
+   "subtopics": [
+    {
+     "id": "_I1E__wCIVrhjMk6IMieE",
+     "title": "Git",
+     "slug": "git",
+     "links": [
+      {
+       "title": "Tutorial: Git for Absolutely Everyone",
+       "url": "https://thenewstack.io/tutorial-git-for-absolutely-everyone/",
+       "kind": "article"
+      },
+      {
+       "title": "Git & GitHub Crash Course For Beginners",
+       "url": "https://www.youtube.com/watch?v=SWYqp7iY_Tc",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "version-control-systems",
+   "links": [
+    {
+     "title": "What is version control?",
+     "url": "https://www.atlassian.com/git/tutorials/what-is-version-control",
+     "kind": "article"
+    },
+    {
+     "title": "What is a Version Control System and why you should always use it",
+     "url": "https://www.youtube.com/watch?v=IeXhYROClZk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "NvUcSDWBhzJZ31nzT4UlE",
+   "title": "Repo Hosting Services",
+   "subtopics": [
+    {
+     "id": "ptD8EVqwFUYr4W5A_tABY",
+     "title": "GitHub",
+     "slug": "github",
+     "links": [
+      {
+       "title": "What is GitHub?",
+       "url": "https://www.youtube.com/watch?v=w3jLJU7DT5E",
+       "kind": "video"
+      },
+      {
+       "title": "Git and GitHub for Beginners",
+       "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Wcp-VDdFHipwa7hNAp1z_",
+     "title": "GitLab",
+     "slug": "gitlab",
+     "links": [
+      {
+       "title": "What is GitLab and Why Use It?",
+       "url": "https://www.youtube.com/watch?v=bnF7f1zGpo4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "MOLAXgs0CMCT7o84L0EaK",
+     "title": "Migrations",
+     "slug": "migrations",
+     "links": [
+      {
+       "title": "Schema migration",
+       "url": "https://en.wikipedia.org/wiki/Schema_migration",
+       "kind": "article"
+      },
+      {
+       "title": "What is Database Migration?",
+       "url": "https://www.mongodb.com/resources/basics/databases/database-migration",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to Database Migration: A Beginner's Guide",
+       "url": "https://www.dbvis.com/thetable/introduction-to-database-migration-a-beginners-guide/",
+       "kind": "article"
+      },
+      {
+       "title": "Database Migrations Explained",
+       "url": "https://www.youtube.com/watch?v=mMsZPZKNc4g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "VPxOdjJtKAqmM5V0LR5OC",
+     "title": "MySQL",
+     "slug": "mysql",
+     "links": [
+      {
+       "title": "MySQL for Developers",
+       "url": "https://planetscale.com/courses/mysql-for-developers/introduction/course-introduction",
+       "kind": "article"
+      },
+      {
+       "title": "MySQL Tutorial",
+       "url": "https://www.mysqltutorial.org/",
+       "kind": "article"
+      },
+      {
+       "title": "MySQL Complete Course",
+       "url": "https://www.youtube.com/watch?v=5OdVJbNCSso",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lfNFDZZNdrB0lbEaMtU71",
+     "title": "REST",
+     "slug": "rest",
+     "links": [
+      {
+       "title": "What is a REST API?",
+       "url": "https://www.redhat.com/en/topics/api/what-is-a-rest-api",
+       "kind": "article"
+      },
+      {
+       "title": "Best practices for RESTful web API design",
+       "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+       "kind": "article"
+      },
+      {
+       "title": "Learn REST: A RESTful Tutorial",
+       "url": "https://restapitutorial.com/",
+       "kind": "article"
+      },
+      {
+       "title": "REST API Best Practices – REST Endpoint Design",
+       "url": "https://www.youtube.com/watch?v=1Wl-rtew1_E",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "sNceS4MpSIjRkWhNDmrFg",
+     "title": "JSON APIs",
+     "slug": "json-apis",
+     "links": [
+      {
+       "title": "JSON API Recommendations and Best Practices",
+       "url": "https://jsonapi.org/recommendations/",
+       "kind": "article"
+      },
+      {
+       "title": "REST API vs JSON API - Which Should You Use?",
+       "url": "https://www.youtube.com/watch?v=0oXYLzuucwE",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "repo-hosting-services",
+   "links": []
+  },
+  {
+   "id": "r45b461NxLN6wBODJ5CNP",
+   "title": "Relational Databases",
+   "subtopics": [
+    {
+     "id": "FihTrMO56kj9jT8O_pO2T",
+     "title": "PostgreSQL",
+     "slug": "postgresql",
+     "links": [
+      {
+       "title": "Learn PostgreSQL - Full Tutorial for Beginners",
+       "url": "https://www.postgresqltutorial.com/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "tD3i-8gBpMKCHB-ITyDiU",
+     "title": "MariaDB",
+     "slug": "mariadb",
+     "links": [
+      {
+       "title": "MariaDB vs MySQL",
+       "url": "https://www.guru99.com/mariadb-vs-mysql.html",
+       "kind": "article"
+      },
+      {
+       "title": "MariaDB Tutorial For Beginners in One Hour",
+       "url": "https://www.youtube.com/watch?v=_AMj02sANpI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "kdulE3Z_BdbtRmq6T2KmR",
+     "title": "SQLite",
+     "slug": "sqlite",
+     "links": [
+      {
+       "title": "SQLite Tutorial",
+       "url": "https://www.sqlitetutorial.net/",
+       "kind": "article"
+      },
+      {
+       "title": "SQLite Introduction",
+       "url": "https://www.youtube.com/watch?v=8Xyn8R9eKB8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "sSNf93azjuyMzQqIHE0Rh",
+     "title": "SOAP",
+     "slug": "soap",
+     "links": [
+      {
+       "title": "SOAP Web Services Tutorial for Beginners",
+       "url": "https://www.guru99.com/soap-simple-object-access-protocol.html",
+       "kind": "article"
+      },
+      {
+       "title": "REST vs SOAP",
+       "url": "https://www.youtube.com/watch?v=_fq8Ye8kodA",
+       "kind": "video"
+      },
+      {
+       "title": "SOAP vs REST vs GraphQL vs gRPC",
+       "url": "https://www.youtube.com/watch?v=4vLxWqE94l4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "J-TOE2lT4At1mSdNoxPS1",
+     "title": "gRPC",
+     "slug": "grpc",
+     "links": [
+      {
+       "title": "What Is GRPC?",
+       "url": "https://www.wallarm.com/what/the-concept-of-grpc",
+       "kind": "article"
+      },
+      {
+       "title": "What Is GRPC?",
+       "url": "https://www.youtube.com/watch?v=hVrwuMnCtok",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dEsTje8kfHwWjCI3zcgLC",
+     "title": "MS SQL",
+     "slug": "ms-sql",
+     "links": [
+      {
+       "title": "Tutorials for SQL Server",
+       "url": "https://docs.microsoft.com/en-us/sql/sql-server/tutorials-for-sql-server-2016?view=sql-server-ver15",
+       "kind": "article"
+      },
+      {
+       "title": "SQL Server tutorial for beginners",
+       "url": "https://www.youtube.com/watch?v=-EPMOaV7h_Q",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "h1SAjQltHtztSt8QmRgab",
+     "title": "Oracle",
+     "slug": "oracle",
+     "links": [
+      {
+       "title": "Oracle SQL Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=ObbNGhcxXJA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "bQnOAu863hsHdyNMNyJop",
+     "title": "N+1 Problem",
+     "slug": "n1-problem",
+     "links": [
+      {
+       "title": "In Detail Explanation of N+1 Problem",
+       "url": "https://medium.com/doctolib/understanding-and-fixing-n-1-query-30623109fe89",
+       "kind": "article"
+      },
+      {
+       "title": "What is the N+1 Problem",
+       "url": "https://planetscale.com/blog/what-is-n-1-query-problem-and-how-to-solve-it",
+       "kind": "article"
+      },
+      {
+       "title": "SQLite and the N+1 (no) problem",
+       "url": "https://www.youtube.com/watch?v=qPfAQY_RahA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zp3bq38tMnutT2N0tktOW",
+     "title": "GraphQL",
+     "slug": "graphql",
+     "links": [
+      {
+       "title": "Tutorial - GraphQL Explained in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=eIQh02xuVw4",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "relational-databases",
+   "links": [
+    {
+     "title": "Relational Databases",
+     "url": "https://www.ibm.com/cloud/learn/relational-databases",
+     "kind": "article"
+    },
+    {
+     "title": "Intro To Relational Databases",
+     "url": "https://www.udacity.com/course/intro-to-relational-databases--ud197",
+     "kind": "article"
+    },
+    {
+     "title": "What is Relational Database",
+     "url": "https://youtu.be/OqjJjpjDRLc",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "EwvLPSI6AlZ4TnNIJTZA4",
+   "title": "Learn about APIs",
+   "subtopics": [
+    {
+     "id": "9cD5ag1L0GqHx4_zxc5JX",
+     "title": "Open API Specs",
+     "slug": "open-api-specs",
+     "links": [
+      {
+       "title": "OpenAPI 3.0: How to Design and Document APIs with the Latest OpenAPI Specification 3.0",
+       "url": "https://www.youtube.com/watch?v=6kwmW_p_Tig",
+       "kind": "video"
+      },
+      {
+       "title": "REST API and OpenAPI: It’s Not an Either/Or Question",
+       "url": "https://www.youtube.com/watch?v=pRS9LRBgjYg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "PY9G7KQy8bF6eIdr1ydHf",
+     "title": "Authentication",
+     "slug": "authentication",
+     "links": [
+      {
+       "title": "Basic Authentication",
+       "url": "https://roadmap.sh/guides/basic-authentication",
+       "kind": "article"
+      },
+      {
+       "title": "Session Based Authentication",
+       "url": "https://roadmap.sh/guides/session-based-authentication",
+       "kind": "article"
+      },
+      {
+       "title": "Token Based Authentication",
+       "url": "https://roadmap.sh/guides/token-authentication",
+       "kind": "article"
+      },
+      {
+       "title": "JWT Authentication",
+       "url": "https://roadmap.sh/guides/jwt-authentication",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "UxS_mzVUjLigEwKrXnEeB",
+     "title": "JWT",
+     "slug": "jwt",
+     "links": [
+      {
+       "title": "What is JWT?",
+       "url": "https://www.akana.com/blog/what-is-jwt",
+       "kind": "article"
+      },
+      {
+       "title": "JWT Security Best Practices",
+       "url": "https://curity.io/resources/learn/jwt-best-practices/",
+       "kind": "article"
+      },
+      {
+       "title": "Node.js JWT Authentication Tutorial",
+       "url": "https://www.youtube.com/watch?v=mbsmsi7l3r4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "vp-muizdICcmU0gN8zmkS",
+     "title": "OAuth",
+     "slug": "oauth",
+     "links": [
+      {
+       "title": "Okta - What the Heck is OAuth",
+       "url": "https://developer.okta.com/blog/2017/06/21/what-the-heck-is-oauth",
+       "kind": "article"
+      },
+      {
+       "title": "DigitalOcean - An Introduction to OAuth 2",
+       "url": "https://www.digitalocean.com/community/tutorials/an-introduction-to-oauth-2",
+       "kind": "article"
+      },
+      {
+       "title": "OAuth 2 Explained In Simple Terms",
+       "url": "https://www.youtube.com/watch?v=ZV5yTm4pT8g",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "learn-about-apis",
+   "links": [
+    {
+     "title": "What is an API?",
+     "url": "https://aws.amazon.com/what-is/api/",
+     "kind": "article"
+    },
+    {
+     "title": "What is an API (in 5 minutes)",
+     "url": "https://www.youtube.com/watch?v=ByGJQzlzxQg",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "uPjCrDGA2MHylWXbZvMBM",
+   "title": "Caching",
+   "subtopics": [
+    {
+     "id": "yRiJgjjv2s1uV9vgo3n8m",
+     "title": "Basic Authentication",
+     "slug": "basic-authentication",
+     "links": [
+      {
+       "title": "HTTP Basic Authentication",
+       "url": "https://roadmap.sh/guides/http-basic-authentication",
+       "kind": "article"
+      },
+      {
+       "title": "Basic Authentication in 5 minutes",
+       "url": "https://www.youtube.com/watch?v=rhi1eIjSbvk",
+       "kind": "video"
+      },
+      {
+       "title": "Illustrated HTTP Basic Authentication",
+       "url": "https://www.youtube.com/watch?v=mwccHwUn7Gc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "z5AdThp9ByulmM9uekgm-",
+     "title": "Nginx",
+     "slug": "nginx",
+     "links": [
+      {
+       "title": "NGINX Explained in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=JKxlsvZXG7c",
+       "kind": "video"
+      },
+      {
+       "title": "NGINX Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=9t9Mp0BGnyI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jjjonHTHHo-NiAf6p9xPv",
+     "title": "Apache",
+     "slug": "apache",
+     "links": [
+      {
+       "title": "What is Apache Web Server?",
+       "url": "https://www.youtube.com/watch?v=kaaenHXO4t4",
+       "kind": "video"
+      },
+      {
+       "title": "Apache vs NGINX",
+       "url": "https://www.youtube.com/watch?v=9nyiY-psbMs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0rGj7FThLJZouSQUhnqGW",
+     "title": "Token Authentication",
+     "slug": "token-authentication",
+     "links": []
+    },
+    {
+     "id": "g8GjkJAhvnSxXTZks0V1g",
+     "title": "Redis",
+     "slug": "redis",
+     "links": [
+      {
+       "title": "Redis Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=jgpVdJB2sKQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Op-PSPNoyj6Ss9CS09AXh",
+     "title": "Caddy",
+     "slug": "caddy",
+     "links": [
+      {
+       "title": "How to Make a Simple Caddy 2 Website",
+       "url": "https://www.youtube.com/watch?v=WgUV_BlHvj0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0NJDgfe6eMa7qPUOI6Eya",
+     "title": "MS IIS",
+     "slug": "ms-iis",
+     "links": [
+      {
+       "title": "Learn Windows Web Server IIS",
+       "url": "https://www.youtube.com/watch?v=1VdxPWwtISA",
+       "kind": "video"
+      },
+      {
+       "title": "What is IIS?",
+       "url": "https://www.youtube.com/watch?v=hPWSqEXOjQY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ffzsh8_5yRq85trFt9Xhk",
+     "title": "Cookie Based Auth",
+     "slug": "cookie-based-auth",
+     "links": [
+      {
+       "title": "Session vs Token Authentication",
+       "url": "https://www.section.io/engineering-education/token-based-vs-session-based-authentication/",
+       "kind": "article"
+      },
+      {
+       "title": "Session vs Token Authentication in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=UBUNrFtufWo",
+       "kind": "video"
+      },
+      {
+       "title": "How do cookies work?",
+       "url": "https://www.youtube.com/watch?v=rdVPflECed8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xPvVwGQw28uMeLYIWn8yn",
+     "title": "Memcached",
+     "slug": "memcached",
+     "links": [
+      {
+       "title": "Memcached Tutorial",
+       "url": "https://www.tutorialspoint.com/memcached/index.htm",
+       "kind": "article"
+      },
+      {
+       "title": "Redis vs Memcached",
+       "url": "https://www.youtube.com/watch?v=Gyy1SiE8avE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "z3EJBpgGm0_Uj3ymhypbX",
+     "title": "OpenID",
+     "slug": "openid",
+     "links": [
+      {
+       "title": "OpenID Connect Protocol",
+       "url": "https://auth0.com/docs/authenticate/protocols/openid-connect-protocol",
+       "kind": "article"
+      },
+      {
+       "title": "An Illustrated Guide to OAuth and OpenID Connect",
+       "url": "https://www.youtube.com/watch?v=t18YB3xDfXI",
+       "kind": "video"
+      },
+      {
+       "title": "OAuth 2.0 and OpenID Connect (in plain English)",
+       "url": "https://www.youtube.com/watch?v=996OiexHze0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "UCHtaePVxS-0kpqlYxbfC",
+     "title": "SAML",
+     "slug": "saml",
+     "links": [
+      {
+       "title": "SAML Explained in Plain English",
+       "url": "https://www.onelogin.com/learn/saml",
+       "kind": "article"
+      },
+      {
+       "title": "How SAML Authentication Works",
+       "url": "https://www.youtube.com/watch?v=VzRnb9u8T1A",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "KWTbEVX_WxS8jmSaAX3Fe",
+     "title": "HTTP Caching",
+     "slug": "http-caching",
+     "links": [
+      {
+       "title": "Client Side Caching",
+       "url": "https://redis.io/docs/latest/develop/use/client-side-caching/",
+       "kind": "article"
+      },
+      {
+       "title": "Everything you need to know about HTTP Caching",
+       "url": "https://www.youtube.com/watch?v=HiBDZgTNpXY",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "caching",
+   "links": [
+    {
+     "title": "What is caching?",
+     "url": "https://www.cloudflare.com/en-gb/learning/cdn/what-is-caching/",
+     "kind": "article"
+    },
+    {
+     "title": "Top Caching Strategies Explained",
+     "url": "https://blog.bytebytego.com/p/top-caching-strategies",
+     "kind": "article"
+    },
+    {
+     "title": "Caching Complete Tutorial for Beginners",
+     "url": "https://www.youtube.com/watch?v=1XJG34mewts",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "fekyMpEnaGqjh1Cu4Nyc4",
+   "title": "Learn about Web Servers",
+   "subtopics": [
+    {
+     "id": "RBrIP5KbVQ2F0ly7kMfTo",
+     "title": "Web Security",
+     "slug": "web-security",
+     "links": [
+      {
+       "title": "Why HTTPS Matters",
+       "url": "https://developers.google.com/web/fundamentals/security/encrypt-in-transit/why-https",
+       "kind": "article"
+      },
+      {
+       "title": "7 Security Risks and Hacking Stories for Web Developers",
+       "url": "https://www.youtube.com/watch?v=4YOpILi9Oxs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jWwA6yX4Zjx-r_KpDaD3c",
+     "title": "MD5",
+     "slug": "md5",
+     "links": [
+      {
+       "title": "Wikipedia - MD5",
+       "url": "https://en.wikipedia.org/wiki/MD5",
+       "kind": "article"
+      },
+      {
+       "title": "What is MD5?",
+       "url": "https://www.techtarget.com/searchsecurity/definition/MD5",
+       "kind": "article"
+      },
+      {
+       "title": "Why is MD5 not safe?",
+       "url": "https://infosecscout.com/why-md5-is-not-safe/",
+       "kind": "article"
+      },
+      {
+       "title": "How the MD5 hash function works",
+       "url": "https://www.youtube.com/watch?v=5MiMK45gkTY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "JVN38r5jENoteia3YeIQ3",
+     "title": "SHA",
+     "slug": "sha",
+     "links": [
+      {
+       "title": "What is SHA?",
+       "url": "https://www.encryptionconsulting.com/education-center/what-is-sha/",
+       "kind": "article"
+      },
+      {
+       "title": "SHA: Secure Hashing Algorithm",
+       "url": "https://www.youtube.com/watch?v=DMtFhACPnTY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "kGTALrvCpxyVCXHRmkI7s",
+     "title": "scrypt",
+     "slug": "scrypt",
+     "links": [
+      {
+       "title": "Wikipedia - scrypt",
+       "url": "https://en.wikipedia.org/wiki/Scrypt",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "dlG1bVkDmjI3PEGpkm1xH",
+     "title": "bcrypt",
+     "slug": "bcrypt",
+     "links": [
+      {
+       "title": "Understanding bcrypt",
+       "url": "https://auth0.com/blog/hashing-in-action-understanding-bcrypt/",
+       "kind": "article"
+      },
+      {
+       "title": "bcrypt explained",
+       "url": "https://www.youtube.com/watch?v=AzA_LTDoFqY",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "learn-about-web-servers",
+   "links": [
+    {
+     "title": "What is a Web Server? - Mozilla",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_is_a_web_server",
+     "kind": "article"
+    },
+    {
+     "title": "What is a Web Server?",
+     "url": "https://www.hostinger.co.uk/tutorials/what-is-a-web-server",
+     "kind": "article"
+    },
+    {
+     "title": "Web Server Concepts and Examples",
+     "url": "https://youtu.be/9J1nJOivdyw",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "UTupdqjOyLh7-56_0SXJ8",
+   "title": "Learn the Basics",
+   "subtopics": [
+    {
+     "id": "tUNP5VRKvrPcufPDPPEo8",
+     "title": "How LLMs work",
+     "slug": "how-llms-work",
+     "links": [
+      {
+       "title": "What is a large language model (LLM)?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ai/what-is-large-language-model/",
+       "kind": "article"
+      },
+      {
+       "title": "New to LLMs? Start Here",
+       "url": "https://towardsdatascience.com/new-to-llms-start-here/",
+       "kind": "article"
+      },
+      {
+       "title": "How Large Language Models Work",
+       "url": "https://www.youtube.com/watch?v=5sLYAQS9sWQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "IZKl6PxbvgNkryAkdy3-p",
+     "title": "AI vs Traditional Coding",
+     "slug": "ai-vs-traditional-coding",
+     "links": [
+      {
+       "title": "What is vibe coding?",
+       "url": "https://www.ibm.com/think/topics/vibe-coding",
+       "kind": "article"
+      },
+      {
+       "title": "How AI is transforming work at Anthropic",
+       "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic",
+       "kind": "article"
+      },
+      {
+       "title": "AI Systems vs Traditional Coding",
+       "url": "https://www.youtube.com/watch?v=P7lryCIvxgA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ofv__kXuBk-Vv2jVhaFss",
+     "title": "Embeddings",
+     "slug": "embeddings",
+     "links": [
+      {
+       "title": "What are Embeddings in Machine Learning?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ai/what-are-embeddings/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Embedding?",
+       "url": "https://www.ibm.com/topics/embedding",
+       "kind": "article"
+      },
+      {
+       "title": "Getting Started With Embeddings",
+       "url": "https://huggingface.co/blog/getting-started-with-embeddings",
+       "kind": "article"
+      },
+      {
+       "title": "What are Word Embeddings?",
+       "url": "https://www.youtube.com/watch?v=wgfSDrqYMJ4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "yKNdBbahm_h81xdMDT-qx",
+     "title": "Vectors",
+     "slug": "vectors",
+     "links": [
+      {
+       "title": "What is vector embedding?",
+       "url": "https://www.ibm.com/think/topics/vector-embedding",
+       "kind": "article"
+      },
+      {
+       "title": "A Gentle Introduction to Vectors for Machine Learning",
+       "url": "https://machinelearningmastery.com/gentle-introduction-vectors-machine-learning/",
+       "kind": "article"
+      },
+      {
+       "title": "Vector Databases",
+       "url": "https://developers.cloudflare.com/vectorize/reference/what-is-a-vector-database/",
+       "kind": "article"
+      },
+      {
+       "title": "AI Foundations - What are Vectors?",
+       "url": "https://www.youtube.com/watch?v=dvDmXTKFtgQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "6PCOCzCbx7jo9wO2Hl2gy",
+     "title": "RAGs",
+     "slug": "rags",
+     "links": [
+      {
+       "title": "What is Retrieval-Augmented Generation? - Google",
+       "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation",
+       "kind": "article"
+      },
+      {
+       "title": "The Ultimate Guide to RAGs – Each Component Dissected",
+       "url": "https://towardsdatascience.com/the-ultimate-guide-to-rags-each-component-dissected-3cd51c4c0212/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Retrieval-Augmented Generation? - IBM",
+       "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "AAgciyxuDvS2B_c6FRMvT",
+     "title": "OWASP Risks",
+     "slug": "owasp-risks",
+     "links": [
+      {
+       "title": "OWASP Top 10 Security Risks",
+       "url": "https://cheatsheetseries.owasp.org/IndexTopTen.html",
+       "kind": "article"
+      },
+      {
+       "title": "OWASP Cheatsheets",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AJAX_Security_Cheat_Sheet.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "x-WBJjBd8u93ym5gtxGsR",
+     "title": "HTTPS",
+     "slug": "https",
+     "links": [
+      {
+       "title": "What is HTTPS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ssl/what-is-https/",
+       "kind": "article"
+      },
+      {
+       "title": "How HTTPS works (comic)",
+       "url": "https://howhttps.works/",
+       "kind": "article"
+      },
+      {
+       "title": "HTTPS explained with carrier pigeons",
+       "url": "https://baida.dev/articles/https-explained-with-carrier-pigeons",
+       "kind": "article"
+      },
+      {
+       "title": "HTTP vs HTTPS",
+       "url": "https://www.youtube.com/watch?v=nOmT_5hqgPk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0v3OsaghJEGHeXX0c5kqn",
+     "title": "SSL/TLS",
+     "slug": "ssltls",
+     "links": [
+      {
+       "title": "Wikipedia - SSL/TLS",
+       "url": "https://en.wikipedia.org/wiki/Transport_Layer_Security",
+       "kind": "article"
+      },
+      {
+       "title": "Cloudflare - What is SSL?",
+       "url": "https://www.cloudflare.com/learning/ssl/what-is-ssl/",
+       "kind": "article"
+      },
+      {
+       "title": "SSL, TLS, HTTPS Explained",
+       "url": "https://www.youtube.com/watch?v=j9QmMEWmcfo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LU6WUbkWKbPM1rb2_gEqa",
+     "title": "CORS",
+     "slug": "cors",
+     "links": [
+      {
+       "title": "Cross-Origin Resource Sharing (CORS)",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding CORS",
+       "url": "https://rbika.com/blog/understanding-cors",
+       "kind": "article"
+      },
+      {
+       "title": "CORS in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=4KHiSt0oLJ0",
+       "kind": "video"
+      },
+      {
+       "title": "CORS in 6 minutes",
+       "url": "https://www.youtube.com/watch?v=PNtFSVU-YTI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RcC1fVuePQZ59AsJfeTdR",
+     "title": "Claude Code",
+     "slug": "claude-code",
+     "links": [
+      {
+       "title": "Vibe coding tutorial: Build your first app with Claude Code",
+       "url": "https://roadmap.sh/vibe-coding/tutorial",
+       "kind": "article"
+      },
+      {
+       "title": "Claude Code Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=eMZmDH3T2bY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "CKlkVK_7GZ7xzIUHJqZr8",
+     "title": "Cursor",
+     "slug": "cursor",
+     "links": [
+      {
+       "title": "Claude Code vs Cursor: Which AI Coding Tool To Choose",
+       "url": "https://roadmap.sh/claude-code/vs-cursor",
+       "kind": "article"
+      },
+      {
+       "title": "Cursor Tutorial for Beginners (AI Code Editor)",
+       "url": "https://www.youtube.com/watch?v=ocMOZpuAMw4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "TZ0BWOENPv6pQm8qYB8Ow",
+     "title": "Server Security",
+     "slug": "server-security",
+     "links": [
+      {
+       "title": "What is a hardened server?",
+       "url": "https://www.sophos.com/en-us/cybersecurity-explained/what-is-server-hardening",
+       "kind": "article"
+      },
+      {
+       "title": "10 Tips for Hardening your Linux Servers",
+       "url": "https://www.youtube.com/watch?v=Jnxx_IAC0G4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "HgQBde1zLUFtlwB66PR6_",
+     "title": "CSP",
+     "slug": "csp",
+     "links": [
+      {
+       "title": "MDN — Content Security Policy (CSP)",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+       "kind": "article"
+      },
+      {
+       "title": "Google Devs — Content Security Policy (CSP)",
+       "url": "https://developers.google.com/web/fundamentals/security/csp",
+       "kind": "article"
+      },
+      {
+       "title": "Content Security Policy Explained",
+       "url": "https://www.youtube.com/watch?v=-LjPRzFR5f0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "HQrxxDxKN8gizvXRU5psW",
+     "title": "Copilot",
+     "slug": "copilot",
+     "links": [
+      {
+       "title": "What is GitHub Copilot?",
+       "url": "https://www.codecademy.com/article/what-is-github-copilot",
+       "kind": "article"
+      },
+      {
+       "title": "Getting started with GitHub Copilot | Tutorial",
+       "url": "https://www.youtube.com/watch?v=n0NlxUyA7FI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "E7-LveK7jO2npxVTLUDfw",
+     "title": "Antigravity",
+     "slug": "antigravity",
+     "links": [
+      {
+       "title": "Hands-On With Antigravity: Google’s Newest AI Coding Experiment",
+       "url": "https://thenewstack.io/hands-on-with-antigravity-googles-newest-ai-coding-experiment/",
+       "kind": "article"
+      },
+      {
+       "title": "Antigravity + Stitch MCP: AI Agents That Build Complete Websites",
+       "url": "https://www.youtube.com/watch?v=7wa4Ey_tCCE",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "learn-the-basics",
+   "links": [
+    {
+     "title": "AI in software development - IBM",
+     "url": "https://www.ibm.com/think/topics/ai-in-software-development",
+     "kind": "article"
+    },
+    {
+     "title": "AI in Software Development - GitHub",
+     "url": "https://github.com/resources/articles/ai-in-software-development",
+     "kind": "article"
+    },
+    {
+     "title": "AI in Software Development: Revolutionizing the Coding Landscape",
+     "url": "https://www.coursera.org/articles/ai-in-software-development",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "Nx7mjvYgqLpmJ0_iSx5of",
+   "title": "Applications",
+   "subtopics": [
+    {
+     "id": "0TMdly8yiqnNR8sx36iqc",
+     "title": "Code Reviews",
+     "slug": "code-reviews",
+     "links": [
+      {
+       "title": "AI Code Reviews",
+       "url": "https://github.com/resources/articles/ai-code-reviews",
+       "kind": "article"
+      },
+      {
+       "title": "AI Code Review: How to Make it Work for You",
+       "url": "https://www.startearly.ai/post/ai-code-review-how-to-make-it-work-for-you",
+       "kind": "article"
+      },
+      {
+       "title": "You've Been Using AI the Hard Way (Use This Instead)",
+       "url": "https://www.youtube.com/watch?v=MsQACpcuTkU",
+       "kind": "video"
+      },
+      {
+       "title": "Automatic code reviews with OpenAI Codex",
+       "url": "https://www.youtube.com/watch?v=HwbSWVg5Ln4&t=83s",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "applications",
+   "links": [
+    {
+     "title": "AI in software development",
+     "url": "https://www.ibm.com/think/topics/ai-in-software-development",
+     "kind": "article"
+    },
+    {
+     "title": "AI in software development: How to use it, benefits, and key trends",
+     "url": "https://appfire.com/resources/blog/ai-in-software-development",
+     "kind": "article"
+    },
+    {
+     "title": "AI-Assisted Software Development: A Comprehensive Guide with Practical Prompts (Part 1/3)",
+     "url": "https://aalapdavjekar.medium.com/ai-assisted-software-development-a-comprehensive-guide-with-practical-prompts-part-1-3-989a529908e0",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "fA3yi9puMbTFmbPpo6OjN",
+   "title": "AI Assisted Coding",
+   "subtopics": [
+    {
+     "id": "xL8d-uHMpJKwUvT8z-Jia",
+     "title": "Prompting Techniques",
+     "slug": "prompting-techniques",
+     "links": [
+      {
+       "title": "Prompt engineering techniques",
+       "url": "https://www.ibm.com/think/topics/prompt-engineering-techniques",
+       "kind": "article"
+      },
+      {
+       "title": "What is Prompt Engineering?",
+       "url": "https://www.youtube.com/watch?v=nf1e-55KKbg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "w1D3-bSg93ndKK9XJTu7z",
+     "title": "Agents",
+     "slug": "agents",
+     "links": [
+      {
+       "title": "What are AI Agents? - IBM",
+       "url": "https://www.ibm.com/think/topics/ai-agents",
+       "kind": "article"
+      },
+      {
+       "title": "What are AI Agents?",
+       "url": "https://www.youtube.com/watch?v=F8NKVhkZZWI",
+       "kind": "video"
+      },
+      {
+       "title": "From Zero to Your First AI Agent in 25 Minutes (No Coding)",
+       "url": "https://www.youtube.com/watch?v=EH5jx5qPabU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "mHnI19RgZ57XDEIDaHxD0",
+     "title": "MCP",
+     "slug": "mcp",
+     "links": [
+      {
+       "title": "A Clear Intro to MCP (Model Context Protocol) with Code Examples",
+       "url": "https://towardsdatascience.com/clear-intro-to-mcp/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "IWubGe3oquSj882QVnhLU",
+     "title": "Skills",
+     "slug": "skills",
+     "links": [
+      {
+       "title": "AI Agents or Skills? Why the Answer Is ‘Both’",
+       "url": "https://thenewstack.io/ai-agents-or-skills-why-the-answer-is-both/",
+       "kind": "article"
+      },
+      {
+       "title": "Agent Skills vs Tools: What Actually Matters",
+       "url": "https://blog.arcade.dev/what-are-agent-skills-and-tools",
+       "kind": "article"
+      },
+      {
+       "title": "The complete guide to Agent Skills",
+       "url": "https://www.youtube.com/watch?v=fabAI1OKKww",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "EYT2rTLZ8tUW2u8DOnAWF",
+     "title": "Refactoring",
+     "slug": "refactoring",
+     "links": [
+      {
+       "title": "What is AI code refactoring? - IBM",
+       "url": "https://www.ibm.com/think/topics/ai-code-refactoring",
+       "kind": "article"
+      },
+      {
+       "title": "What is AI code refactoring?",
+       "url": "https://graphite.com/guides/what-is-ai-code-refactoring",
+       "kind": "article"
+      },
+      {
+       "title": "Using AI to Refactor Legacy Code: A Practical Guide with Scott Wierschem",
+       "url": "https://www.youtube.com/watch?v=B7Yt-WmlW2I",
+       "kind": "video"
+      },
+      {
+       "title": "AI-Driven Code Refactoring: Improving Legacy Codebases Automatically - Jorrik Klijnsma",
+       "url": "https://www.youtube.com/watch?v=u8tvVxUOwvY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "q7NpwqQXUp4wt2to-yFiP",
+     "title": "Documentation Generation",
+     "slug": "documentation-generation",
+     "links": [
+      {
+       "title": "AI code documentation: Benefits and top tips",
+       "url": "https://www.ibm.com/think/insights/ai-code-documentation-benefits-top-tips",
+       "kind": "article"
+      },
+      {
+       "title": "AI Code Documentation Generators: A Guide",
+       "url": "https://overcast.blog/ai-code-documentation-generators-a-guide-b6cd72cd0ec4",
+       "kind": "article"
+      },
+      {
+       "title": "How I Built a Tool to Auto-Generate GitHub Documentation with LLMs",
+       "url": "https://www.youtube.com/watch?v=QYchuz6nBR8",
+       "kind": "video"
+      },
+      {
+       "title": "How to Generate API Documentation Using AI",
+       "url": "https://www.youtube.com/watch?v=1529XqH50Xs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Bic4PHhz-YqzPWRimJO83",
+     "title": "Gemini",
+     "slug": "gemini",
+     "links": [
+      {
+       "title": "Welcome to the Gemini era",
+       "url": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-ye5ZtYFDoYGpj-UJaBP8",
+     "title": "OpenAI",
+     "slug": "openai",
+     "links": []
+    },
+    {
+     "id": "Lw2nR7x8PYgq1P5CxPAxi",
+     "title": "Anthropic",
+     "slug": "anthropic",
+     "links": [
+      {
+       "title": "Anthropic: What We Know About the Company Behind Claude AI",
+       "url": "https://builtin.com/articles/anthropic",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "ai-assisted-coding",
+   "links": [
+    {
+     "title": "How to Become an Expert in AI-Assisted Coding – A Handbook for Developers",
+     "url": "https://www.freecodecamp.org/news/how-to-become-an-expert-in-ai-assisted-coding-a-handbook-for-developers/",
+     "kind": "article"
+    },
+    {
+     "title": "The 10 Best Vibe Coding Tools in 2026: Our Choices",
+     "url": "https://roadmap.sh/vibe-coding/best-tools",
+     "kind": "article"
+    },
+    {
+     "title": "Everything You Need to Know About Coding with AI // NOT vibe coding",
+     "url": "https://www.youtube.com/watch?v=5fhcklZe-qE",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "iatQ3RCxESHt1CwN3PSfx",
+   "title": "Integration Patterns",
+   "subtopics": [
+    {
+     "id": "9f-aWi3_7USy4XpNzrTL6",
+     "title": "Streaming",
+     "slug": "streaming",
+     "links": [
+      {
+       "title": "Streaming Responses in AI: How AI Outputs Are Generated in Real Time",
+       "url": "https://dev.to/pranshu_kabra_fe98a73547a/streaming-responses-in-ai-how-ai-outputs-are-generated-in-real-time-18kb",
+       "kind": "article"
+      },
+      {
+       "title": "AI for Web Devs: Faster Responses with HTTP Streaming",
+       "url": "https://austingil.com/ai-for-web-devs-streaming/",
+       "kind": "article"
+      },
+      {
+       "title": "Master the OpenAI API: Stream Responses",
+       "url": "https://www.toolify.ai/gpts/master-the-openai-api-stream-responses-139447",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "GMxPmyatxYmIPRFHfRAnr",
+     "title": "Structured Outputs",
+     "slug": "structured-outputs",
+     "links": [
+      {
+       "title": "Diving Deeper with Structured Outputs",
+       "url": "https://medium.com/data-science/diving-deeper-with-structured-outputs-b4a5d280c208",
+       "kind": "article"
+      },
+      {
+       "title": "Structured model outputs - OpenAI",
+       "url": "https://platform.openai.com/docs/guides/structured-outputs",
+       "kind": "article"
+      },
+      {
+       "title": "Structured outputs - Claude",
+       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+       "kind": "article"
+      },
+      {
+       "title": "How to Measure LLM Confidence: Logprobs & Structured Output",
+       "url": "https://www.youtube.com/watch?v=THsGizLHrTs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Uve-UObgOBfrd-cLayVWe",
+     "title": "Function Calling",
+     "slug": "function-calling",
+     "links": [
+      {
+       "title": "A Comprehensive Guide to Function Calling in LLMs",
+       "url": "https://thenewstack.io/a-comprehensive-guide-to-function-calling-in-llms/",
+       "kind": "article"
+      },
+      {
+       "title": "Function Calling with LLMs | Prompt Engineering Guide",
+       "url": "https://www.promptingguide.ai/applications/function_calling",
+       "kind": "article"
+      },
+      {
+       "title": "Function Calling with Open-Source LLMs",
+       "url": "https://medium.com/@rushing_andrei/function-calling-with-open-source-llms-594aa5b3a304",
+       "kind": "article"
+      },
+      {
+       "title": "LLM Function Calling - AI Tools Deep Dive",
+       "url": "https://www.youtube.com/watch?v=gMeTK6zzaO4",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "integration-patterns",
+   "links": [
+    {
+     "title": "Emerging Patterns in Building GenAI Products",
+     "url": "https://martinfowler.com/articles/gen-ai-patterns/",
+     "kind": "article"
+    },
+    {
+     "title": "5 Patterns for Scalable LLM Service Integration",
+     "url": "https://latitude.so/blog/5-patterns-for-scalable-llm-service-integration/",
+     "kind": "article"
+    },
+    {
+     "title": "AI Design Patterns - LLM Integration: Choosing Between Direct Calls, Agents, RAG, MCP & Workflows",
+     "url": "https://www.youtube.com/watch?v=_amJOKrM0XU",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "mGfD7HfuP184lFkXZzGjG",
+   "title": "CI / CD",
+   "subtopics": [],
+   "slug": "ci--cd",
+   "links": [
+    {
+     "title": "What is CI/CD?",
+     "url": "https://about.gitlab.com/topics/ci-cd/",
+     "kind": "article"
+    },
+    {
+     "title": "A Primer: Continuous Integration and Continuous Delivery (CI/CD)",
+     "url": "https://thenewstack.io/a-primer-continuous-integration-and-continuous-delivery-ci-cd/",
+     "kind": "article"
+    },
+    {
+     "title": "DevOps CI/CD Explained in 100 Seconds",
+     "url": "https://www.youtube.com/watch?v=scEDHsr3APg",
+     "kind": "video"
+    },
+    {
+     "title": "Automate your Workflows with GitHub Actions",
+     "url": "https://www.youtube.com/watch?v=nyKZTKQS_EQ",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "LJt27onEOeIBomiEMTyKd",
+   "title": "More about Databases",
+   "subtopics": [
+    {
+     "id": "rq_y_OBMD9AH_4aoecvAi",
+     "title": "Transactions",
+     "slug": "transactions",
+     "links": [
+      {
+       "title": "SQL Transactions Tutorial",
+       "url": "https://www.sqlservertutorial.net/sql-server-basics/sql-server-transaction/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Database transaction?",
+       "url": "https://www.youtube.com/watch?v=wHUOeXbZCYA",
+       "kind": "video"
+      },
+      {
+       "title": "ACID Properties in Databases With Examples",
+       "url": "https://www.youtube.com/watch?v=GAe5oB742dw",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "more-about-databases",
+   "links": [
+    {
+     "title": "Oracle: What is a Database?",
+     "url": "https://www.oracle.com/database/what-is-database/",
+     "kind": "article"
+    },
+    {
+     "title": "Prisma.io: What are Databases?",
+     "url": "https://www.prisma.io/dataguide/intro/what-are-databases",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "STQQbPa7PE3gbjMdL6P-t",
+   "title": "Testing",
+   "subtopics": [
+    {
+     "id": "381Kw1IMRv7CJp-Uf--qd",
+     "title": "Integration Testing",
+     "slug": "integration-testing",
+     "links": [
+      {
+       "title": "Integration Testing",
+       "url": "https://www.guru99.com/integration-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "How to Integrate and Test Your Tech Stack",
+       "url": "https://thenewstack.io/how-to-integrate-and-test-your-tech-stack/",
+       "kind": "article"
+      },
+      {
+       "title": "Integration Testing in Node.js",
+       "url": "https://www.youtube.com/watch?v=r9HdJ8P6GQI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "3OYm6b9f6WOrKi4KTOZYK",
+     "title": "Unit Testing",
+     "slug": "unit-testing",
+     "links": [
+      {
+       "title": "What is Unit Testing?",
+       "url": "https://www.guru99.com/unit-testing-guide.html",
+       "kind": "article"
+      },
+      {
+       "title": "What is Unit Testing?",
+       "url": "https://youtu.be/x95ez7_V7rA?si=JhCVhcEN7zZOkxdp",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "NAGisfq2CgeK3SsuRjnMw",
+     "title": "Functional Testing",
+     "slug": "functional-testing",
+     "links": [
+      {
+       "title": "What is Functional Testing?",
+       "url": "https://www.guru99.com/functional-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "Functional Testing vs Non-Functional Testing",
+       "url": "https://www.youtube.com/watch?v=NgQT7miTP9M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "VoYSis1F1ZfTxMlQlXQKB",
+     "title": "Kafka",
+     "slug": "kafka",
+     "links": [
+      {
+       "title": "Apache Kafka Fundamentals",
+       "url": "https://www.youtube.com/watch?v=B5j3uNBH8X4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "GPFRMcY1DEtRgnaZwJ3vW",
+     "title": "RabbitMQ",
+     "slug": "rabbitmq",
+     "links": [
+      {
+       "title": "RabbitMQ Tutorial - Message Queues and Distributed Systems",
+       "url": "https://www.youtube.com/watch?v=nFxjaVmFj5E",
+       "kind": "video"
+      },
+      {
+       "title": "RabbitMQ in 100 Seconds",
+       "url": "https://m.youtube.com/watch?v=NQ3fZtyXji0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Z7jp_Juj5PffSxV7UZcBb",
+     "title": "ORMs",
+     "slug": "orms",
+     "links": [
+      {
+       "title": "What is an ORM, how does it work, and how should I use one?",
+       "url": "https://stackoverflow.com/a/1279678",
+       "kind": "article"
+      },
+      {
+       "title": "What is an ORM",
+       "url": "https://www.freecodecamp.org/news/what-is-an-orm-the-meaning-of-object-relational-mapping-database-tools/",
+       "kind": "article"
+      },
+      {
+       "title": "Why Use an ORM?",
+       "url": "https://www.youtube.com/watch?v=vHt2LC1EM3Q",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qSAdfaGUfn8mtmDjHJi3z",
+     "title": "ACID",
+     "slug": "acid",
+     "links": [
+      {
+       "title": "What is an ACID Compliant Database?",
+       "url": "https://retool.com/blog/whats-an-acid-compliant-database/",
+       "kind": "article"
+      },
+      {
+       "title": "ACID Explained: Atomic, Consistent, Isolated & Durable",
+       "url": "https://www.youtube.com/watch?v=yaQ5YMWkxq4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ge2SnKBrQQrU-oGLz6TmT",
+     "title": "Normalization",
+     "slug": "normalization",
+     "links": [
+      {
+       "title": "What is Normalization in DBMS (SQL)? 1NF, 2NF, 3NF, BCNF Database with Example",
+       "url": "https://www.guru99.com/database-normalization.html",
+       "kind": "article"
+      },
+      {
+       "title": "Complete guide to Database Normalization in SQL",
+       "url": "https://www.youtube.com/watch?v=rBPQ5fg_kiY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "31ZlpfIPr9-5vYZqvjUeL",
+     "title": "LXC",
+     "slug": "lxc",
+     "links": [
+      {
+       "title": "What is LXC?",
+       "url": "https://linuxcontainers.org/lxc/introduction/",
+       "kind": "article"
+      },
+      {
+       "title": "Getting Started with LXD Containerization",
+       "url": "https://www.youtube.com/watch?v=aIwgPKkVj8s",
+       "kind": "video"
+      },
+      {
+       "title": "Getting Started with LXC containers",
+       "url": "https://youtu.be/CWmkSj_B-wo",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "testing",
+   "links": [
+    {
+     "title": "What is Software Testing?",
+     "url": "https://www.guru99.com/software-testing-introduction-importance.html",
+     "kind": "article"
+    },
+    {
+     "title": "Testing Pyramid",
+     "url": "https://www.browserstack.com/guide/testing-pyramid-for-test-automation",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "nJ5FpFgGCRaALcWmAKBKT",
+   "title": "Message Brokers",
+   "subtopics": [
+    {
+     "id": "GwApfL4Yx-b5Y8dB9Vy__",
+     "title": "Failure Modes",
+     "slug": "failure-modes",
+     "links": []
+    },
+    {
+     "id": "SYXJhanu0lFmGj2m2XXhS",
+     "title": "Profiling Performance",
+     "slug": "profiling-performance",
+     "links": [
+      {
+       "title": "How to Profile SQL Queries for Better Performance",
+       "url": "https://servebolt.com/articles/profiling-sql-queries/",
+       "kind": "article"
+      },
+      {
+       "title": "Performance Profiling",
+       "url": "https://www.youtube.com/watch?v=MaauQTeGg2k",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ke522R-4k6TDeiDRyZbbU",
+     "title": "Monolith",
+     "slug": "monolith",
+     "links": [
+      {
+       "title": "Pattern: Monolithic Architecture",
+       "url": "https://microservices.io/patterns/monolithic.html",
+       "kind": "article"
+      },
+      {
+       "title": "Monolithic Architecture - Advantages & Disadvantages",
+       "url": "https://datamify.medium.com/monolithic-architecture-advantages-and-disadvantages-e71a603eec89",
+       "kind": "article"
+      },
+      {
+       "title": "Monolithic vs Microservice Architecture",
+       "url": "https://www.youtube.com/watch?v=NdeTGlZ__Do",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tObmzWpjsJtK4GWhx6pwB",
+     "title": "SOA",
+     "slug": "soa",
+     "links": [
+      {
+       "title": "What is SOA?",
+       "url": "https://aws.amazon.com/what-is/service-oriented-architecture/",
+       "kind": "article"
+      },
+      {
+       "title": "Reference Architecture Foundation for Service Oriented Architecture",
+       "url": "http://docs.oasis-open.org/soa-rm/soa-ra/v1.0/soa-ra.html",
+       "kind": "article"
+      },
+      {
+       "title": "Service Oriented Architecture (SOA) Simplified",
+       "url": "https://www.youtube.com/watch?v=PA9RjHI463g",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "message-brokers",
+   "links": [
+    {
+     "title": "What are Message Brokers?",
+     "url": "https://www.ibm.com/topics/message-brokers",
+     "kind": "article"
+    },
+    {
+     "title": "Introduction to Message Brokers",
+     "url": "https://www.youtube.com/watch?v=57Qr9tk6Uxc",
+     "kind": "video"
+    },
+    {
+     "title": "Kafka vs RabbitMQ",
+     "url": "https://www.youtube.com/watch?v=_5mu7lZz5X4",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "tHiUpG9LN35E5RaHddMv5",
+   "title": "Architectural Patterns",
+   "subtopics": [
+    {
+     "id": "K55h3aqOGe6-hgVhiFisT",
+     "title": "Microservices",
+     "slug": "microservices",
+     "links": [
+      {
+       "title": "Pattern: Microservice Architecture",
+       "url": "https://microservices.io/patterns/microservices.html",
+       "kind": "article"
+      },
+      {
+       "title": "Microservices 101",
+       "url": "https://thenewstack.io/microservices-101/",
+       "kind": "article"
+      },
+      {
+       "title": "Microservices explained in 5 minutes",
+       "url": "https://www.youtube.com/watch?v=lL_j7ilk7rc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "nkmIv3dNwre4yrULMgTh3",
+     "title": "Serverless",
+     "slug": "serverless",
+     "links": [
+      {
+       "title": "Serverless",
+       "url": "https://www.ibm.com/cloud/learn/serverless",
+       "kind": "article"
+      },
+      {
+       "title": "AWS Services",
+       "url": "https://aws.amazon.com/serverless/",
+       "kind": "article"
+      },
+      {
+       "title": "Serverless Computing in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=W_VV2Fx32_Y&ab_channel=Fireship",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "n14b7sfTOwsjKTpFC9EZ2",
+     "title": "Service Mesh",
+     "slug": "service-mesh",
+     "links": [
+      {
+       "title": "What is a Service Mesh (AWS blog)?",
+       "url": "https://aws.amazon.com/what-is/service-mesh/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Service Mesh (RedHat blog)?",
+       "url": "https://www.redhat.com/en/topics/microservices/what-is-a-service-mesh",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Service Mesh?",
+       "url": "https://www.youtube.com/watch?v=vh1YtWjfcyk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "8DmabQJXlrT__COZrDVTV",
+     "title": "Twelve Factor Apps",
+     "slug": "twelve-factor-apps",
+     "links": [
+      {
+       "title": "The Twelve-Factor App",
+       "url": "https://12factor.net/",
+       "kind": "article"
+      },
+      {
+       "title": "An illustrated guide to 12 Factor Apps",
+       "url": "https://www.redhat.com/architect/12-factor-app",
+       "kind": "article"
+      },
+      {
+       "title": "Every Developer NEEDS To Know 12-Factor App Principles",
+       "url": "https://www.youtube.com/watch?v=FryJt0Tbt9Q",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "architectural-patterns",
+   "links": [
+    {
+     "title": "14 Architectural Patterns to know - Red Hat",
+     "url": "https://www.redhat.com/architect/14-software-architecture-patterns",
+     "kind": "article"
+    },
+    {
+     "title": "10 Common Software Architectural Patterns in a nutshell",
+     "url": "https://towardsdatascience.com/10-common-software-architectural-patterns-in-a-nutshell-a0b47a1e9013",
+     "kind": "article"
+    },
+    {
+     "title": "Software Architecture Patterns - O'Reilly",
+     "url": "https://www.oreilly.com/library/view/software-architecture-patterns/9781491971437/",
+     "kind": "article"
+    },
+    {
+     "title": "10 Architecture Patterns Used In Enterprise Software Development Today",
+     "url": "https://www.youtube.com/watch?v=BrT3AO8bVQY",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "gKTSe9yQFVbPVlLzWB0hC",
+   "title": "Search Engines",
+   "subtopics": [
+    {
+     "id": "NulaE1isWqn-feYHg4YQT",
+     "title": "Elasticsearch",
+     "slug": "elasticsearch",
+     "links": [
+      {
+       "title": "What is Elasticsearch",
+       "url": "https://www.youtube.com/watch?v=ZP0NmfyfsoM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "iN_1EuIwCx_7lRBw1Io4U",
+     "title": "Solr",
+     "slug": "solr",
+     "links": [
+      {
+       "title": "Solr Website",
+       "url": "https://solr.apache.org/",
+       "kind": "article"
+      },
+      {
+       "title": "Solr Documentation",
+       "url": "https://solr.apache.org/resources.html#documentation",
+       "kind": "article"
+      },
+      {
+       "title": "Apache Solr vs Elasticsearch Differences",
+       "url": "https://www.youtube.com/watch?v=MMWBdSdbu5k",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RUSdlokJUcEYbCvq5FJBJ",
+     "title": "Server Sent Events",
+     "slug": "server-sent-events",
+     "links": [
+      {
+       "title": "Server Sent Events - MDN",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events",
+       "kind": "article"
+      },
+      {
+       "title": "Server-Sent Events | Postman Level Up",
+       "url": "https://www.youtube.com/watch?v=KrE044J8jEQ&t=1s",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "search-engines",
+   "links": [
+    {
+     "title": "What is Elasticsearch? - Official Docs",
+     "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/elasticsearch-intro.html",
+     "kind": "article"
+    },
+    {
+     "title": "Elasticsearch Tutorial for Beginners",
+     "url": "https://www.youtube.com/watch?v=ZP0NmfyNsuo",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "5XGvep2qoti31bsyqNzrU",
+   "title": "Real-Time Data",
+   "subtopics": [
+    {
+     "id": "sVuIdAe08IWJVqAt4z-ag",
+     "title": "WebSockets",
+     "slug": "websockets",
+     "links": [
+      {
+       "title": "WebSocket vs. SSE: Full Comparison for Real-Time Apps",
+       "url": "https://roadmap.sh/network-engineer/websocket-vs-sse",
+       "kind": "article"
+      },
+      {
+       "title": "WebSocket vs HTTP: Which Protocol Should You Use?",
+       "url": "https://roadmap.sh/network-engineer/websocket-vs-http",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to WebSockets",
+       "url": "https://www.tutorialspoint.com/websockets/index.htm",
+       "kind": "article"
+      },
+      {
+       "title": "A Beginners Guide to WebSockets",
+       "url": "https://www.youtube.com/watch?v=8ARodQ4Wlf4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "osvajAJlwGI3XnX0fE-kA",
+     "title": "Long / Short Polling",
+     "slug": "long--short-polling",
+     "links": [
+      {
+       "title": "Long Polling",
+       "url": "https://javascript.info/long-polling",
+       "kind": "article"
+      },
+      {
+       "title": "What is Long Polling?",
+       "url": "https://www.youtube.com/watch?v=LD0_-uIsnOE",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "real-time-data",
+   "links": [
+    {
+     "title": "Real-time Data - Wiki",
+     "url": "https://en.wikipedia.org/wiki/Real-time_data",
+     "kind": "article"
+    },
+    {
+     "title": "What is Real-time Data?",
+     "url": "https://www.qlik.com/us/streaming-data/real-time-data",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "95d9itpUZ4s9roZN8kG9x",
+   "title": "Scaling Databases",
+   "subtopics": [
+    {
+     "id": "y-xkHFE9YzhNIX3EiWspL",
+     "title": "Database Indexes",
+     "slug": "database-indexes",
+     "links": [
+      {
+       "title": "What is a Database Index?",
+       "url": "https://www.codecademy.com/article/sql-indexes",
+       "kind": "article"
+      },
+      {
+       "title": "Use the Index, Luke! - A Guide to Database Performance for Developers",
+       "url": "https://use-the-index-luke.com/",
+       "kind": "article"
+      },
+      {
+       "title": "Database Indexing Explained",
+       "url": "https://www.youtube.com/watch?v=-qNSXK7s7_w",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "wrl7HHWXOaxoKVlNZxZ6d",
+     "title": "Data Replication",
+     "slug": "data-replication",
+     "links": [
+      {
+       "title": "Data Replication? - IBM",
+       "url": "https://www.ibm.com/topics/data-replication",
+       "kind": "article"
+      },
+      {
+       "title": "What is Data Replication?",
+       "url": "https://www.youtube.com/watch?v=iO8a1nMbL1o",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zWstl08R4uzqve4BdYurp",
+     "title": "Sharding Strategies",
+     "slug": "sharding-strategies",
+     "links": [
+      {
+       "title": "Wikipedia - Sharding in Database Architectures",
+       "url": "https://en.wikipedia.org/wiki/Shard_%28database_architecture%29",
+       "kind": "article"
+      },
+      {
+       "title": "How sharding a database can make it faster",
+       "url": "https://stackoverflow.blog/2022/03/14/how-sharding-a-database-can-make-it-faster/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Database Sharding?",
+       "url": "https://www.youtube.com/watch?v=XP98YCr-iXQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LAdKDJ4LcMaDWqslMvE8X",
+     "title": "CAP Theorem",
+     "slug": "cap-theorem",
+     "links": [
+      {
+       "title": "What is CAP Theorem?",
+       "url": "https://www.bmc.com/blogs/cap-theorem/",
+       "kind": "article"
+      },
+      {
+       "title": "An Illustrated Proof of the CAP Theorem",
+       "url": "https://mwhittaker.github.io/blog/an_illustrated_proof_of_the_cap_theorem/",
+       "kind": "article"
+      },
+      {
+       "title": "CAP Theorem and its applications in NoSQL Databases",
+       "url": "https://www.ibm.com/uk-en/cloud/learn/cap-theorem",
+       "kind": "article"
+      },
+      {
+       "title": "What is CAP Theorem?",
+       "url": "https://www.youtube.com/watch?v=_RbsFXWRZ10",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "scaling-databases",
+   "links": [
+    {
+     "title": "Strategies for Scaling Databases: A Comprehensive Guide",
+     "url": "https://medium.com/@anil.goyal0057/strategies-for-scaling-databases-a-comprehensive-guide-b69cda7df1d3",
+     "kind": "article"
+    },
+    {
+     "title": "Horizontal vs. Vertical Scaling - How to Scale a Database",
+     "url": "https://www.freecodecamp.org/news/horizontal-vs-vertical-scaling-in-database/",
+     "kind": "article"
+    },
+    {
+     "title": "Database Scaling Strategies for Beginners",
+     "url": "https://www.youtube.com/watch?v=dkhOZOmV7Fo",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "F8frGuv1dunOdcVJ_IiGs",
+   "title": "NoSQL Databases",
+   "subtopics": [],
+   "slug": "nosql-databases",
+   "links": [
+    {
+     "title": "Types of NoSQL Databases: How to Choose the Right One",
+     "url": "https://roadmap.sh/backend/types-of-nosql-databases",
+     "kind": "article"
+    },
+    {
+     "title": "NoSQL Explained",
+     "url": "https://www.mongodb.com/nosql-explained",
+     "kind": "article"
+    },
+    {
+     "title": "How do NoSQL Databases work",
+     "url": "https://www.youtube.com/watch?v=0buKQHokLK8",
+     "kind": "video"
+    },
+    {
+     "title": "SQL vs NoSQL Explained",
+     "url": "https://www.youtube.com/watch?v=ruz-vK8IesE",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "SHmbcMRsc3SygEDksJQBD",
+   "title": "Building For Scale",
+   "subtopics": [
+    {
+     "id": "M0iaSSdVPWaCUpyTG50Vf",
+     "title": "Redis",
+     "slug": "redis",
+     "links": [
+      {
+       "title": "Redis Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=jgpVdJB2sKQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "28U6q_X-NTYf7OSKHjoWH",
+     "title": "MongoDB",
+     "slug": "mongodb",
+     "links": [
+      {
+       "title": "MongoDB Online Sandbox",
+       "url": "https://mongoplayground.net/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "RyJFLLGieJ8Xjt-DlIayM",
+     "title": "Firebase",
+     "slug": "firebase",
+     "links": [
+      {
+       "title": "Firebase in 100 seconds",
+       "url": "https://www.youtube.com/watch?v=vAoB4VbhRzM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Z01E67D6KjrShvQCHjGR7",
+     "title": "Observability",
+     "slug": "observability",
+     "links": [
+      {
+       "title": "DataDog Docs",
+       "url": "https://docs.datadoghq.com/",
+       "kind": "article"
+      },
+      {
+       "title": "Sentry Docs",
+       "url": "https://docs.sentry.io/",
+       "kind": "article"
+      },
+      {
+       "title": "Observability and Instrumentation: What They Are and Why They Matter",
+       "url": "https://newrelic.com/blog/best-practices/observability-instrumentation",
+       "kind": "article"
+      },
+      {
+       "title": "What is observability?",
+       "url": "https://www.youtube.com/watch?v=--17See0KHs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dwfEHInbX2eFiafM-nRMX",
+     "title": "DynamoDB",
+     "slug": "dynamodb",
+     "links": [
+      {
+       "title": "AWS DynamoDB Tutorial For Beginners",
+       "url": "https://www.youtube.com/watch?v=2k2GINpO308",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qOlNzZ7U8LhIGukb67n7U",
+     "title": "CouchDB",
+     "slug": "couchdb",
+     "links": [
+      {
+       "title": "What is CouchDB?",
+       "url": "https://www.youtube.com/watch?v=Mru4sHzIfSA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5T0ljwlHL0545ICCeehcQ",
+     "title": "RethinkDB",
+     "slug": "rethinkdb",
+     "links": []
+    },
+    {
+     "id": "G9AI_i3MkUE1BsO3_-PH7",
+     "title": "Graceful Degradation",
+     "slug": "graceful-degradation",
+     "links": [
+      {
+       "title": "What is Graceful Degradation & Why Does it Matter?",
+       "url": "https://blog.hubspot.com/website/graceful-degradation",
+       "kind": "article"
+      },
+      {
+       "title": "Four Considerations When Designing Systems For Graceful Degradation",
+       "url": "https://newrelic.com/blog/best-practices/design-software-for-graceful-degradation",
+       "kind": "article"
+      },
+      {
+       "title": "Graceful Degradation - Georgia Tech",
+       "url": "https://www.youtube.com/watch?v=Tk7e0LMsAlI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4X-sbqpP0NDhM99bKdqIa",
+     "title": "Instrumentation",
+     "slug": "instrumentation",
+     "links": [
+      {
+       "title": "What is Instrumentation?",
+       "url": "https://en.wikipedia.org/wiki/Instrumentation_%28computer_programming%29",
+       "kind": "article"
+      },
+      {
+       "title": "What is Monitoring?",
+       "url": "https://www.yottaa.com/performance-monitoring-backend-vs-front-end-solutions/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Telemetry?",
+       "url": "https://www.sumologic.com/insight/what-is-telemetry/",
+       "kind": "article"
+      },
+      {
+       "title": "Observability vs. APM vs. Monitoring",
+       "url": "https://www.youtube.com/watch?v=CAQ_a2-9UOI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qAu-Y4KI2Z_y-EqiG86cR",
+     "title": "Throttling",
+     "slug": "throttling",
+     "links": [
+      {
+       "title": "Throttling - AWS Well-Architected Framework",
+       "url": "https://docs.aws.amazon.com/wellarchitected/2022-03-31/framework/rel_mitigate_interaction_failure_throttle_requests.html",
+       "kind": "article"
+      },
+      {
+       "title": "Throttling vs Debouncing",
+       "url": "https://www.youtube.com/watch?v=tJhA0DrH5co",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BTNJfWemFKEeNeTyENXui",
+     "title": "Neo4j",
+     "slug": "neo4j",
+     "links": [
+      {
+       "title": "Neo4j in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=T6L9EoBy8Zk",
+       "kind": "video"
+      },
+      {
+       "title": "Neo4j Course for Beginners",
+       "url": "https://www.youtube.com/watch?v=_IgbB24scLI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ZyGLSvx17p7QmYDy1LFbM",
+     "title": "ClickHouse",
+     "slug": "clickhouse",
+     "links": [
+      {
+       "title": "How to Get Started with ClickHouse",
+       "url": "https://www.youtube.com/watch?v=6mmQUOmA-T0&list=PL0Z2YDlm0b3gtIdcZI3B_8bMJclDOvY8s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XbM4TDImSH-56NsITjyHK",
+     "title": "Influx DB",
+     "slug": "influx-db",
+     "links": [
+      {
+       "title": "Time series database",
+       "url": "https://www.influxdata.com/time-series-database/",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to InfluxDB - DigitalOcean",
+       "url": "https://www.digitalocean.com/community/tutorials/how-to-monitor-system-metrics-with-the-tick-stack-on-centos-7",
+       "kind": "article"
+      },
+      {
+       "title": "The Basics of Time Series Data",
+       "url": "https://www.youtube.com/watch?v=wBWTj-1XiRU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "QvMEEsXh0-rzn5hDGcmEv",
+     "title": "Monitoring",
+     "slug": "monitoring",
+     "links": [
+      {
+       "title": "Prometheus and Grafana Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=9TJx7QTrTyo",
+       "kind": "video"
+      },
+      {
+       "title": "Grafana Explained in 5 Minutes",
+       "url": "https://www.youtube.com/watch?v=lILY8eSspEo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "JansCqGDyXecQkD1K7E7e",
+     "title": "Backpressure",
+     "slug": "backpressure",
+     "links": [
+      {
+       "title": "Backpressure explained — the flow of data through software",
+       "url": "https://medium.com/@jayphelps/backpressure-explained-the-flow-of-data-through-software-2350b3e77ce7",
+       "kind": "article"
+      },
+      {
+       "title": "Handling Backpressure in Node.js Streams",
+       "url": "https://nodejs.org/learn/modules/backpressuring-in-streams",
+       "kind": "article"
+      },
+      {
+       "title": "What is Back Pressure",
+       "url": "https://www.youtube.com/watch?v=viTGm_cV7lE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5xy66yQrz1P1w7n6PcAFq",
+     "title": "AWS Neptune",
+     "slug": "aws-neptune",
+     "links": [
+      {
+       "title": "Setting Up Amazon Neptune Graph Database",
+       "url": "https://cliffordedsouza.medium.com/setting-up-amazon-neptune-graph-database-2b73512a7388",
+       "kind": "article"
+      },
+      {
+       "title": "Getting Started with Neptune Serverless",
+       "url": "https://www.youtube.com/watch?v=b04-jjM9t4g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zsiZLWJ2bMvrjuHch5fX_",
+     "title": "Cassandra",
+     "slug": "cassandra",
+     "links": [
+      {
+       "title": "Cassandra - Quick Guide",
+       "url": "https://www.tutorialspoint.com/cassandra/cassandra_quick_guide.htm",
+       "kind": "article"
+      },
+      {
+       "title": "Apache Cassandra Database – Full Course for Beginners",
+       "url": "https://www.youtube.com/watch?v=J-cSy5MeMOA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "WiAK70I0z-_bzbWNwiHUd",
+     "title": "TimescaleDB",
+     "slug": "timescaledb",
+     "links": [
+      {
+       "title": "Tutorial - TimeScaleDB Explained in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=69Tzh_0lHJ8",
+       "kind": "video"
+      },
+      {
+       "title": "What is Time Series Data?",
+       "url": "https://www.youtube.com/watch?v=Se5ipte9DMY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "HoQdX7a4SnkFRU4RPQ-D5",
+     "title": "Loadshifting",
+     "slug": "loadshifting",
+     "links": [
+      {
+       "title": "Load Shifting",
+       "url": "https://en.wikipedia.org/wiki/Load_shifting",
+       "kind": "article"
+      },
+      {
+       "title": "Load Shifting 101",
+       "url": "https://www.youtube.com/watch?v=DOyMJEdk5aE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "neVRtPjIHP_VG7lHwfah0",
+     "title": "Telemetry",
+     "slug": "telemetry",
+     "links": [
+      {
+       "title": "What is telemetry and how does it work?",
+       "url": "https://www.techtarget.com/whatis/definition/telemetry",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "GKrcTsUi5XWj_pP1TOK0S",
+     "title": "DGraph",
+     "slug": "dgraph",
+     "links": [
+      {
+       "title": "Dgraph, what is a graph database anyway?",
+       "url": "https://medium.com/@JalalOkbi/dgraph-what-is-a-graph-database-anyway-8b6c22fb1eeb",
+       "kind": "article"
+      },
+      {
+       "title": "Learn Dgraph in 20 minutes (Graph Database) quick tutorial",
+       "url": "https://www.youtube.com/watch?v=roHj5G4vM9Q",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "aArZ3gKwObzafCkTOd-Hj",
+     "title": "ScyllaDB",
+     "slug": "scylladb",
+     "links": [
+      {
+       "title": "Understanding ScyllaDB: A Comprehensive Overview",
+       "url": "https://risingwave.com/blog/understanding-scylladb-a-comprehensive-overview/",
+       "kind": "article"
+      },
+      {
+       "title": "What Makes ScyllaDB So Fast?",
+       "url": "https://www.youtube.com/watch?v=JPkrdWMVpPk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "spkiQTPvXY4qrhhVUkoPV",
+     "title": "Circuit Breaker",
+     "slug": "circuit-breaker",
+     "links": [
+      {
+       "title": "The Circuit Breaker Pattern",
+       "url": "https://aerospike.com/blog/circuit-breaker-pattern/",
+       "kind": "article"
+      },
+      {
+       "title": "What is the Circuit Breaker Pattern?",
+       "url": "https://www.youtube.com/watch?v=ADHcBxEXvFA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "building-for-scale",
+   "links": [
+    {
+     "title": "Scalable Architecture: A Definition and How-To Guide",
+     "url": "https://www.sentinelone.com/blog/scalable-architecture/",
+     "kind": "article"
+    },
+    {
+     "title": "Scaling Distributed Systems - Software Architecture Introduction",
+     "url": "https://www.youtube.com/watch?v=gxfERVP18-g",
+     "kind": "video"
+    }
+   ]
+  }
+ ]
+}

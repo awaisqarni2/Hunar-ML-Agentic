@@ -1,0 +1,116 @@
+{
+ "key": "data_science",
+ "roadmap_sh_slug": "ai-data-scientist",
+ "title": "AI and Data Scientist Roadmap",
+ "description": "Step by step roadmap guide to becoming an AI and Data Scientist in @currentYear@",
+ "source_url": "https://roadmap.sh/ai-data-scientist",
+ "source_json_url": "https://roadmap.sh/ai-data-scientist.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-data-scientist/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "aStaDENn5PhEa-cFvNzXa",
+   "title": "Mathematics",
+   "subtopics": [],
+   "slug": "mathematics",
+   "links": [
+    {
+     "title": "Essence of Linear Algebra (3Blue1Brown)",
+     "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+     "kind": "video"
+    },
+    {
+     "title": "Essence of Calculus (3Blue1Brown)",
+     "url": "https://www.youtube.com/playlist?list=PLZHQObOWTPOMsr9K-rj53DwVRMYO3t5Yr",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "4WZL_fzJ3cZdWLLDoWN8D",
+   "title": "Statistics",
+   "subtopics": [],
+   "slug": "statistics",
+   "links": [
+    {
+     "title": "StatQuest with Josh Starmer",
+     "url": "https://www.youtube.com/@statquest",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Gd2egqKZPnbPW1W2jw4j8",
+   "title": "Econometrics",
+   "subtopics": [],
+   "slug": "econometrics",
+   "links": [
+    {
+     "title": "Lecture Notes and Short Texts in Econometrics",
+     "url": "https://economicsnetwork.ac.uk/teaching/Lecture%20Notes%20and%20Short%20Texts/Econometrics",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "XLDWuSt4tI4gnmqMFdpmy",
+   "title": "Coding",
+   "subtopics": [],
+   "slug": "coding",
+   "links": []
+  },
+  {
+   "id": "l1027SBZxTHKzqWw98Ee-",
+   "title": "Exploratory Data Analysis",
+   "subtopics": [],
+   "slug": "exploratory-data-analysis",
+   "links": [
+    {
+     "title": "Exploratory Data Analysis in Python",
+     "url": "https://towardsdatascience.com/exploratory-data-analysis-in-python-c9a77dfa39ce/",
+     "kind": "article"
+    },
+    {
+     "title": "Step-by-Step Exploratory Data Analysis (EDA) using Python",
+     "url": "https://www.analyticsvidhya.com/blog/2022/07/step-by-step-exploratory-data-analysis-eda-using-python/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "kBdt_t2SvVsY3blfubWIz",
+   "title": "Machine Learning",
+   "subtopics": [],
+   "slug": "machine-learning",
+   "links": []
+  },
+  {
+   "id": "cjvVLN0XjrKPn6o20oMmc",
+   "title": "Deep Learning",
+   "subtopics": [],
+   "slug": "deep-learning",
+   "links": []
+  },
+  {
+   "id": "Qa85hEVe2kz62k9Pj4QCA",
+   "title": "MLOps",
+   "subtopics": [],
+   "slug": "mlops",
+   "links": []
+  },
+  {
+   "id": "ILGi2zpuyTGfkyZjua9jv",
+   "title": "Vibe Coding",
+   "subtopics": [],
+   "slug": "",
+   "links": []
+  },
+  {
+   "id": "SWEAVNGiQp5sTm3NWp4n5",
+   "title": "AI Engineering",
+   "subtopics": [],
+   "slug": "",
+   "links": []
+  }
+ ]
+}

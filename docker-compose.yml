@@ -1,0 +1,36 @@
+# Hunar — local Postgres for the LangGraph checkpointer (SRS §3.3.1).
+#
+# The demo runs fine WITHOUT this file: SQLite is the default and the
+# LangGraph checkpointer falls back to SQLite, so nothing here is
+# required. Use this only when you want the real Postgres setup the
+# SRS describes (structured data + agent memory in PostgreSQL).
+#
+#   1. docker compose up -d            # starts Postgres on :5432
+#   2. cp backend/.env.example backend/.env   # then set DATABASE_URL
+#      DATABASE_URL=<redacted>
+#   3. cd backend && ../.venv/bin/python manage.py migrate
+#   4. ../.venv/bin/python manage.py runserver 127.0.0.1:8000
+#
+# The first chat message creates the LangGraph checkpointer tables
+# automatically (graph.py calls PostgresSaver.setup()). Stop Postgres
+# with: docker compose down   (add -v to delete its data too).
+services:
+  postgres:
+    image: postgres:16
+    container_name: hunar-postgres
+    environment:
+      POSTGRES_USER: hunar
+      POSTGRES_PASSWORD: hunar-dev-only
+      POSTGRES_DB: hunar
+    ports:
+      - "5432:5432"
+    volumes:
+      - hunar-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hunar -d hunar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  hunar-postgres-data:

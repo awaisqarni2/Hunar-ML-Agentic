@@ -1,0 +1,1347 @@
+{
+ "key": "data_analyst",
+ "roadmap_sh_slug": "data-analyst",
+ "title": "Data Analyst Roadmap",
+ "description": "Step by step guide to becoming an Data Analyst in @currentYear@",
+ "source_url": "https://roadmap.sh/data-analyst",
+ "source_json_url": "https://roadmap.sh/data-analyst.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/data-analyst/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "3xp2fogAVmwXQhdzhZDWR",
+   "title": "Introduction",
+   "subtopics": [
+    {
+     "id": "R12sArWVpbIs_PHxBqVaR",
+     "title": "Key Concepts of Data",
+     "slug": "key-concepts-of-data",
+     "links": []
+    },
+    {
+     "id": "yCnn-NfSxIybUQ2iTuUGq",
+     "title": "What is Data Analytics",
+     "slug": "what-is-data-analytics",
+     "links": []
+    },
+    {
+     "id": "mDUSpexdq3ITV6qokwSJl",
+     "title": "Collection",
+     "slug": "collection",
+     "links": []
+    },
+    {
+     "id": "nC7tViln4UyQFYP_-fyjB",
+     "title": "Cleanup",
+     "slug": "cleanup",
+     "links": []
+    }
+   ],
+   "slug": "introduction",
+   "links": []
+  },
+  {
+   "id": "Lsapbmg-eMIYJAHpV97nO",
+   "title": "Types of Data Analytics",
+   "subtopics": [
+    {
+     "id": "hWDh0ooidbqZb000ENVok",
+     "title": "Descriptive Analytics",
+     "slug": "descriptive-analytics",
+     "links": []
+    },
+    {
+     "id": "XFnw4_dQYSzm96-srWa7X",
+     "title": "Exploration",
+     "slug": "exploration",
+     "links": []
+    },
+    {
+     "id": "jowh4CFLQiFzKaaElyCuQ",
+     "title": "Visualisation",
+     "slug": "visualisation",
+     "links": []
+    },
+    {
+     "id": "j7DA2J3speSaBsZAV4M0v",
+     "title": "Diagnostic Analytics",
+     "slug": "diagnostic-analytics",
+     "links": []
+    },
+    {
+     "id": "2pUq-7hu5EjGpowz98YoV",
+     "title": "Statistical Analysis",
+     "slug": "statistical-analysis",
+     "links": []
+    },
+    {
+     "id": "3WZORRCwme3HsaKew23Z5",
+     "title": "Predictive Analytics",
+     "slug": "predictive-analytics",
+     "links": []
+    },
+    {
+     "id": "U55hwR0HRCIz2cveVR8FZ",
+     "title": "Machine Learning",
+     "slug": "machine-learning",
+     "links": []
+    },
+    {
+     "id": "DFMR-0MbmVCCrJu0I9JWG",
+     "title": "Prescriptive Analytics",
+     "slug": "prescriptive-analytics",
+     "links": []
+    },
+    {
+     "id": "wME4MSldOWlMB54ekpReS",
+     "title": "IF",
+     "slug": "if",
+     "links": []
+    },
+    {
+     "id": "yBlJrNo9eO470dLp6OaQZ",
+     "title": "DATEDIF",
+     "slug": "datedif",
+     "links": []
+    }
+   ],
+   "slug": "types-of-data-analytics",
+   "links": []
+  },
+  {
+   "id": "sgXIjVTbwdwdYoaxN3XBM",
+   "title": "Excel",
+   "subtopics": [
+    {
+     "id": "9sIP-jpNjtA1JPCBjTf-H",
+     "title": "VLOOKUP / HLOOKUP",
+     "slug": "vlookup--hlookup",
+     "links": []
+    },
+    {
+     "id": "dke_pySrqYZZ7K3rprnIT",
+     "title": "REPLACE / SUBSTITUTE",
+     "slug": "replace--substitute",
+     "links": []
+    },
+    {
+     "id": "YReKRRgE_2dWfGGdBQqbf",
+     "title": "UPPER / LOWER / PROPER",
+     "slug": "upper--lower--proper",
+     "links": []
+    },
+    {
+     "id": "SIiIfcy-jeiRoDlxw385V",
+     "title": "CONCAT",
+     "slug": "concat",
+     "links": [
+      {
+       "title": "CONCAT Function",
+       "url": "https://support.microsoft.com/en-gb/office/concat-function-9b1a9a3f-94ff-41af-9736-694cbd6b4ca2",
+       "kind": "article"
+      },
+      {
+       "title": "Excel CONCAT Function",
+       "url": "https://www.w3schools.com/excel/excel_concat.php",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "D5Q6o6ydr1j51kB0ASFPE",
+     "title": "TRIM",
+     "slug": "trim",
+     "links": [
+      {
+       "title": "TRIM Function",
+       "url": "https://corporatefinanceinstitute.com/resources/excel/trim-function/",
+       "kind": "article"
+      },
+      {
+       "title": "Excel TRIM Function",
+       "url": "https://support.microsoft.com/en-gb/office/trim-function-410388fa-c5df-49c6-b16c-9e5630b479f9",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "FDYunL9KJkR_tHEcUV2iC",
+     "title": "AVERAGE",
+     "slug": "average",
+     "links": [
+      {
+       "title": "AVERAGE Function",
+       "url": "https://support.microsoft.com/en-gb/office/average-function-047bac88-d466-426c-a32b-8f33eb960cf6",
+       "kind": "article"
+      },
+      {
+       "title": "Excel AVERAGE function",
+       "url": "https://www.w3schools.com/excel/excel_average.php",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "uAdxP1ZkgzcU8JcWjvw6d",
+     "title": "COUNT",
+     "slug": "count",
+     "links": [
+      {
+       "title": "COUNT Function",
+       "url": "https://support.microsoft.com/en-gb/office/count-function-a59cd7fc-b623-4d93-87a4-d23bf411294c",
+       "kind": "article"
+      },
+      {
+       "title": "How to Count Cells in Microsoft Excel (COUNT, COUNTA, COUNTIF, COUNTIFS Functions)",
+       "url": "https://www.youtube.com/watch?v=5RFLncJuMng",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "analysis--reporting-with-excel",
+   "links": []
+  },
+  {
+   "id": "i2uEcaO4bJhcZ5ayRs2CQ",
+   "title": "Learn a Language",
+   "subtopics": [
+    {
+     "id": "_FO80Cm2iAD_bThmnsEgp",
+     "title": "SUM",
+     "slug": "sum",
+     "links": [
+      {
+       "title": "SUM Function",
+       "url": "https://support.microsoft.com/en-gb/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89",
+       "kind": "article"
+      },
+      {
+       "title": "How to use the SUM function in excel",
+       "url": "https://www.youtube.com/watch?v=-u-9f3QrdAQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "F3-cr5onkWqKKPRdxu8lV",
+     "title": "MIN / MAX",
+     "slug": "min--max",
+     "links": [
+      {
+       "title": "MIN Function",
+       "url": "https://support.microsoft.com/en-gb/office/min-function-61635d12-920f-4ce2-a70f-96f202dcc152",
+       "kind": "article"
+      },
+      {
+       "title": "MAX Function",
+       "url": "https://support.microsoft.com/en-gb/office/max-function-e0012414-9ac8-4b34-9a47-73e662c08098",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "learn-a-programming-lang",
+   "links": [
+    {
+     "title": "Python Data Science Handbook",
+     "url": "https://jakevdp.github.io/PythonDataScienceHandbook/",
+     "kind": "article"
+    },
+    {
+     "title": "How to Become a Data Analyst with No Experience: My Advice",
+     "url": "https://roadmap.sh/data-analyst/how-to-become",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "M1QtGTLyygIjePoCfvjve",
+   "title": "Data Manipulation Lib's.",
+   "subtopics": [],
+   "slug": "data-manipulation-libraries",
+   "links": [
+    {
+     "title": "Pandas",
+     "url": "https://pandas.pydata.org/",
+     "kind": "article"
+    },
+    {
+     "title": "NumPy",
+     "url": "https://numpy.org/",
+     "kind": "article"
+    },
+    {
+     "title": "Top Python Libraries for Data Science",
+     "url": "https://www.simplilearn.com/top-python-libraries-for-data-science-article",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "l1SnPc4EMqGdaIAhIQfrT",
+   "title": "Data Viz. Libraries",
+   "subtopics": [
+    {
+     "id": "Vk3JErqxpnPY44iyfkLMl",
+     "title": "Charting",
+     "slug": "charting",
+     "links": [
+      {
+       "title": "Create a chart from start to finish",
+       "url": "https://support.microsoft.com/en-gb/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2",
+       "kind": "article"
+      },
+      {
+       "title": "Excel Charts and Graphs Tutorial",
+       "url": "https://www.youtube.com/watch?v=eHtZrIb0oWY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2DDJUFr0AJTVR2Whj8zub",
+     "title": "Pivot Tables",
+     "slug": "pivot-tables",
+     "links": [
+      {
+       "title": "Create a Pivot Table",
+       "url": "https://support.microsoft.com/en-gb/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576",
+       "kind": "article"
+      },
+      {
+       "title": "Pivot Tables in Excel",
+       "url": "https://www.excel-easy.com/data-analysis/pivot-tables.html",
+       "kind": "article"
+      },
+      {
+       "title": "How to Create a Pivot Table in Excel",
+       "url": "https://www.youtube.com/watch?v=PdJzy956wo4",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "data-visualisation-libraries",
+   "links": []
+  },
+  {
+   "id": "_sjXCLHHTbZromJYn6fnu",
+   "title": "Data Collection",
+   "subtopics": [
+    {
+     "id": "iWOK0mRY-hAGxMnHYJ0tt",
+     "title": "CSV Files",
+     "slug": "csv-files",
+     "links": [
+      {
+       "title": "What is a CSV file: A comprehensive guide",
+       "url": "https://flatfile.com/blog/what-is-a-csv-file-guide-to-uses-and-benefits/",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding CSV Files",
+       "url": "https://www.youtube.com/watch?v=UofTplCVkYI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qQ64ZhSlbbWu9pP8KTE67",
+     "title": "Web Scraping",
+     "slug": "web-scraping",
+     "links": [
+      {
+       "title": "What is Web Scraping & What is it used for?",
+       "url": "https://www.parsehub.com/blog/what-is-web-scraping/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Web Scraping?",
+       "url": "https://www.youtube.com/watch?v=dlj_QL-ENJM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tYPeLCxbqvMFlTkCGjdHg",
+     "title": "Databases",
+     "slug": "databases",
+     "links": []
+    },
+    {
+     "id": "4DFcXSSHxg5wv0uXLIRij",
+     "title": "APIs",
+     "slug": "apis",
+     "links": [
+      {
+       "title": "What is an API?",
+       "url": "https://aws.amazon.com/what-is/api/",
+       "kind": "article"
+      },
+      {
+       "title": "A Beginner's Guide to APIs",
+       "url": "https://www.postman.com/what-is-an-api/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "TucngXKNptbeo3PtdJHX8",
+     "title": "Pandas",
+     "slug": "pandas",
+     "links": [
+      {
+       "title": "NumPy vs Pandas",
+       "url": "https://www.youtube.com/watch?v=KHoEbRH46Zk",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "data-collection",
+   "links": [
+    {
+     "title": "What is Data Collection?",
+     "url": "https://www.databricks.com/blog/what-is-data-collection",
+     "kind": "article"
+    },
+    {
+     "title": "Data Collection",
+     "url": "https://en.wikipedia.org/wiki/Data_collection",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "E6cpb6kvluJM8OGuDcFBT",
+   "title": "Data Cleanup",
+   "subtopics": [
+    {
+     "id": "X9WmfHOks82BIAzs6abqO",
+     "title": "Handling Missing Data",
+     "slug": "handling-missing-data",
+     "links": [
+      {
+       "title": "How to Handle Missing Data Values While Data Cleaning",
+       "url": "https://insightsoftware.com/blog/how-to-handle-missing-data-values-while-data-cleaning/",
+       "kind": "article"
+      },
+      {
+       "title": "Handling Missing Data in Data Preprocessing and Cleaning",
+       "url": "https://medium.com/@yennhi95zz/handling-missing-data-in-data-preprocessing-and-cleaning-methods-and-examples-19a893336b2a",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Xltm7B-8TZ1-igLjVJXoR",
+     "title": "Removing Duplicates",
+     "slug": "removing-duplicates",
+     "links": [
+      {
+       "title": "Handling Duplicate Values and Outliers in a dataset",
+       "url": "https://medium.com/@ayushmandurgapal/handling-duplicate-values-and-outliers-in-a-dataset-b00ce130818e",
+       "kind": "article"
+      },
+      {
+       "title": "How To Remove Duplicates in a Dataset and Find Unique Values",
+       "url": "https://www.youtube.com/watch?v=KBzYrvjUsps",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-rQ8h_6NFxEOhxXgo7LHo",
+     "title": "Finding Outliers",
+     "slug": "finding-outliers",
+     "links": [
+      {
+       "title": "Outliers",
+       "url": "https://www.mathsisfun.com/data/outliers.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "t_BRtEharsrOZxoyX0OzV",
+     "title": "Data Transformation",
+     "slug": "data-transformation",
+     "links": [
+      {
+       "title": "What is data transformation?",
+       "url": "https://www.qlik.com/us/data-management/data-transformation",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "v8TfY-b4W5ygOv7r-syHq",
+     "title": "Dplyr",
+     "slug": "dplyr",
+     "links": [
+      {
+       "title": "Dplyr Essentials",
+       "url": "https://www.youtube.com/watch?v=Gvhkp-Yw65U",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2ldO-_ZnIg364Eo8Jyfgr",
+     "title": "Dispersion",
+     "slug": "dispersion",
+     "links": [
+      {
+       "title": "What is dispersion?",
+       "url": "https://www.investopedia.com/terms/d/dispersion.asp",
+       "kind": "article"
+      },
+      {
+       "title": "Statistics 101 - Measures of Dispersion",
+       "url": "https://www.youtube.com/watch?v=goXdWMZxlqM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tSxtyJhL5wjU0XJcjsJmm",
+     "title": "Range",
+     "slug": "range",
+     "links": [
+      {
+       "title": "How to Find the Range of a Data Set",
+       "url": "https://www.scribbr.co.uk/stats/range-statistics/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ict4JkoVM-AzPbp9bDztg",
+     "title": "Variance",
+     "slug": "variance",
+     "links": [
+      {
+       "title": "What is Variance?",
+       "url": "https://www.investopedia.com/terms/v/variance.asp",
+       "kind": "article"
+      },
+      {
+       "title": "How to Calculate Variance",
+       "url": "https://www.scribbr.co.uk/stats/variance-meaning/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "data-cleanup",
+   "links": [
+    {
+     "title": "Data Cleaning",
+     "url": "https://www.tableau.com/learn/articles/what-is-data-cleaning#:~:text=tools%20and%20software-,What%20is%20data%20cleaning%3F,to%20be%20duplicated%20or%20mislabeled.",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "il6KQXVPGBza5libN38ib",
+   "title": "Descriptive Analysis",
+   "subtopics": [
+    {
+     "id": "mCUW07rx74_dUNi7OGVlj",
+     "title": "Visualizing Distributions",
+     "slug": "visualizing-distributions",
+     "links": [
+      {
+       "title": "Visualising Distributions in Power BI",
+       "url": "https://www.youtube.com/watch?v=rOemr3sz2vw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "MXIP8ekH4YtczODKM_G_l",
+     "title": "Standard Deviation",
+     "slug": "standard-deviation",
+     "links": [
+      {
+       "title": "Standard Deviation Formula and Uses vs. Variance",
+       "url": "https://www.investopedia.com/terms/s/standarddeviation.asp",
+       "kind": "article"
+      },
+      {
+       "title": "Standard Deviation",
+       "url": "https://www.youtube.com/watch?v=esskJJF8pCc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BJTVa4ur_bJB7mMtD2-hQ",
+     "title": "Central Tendency",
+     "slug": "central-tendency",
+     "links": [
+      {
+       "title": "Measures of central tendency",
+       "url": "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/measures-central-tendency",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding Central Tendency",
+       "url": "https://www.youtube.com/watch?v=n_sSVhHBdj4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "923KGEUG9ofBm7dYkkrxz",
+     "title": "Mean",
+     "slug": "mean",
+     "links": [
+      {
+       "title": "Measures of Central Tendency",
+       "url": "https://statistics.laerd.com/statistical-guides/measures-central-tendency-mean-mode-median.php",
+       "kind": "article"
+      },
+      {
+       "title": "Central Tendency | Understanding the Mean, Median & Mode",
+       "url": "https://www.scribbr.co.uk/stats/measures-of-central-tendency/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Sz2Y8HLbSmDjSKAJztDql",
+     "title": "Tableau",
+     "slug": "tableau",
+     "links": [
+      {
+       "title": "What is Tableau?",
+       "url": "https://www.youtube.com/watch?v=NLCzpPRCc7U",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qdXoikVh2xkJkOQNKcyvb",
+     "title": "Median",
+     "slug": "median",
+     "links": [
+      {
+       "title": "How to find the median value",
+       "url": "https://www.mathsisfun.com/median.html",
+       "kind": "article"
+      },
+      {
+       "title": "Median: What It Is and How to Calculate It",
+       "url": "https://www.investopedia.com/terms/m/median.asp",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "fY8zVG2tVbmtx5OhY7hj-",
+     "title": "Mode",
+     "slug": "mode",
+     "links": [
+      {
+       "title": "Mode: What is it and how to calculate it",
+       "url": "https://www.investopedia.com/terms/m/mode.asp",
+       "kind": "article"
+      },
+      {
+       "title": "Mean Median Mode Formula",
+       "url": "https://www.cuemath.com/mean-median-mode-formula/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "tvDdXwaRPsUSTqJGaLS3P",
+     "title": "Matplotlib",
+     "slug": "matplotlib",
+     "links": [
+      {
+       "title": "Learn Matplotlib in 6 minutes",
+       "url": "https://www.youtube.com/watch?v=nzKy9GY12yo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "n3M49lgNPn28hm7kzki-a",
+     "title": "ggplot2",
+     "slug": "ggplot2",
+     "links": [
+      {
+       "title": "ggplot2 website",
+       "url": "https://ggplot2.tidyverse.org/",
+       "kind": "article"
+      },
+      {
+       "title": "Make beautiful graphs in R",
+       "url": "https://www.youtube.com/watch?v=qnw1xDnt_Ec",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Fyqg3MRcwY7g-Q3gjiqwK",
+     "title": "Distribution Shape",
+     "slug": "distribution-shape",
+     "links": [
+      {
+       "title": "Shapes of Distributions: Definitions, Examples",
+       "url": "https://www.statisticshowto.com/shapes-of-distributions/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "descriptive-analysis",
+   "links": [
+    {
+     "title": "Descriptive Analytics: What They Are and Related Terms",
+     "url": "https://www.investopedia.com/terms/d/descriptive-analytics.asp",
+     "kind": "article"
+    },
+    {
+     "title": "What are Descriptive Analytics?",
+     "url": "https://www.youtube.com/watch?v=DlFqQy10aCs",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "2g19zjEASJw2ve57hxpr0",
+   "title": "Data Visualisation",
+   "subtopics": [
+    {
+     "id": "-cJb8gEBvdVFf7FlgG3Ud",
+     "title": "Seaborn",
+     "slug": "seaborn",
+     "links": [
+      {
+       "title": "Seaborn Tutorial : Seaborn Full Course",
+       "url": "https://www.youtube.com/watch?v=6GUZXDef2U0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "VfcCRRqwLxkYpIX0ZKNNX",
+     "title": "Skewness",
+     "slug": "skewness",
+     "links": [
+      {
+       "title": "Skewed Data",
+       "url": "https://www.mathsisfun.com/data/skewness.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "PqGO8AU1zE2ZdtqrIrOkZ",
+     "title": "Kurtosis",
+     "slug": "kurtosis",
+     "links": [
+      {
+       "title": "Kurtosis: Definition, Types, and Importance",
+       "url": "https://www.investopedia.com/terms/k/kurtosis.asp",
+       "kind": "article"
+      },
+      {
+       "title": "What is Kurtosis?",
+       "url": "https://www.youtube.com/watch?v=AsxEDBhESJg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "EVk1H-QLtTlpG7lVEenDt",
+     "title": "Bar",
+     "slug": "bar-charts",
+     "links": [
+      {
+       "title": "A Complete Guide to Bar Charts",
+       "url": "https://www.atlassian.com/data/charts/bar-chart-complete-guide",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Bar Chart?",
+       "url": "https://www.youtube.com/watch?v=WTVdncVCvKo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FEyBFZLaGJqTC-IUEcOVS",
+     "title": "Histograms",
+     "slug": "histograms",
+     "links": [
+      {
+       "title": "How a histogram works to display data",
+       "url": "https://www.investopedia.com/terms/h/histogram.asp",
+       "kind": "article"
+      },
+      {
+       "title": "What is a histogram",
+       "url": "https://www.mathsisfun.com/data/histograms.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "v9T0DX56jFNhUz9nzubzS",
+     "title": "Line",
+     "slug": "line-chart",
+     "links": [
+      {
+       "title": "Line Graph: Definition, Types, Parts, Uses, and Examples",
+       "url": "https://www.investopedia.com/terms/l/line-graph.asp",
+       "kind": "article"
+      },
+      {
+       "title": "What is a line graph?",
+       "url": "https://www.youtube.com/watch?v=rw-MxkzymEw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "329BrtmXjXNLfi1SFfdeo",
+     "title": "Stacked",
+     "slug": "stacked-charts",
+     "links": [
+      {
+       "title": "What is a Stacked Chart?",
+       "url": "https://www.spotfire.com/glossary/what-is-a-stacked-chart",
+       "kind": "article"
+      },
+      {
+       "title": "A Complete Guide to Stacked Bar Charts",
+       "url": "https://www.atlassian.com/data/charts/stacked-bar-chart-complete-guide",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "data-visualisation",
+   "links": [
+    {
+     "title": "What is Data Visualization?",
+     "url": "https://www.ibm.com/think/topics/data-visualization",
+     "kind": "article"
+    },
+    {
+     "title": "Top 11 Data Science Skills to Master in 2026",
+     "url": "https://roadmap.sh/ai-data-scientist/skills",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "TeewVruErSsD4VLXcaDxp",
+   "title": "Statistical Analysis",
+   "subtopics": [
+    {
+     "id": "Xygwu0m5TeYT6S_8FKKXh",
+     "title": "Hypothesis Testing",
+     "slug": "hypothesis-testing",
+     "links": [
+      {
+       "title": "Hypothesis Testing - 4 Step",
+       "url": "https://www.investopedia.com/terms/h/hypothesistesting.asp",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "A5YQv7D4qRcskdZ64XldH",
+     "title": "Scatter",
+     "slug": "scatter-plot",
+     "links": [
+      {
+       "title": "Mastering Scatter Plots",
+       "url": "https://www.atlassian.com/data/charts/what-is-a-scatter-plot",
+       "kind": "article"
+      },
+      {
+       "title": "Scatter Graphs: What are they and how to plot them",
+       "url": "https://www.youtube.com/watch?v=Vyg9qmBsgAc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "G8resQXEVEHCaQfDlt3nj",
+     "title": "Heatmap",
+     "slug": "heatmap",
+     "links": [
+      {
+       "title": "A Complete Guide to Heatmaps",
+       "url": "https://www.hotjar.com/heatmaps/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Heatmap?",
+       "url": "https://www.atlassian.com/data/charts/heatmap-complete-guide",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "murioZ0NdrTix_lqSGz-8",
+     "title": "Correlation Analysis",
+     "slug": "correlation-analysis",
+     "links": [
+      {
+       "title": "Correlation",
+       "url": "https://www.mathsisfun.com/data/correlation.html",
+       "kind": "article"
+      },
+      {
+       "title": "What is correlation analysis?",
+       "url": "https://blog.flexmr.net/correlation-analysis-definition-exploration",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "muFy-C2agCX9vR_NU7UZF",
+     "title": "Funnel",
+     "slug": "funnel-charts",
+     "links": [
+      {
+       "title": "What is a Funnel Chart?",
+       "url": "https://www.atlassian.com/data/charts/funnel-chart-complete-guide",
+       "kind": "article"
+      },
+      {
+       "title": "Explain your data with a funnel chart",
+       "url": "https://www.youtube.com/watch?v=AwFB9Qg96Ek",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "K9xwm_Vpdup9ujYqlD9F3",
+     "title": "Pie",
+     "slug": "pie-charts",
+     "links": [
+      {
+       "title": "A Complete Guide to Pie Charts",
+       "url": "https://www.atlassian.com/data/charts/pie-chart-complete-guide",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Pie Chart",
+       "url": "https://www.youtube.com/watch?v=GjJdZaQrItg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lTycWscyFPi-BtkNg9cdm",
+     "title": "Regression",
+     "slug": "regression",
+     "links": [
+      {
+       "title": "Regression: Definition, Analysis, Calculation, and Example",
+       "url": "https://www.investopedia.com/terms/r/regression.asp",
+       "kind": "article"
+      },
+      {
+       "title": "A Refresher on Regression Analysis - Harvard",
+       "url": "https://hbr.org/2015/11/a-refresher-on-regression-analysis",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "m1IfG2sEedUxMXrv_B8GW",
+     "title": "Big Data Concepts",
+     "slug": "big-data-concepts",
+     "links": [
+      {
+       "title": "An Introduction to Big Data Concepts and Terminology",
+       "url": "https://www.digitalocean.com/community/tutorials/an-introduction-to-big-data-concepts-and-terminology",
+       "kind": "article"
+      },
+      {
+       "title": "An Introduction to Big Data Concepts",
+       "url": "https://www.suse.com/c/rancher_blog/an-introduction-to-big-data-concepts/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "FIYCkGXofKMsXmsqHSMh9",
+     "title": "Supervised Learning",
+     "slug": "supervised-learning",
+     "links": [
+      {
+       "title": "What is Supervised Learning?",
+       "url": "https://cloud.google.com/discover/what-is-supervised-learning",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "iTmtpXe7dR4XKslgpsk2q",
+     "title": "Data Storage Solutions",
+     "slug": "data-storage-solutions",
+     "links": []
+    }
+   ],
+   "slug": "statistical-analysis",
+   "links": [
+    {
+     "title": "Understanding Statistical Analysis",
+     "url": "https://www.simplilearn.com/what-is-statistical-analysis-article",
+     "kind": "article"
+    },
+    {
+     "title": "Statistical Analysis",
+     "url": "https://www.youtube.com/watch?v=XjMBZE1DuBY",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "f4GuzeokP9w_gwtOquP0g",
+   "title": "Machine Learning",
+   "subtopics": [
+    {
+     "id": "FntL9E2yVAYwIrlANDNKE",
+     "title": "Unsupervised Learning",
+     "slug": "unsupervised-learning",
+     "links": [
+      {
+       "title": "What is Unsupervised Learning?",
+       "url": "https://cloud.google.com/discover/what-is-unsupervised-learning",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "XdBwqLoYYiLJNlWPBEDUj",
+     "title": "Reinforcement Learning",
+     "slug": "reinforcement-learning",
+     "links": [
+      {
+       "title": "What is reinforcement learning",
+       "url": "https://aws.amazon.com/what-is/reinforcement-learning/#:~:text=Reinforcement%20learning%20%28RL%29%20is%20a,use%20to%20achieve%20their%20goals.",
+       "kind": "article"
+      },
+      {
+       "title": "What is reinforcement learning - IBM",
+       "url": "https://www.ibm.com/topics/reinforcement-learning",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wECWIRMlWNoTxz5eKwaSf",
+     "title": "Hadoop",
+     "slug": "hadoop",
+     "links": [
+      {
+       "title": "What Is Hadoop?",
+       "url": "https://www.databricks.com/glossary/hadoop",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "vaiigToDh4522rtWamuSM",
+     "title": "Spark",
+     "slug": "spark",
+     "links": []
+    },
+    {
+     "id": "vHDm_9Lh4EqvXNYSOBaqZ",
+     "title": "Decision Trees",
+     "slug": "decision-trees",
+     "links": [
+      {
+       "title": "What is machine learning for analytics?",
+       "url": "https://www.oracle.com/business-analytics/what-is-machine-learning-for-analytics/",
+       "kind": "article"
+      },
+      {
+       "title": "The Role of Machine Learning in Data Analysis",
+       "url": "https://www.ironhack.com/gb/blog/the-role-of-machine-learning-in-data-analysis",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "machine-learning",
+   "links": []
+  },
+  {
+   "id": "_aUQZWUhFRvNu0MZ8CPit",
+   "title": "Big Data Technologies",
+   "subtopics": [
+    {
+     "id": "zbUw5PyVsdccbgDTRHg7d",
+     "title": "Naive Byes",
+     "slug": "naive-byes",
+     "links": [
+      {
+       "title": "What are Naïve Bayes classifiers?",
+       "url": "https://www.ibm.com/topics/naive-bayes",
+       "kind": "article"
+      },
+      {
+       "title": "Naive Bayes",
+       "url": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "SStzU_iXSvI_9QWbvGNou",
+     "title": "KNN",
+     "slug": "knn",
+     "links": [
+      {
+       "title": "What is the k-nearest neighbors (KNN) algorithm?",
+       "url": "https://www.ibm.com/topics/knn#:~:text=The%20k%2Dnearest%20neighbors%20KNN,used%20in%20machine%20learning%20today.",
+       "kind": "article"
+      },
+      {
+       "title": "Nearest Neighbors",
+       "url": "https://scikit-learn.org/stable/modules/neighbors.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Fwwve0j-KDfc605IIgmil",
+     "title": "Parallel Processing",
+     "slug": "parallel-processing",
+     "links": [
+      {
+       "title": "What Is Parallel Processing?",
+       "url": "https://www.spiceworks.com/tech/iot/articles/what-is-parallel-processing/",
+       "kind": "article"
+      },
+      {
+       "title": "How Parallel Computing Works",
+       "url": "https://computer.howstuffworks.com/parallel-processing.htm",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "h2xF5bZeUByDgsAi4dga2",
+     "title": "K-Means Clustering",
+     "slug": "k-means-clustering",
+     "links": [
+      {
+       "title": "K-Means Clustering",
+       "url": "https://en.wikipedia.org/wiki/K-means_clustering",
+       "kind": "article"
+      },
+      {
+       "title": "K-Means",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "fqCAH4Enc4AAJHoSkk2Pe",
+     "title": "MPI",
+     "slug": "mpi",
+     "links": [
+      {
+       "title": "Microsoft MPI",
+       "url": "https://learn.microsoft.com/en-us/message-passing-interface/microsoft-mpi",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "eAM9orCNwzqh34uvGBVm8",
+     "title": "MapReduce",
+     "slug": "mapreduce",
+     "links": [
+      {
+       "title": "MapReduce",
+       "url": "https://www.databricks.com/glossary/mapreduce",
+       "kind": "article"
+      },
+      {
+       "title": "What is Apache MapReduce?",
+       "url": "https://www.ibm.com/topics/mapreduce",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ofOQKAIu4rezWmgZeE-KT",
+     "title": "Logistic Regression",
+     "slug": "logistic-regression",
+     "links": [
+      {
+       "title": "Everything you need to know about Logistic Regression",
+       "url": "https://www.spiceworks.com/tech/artificial-intelligence/articles/what-is-logistic-regression/",
+       "kind": "article"
+      },
+      {
+       "title": "Logistic Regression for Machine Learning",
+       "url": "https://machinelearningmastery.com/logistic-regression-for-machine-learning/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "7ikA373qH88HBx5irCgIH",
+     "title": "Model Evaluation",
+     "slug": "model-evaluation-techniques",
+     "links": [
+      {
+       "title": "What is Model Evaluation",
+       "url": "https://domino.ai/data-science-dictionary/model-evaluation",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "big-data-technologies",
+   "links": [
+    {
+     "title": "Big Data Analytics",
+     "url": "https://www.ibm.com/think/topics/big-data-analytics",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "SiYUdtYMDImRPmV2_XPkH",
+   "title": "Deep Learning (Optional)",
+   "subtopics": [
+    {
+     "id": "gGHsKcS92StK5FolzmVvm",
+     "title": "Neural Networks",
+     "slug": "neural-networks",
+     "links": [
+      {
+       "title": "What is a Neural Network?",
+       "url": "https://aws.amazon.com/what-is/neural-network/",
+       "kind": "article"
+      },
+      {
+       "title": "Explained: Neural networks",
+       "url": "https://news.mit.edu/2017/explained-neural-networks-deep-learning-0414",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "XlCv2OirEfuBFa4ranyyE",
+     "title": "CNNs",
+     "slug": "cnns",
+     "links": [
+      {
+       "title": "What are convolutional neural networks?",
+       "url": "https://www.ibm.com/topics/convolutional-neural-networks",
+       "kind": "article"
+      },
+      {
+       "title": "What are Convolutional Neural Networks (CNNs)?",
+       "url": "https://www.youtube.com/watch?v=QzY57FaENXg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Gocm98_tRg5BGxKcP-7zg",
+     "title": "RNN",
+     "slug": "rnn",
+     "links": [
+      {
+       "title": "What is a Recurrent Neural Network (RNN)?",
+       "url": "https://www.ibm.com/topics/recurrent-neural-networks",
+       "kind": "article"
+      },
+      {
+       "title": "Recurrent Neural Networks Cheat-sheet",
+       "url": "https://stanford.edu/~shervine/teaching/cs-230/cheatsheet-recurrent-neural-networks",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "LJSqfz6aYJbCe_bK8EWI1",
+     "title": "Pytorch",
+     "slug": "pytorch",
+     "links": [
+      {
+       "title": "PyTorch in 100 seconds",
+       "url": "https://www.youtube.com/watch?v=ORMx45xqWkA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FJ4Sx477FWxyDsQr0R8rl",
+     "title": "Tensorflow",
+     "slug": "tensorflow",
+     "links": [
+      {
+       "title": "Tensorflow in 100 seconds",
+       "url": "https://www.youtube.com/watch?v=i8NETqtGHms",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "bHPJ6yOHtUq5EjJBSrJUE",
+     "title": "Image Recognition",
+     "slug": "image-recognition",
+     "links": [
+      {
+       "title": "What is Image Recognition?",
+       "url": "https://www.techtarget.com/searchenterpriseai/definition/image-recognition",
+       "kind": "article"
+      },
+      {
+       "title": "Image Recognition: Definition, Algorithms & Uses",
+       "url": "https://www.v7labs.com/blog/image-recognition-guide",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "DFv-eiYDicF4cA4jgVk9_",
+     "title": "NLP",
+     "slug": "natural-language-processing",
+     "links": [
+      {
+       "title": "What is NLP?",
+       "url": "https://aws.amazon.com/what-is/nlp/",
+       "kind": "article"
+      },
+      {
+       "title": "Natural Language Processing",
+       "url": "https://www.deeplearning.ai/resources/natural-language-processing/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "deep-learning-optional",
+   "links": [
+    {
+     "title": "Deep Learning for Data Analysis",
+     "url": "https://www.ibm.com/think/topics/deep-learning",
+     "kind": "article"
+    }
+   ]
+  }
+ ]
+}

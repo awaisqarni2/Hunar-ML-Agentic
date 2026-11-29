@@ -1,0 +1,2060 @@
+{
+ "key": "frontend",
+ "roadmap_sh_slug": "frontend",
+ "title": "Frontend Developer",
+ "description": "Step by step guide to becoming a modern frontend developer in @currentYear@",
+ "source_url": "https://roadmap.sh/frontend",
+ "source_json_url": "https://roadmap.sh/frontend.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/frontend/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "VlNNwIEDWqQXtqkHWJYzC",
+   "title": "Internet",
+   "subtopics": [
+    {
+     "id": "yCnn-NfSxIybUQ2iTuUGq",
+     "title": "How does the internet work?",
+     "slug": "how-does-the-internet-work",
+     "links": [
+      {
+       "title": "Introduction to Internet",
+       "url": "https://roadmap.sh/guides/what-is-internet",
+       "kind": "article"
+      },
+      {
+       "title": "How does the Internet Work?",
+       "url": "https://cs.fyi/guide/how-does-internet-work",
+       "kind": "article"
+      },
+      {
+       "title": "How Does the Internet Work? MDN Docs",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/How_does_the_Internet_work",
+       "kind": "article"
+      },
+      {
+       "title": "How the Internet Works in 5 Minutes",
+       "url": "https://www.youtube.com/watch?v=7_LPdttKXPc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "R12sArWVpbIs_PHxBqVaR",
+     "title": "What is HTTP?",
+     "slug": "what-is-http",
+     "links": [
+      {
+       "title": "Everything you need to know about HTTP",
+       "url": "https://cs.fyi/guide/http-in-depth",
+       "kind": "article"
+      },
+      {
+       "title": "What is HTTP?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ddos/glossary/hypertext-transfer-protocol-http/",
+       "kind": "article"
+      },
+      {
+       "title": "How HTTPS Works",
+       "url": "https://howhttps.works",
+       "kind": "article"
+      },
+      {
+       "title": "HTTP/3 Is Now a Standard: Why Use It and How to Get Started",
+       "url": "https://thenewstack.io/http-3-is-now-a-standard-why-use-it-and-how-to-get-started/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ZhSuu2VArnzPDp6dPQQSC",
+     "title": "What is Domain Name?",
+     "slug": "what-is-domain-name",
+     "links": [
+      {
+       "title": "What is a Domain Name?",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_is_a_domain_name",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Domain Name? | Domain name vs. URL",
+       "url": "https://www.cloudflare.com/en-gb/learning/dns/glossary/what-is-a-domain-name/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Domain Name?",
+       "url": "https://www.youtube.com/watch?v=lMHzpBwPuG8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "aqMaEY8gkKMikiqleV5EP",
+     "title": "What is hosting?",
+     "slug": "what-is-hosting",
+     "links": [
+      {
+       "title": "What is Web Hosting?",
+       "url": "https://www.namecheap.com/hosting/what-is-web-hosting-definition/",
+       "kind": "article"
+      },
+      {
+       "title": "Different Types of Web Hosting Explained",
+       "url": "https://www.youtube.com/watch?v=AXVZYzw8geg",
+       "kind": "video"
+      },
+      {
+       "title": "Where to Host a Fullstack Project on a Budget",
+       "url": "https://www.youtube.com/watch?v=Kx_1NYYJS7Q",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hkxw9jPGYphmjhTjw8766",
+     "title": "DNS and how it works?",
+     "slug": "dns-and-how-it-works",
+     "links": [
+      {
+       "title": "What is DNS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/dns/what-is-dns/",
+       "kind": "article"
+      },
+      {
+       "title": "Mess with DNS - DNS Playground",
+       "url": "https://messwithdns.net/",
+       "kind": "article"
+      },
+      {
+       "title": "How DNS works (comic)",
+       "url": "https://howdns.works/",
+       "kind": "article"
+      },
+      {
+       "title": "DNS and How does it Work?",
+       "url": "https://www.youtube.com/watch?v=Wj0od2ag5sk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "P82WFaTPgQEPNp5IIuZ1Y",
+     "title": "Browsers and how they work?",
+     "slug": "browsers-and-how-they-work",
+     "links": [
+      {
+       "title": "How Browsers Work",
+       "url": "https://www.ramotion.com/blog/what-is-web-browser/",
+       "kind": "article"
+      },
+      {
+       "title": "Populating the Page: How Browsers Work",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work",
+       "kind": "article"
+      },
+      {
+       "title": "How Do Web Browsers Work?",
+       "url": "https://www.youtube.com/watch?v=5rLFYtXHo9s",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "internet",
+   "links": [
+    {
+     "title": "Introduction to Internet",
+     "url": "https://roadmap.sh/guides/what-is-internet",
+     "kind": "article"
+    },
+    {
+     "title": "The Internet",
+     "url": "https://en.wikipedia.org/wiki/Internet",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "yWG2VUkaF5IJVVut6AiSy",
+   "title": "HTML",
+   "subtopics": [],
+   "slug": "html",
+   "links": [
+    {
+     "title": "HTML Full Course for Beginners",
+     "url": "https://youtu.be/mJgBOIoGihA",
+     "kind": "video"
+    },
+    {
+     "title": "HTML Full Course - Build a Website Tutorial",
+     "url": "https://www.youtube.com/watch?v=pQN-pnXPaVg",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "ZhJhf1M2OphYbEmduFq-9",
+   "title": "CSS",
+   "subtopics": [],
+   "slug": "css",
+   "links": [
+    {
+     "title": "Web.dev by Google — Learn CSS",
+     "url": "https://web.dev/learn/css/",
+     "kind": "article"
+    },
+    {
+     "title": "CSS Complete Course",
+     "url": "https://youtu.be/n4R2E7O-Ngo",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "ODcfFEorkfJNupoQygM53",
+   "title": "JavaScript",
+   "subtopics": [
+    {
+     "id": "ib_FHinhrw8VuSet-xMF7",
+     "title": "npm",
+     "slug": "npm",
+     "links": [
+      {
+       "title": "Modern JavaScript for Dinosaurs",
+       "url": "https://peterxjang.com/blog/modern-javascript-explained-for-dinosaurs.html",
+       "kind": "article"
+      },
+      {
+       "title": "NPM Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=2V1UUhBJ62Y",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "yrq3nOwFREzl-9EKnpU-e",
+     "title": "yarn",
+     "slug": "yarn",
+     "links": [
+      {
+       "title": "Yarn Crash Course",
+       "url": "https://www.youtube.com/watch?v=g9_6KmiBISk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "SLxA5qJFp_28TRzr1BjxZ",
+     "title": "pnpm",
+     "slug": "pnpm",
+     "links": [
+      {
+       "title": "Meet PNPM: The Faster, More Performant NPM",
+       "url": "https://blog.bitsrc.io/pnpm-javascript-package-manager-4b5abd59dc9",
+       "kind": "article"
+      },
+      {
+       "title": "Get started with pnpm",
+       "url": "https://www.youtube.com/watch?v=MvbReZDSKHI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "j2H1qGosbveayviOCVkUs",
+     "title": "Bun",
+     "slug": "bun",
+     "links": [
+      {
+       "title": "What Is Bun? An All-in-One Runtime Taking on Node.js",
+       "url": "https://kinsta.com/blog/bun-sh/",
+       "kind": "article"
+      },
+      {
+       "title": "Bun Crash Course | JavaScript Runtime, Bundler & Transpiler",
+       "url": "https://www.youtube.com/watch?v=U4JVw8K19uY",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "javascript",
+   "links": [
+    {
+     "title": "The Modern JavaScript Tutorial",
+     "url": "https://javascript.info/",
+     "kind": "article"
+    },
+    {
+     "title": "Build 30 Javascript projects in 30 days",
+     "url": "https://javascript30.com/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "NIY7c4TQEEHx0hATu-k5C",
+   "title": "Version Control",
+   "subtopics": [
+    {
+     "id": "R_I4SGYqLk5zze5I1zS_E",
+     "title": "Git",
+     "slug": "git",
+     "links": [
+      {
+       "title": "Tutorial: Git for Absolutely Everyone",
+       "url": "https://thenewstack.io/tutorial-git-for-absolutely-everyone/",
+       "kind": "article"
+      },
+      {
+       "title": "Git & GitHub Crash Course For Beginners",
+       "url": "https://www.youtube.com/watch?v=SWYqp7iY_Tc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zIoSJMX3cuzCgDYHjgbEh",
+     "title": "GitLab",
+     "slug": "gitlab",
+     "links": [
+      {
+       "title": "Development: Connect git to GitLab for Small Projects",
+       "url": "https://thenewstack.io/development-connect-git-to-gitlab-for-small-projects/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "version-control",
+   "links": [
+    {
+     "title": "What is version control?",
+     "url": "https://www.atlassian.com/git/tutorials/what-is-version-control",
+     "kind": "article"
+    },
+    {
+     "title": "What is a Version Control System and why you should always use it",
+     "url": "https://www.youtube.com/watch?v=IeXhYROClZk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "MXnFhZlNB1zTsBFDyni9H",
+   "title": "VCS Hosting",
+   "subtopics": [
+    {
+     "id": "qmTVMJDsEhNIkiwE_UTYu",
+     "title": "GitHub",
+     "slug": "github",
+     "links": [
+      {
+       "title": "What is GitHub?",
+       "url": "https://www.youtube.com/watch?v=w3jLJU7DT5E",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "vcs-hosting",
+   "links": []
+  },
+  {
+   "id": "IqvS1V-98cxko3e9sBQgP",
+   "title": "Package Managers",
+   "subtopics": [
+    {
+     "id": "tG5v3O4lNIFc2uCnacPak",
+     "title": "React",
+     "slug": "react",
+     "links": []
+    }
+   ],
+   "slug": "package-managers",
+   "links": [
+    {
+     "title": "An Absolute Beginners Guide to Using npm",
+     "url": "https://nodesource.com/blog/an-absolute-beginners-guide-to-using-npm/",
+     "kind": "article"
+    },
+    {
+     "title": "NPM Crash Course",
+     "url": "https://www.youtube.com/watch?v=jHDhaSSKmB0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "XDTD8el6OwuQ55wC-X4iV",
+   "title": "CSS Frameworks",
+   "subtopics": [
+    {
+     "id": "ERAdwL1G9M1bnx-fOm5ZA",
+     "title": "Vue.js",
+     "slug": "vuejs",
+     "links": [
+      {
+       "title": "Vue.js Course for Beginners",
+       "url": "https://www.youtube.com/watch?v=VeNfHj6MhgA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "eghnfG4p7i-EDWfp3CQXC",
+     "title": "Tailwind",
+     "slug": "tailwind",
+     "links": [
+      {
+       "title": "Official Screencasts",
+       "url": "https://www.youtube.com/c/TailwindLabs/videos",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-bHFIiXnoUQSov64WI9yo",
+     "title": "Angular",
+     "slug": "angular",
+     "links": [
+      {
+       "title": "Angular for Beginners Course",
+       "url": "https://www.youtube.com/watch?v=3qBXWUpoPHo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ZR-qZ2Lcbu3FtqaMd3wM4",
+     "title": "Svelte",
+     "slug": "svelte",
+     "links": [
+      {
+       "title": "Svelte and the Future of Frontend Development",
+       "url": "https://thenewstack.io/svelte-and-the-future-of-front-end-development/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "css-frameworks",
+   "links": [
+    {
+     "title": "Modern CSS: A Comprehensive Guide",
+     "url": "https://moderncss.dev/",
+     "kind": "article"
+    },
+    {
+     "title": "CSS-Tricks: Modern CSS",
+     "url": "https://css-tricks.com/modern-css/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "eXezX7CVNyC1RuyU_I4yP",
+   "title": "Learn a Framework",
+   "subtopics": [
+    {
+     "id": "DxOSKnqAjZOPP-dq_U7oP",
+     "title": "Solid JS",
+     "slug": "solid-js",
+     "links": [
+      {
+       "title": "SolidJS in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=hw3Bx5vxKl0",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "learn-a-framework",
+   "links": [
+    {
+     "title": "15 Crazy New JS Framework Features You Don't Know Yet",
+     "url": "https://www.youtube.com/watch?v=466U-2D86bc",
+     "kind": "video"
+    },
+    {
+     "title": "Which JS Framework is Best?",
+     "url": "https://www.youtube.com/watch?v=cuHDQhDhvPE",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "UTupdqjOyLh7-56_0SXJ8",
+   "title": "Learn the Basics",
+   "subtopics": [
+    {
+     "id": "yKNdBbahm_h81xdMDT-qx",
+     "title": "How LLMs work",
+     "slug": "how-llms-work",
+     "links": [
+      {
+       "title": "What is a large language model (LLM)?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ai/what-is-large-language-model/",
+       "kind": "article"
+      },
+      {
+       "title": "New to LLMs? Start Here",
+       "url": "https://towardsdatascience.com/new-to-llms-start-here/",
+       "kind": "article"
+      },
+      {
+       "title": "How Large Language Models Work",
+       "url": "https://www.youtube.com/watch?v=5sLYAQS9sWQ",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "learn-the-basics",
+   "links": [
+    {
+     "title": "AI in software development - IBM",
+     "url": "https://www.ibm.com/think/topics/ai-in-software-development",
+     "kind": "article"
+    },
+    {
+     "title": "AI in software development",
+     "url": "https://github.com/resources/articles/ai-in-software-development",
+     "kind": "article"
+    },
+    {
+     "title": "The right way to implement AI into your frontend workflow",
+     "url": "https://blog.logrocket.com/frontend-ai-tools-for-developers/",
+     "kind": "article"
+    },
+    {
+     "title": "5 Best AI Models For Frontend Development and UI Design",
+     "url": "https://www.index.dev/blog/ai-models-frontend-development-ui-generation",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "ipcNHz8KbfpE57kNP15hP",
+   "title": "AI Assisted Coding",
+   "subtopics": [
+    {
+     "id": "RcC1fVuePQZ59AsJfeTdR",
+     "title": "Claude Code",
+     "slug": "claude-code",
+     "links": [
+      {
+       "title": "Vibe coding tutorial: Build your first app with Claude Code",
+       "url": "https://roadmap.sh/vibe-coding/tutorial",
+       "kind": "article"
+      },
+      {
+       "title": "Introducing Claude Code",
+       "url": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "CKlkVK_7GZ7xzIUHJqZr8",
+     "title": "Cursor",
+     "slug": "cursor",
+     "links": [
+      {
+       "title": "Claude Code vs Cursor: Which AI Coding Tool To Choose",
+       "url": "https://roadmap.sh/claude-code/vs-cursor",
+       "kind": "article"
+      },
+      {
+       "title": "Cursor AI Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=3289vhOUdKA",
+       "kind": "video"
+      },
+      {
+       "title": "Cursor Tutorial for Beginners (AI Code Editor)",
+       "url": "https://www.youtube.com/watch?v=ocMOZpuAMw4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "HQrxxDxKN8gizvXRU5psW",
+     "title": "Copilot",
+     "slug": "copilot",
+     "links": [
+      {
+       "title": "Github Copilot Tutorial",
+       "url": "https://www.tutorialspoint.com/github-copilot/index.htm",
+       "kind": "article"
+      },
+      {
+       "title": "Intro to GitHob Copilot in Visual Studio",
+       "url": "https://www.youtube.com/watch?v=z1ycDvspv8U",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "E7-LveK7jO2npxVTLUDfw",
+     "title": "Antigravity",
+     "slug": "antigravity",
+     "links": [
+      {
+       "title": "Hands-On With Antigravity: Google’s Newest AI Coding Experiment",
+       "url": "https://thenewstack.io/hands-on-with-antigravity-googles-newest-ai-coding-experiment/",
+       "kind": "article"
+      },
+      {
+       "title": "Welcome to Google Antigravity 🚀",
+       "url": "https://www.youtube.com/watch?v=SVCBA-pBgt0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "IZKl6PxbvgNkryAkdy3-p",
+     "title": "AI vs Traditional Coding",
+     "slug": "ai-vs-traditional-coding",
+     "links": [
+      {
+       "title": "What is vibe coding?",
+       "url": "https://www.ibm.com/think/topics/vibe-coding",
+       "kind": "article"
+      },
+      {
+       "title": "How AI is transforming work at Anthropic",
+       "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic",
+       "kind": "article"
+      },
+      {
+       "title": "AI Systems vs Traditional Coding",
+       "url": "https://www.youtube.com/watch?v=P7lryCIvxgA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "ai-assisted-coding",
+   "links": [
+    {
+     "title": "How to Become an Expert in AI-Assisted Coding",
+     "url": "https://www.freecodecamp.org/news/how-to-become-an-expert-in-ai-assisted-coding-a-handbook-for-developers/",
+     "kind": "article"
+    },
+    {
+     "title": "The 10 Best Vibe Coding Tools in 2026: Our Choices",
+     "url": "https://roadmap.sh/vibe-coding/best-tools",
+     "kind": "article"
+    },
+    {
+     "title": "How to elevate software development with AI-assisted coding",
+     "url": "https://www.youtube.com/watch?v=S2GqQ4gJAH0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Gv_g4gK6pZK6l_0xAn34X",
+   "title": "Prompting Techniques",
+   "subtopics": [
+    {
+     "id": "Nx7mjvYgqLpmJ0_iSx5of",
+     "title": "Applications",
+     "slug": "applications",
+     "links": [
+      {
+       "title": "AI in software development",
+       "url": "https://www.ibm.com/think/topics/ai-in-software-development",
+       "kind": "article"
+      },
+      {
+       "title": "AI in software development: How to use it, benefits, and key trends",
+       "url": "https://appfire.com/resources/blog/ai-in-software-development",
+       "kind": "article"
+      },
+      {
+       "title": "AI-Assisted Software Development: A Comprehensive Guide with Practical Prompts (Part 1/3)",
+       "url": "https://aalapdavjekar.medium.com/ai-assisted-software-development-a-comprehensive-guide-with-practical-prompts-part-1-3-989a529908e0",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "prompting-techniques",
+   "links": [
+    {
+     "title": "Prompt engineering techniques",
+     "url": "https://www.ibm.com/think/topics/prompt-engineering-techniques",
+     "kind": "article"
+    },
+    {
+     "title": "What is Prompt Engineering?",
+     "url": "https://www.youtube.com/watch?v=nf1e-55KKbg",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "e4j6u0e_WqK1vfrUwJJ4M",
+   "title": "Agents",
+   "subtopics": [
+    {
+     "id": "0TMdly8yiqnNR8sx36iqc",
+     "title": "Code Reviews",
+     "slug": "code-reviews",
+     "links": [
+      {
+       "title": "AI Code Reviews",
+       "url": "https://github.com/resources/articles/ai-code-reviews",
+       "kind": "article"
+      },
+      {
+       "title": "AI Code Review: How to Make it Work for You",
+       "url": "https://www.startearly.ai/post/ai-code-review-how-to-make-it-work-for-you",
+       "kind": "article"
+      },
+      {
+       "title": "Automatic code reviews with OpenAI Codex",
+       "url": "https://www.youtube.com/watch?v=HwbSWVg5Ln4&t=83s",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "agents",
+   "links": [
+    {
+     "title": "What are AI Agents? - IBM",
+     "url": "https://www.ibm.com/think/topics/ai-agents",
+     "kind": "article"
+    },
+    {
+     "title": "From Zero to Your First AI Agent in 25 Minutes (No Coding)",
+     "url": "https://www.youtube.com/watch?v=EH5jx5qPabU",
+     "kind": "video"
+    },
+    {
+     "title": "What are AI Agents?",
+     "url": "https://www.youtube.com/watch?v=F8NKVhkZZWI",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "XFy2gj7DmXeaCoc6MZo_j",
+   "title": "MCP",
+   "subtopics": [
+    {
+     "id": "EYT2rTLZ8tUW2u8DOnAWF",
+     "title": "Refactoring",
+     "slug": "refactoring",
+     "links": [
+      {
+       "title": "What is AI code refactoring? - IBM",
+       "url": "https://www.ibm.com/think/topics/ai-code-refactoring",
+       "kind": "article"
+      },
+      {
+       "title": "What is AI code refactoring?",
+       "url": "https://graphite.com/guides/what-is-ai-code-refactoring",
+       "kind": "article"
+      },
+      {
+       "title": "Using AI to Refactor Legacy Code:",
+       "url": "https://www.youtube.com/watch?v=B7Yt-WmlW2I",
+       "kind": "video"
+      },
+      {
+       "title": "AI-Driven Code Refactoring: Improving Legacy Codebases",
+       "url": "https://www.youtube.com/watch?v=u8tvVxUOwvY",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "mcp",
+   "links": [
+    {
+     "title": "The Ultimate Guide to MCP",
+     "url": "https://guangzhengli.com/blog/en/model-context-protocol",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "xL8d-uHMpJKwUvT8z-Jia",
+   "title": "Skills",
+   "subtopics": [
+    {
+     "id": "q7NpwqQXUp4wt2to-yFiP",
+     "title": "Docs Generation",
+     "slug": "docs-generation",
+     "links": [
+      {
+       "title": "AI code documentation: Benefits and top tips",
+       "url": "https://www.ibm.com/think/insights/ai-code-documentation-benefits-top-tips",
+       "kind": "article"
+      },
+      {
+       "title": "AI Code Documentation Generators: A Guide",
+       "url": "https://overcast.blog/ai-code-documentation-generators-a-guide-b6cd72cd0ec4",
+       "kind": "article"
+      },
+      {
+       "title": "Automate Your Docs with Claude Code & GitHub Actions",
+       "url": "https://medium.com/@fra.bernhardt/automate-your-documentation-with-claude-code-github-actions-a-step-by-step-guide-2be2d315ed45",
+       "kind": "article"
+      },
+      {
+       "title": "How I Built a Tool to Auto-Generate GitHub docs",
+       "url": "https://www.youtube.com/watch?v=QYchuz6nBR8",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "skills",
+   "links": [
+    {
+     "title": "Agent Skills: The Universal Standard Transforming AI Agents",
+     "url": "https://medium.com/@richardhightower/agent-skills-the-universal-standard-transforming-how-ai-agents-work-fc7397406e2e",
+     "kind": "article"
+    },
+    {
+     "title": "Claude Agent Skills Explained",
+     "url": "https://www.youtube.com/watch?v=fOxC44g8vig",
+     "kind": "video"
+    },
+    {
+     "title": "Agent Skills Explained",
+     "url": "https://www.youtube.com/watch?v=Ihoxov5x66k",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "MdYPIf_9ezbIp6Dm5Fyme",
+   "title": "Implementing AI",
+   "subtopics": [
+    {
+     "id": "Bic4PHhz-YqzPWRimJO83",
+     "title": "Gemini",
+     "slug": "gemini",
+     "links": [
+      {
+       "title": "Welcome to the Gemini era",
+       "url": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-ye5ZtYFDoYGpj-UJaBP8",
+     "title": "OpenAI",
+     "slug": "openai",
+     "links": []
+    },
+    {
+     "id": "Lw2nR7x8PYgq1P5CxPAxi",
+     "title": "Anthropic",
+     "slug": "anthropic",
+     "links": [
+      {
+       "title": "Anthropic: What We Know About the Company Behind Claude AI",
+       "url": "https://builtin.com/articles/anthropic",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "implementing-ai",
+   "links": [
+    {
+     "title": "Anthropic vs OpenAI vs Gemini",
+     "url": "https://www.aqedigital.com/blog/anthropic-vs-openai-vs-gemini/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "U5mD5FmVx7VWeKxDpQxB5",
+   "title": "Auth Strategies",
+   "subtopics": [],
+   "slug": "auth-strategies",
+   "links": [
+    {
+     "title": "Basic Authentication",
+     "url": "https://roadmap.sh/guides/basic-authentication",
+     "kind": "article"
+    },
+    {
+     "title": "Session Based Authentication",
+     "url": "https://roadmap.sh/guides/session-based-authentication-visually-explained",
+     "kind": "article"
+    },
+    {
+     "title": "Token Based Authentication",
+     "url": "https://roadmap.sh/guides/token-authentication",
+     "kind": "article"
+    },
+    {
+     "title": "JWT Authentication",
+     "url": "https://roadmap.sh/guides/jwt-authentication",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "hkSc_1x09m7-7BO7WzlDT",
+   "title": "Module Bundlers",
+   "subtopics": [
+    {
+     "id": "0Awx3zEI5_gYEIrD7IVX6",
+     "title": "Vite",
+     "slug": "vite",
+     "links": [
+      {
+       "title": "Vite Crash Course",
+       "url": "https://youtu.be/LQQ3CR2JTX8",
+       "kind": "video"
+      },
+      {
+       "title": "Vite Tutorial Video",
+       "url": "https://www.youtube.com/watch?v=VAeRhmpcWEQ",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "module-bundlers",
+   "links": [
+    {
+     "title": "The Complete JavaScript Module Bundlers Guide",
+     "url": "https://snipcart.com/blog/javascript-module-bundler",
+     "kind": "article"
+    },
+    {
+     "title": "Module Bundlers Explained",
+     "url": "https://www.youtube.com/watch?v=5IG4UmULyoA",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "9VcGfDBBD8YcKatj4VcH1",
+   "title": "Linters & Formatters",
+   "subtopics": [
+    {
+     "id": "UvCVChB6NZ_yUg0RdIJ2o",
+     "title": "Biome",
+     "slug": "biome",
+     "links": [
+      {
+       "title": "Biome: The All-in-One Toolchain for Modern Frontend Projects",
+       "url": "https://blog.openreplay.com/biome-toolchain-modern-frontend-projects/",
+       "kind": "article"
+      },
+      {
+       "title": "The EASIEST Way To Switch to Biome",
+       "url": "https://www.youtube.com/watch?v=lEkXbneUnWg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "h26uS3muFCabe6ekElZcI",
+     "title": "SWC",
+     "slug": "swc",
+     "links": [
+      {
+       "title": "Introduction to Speedy Web Compiler",
+       "url": "https://www.youtube.com/watch?v=RXQlPpbdn_E",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4W7UXfdKIUsm1bUrjdTVT",
+     "title": "esbuild",
+     "slug": "esbuild",
+     "links": [
+      {
+       "title": "What Is ESBuild?",
+       "url": "https://www.youtube.com/watch?v=ZY8Vu8cbWF0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zbkpu_gvQ4mgCiZKzS1xv",
+     "title": "Prettier",
+     "slug": "prettier",
+     "links": [
+      {
+       "title": "How to set up Prettier",
+       "url": "https://www.youtube.com/watch?v=DqfQ4DPnRqI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "sCjErk7rfWAUvhl8Kfm3n",
+     "title": "Rollup",
+     "slug": "rollup",
+     "links": [
+      {
+       "title": "Rollup Website and Docs",
+       "url": "https://rollupjs.org/",
+       "kind": "article"
+      },
+      {
+       "title": "How to Set Up JavaScript Bundling Using Rollup",
+       "url": "https://www.youtube.com/watch?v=ICYLOZuFMz8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hE-DbpBpYrfB8tmBEjTnG",
+     "title": "Rolldown",
+     "slug": "rolldown",
+     "links": [
+      {
+       "title": "Rolldown: How Vite bundles at the speed of Rust",
+       "url": "https://www.youtube.com/watch?v=3PFLeteDuyQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "NFjsI712_qP0IOmjuqXar",
+     "title": "ESLint",
+     "slug": "eslint",
+     "links": [
+      {
+       "title": "What is ESLint and How to Use it",
+       "url": "https://2coffee.dev/en/articles/what-is-eslint-and-how-to-use-eslint-to-detect-fix-code-for-javascript-projects",
+       "kind": "article"
+      },
+      {
+       "title": "ESLint Quickstart - find errors automatically",
+       "url": "https://www.youtube.com/watch?v=qhuFviJn-es",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "NS-hwaWa5ebSmNNRoxFDp",
+     "title": "Parcel",
+     "slug": "parcel",
+     "links": [
+      {
+       "title": "Parcel 3 Alpha",
+       "url": "https://v3.parceljs.org/blog/v3-alpha/",
+       "kind": "article"
+      },
+      {
+       "title": "How to Build a Web App with Parcel.js",
+       "url": "https://www.youtube.com/watch?v=R02ehdTzi3I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "AfH2zCbqzw0Nisg1yyISS",
+     "title": "CORS",
+     "slug": "cors",
+     "links": [
+      {
+       "title": "Cross-Origin Resource Sharing (CORS)",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding CORS",
+       "url": "https://rbika.com/blog/understanding-cors",
+       "kind": "article"
+      },
+      {
+       "title": "CORS in 6 minutes",
+       "url": "https://www.youtube.com/watch?v=PNtFSVU-YTI",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "linters--formatters",
+   "links": [
+    {
+     "title": "What Is a Linter?",
+     "url": "https://www.testim.io/blog/what-is-a-linter-heres-a-definition-and-quick-start-guide/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "igg4_hb3XE3vuvY8ufV-4",
+   "title": "Testing",
+   "subtopics": [
+    {
+     "id": "uum7vOhOUR38vLuGZy8Oa",
+     "title": "HTTPS",
+     "slug": "https",
+     "links": [
+      {
+       "title": "What is HTTPS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ssl/what-is-https/",
+       "kind": "article"
+      },
+      {
+       "title": "Why HTTPS Matters",
+       "url": "https://developers.google.com/web/fundamentals/security/encrypt-in-transit/why-https",
+       "kind": "article"
+      },
+      {
+       "title": "Enabling HTTPS on Your Servers",
+       "url": "https://web.dev/enable-https/",
+       "kind": "article"
+      },
+      {
+       "title": "SSL, TLS, HTTP, HTTPS Explained",
+       "url": "https://www.youtube.com/watch?v=hExRDVZHhig",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "rmcm0CZbtNVC9LZ14-H6h",
+     "title": "CSP",
+     "slug": "csp",
+     "links": [
+      {
+       "title": "MDN Content Security Policy (CSP)",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+       "kind": "article"
+      },
+      {
+       "title": "Web.dev - Content Security Policy (CSP)",
+       "url": "https://web.dev/csp/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "hVQ89f6G0LXEgHIOKHDYq",
+     "title": "Vitest",
+     "slug": "vitest",
+     "links": [
+      {
+       "title": "Vitest Simplified",
+       "url": "https://www.youtube.com/watch?v=snCLQmINqCU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jramLk8FGuaEH4YpHIyZT",
+     "title": "Playwright",
+     "slug": "playwright",
+     "links": [
+      {
+       "title": "Playwright, a Time-Saving End-to-End Testing Framework",
+       "url": "https://thenewstack.io/playwright-a-time-saving-end-to-end-testing-framework/",
+       "kind": "article"
+      },
+      {
+       "title": "Get started with end-to-end testing: Playwright",
+       "url": "https://www.youtube.com/playlist?list=PLQ6Buerc008ed-F9OksF7ek37wR3y916p",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "DaynCz5RR26gjT6N6gTDL",
+     "title": "Cypress",
+     "slug": "cypress",
+     "links": [
+      {
+       "title": "Cypress End-to-End Testing",
+       "url": "https://www.youtube.com/watch?v=BQqzfHQkREo",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "testing",
+   "links": [
+    {
+     "title": "The Different Types of Software Tests",
+     "url": "https://www.atlassian.com/continuous-delivery/software-testing/types-of-software-testing",
+     "kind": "article"
+    },
+    {
+     "title": "How to Test Web Applications - dotJS 2024",
+     "url": "https://www.youtube.com/watch?v=l3qjQpYBR8c",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "3HgiMfqihjWceSxd6ei8s",
+   "title": "Web APIs",
+   "subtopics": [],
+   "slug": "web-apis",
+   "links": [
+    {
+     "title": "Web APIs",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/API",
+     "kind": "article"
+    },
+    {
+     "title": "Web APIs - Introduction",
+     "url": "https://www.w3schools.com/js/js_api_intro.asp",
+     "kind": "article"
+    },
+    {
+     "title": "What is a Web API?",
+     "url": "https://www.youtube.com/watch?v=_7rT-ixivWU",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "RDWbG3Iui6IPgp0shvXtg",
+   "title": "Web Security",
+   "subtopics": [
+    {
+     "id": "JanR7I_lNnUCXhCMGLdn-",
+     "title": "OWASP Risks",
+     "slug": "owasp-risks",
+     "links": [
+      {
+       "title": "OWASP Top 10: A Guide to the Worst Software Vulnerabilities",
+       "url": "https://thenewstack.io/owasp-top-10-a-guide-to-the-worst-software-vulnerabilities/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "g5itUjgRXd9vs9ujHezFl",
+     "title": "Jest",
+     "slug": "jest",
+     "links": [
+      {
+       "title": "JavaScript Testing With Jest",
+       "url": "https://youtu.be/IPiUDhwnZxA?si=2_lE2bDo2fRuo2CU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "k6rp6Ua9qUEW_DA_fOg5u",
+     "title": "Angular",
+     "slug": "angular",
+     "links": [
+      {
+       "title": "Angular for Beginners Course",
+       "url": "https://www.youtube.com/watch?v=3qBXWUpoPHo",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "web-security",
+   "links": [
+    {
+     "title": "OWASP Cheatsheets",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/AJAX_Security_Cheat_Sheet.html",
+     "kind": "article"
+    },
+    {
+     "title": "Content Security Policy (CSP)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+     "kind": "article"
+    },
+    {
+     "title": "OWASP ZAP Step-by-Step Tutorial",
+     "url": "https://www.youtube.com/playlist?list=PLH8n_ayg-60J9i3nsLybper-DR3zJw6Z5",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "SGDf_rbfmFSHlxI-Czzlz",
+   "title": "React",
+   "subtopics": [],
+   "slug": "react",
+   "links": []
+  },
+  {
+   "id": "3TE_iYvbklXK0be-5f2M7",
+   "title": "Vue.js",
+   "subtopics": [
+    {
+     "id": "vpzh9bNXCxgdDFQLsot2_",
+     "title": "GitHub Pages",
+     "slug": "github-pages",
+     "links": [
+      {
+       "title": "How do I use GitHub Pages?",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/Using_GitHub_pages",
+       "kind": "article"
+      },
+      {
+       "title": "GitHub Pages - Full Tutorial",
+       "url": "https://www.youtube.com/watch?v=o5g-lUuFgpg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zNFYAJaSq0YZXL5Rpx1NX",
+     "title": "Next.js",
+     "slug": "nextjs",
+     "links": [
+      {
+       "title": "Next.js for Beginners",
+       "url": "https://youtu.be/1WmNXEVia8I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "kPJ0jZo5AbOzvZgv0zwp0",
+     "title": "Vercel",
+     "slug": "vercel",
+     "links": [
+      {
+       "title": "Vercel Tutorial - Host a Website for Free",
+       "url": "https://www.youtube.com/watch?v=Vx5nPGdsFaU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "o8GstE5gxcGByh-D7lwqT",
+     "title": "Netlify",
+     "slug": "netlify",
+     "links": [
+      {
+       "title": "Getting started with Netlify Edge Functions",
+       "url": "https://www.youtube.com/watch?v=6pEVhH37xQE&list=PLzlG0L9jlhEPMR8haUPkxj2hJ_3jh5qa6",
+       "kind": "video"
+      },
+      {
+       "title": "Netlify Dev Crash Course | Easy Dev & Deploy",
+       "url": "https://www.youtube.com/watch?v=FMhVXOA54x8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BBsXxkbbEG-gnbM1xXKrj",
+     "title": "Nuxt.js",
+     "slug": "nuxtjs",
+     "links": [
+      {
+       "title": "Get Started with Nuxt",
+       "url": "https://explorers.netlify.com/learn/get-started-with-nuxt",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "f9zlP6lGhfe6HBHVYiySu",
+     "title": "Tanstack Start",
+     "slug": "tanstack-start",
+     "links": [
+      {
+       "title": "An introduction to the TanStack Start framework",
+       "url": "https://blog.logrocket.com/tanstack-start-overview/",
+       "kind": "article"
+      },
+      {
+       "title": "TanStack Start Full Course 2025",
+       "url": "https://www.youtube.com/watch?v=s4I4JtOZNgg",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "vuejs",
+   "links": [
+    {
+     "title": "Meet Vue.js, the Flexible JavaScript Framework",
+     "url": "https://thenewstack.io/meet-vue-js-flexible-javascript-framework/",
+     "kind": "article"
+    },
+    {
+     "title": "Vue.js Course for Beginners",
+     "url": "https://www.youtube.com/watch?v=VeNfHj6MhgA",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Cxspmb14_0i1tfw-ZLxEu",
+   "title": "SSR",
+   "subtopics": [
+    {
+     "id": "_Uh-UFNe2wP2TV0x2lKY_",
+     "title": "Cloudflare",
+     "slug": "cloudflare",
+     "links": [
+      {
+       "title": "What is Cloudflare?",
+       "url": "https://www.youtube.com/watch?v=XHvmX3FhTwU",
+       "kind": "video"
+      },
+      {
+       "title": "Learn Cloudflare Workers 101 - Full Course for Beginners",
+       "url": "https://www.youtube.com/watch?v=H7Qe96fqg1M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "wA2fSYsbBYU02VJXAvUz8",
+     "title": "Astro",
+     "slug": "astro",
+     "links": [
+      {
+       "title": "What is Astro?",
+       "url": "https://www.contentful.com/blog/what-is-astro/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "ssr",
+   "links": [
+    {
+     "title": "Server-Side Rendering (SSR)",
+     "url": "https://vuejs.org/guide/scaling-up/ssr.html",
+     "kind": "article"
+    },
+    {
+     "title": "What are SSR & CSR",
+     "url": "https://www.youtube.com/watch?v=ObrSuDYMl1s",
+     "kind": "video"
+    },
+    {
+     "title": "What is server-side rendering for web development?",
+     "url": "https://www.youtube.com/watch?v=okvg3MRAPs0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "P4st_telfCwKLSAU2WsQP",
+   "title": "SvelteKit",
+   "subtopics": [
+    {
+     "id": "PJRsqg5Vx9gQTodxaeZfz",
+     "title": "Railway",
+     "slug": "railway",
+     "links": [
+      {
+       "title": "Fastest Way to Deploy a Full Stack Web App (Railway)",
+       "url": "https://www.youtube.com/watch?v=JQIKobOcQ9k",
+       "kind": "video"
+      },
+      {
+       "title": "Intro to Railway - Config Free Deploys",
+       "url": "https://www.youtube.com/watch?v=DyQz2DgSToU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "wfGz8pshGQARZ7qStGoSD",
+     "title": "Render",
+     "slug": "render",
+     "links": [
+      {
+       "title": "Render: Cloud Deployment with Less Engineering",
+       "url": "https://thenewstack.io/render-cloud-deployment-with-less-engineering/",
+       "kind": "article"
+      },
+      {
+       "title": "Deploy any application with one click using Render",
+       "url": "https://www.youtube.com/watch?v=yWxBUcG_C7g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "KJRkrFZIihCUBrOf579EU",
+     "title": "react-router",
+     "slug": "react-router",
+     "links": [
+      {
+       "title": "A Complete Guide to Routing in React",
+       "url": "https://hygraph.com/blog/routing-in-react",
+       "kind": "article"
+      },
+      {
+       "title": "React Router - Complete tutorial",
+       "url": "https://www.youtube.com/watch?v=oTIJunBa6MA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "OL8I6nOZ8hGGWmtxg_Mv8",
+     "title": "Svelte",
+     "slug": "svelte",
+     "links": [
+      {
+       "title": "All About Svelte, the Much-Loved, State-Driven Web Framework",
+       "url": "https://thenewstack.io/all-about-svelte-the-much-loved-state-driven-web-framework/",
+       "kind": "article"
+      },
+      {
+       "title": "Svelte and the Future of Frontend Development",
+       "url": "https://thenewstack.io/svelte-and-the-future-of-front-end-development/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "sveltekit",
+   "links": [
+    {
+     "title": "Sveltekit in 100 Seconds",
+     "url": "https://www.youtube.com/watch?v=H1eEFfAkIik",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "A1ZUy16cVRYqmHxoCtUb0",
+   "title": "Deployment",
+   "subtopics": [],
+   "slug": "deployment",
+   "links": [
+    {
+     "title": "A Beginner’s Guide To Web Deployment",
+     "url": "https://medium.com/devjavu/a-beginners-guide-to-web-deployment-b4ce704fe097",
+     "kind": "article"
+    },
+    {
+     "title": "Deploying frontend applications — the fun way",
+     "url": "https://hackernoon.com/deploying-frontend-applications-the-fun-way-bc3f69e15331",
+     "kind": "article"
+    },
+    {
+     "title": "Top 5 Platforms to Deploy Your Frontend Projects",
+     "url": "https://strapi.io/blog/top-platforms-for-frontend-projects",
+     "kind": "article"
+    },
+    {
+     "title": "How To Deploy a Website (to the internet)",
+     "url": "https://www.youtube.com/watch?v=NBrQp6-721c",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "NQ95TJCe3E1IwEuBa__D6",
+   "title": "Type Checkers",
+   "subtopics": [],
+   "slug": "type-checkers",
+   "links": [
+    {
+     "title": "Type checking",
+     "url": "https://finchtrade.com/glossary/type-checking",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "n0q32YhWEIAUwbGXexoqV",
+   "title": "SSG",
+   "subtopics": [
+    {
+     "id": "iUxXq7beg55y76dkwhM13",
+     "title": "Astro",
+     "slug": "astro",
+     "links": [
+      {
+       "title": "What is Astro?",
+       "url": "https://www.contentful.com/blog/what-is-astro/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "ssg",
+   "links": [
+    {
+     "title": "What is a Static Site Generator?",
+     "url": "https://www.cloudflare.com/learning/performance/static-site-generator/",
+     "kind": "article"
+    },
+    {
+     "title": "Get Back to Basics With Static Website Generators",
+     "url": "https://thenewstack.io/get-back-basics-static-website-generators/",
+     "kind": "article"
+    },
+    {
+     "title": "What is a static site generator",
+     "url": "https://www.youtube.com/watch?v=Qms4k6y7OgI",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "ap4h4v5Sr4jBH3GwWSH8x",
+   "title": "Design Systems",
+   "subtopics": [
+    {
+     "id": "V70884VcuXkfrfHyLGtUg",
+     "title": "Next.js",
+     "slug": "nextjs",
+     "links": [
+      {
+       "title": "Next.js for Beginners - Full Course at freeCodeCamp YouTube Channel",
+       "url": "https://youtu.be/1WmNXEVia8I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "CMrss8E2W0eA6DVEqtPjT",
+     "title": "Vuepress",
+     "slug": "vuepress",
+     "links": [
+      {
+       "title": "What is VuePress?",
+       "url": "https://www.youtube.com/watch?v=iRhRdY7SQJg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "io0RHJWIcVxDhcYkV9d38",
+     "title": "Eleventy",
+     "slug": "eleventy",
+     "links": [
+      {
+       "title": "Introduction to Eleventy",
+       "url": "https://www.youtube.com/watch?v=-dM6AmNmMFA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "design-systems",
+   "links": [
+    {
+     "title": "Design system 101: What is a design system?",
+     "url": "https://www.figma.com/blog/design-systems-101-what-is-a-design-system/",
+     "kind": "article"
+    },
+    {
+     "title": "Design Systems 101",
+     "url": "https://www.nngroup.com/articles/design-systems-101/",
+     "kind": "article"
+    },
+    {
+     "title": "Welcome to design systems - Lesson 1 : Introduction to design systems",
+     "url": "https://www.youtube.com/watch?v=YLo6g58vUm0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "6d8cjWZ4BuUjwT0seiuzJ",
+   "title": "Performance",
+   "subtopics": [
+    {
+     "id": "dz7_QXoO7X0WmS5xuAhhJ",
+     "title": "Lighthouse",
+     "slug": "lighthouse",
+     "links": [
+      {
+       "title": "Google Lighthouse: What It Is & How to Use It",
+       "url": "https://www.semrush.com/blog/google-lighthouse/",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Google Lighthouse and How to Use It?",
+       "url": "https://www.youtube.com/watch?v=VyaHwvPWuZU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "JWU9jc12_ewaIKt3qWLcp",
+     "title": "DevTools Usage",
+     "slug": "devtools-usage",
+     "links": [
+      {
+       "title": "What are browser developer tools?",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools",
+       "kind": "article"
+      },
+      {
+       "title": "What are Developer Tools?",
+       "url": "https://aws.amazon.com/what-is/developer-tools/",
+       "kind": "article"
+      },
+      {
+       "title": "Google DevTools",
+       "url": "https://developer.chrome.com/docs/devtools",
+       "kind": "article"
+      },
+      {
+       "title": "Understand Browser Dev Tools Network Tab (and avoid these mistakes...)",
+       "url": "https://www.youtube.com/watch?v=2CC0fugc_2o",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "66ya3WdtlkjQyBTc3Lein",
+     "title": "Service Workers",
+     "slug": "service-workers",
+     "links": [
+      {
+       "title": "Service Worker API",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API",
+       "kind": "article"
+      },
+      {
+       "title": "Service workers",
+       "url": "https://web.dev/learn/pwa/service-workers",
+       "kind": "article"
+      },
+      {
+       "title": "Service worker overview - Chrome",
+       "url": "https://developer.chrome.com/docs/workbox/service-worker-overview",
+       "kind": "article"
+      },
+      {
+       "title": "What is a service workers",
+       "url": "https://www.youtube.com/watch?v=A6MHtKkA0CA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XWJxV42Dpu2D3xDK10Pn3",
+     "title": "Nuxt.js",
+     "slug": "nuxtjs",
+     "links": [
+      {
+       "title": "Get Started with Nuxt",
+       "url": "https://explorers.netlify.com/learn/get-started-with-nuxt",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "tWDmeXItfQDxB8Jij_V4L",
+     "title": "Cache-Control",
+     "slug": "cache-control",
+     "links": [
+      {
+       "title": "Cache-Control header",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control",
+       "kind": "article"
+      },
+      {
+       "title": "What is cache-control? | Cache explained",
+       "url": "https://www.cloudflare.com/en-gb/learning/cdn/glossary/what-is-cache-control/",
+       "kind": "article"
+      },
+      {
+       "title": "Two-Minute Tech Tuesdays - Cache-Control Header",
+       "url": "https://www.youtube.com/watch?v=8TBWJo094yA",
+       "kind": "video"
+      },
+      {
+       "title": "Deep Dive into HTTP Caching",
+       "url": "https://www.youtube.com/watch?v=Cy2ZJOBgk84",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FyNXhHq1VIASNq-LI7JIu",
+     "title": "Streamed Responses",
+     "slug": "streamed-responses",
+     "links": [
+      {
+       "title": "Streams API",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API",
+       "kind": "article"
+      },
+      {
+       "title": "Streaming API responses for AI - OpenAI",
+       "url": "https://platform.openai.com/docs/guides/streaming-responses",
+       "kind": "article"
+      },
+      {
+       "title": "Streaming Responses in AI",
+       "url": "https://dev.to/pranshu_kabra_fe98a73547a/streaming-responses-in-ai-how-ai-outputs-are-generated-in-real-time-18kb",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "performance",
+   "links": [
+    {
+     "title": "Web performance",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+     "kind": "article"
+    },
+    {
+     "title": "9 Essential Strategies for Web Performance Optimization",
+     "url": "https://www.shopify.com/enterprise/blog/web-performance-optimization",
+     "kind": "article"
+    },
+    {
+     "title": "The ultimate guide to web performance",
+     "url": "https://www.youtube.com/watch?v=0fONene3OIA",
+     "kind": "video"
+    },
+    {
+     "title": "Frontend System Design: The 2025 Web Performance Roadmap",
+     "url": "https://www.youtube.com/watch?v=KUdqbIHn8Ic",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "ruoFa3M4bUE3Dg6GXSiUI",
+   "title": "Web Components",
+   "subtopics": [
+    {
+     "id": "Hk8AVonOd693_y1sykPqd",
+     "title": "HTML Templates",
+     "slug": "html-templates",
+     "links": [
+      {
+       "title": "Using Templates and Slots - MDN",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_templates_and_slots",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "web-components",
+   "links": [
+    {
+     "title": "Web Components - MDN",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Web_Components",
+     "kind": "article"
+    },
+    {
+     "title": "WebComponents.org",
+     "url": "https://webcomponents.github.io/",
+     "kind": "article"
+    },
+    {
+     "title": "Web Components Crash Course",
+     "url": "https://www.youtube.com/watch?v=PCWaFLy3VUo",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "L7AllJfKvClaam3y-u6DP",
+   "title": "GraphQL",
+   "subtopics": [
+    {
+     "id": "5eUbDdOTOfaOhUlZAmmXW",
+     "title": "Apollo",
+     "slug": "apollo",
+     "links": []
+    }
+   ],
+   "slug": "graphql",
+   "links": [
+    {
+     "title": "Introduction to GraphQL",
+     "url": "https://thenewstack.io/introduction-to-graphql/",
+     "kind": "article"
+    },
+    {
+     "title": "GraphQL Course for Beginners",
+     "url": "https://www.youtube.com/watch?v=ed8SzALpx1Q",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "e-k6EhoxYG9h0x6vWOrDh",
+   "title": "Accessibility",
+   "subtopics": [],
+   "slug": "accessibility",
+   "links": [
+    {
+     "title": "Accessibility for Developers by Google",
+     "url": "https://web.dev/accessibility",
+     "kind": "article"
+    },
+    {
+     "title": "Complete Playlist on Accessibility",
+     "url": "https://youtube.com/playlist?list=PLNYkxOF6rcICWx0C9LVWWVqvHlYJyqw7g",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "PoM77O2OtxPELxfrW1wtl",
+   "title": "PWAs",
+   "subtopics": [
+    {
+     "id": "0moPO23ol33WsjVXSpTGf",
+     "title": "Relay Modern",
+     "slug": "relay-modern",
+     "links": [
+      {
+       "title": "ELI5 - Relay",
+       "url": "https://www.youtube.com/watch?v=A4POd93GI_I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "VxiQPgcYDFAT6WgSRWpIA",
+     "title": "Custom Elements",
+     "slug": "custom-elements",
+     "links": [
+      {
+       "title": "Using Custom Elements - MDN",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements",
+       "kind": "article"
+      },
+      {
+       "title": "Web Components | Custom Elements",
+       "url": "https://www.youtube.com/watch?v=1GT35DSdZbI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-SpsNeOZBkQfDA-rwzgPg",
+     "title": "Shadow DOM",
+     "slug": "shadow-dom",
+     "links": [
+      {
+       "title": "Using shadow DOM | MDN web docs",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM",
+       "kind": "article"
+      },
+      {
+       "title": "DOM vs Virtual DOM vs Shadow DOM",
+       "url": "https://youtu.be/7Tok22qxPzQ?si=2cw36PNSgFTcNHWx",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "pwas",
+   "links": [
+    {
+     "title": "Learn PWA",
+     "url": "https://web.dev/learn/pwa/",
+     "kind": "article"
+    },
+    {
+     "title": "MDN - Progressive Web Apps",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/",
+     "kind": "article"
+    },
+    {
+     "title": "Progressive Web Apps in 2024",
+     "url": "https://www.youtube.com/watch?v=3ODP6tTpjqA",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "KMA7NkxFbPoUDtFnGBFnj",
+   "title": "Desktop Apps",
+   "subtopics": [
+    {
+     "id": "mQHpSyMR4Rra4mqAslgiS",
+     "title": "Electron",
+     "slug": "electron",
+     "links": [
+      {
+       "title": "Create a Desktop App With JavaScript & Electron",
+       "url": "https://www.youtube.com/watch?v=ML743nrkMHw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "GJctl0tVXe4B70s35RkLT",
+     "title": "Tauri",
+     "slug": "tauri",
+     "links": [
+      {
+       "title": "How Tauri Turns Web Designs into Compact Native Apps",
+       "url": "https://thenewstack.io/how-tauri-turns-web-designs-into-compact-native-apps/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "2MRvAK9G9RGM_auWytcKh",
+     "title": "Flutter",
+     "slug": "flutter",
+     "links": [
+      {
+       "title": "12 Ways Flutter Streamlines App Development",
+       "url": "https://thenewstack.io/12-ways-flutter-streamlines-app-development/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "desktop-apps",
+   "links": []
+  },
+  {
+   "id": "VOGKiG2EZVfCBAaa7Df0W",
+   "title": "Mobile Apps",
+   "subtopics": [
+    {
+     "id": "dsTegXTyupjS8iU6I7Xiv",
+     "title": "React Native",
+     "slug": "react-native",
+     "links": []
+    },
+    {
+     "id": "dIQXjFEUAJAGxxfAYceHU",
+     "title": "Flutter",
+     "slug": "flutter",
+     "links": [
+      {
+       "title": "12 Ways Flutter Streamlines App Development",
+       "url": "https://thenewstack.io/12-ways-flutter-streamlines-app-development/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Pxyk3nBlWbgmMjsA93E70",
+     "title": "Ionic",
+     "slug": "ionic",
+     "links": [
+      {
+       "title": "Ionic Tutorial",
+       "url": "https://www.youtube.com/watch?v=5Gj4Y8zvl-s&list=PLlyAM-8-I7S9iNcZRfP4SQJhm4Mw5q5ku",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "mobile-apps",
+   "links": []
+  }
+ ]
+}

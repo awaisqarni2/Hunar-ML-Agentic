@@ -1,0 +1,2537 @@
+{
+ "key": "ml_engineer",
+ "roadmap_sh_slug": "machine-learning",
+ "title": "Machine Learning",
+ "description": "Step by step guide to becoming a Machine Learning Engineer in @currentYear@",
+ "source_url": "https://roadmap.sh/machine-learning",
+ "source_json_url": "https://roadmap.sh/machine-learning.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/machine-learning/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "MEL6y3vwiqwAV6FQihF34",
+   "title": "Introduction",
+   "subtopics": [
+    {
+     "id": "FgzPlLUfGdlZPvPku0-Xl",
+     "title": "What is an ML Engineer?",
+     "slug": "what-is-an-ml-engineer",
+     "links": [
+      {
+       "title": "What Is a Machine Learning Engineer? (+ How to Get Started)",
+       "url": "https://www.coursera.org/articles/what-is-machine-learning-engineer",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "GHO6lN3GTiIRH1P70IRaZ",
+     "title": "ML Engineer vs AI Engineer",
+     "slug": "ml-engineer-vs-ai-engineer",
+     "links": [
+      {
+       "title": "AI VS ML Engineer What Do They Do?",
+       "url": "https://www.youtube.com/watch?v=Ff8HHBITvfs",
+       "kind": "video"
+      },
+      {
+       "title": "AI vs Machine Learning",
+       "url": "https://www.youtube.com/watch?v=4RixMPF4xis",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BzZd-d5t63dY97SRSIb0J",
+     "title": "Skills and Responsibilities",
+     "slug": "skills-and-responsibilities",
+     "links": []
+    },
+    {
+     "id": "GN6SnI7RXIeW8JeD-qORW",
+     "title": "Derivatives, Partial Derivatives",
+     "slug": "derivatives-partial-derivatives",
+     "links": [
+      {
+       "title": "Derivatives",
+       "url": "https://en.wikipedia.org/wiki/Derivative",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Derivative? Deriving the Power Rule",
+       "url": "https://www.youtube.com/watch?v=x3iEEDxrhyE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jJukG4XxfFcID_VlQKqe-",
+     "title": "Chain rule of derivation",
+     "slug": "chain-rule-of-derivation",
+     "links": [
+      {
+       "title": "Chain rule",
+       "url": "https://en.wikipedia.org/wiki/Chain_rule",
+       "kind": "article"
+      },
+      {
+       "title": "Derivatives of Composite Functions: The Chain Rule",
+       "url": "https://www.youtube.com/watch?v=_x1nCg2LfuA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "introduction",
+   "links": [
+    {
+     "title": "What is Machine Learning?",
+     "url": "https://www.ibm.com/topics/machine-learning",
+     "kind": "article"
+    },
+    {
+     "title": "What is Machine Learning?",
+     "url": "https://www.youtube.com/watch?v=9gGnTQTYNaE",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "wHlEinHuRARp5OfSulpA-",
+   "title": "Calculus",
+   "subtopics": [
+    {
+     "id": "3BxbkrBp8veZj38zdwN8s",
+     "title": "Gradient, Jacobian, Hessian",
+     "slug": "gradient-jacobian-hessian",
+     "links": [
+      {
+       "title": "Vector Calculus: Understanding the Gradient",
+       "url": "https://betterexplained.com/articles/vector-calculus-understanding-the-gradient/",
+       "kind": "article"
+      },
+      {
+       "title": "A Gentle Introduction to the Jacobian",
+       "url": "https://machinelearningmastery.com/a-gentle-introduction-to-the-jacobian/",
+       "kind": "article"
+      },
+      {
+       "title": "A Gentle Introduction To Hessian Matrices",
+       "url": "https://www.machinelearningmastery.com/a-gentle-introduction-to-hessian-matrices/",
+       "kind": "article"
+      },
+      {
+       "title": "Partial Derivatives and the Gradient of a Function",
+       "url": "https://www.youtube.com/watch?v=AXH9Xm6Rbfc&t=320s&pp=ygURZ3JhZGllbnQgY2FsY3VsdXM%3D",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "calculus",
+   "links": [
+    {
+     "title": "Calculus",
+     "url": "https://en.wikipedia.org/wiki/Calculus",
+     "kind": "article"
+    },
+    {
+     "title": "Calculus",
+     "url": "https://www.youtube.com/playlist?list=PLybg94GvOJ9ELZEe9s2NXTKr41Yedbw7M",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "83UDoO1vC0LjL-qpI0Jh-",
+   "title": "Linear Algebra",
+   "subtopics": [
+    {
+     "id": "1IhaXJxNREq2HA1nT-lMM",
+     "title": "Matrix & Matrix Operations",
+     "slug": "matrix--matrix-operations",
+     "links": [
+      {
+       "title": "Matrix (mathematics)",
+       "url": "https://en.wikipedia.org/wiki/Matrix_%28mathematics%29",
+       "kind": "article"
+      },
+      {
+       "title": "Linear Algebra - Matrix Operations",
+       "url": "https://www.youtube.com/watch?v=p48uw2vFWQs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "d7J8GEkut61NDGRzROJoP",
+     "title": "Scalars, Vectors, Tensors",
+     "slug": "scalars-vectors-tensors",
+     "links": [
+      {
+       "title": "From Vectors to Tensors: Exploring the Mathematics of Tensor Algebra",
+       "url": "https://towardsdatascience.com/what-are-tensors-in-machine-learning-5671814646ff/",
+       "kind": "article"
+      },
+      {
+       "title": "Scalar, Vector, Tensor",
+       "url": "https://e-magnetica.pl/doku.php/scalar_vector_tensor",
+       "kind": "article"
+      },
+      {
+       "title": "What the HECK is a Tensor?!?",
+       "url": "https://www.youtube.com/watch?v=bpG3gqDM80w",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "yGs2h10gZcO4GMaWfI3uW",
+     "title": "Singular Value Decomposition",
+     "slug": "singular-value-decomposition",
+     "links": [
+      {
+       "title": "Singular Value Decomposition",
+       "url": "https://en.wikipedia.org/wiki/Singular_value_decomposition",
+       "kind": "article"
+      },
+      {
+       "title": "Singular Value Decomposition (SVD): Overview",
+       "url": "https://www.youtube.com/watch?v=gXbThCXjZFM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XmnWnPE1sVXheuc-M_Ew7",
+     "title": "Determinants, inverse of Matrix",
+     "slug": "determinants-inverse-of-matrix",
+     "links": [
+      {
+       "title": "Determinant of a Matrix",
+       "url": "https://www.mathsisfun.com/algebra/matrix-determinant.html",
+       "kind": "article"
+      },
+      {
+       "title": "Inverse of a Matrix",
+       "url": "https://www.mathsisfun.com/algebra/matrix-inverse.html",
+       "kind": "article"
+      },
+      {
+       "title": "Determinant of a Matrix",
+       "url": "https://www.youtube.com/watch?v=CcbyMH3Noow",
+       "kind": "video"
+      },
+      {
+       "title": "Inverse Matrices and Their Properties",
+       "url": "https://www.youtube.com/watch?v=kWorj5BBy9k",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "3p98Uwf8gyALDr-89lBEZ",
+     "title": "Eigenvalues, Diagonalization",
+     "slug": "eigenvalues-diagonalization",
+     "links": [
+      {
+       "title": "Eigenvalues and eigenvectors",
+       "url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors",
+       "kind": "article"
+      },
+      {
+       "title": "Matrix Diagonalization",
+       "url": "https://www.statlect.com/matrix-algebra/matrix-diagonalization",
+       "kind": "article"
+      },
+      {
+       "title": "Finding Eigenvalues and Eigenvectors",
+       "url": "https://www.youtube.com/watch?v=TQvxWaQnrqI",
+       "kind": "video"
+      },
+      {
+       "title": "Diagonalization",
+       "url": "https://www.youtube.com/watch?v=WTLl03D4TNA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "p8q1Gtt9x19jw5_-YjAGh",
+     "title": "Basics of Probability",
+     "slug": "basics-of-probability",
+     "links": [
+      {
+       "title": "Probability",
+       "url": "https://en.wikipedia.org/wiki/Probability",
+       "kind": "article"
+      },
+      {
+       "title": "Probability",
+       "url": "https://www.mathsisfun.com/data/probability.html",
+       "kind": "article"
+      },
+      {
+       "title": "Probability Bootcamp",
+       "url": "https://www.youtube.com/playlist?list=PLMrJAkhIeNNR3sNYvfgiKgcStwuPSts9V",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "7o6g0wQxHH9i9MMCoDq2C",
+     "title": "Bayes Theorem",
+     "slug": "bayes-theorem",
+     "links": [
+      {
+       "title": "Bayes' Theorem: What It Is, Formula, and Examples",
+       "url": "https://www.investopedia.com/terms/b/bayes-theorem.asp",
+       "kind": "article"
+      },
+      {
+       "title": "Bayes' Theorem",
+       "url": "https://www.mathsisfun.com/data/bayes-theorem.html",
+       "kind": "article"
+      },
+      {
+       "title": "Bayes' Theorem EXPLAINED with Examples",
+       "url": "https://www.youtube.com/watch?v=cqTwHnNbc8g",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "linear-algebra",
+   "links": [
+    {
+     "title": "How I learned Linear Algebra, Probability and Statistics for Data Science",
+     "url": "https://towardsdatascience.com/how-i-learned-linear-algebra-probability-and-statistics-for-data-science-b9d1c34dfa56/",
+     "kind": "article"
+    },
+    {
+     "title": "Linear Algebra for Machine Learning",
+     "url": "https://www.youtube.com/watch?v=QCPJ0VdpM00",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "N_vLjBVdsGsoePtqlqh2w",
+   "title": "Discrete Mathematics",
+   "subtopics": [
+    {
+     "id": "P576TdYcbE6v3RpJntiKw",
+     "title": "Random Variances, PDFs",
+     "slug": "random-variances-pdfs",
+     "links": [
+      {
+       "title": "Random Variable: What is it in Statistics?",
+       "url": "https://www.statisticshowto.com/random-variable/",
+       "kind": "article"
+      },
+      {
+       "title": "The Basics of Probability Density Function (PDF), With an Example",
+       "url": "https://www.investopedia.com/terms/p/pdf.asp",
+       "kind": "article"
+      },
+      {
+       "title": "Sample Variance in Random Population Sampling",
+       "url": "https://www.youtube.com/watch?v=yNnUVHfX5yQ",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "discrete-mathematics",
+   "links": [
+    {
+     "title": "Discrete Mathematics",
+     "url": "https://en.wikipedia.org/wiki/Discrete_mathematics",
+     "kind": "article"
+    },
+    {
+     "title": "Discrete Math (Full Course: Sets, Logic, Proofs, Probability, Graph Theory, etc)",
+     "url": "https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "qDn1elMoPIBgQSCWiYkLI",
+   "title": "Python",
+   "subtopics": [],
+   "slug": "python",
+   "links": [
+    {
+     "title": "Python - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Python_%28programming_language%29",
+     "kind": "article"
+    },
+    {
+     "title": "Tutorial Series: How to Code in Python",
+     "url": "https://www.digitalocean.com/community/tutorials/how-to-write-your-first-python-3-program",
+     "kind": "article"
+    },
+    {
+     "title": "Google's Python Class",
+     "url": "https://developers.google.com/edu/python",
+     "kind": "article"
+    },
+    {
+     "title": "Learn Python - Full Course",
+     "url": "https://www.youtube.com/watch?v=4M87qBgpafk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "tP0oBkjvJC9hrtARkgLon",
+   "title": "Probability",
+   "subtopics": [
+    {
+     "id": "WLlZE_vto-CYY5GLV_w7o",
+     "title": "Types of Distribution",
+     "slug": "types-of-distribution",
+     "links": [
+      {
+       "title": "Probability Distribution | Formula, Types, & Examples",
+       "url": "https://www.scribbr.com/statistics/probability-distributions/",
+       "kind": "article"
+      },
+      {
+       "title": "List of probability distributions",
+       "url": "https://en.wikipedia.org/wiki/List_of_probability_distributions",
+       "kind": "article"
+      },
+      {
+       "title": "Probability: Types of Distributions",
+       "url": "https://www.youtube.com/watch?v=b9a27XN_6tg",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "probability",
+   "links": [
+    {
+     "title": "Probability for machine learning",
+     "url": "https://towardsdatascience.com/probability-for-machine-learning-b4150953df09/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+     "kind": "article"
+    },
+    {
+     "title": "Probability for Data Science & Machine Learning",
+     "url": "https://www.youtube.com/watch?v=sEte4hXEgJ8",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "5DiaZkljhHAGPi9DkaH3b",
+   "title": "Statistics",
+   "subtopics": [
+    {
+     "id": "P32Rmnln5NCFWz4LP0k05",
+     "title": "Basic concepts",
+     "slug": "basic-concepts",
+     "links": []
+    }
+   ],
+   "slug": "statistics",
+   "links": [
+    {
+     "title": "Introduction to Statistics",
+     "url": "https://imp.i384100.net/3eRv4v",
+     "kind": "article"
+    },
+    {
+     "title": "Statistics - A Full University Course on Data Science Basics",
+     "url": "https://www.youtube.com/watch?v=xxpc-HPKN28",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "nN9BumBHi-c9HKFlgL2GH",
+   "title": "Object Oriented Programming",
+   "subtopics": [],
+   "slug": "object-oriented-programming",
+   "links": [
+    {
+     "title": "Object Oriented Programming in Python",
+     "url": "https://realpython.com/python3-object-oriented-programming/",
+     "kind": "article"
+    },
+    {
+     "title": "Object Oriented Programming with Python - Full Course for Beginners",
+     "url": "https://www.youtube.com/watch?v=Ej_02ICOIgs",
+     "kind": "video"
+    },
+    {
+     "title": "Object Oriented Programming (OOP) In Python - Beginner Crash Course",
+     "url": "https://www.youtube.com/watch?v=-pEs-Bss8Wc/",
+     "kind": "video"
+    },
+    {
+     "title": "Python OOP Tutorial",
+     "url": "https://www.youtube.com/watch?v=IbMDCwVm63M",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "hWA7RtuqltMTmHdcCnmES",
+   "title": "Basic Syntax",
+   "subtopics": [
+    {
+     "id": "ZaoZ2XxicKuTDn4uxe52L",
+     "title": "Descriptive Statistics",
+     "slug": "descriptive-statistics",
+     "links": [
+      {
+       "title": "Descriptive Statistics: Definition, Overview, Types, and Examples",
+       "url": "https://www.investopedia.com/terms/d/descriptive_statistics.asp",
+       "kind": "article"
+      },
+      {
+       "title": "Descriptive Statistics | Definitions, Types, Examples",
+       "url": "https://www.scribbr.com/statistics/descriptive-statistics/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "MYZUJ1uHIaRd1Gb4ORzwG",
+     "title": "Graphs & Charts",
+     "slug": "graphs--charts",
+     "links": [
+      {
+       "title": "What is Data Visualization?",
+       "url": "https://www.ibm.com/think/topics/data-visualization",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "OXbATvlhBXTQ1iRGwPUfb",
+     "title": "Matplotlib",
+     "slug": "matplotlib",
+     "links": [
+      {
+       "title": "Learn Matplotlib in 6 minutes",
+       "url": "https://www.youtube.com/watch?v=nzKy9GY12yo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "nKE9sO-f2fdMiuLu2xby1",
+     "title": "Numpy",
+     "slug": "numpy",
+     "links": [
+      {
+       "title": "Python NumPy Array Tutorial",
+       "url": "https://www.datacamp.com/tutorial/python-numpy-tutorial",
+       "kind": "article"
+      },
+      {
+       "title": "Learn NumPy in 1 hour!",
+       "url": "https://www.youtube.com/watch?v=VXU4LSAQDSc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dEFLBGpiH6nbSMeR7ecaT",
+     "title": "Variables and Data Types",
+     "slug": "variables-and-data-types",
+     "links": [
+      {
+       "title": "Variables in Python",
+       "url": "https://realpython.com/python-variables",
+       "kind": "article"
+      },
+      {
+       "title": "Python for Beginners: Data Types",
+       "url": "https://thenewstack.io/python-for-beginners-data-types/",
+       "kind": "article"
+      },
+      {
+       "title": "Python Variables and Data Types",
+       "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRhN-sfWgCU1z_Qhakc1AGOn",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "DUIrJwuYHlhJvZJT2acaY",
+     "title": "Inferential Statistics",
+     "slug": "inferential-statistics",
+     "links": [
+      {
+       "title": "Inferential Statistics | An Easy Introduction & Examples",
+       "url": "https://www.scribbr.com/statistics/inferential-statistics/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "VYVLUxhp3XxxknNr5V966",
+     "title": "Seaborn",
+     "slug": "seaborn",
+     "links": [
+      {
+       "title": "Seaborn Tutorial : Seaborn Full Course",
+       "url": "https://www.youtube.com/watch?v=6GUZXDef2U0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "PnOoShqB3z4LuUvp0Gh2e",
+     "title": "Pandas",
+     "slug": "pandas",
+     "links": [
+      {
+       "title": "Complete Python Pandas Data Science Tutorial! (2025 Updated Edition)",
+       "url": "https://www.youtube.com/watch?v=2uvysYbKdjM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "R9DQNc0AyAQ2HLpP4HOk6",
+     "title": "Data Structures",
+     "slug": "data-structures",
+     "links": [
+      {
+       "title": "Data Structures and Algorithms in Python - Full Course for Beginners",
+       "url": "https://www.youtube.com/watch?v=pkYVOmU3MgA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "VdMhrAi48V-JXw544YTKI",
+     "title": "Databases (SQL, No-SQL)",
+     "slug": "databases-sql-no-sql",
+     "links": [
+      {
+       "title": "Types of Databases: Relational, NoSQL, Cloud, Vector",
+       "url": "https://www.datacamp.com/blog/types-of-databases-overview",
+       "kind": "article"
+      },
+      {
+       "title": "Types of Databases - MongoDB",
+       "url": "https://www.mongodb.com/resources/basics/databases/types",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Dvy7BnNzK55qbh_SgOk8m",
+     "title": "Loops",
+     "slug": "loops",
+     "links": [
+      {
+       "title": "Loops",
+       "url": "https://www.learnpython.org/en/Loops",
+       "kind": "article"
+      },
+      {
+       "title": "Python While Loops & For Loops | Python tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=23vCap6iYSs",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "basic-syntax",
+   "links": [
+    {
+     "title": "Learn Python - Full Course",
+     "url": "https://www.youtube.com/watch?v=4M87qBgpafk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "ybqwtlHG4HMm5lyUKW2SO",
+   "title": "Essential libraries",
+   "subtopics": [
+    {
+     "id": "cxTriSZvrmXP4axKynIZW",
+     "title": "Internet",
+     "slug": "internet",
+     "links": []
+    },
+    {
+     "id": "s-wUPMaagyRupT2RdfHks",
+     "title": "APIs",
+     "slug": "apis",
+     "links": [
+      {
+       "title": "What is an API?",
+       "url": "https://aws.amazon.com/what-is/api/",
+       "kind": "article"
+      },
+      {
+       "title": "A Beginner's Guide to APIs",
+       "url": "https://www.postman.com/what-is-an-api/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "NP1kjSk0ujU0Gx-ajNHlR",
+     "title": "Conditionals",
+     "slug": "conditionals",
+     "links": [
+      {
+       "title": "Conditional Statements in Python",
+       "url": "https://realpython.com/python-conditional-statements/",
+       "kind": "article"
+      },
+      {
+       "title": "Learn Python CONDITIONAL EXPRESSIONS in 5 minutes!",
+       "url": "https://www.youtube.com/watch?v=TYyKQBC4bwE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dJZqe47kzRqYIG-4AZTlz",
+     "title": "Mobile Apps",
+     "slug": "mobile-apps",
+     "links": []
+    },
+    {
+     "id": "KeGCHoJRHp-mBX-P5to4Y",
+     "title": "IoT",
+     "slug": "iot",
+     "links": [
+      {
+       "title": "What is the Internet of Things (IoT)?",
+       "url": "https://www.ibm.com/think/topics/internet-of-things",
+       "kind": "article"
+      },
+      {
+       "title": "Internet of Things",
+       "url": "https://en.wikipedia.org/wiki/Internet_of_things",
+       "kind": "article"
+      },
+      {
+       "title": "What is the IoT",
+       "url": "https://www.youtube.com/watch?v=4FxU-xpuCww",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "fNTb9y3zs1HPYclAmu_Wv",
+     "title": "Exceptions",
+     "slug": "exceptions",
+     "links": [
+      {
+       "title": "Python Exceptions: An Introduction",
+       "url": "https://realpython.com/python-exceptions/",
+       "kind": "article"
+      },
+      {
+       "title": "Learn Python EXCEPTION HANDLING in 5 minutes!",
+       "url": "https://www.youtube.com/watch?v=V_NXT2-QIlE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-DJgS6l2qngfwurExlmmT",
+     "title": "Functions, Builtin Functions",
+     "slug": "functions-builtin-functions",
+     "links": [
+      {
+       "title": "Python Functions: How to Call & Write Functions",
+       "url": "https://www.datacamp.com/tutorial/functions-python-tutorial",
+       "kind": "article"
+      },
+      {
+       "title": "Functions in Python | Python for Beginners",
+       "url": "https://www.youtube.com/watch?v=zvzjaqMBEso",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "essential-libraries",
+   "links": []
+  },
+  {
+   "id": "-oRH7LgigHcfBkNF1xwxh",
+   "title": "Data Sources",
+   "subtopics": [],
+   "slug": "data-sources",
+   "links": []
+  },
+  {
+   "id": "U4LGIEE3igeE5Ed3EWzsu",
+   "title": "Data Formats",
+   "subtopics": [],
+   "slug": "data-formats",
+   "links": []
+  },
+  {
+   "id": "MdhfkuKWTDCE73hczzG3D",
+   "title": "Preprocessing Techniques",
+   "subtopics": [
+    {
+     "id": "5v0jRBYrRuVXQC90IseRG",
+     "title": "Data Cleaning",
+     "slug": "data-cleaning",
+     "links": [
+      {
+       "title": "Data cleaning",
+       "url": "https://www.tableau.com/learn/articles/what-is-data-cleaning",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "MWfdLCb_w06A0jqwUJUxl",
+     "title": "CSV",
+     "slug": "csv",
+     "links": [
+      {
+       "title": "What is a CSV file: A comprehensive guide",
+       "url": "https://flatfile.com/blog/what-is-a-csv-file-guide-to-uses-and-benefits/",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding CSV Files",
+       "url": "https://www.youtube.com/watch?v=UofTplCVkYI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "K9Si7kJe946CcGWBGmDsZ",
+     "title": "Excel",
+     "slug": "excel",
+     "links": []
+    },
+    {
+     "id": "UmGdV94afOIbAL8MaxOWv",
+     "title": "Feature Engineering",
+     "slug": "feature-engineering",
+     "links": [
+      {
+       "title": "What is a feature engineering? | IBM",
+       "url": "https://www.ibm.com/think/topics/feature-engineering",
+       "kind": "article"
+      },
+      {
+       "title": "Feature Engineering in Machine Learning: A Practical Guide",
+       "url": "https://www.datacamp.com/tutorial/feature-engineering",
+       "kind": "article"
+      },
+      {
+       "title": "What is feature engineering | Feature Engineering Tutorial Python",
+       "url": "https://www.youtube.com/watch?v=pYVScuY-GPk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "kagKVPUyLtx8UPAFjRvbN",
+     "title": "JSON",
+     "slug": "json",
+     "links": [
+      {
+       "title": "Working with JSON",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON",
+       "kind": "article"
+      },
+      {
+       "title": "JSON Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=iiADhChRriM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tq6WRwUpaCok9fX-0bY7m",
+     "title": "Parquet",
+     "slug": "parquet",
+     "links": [
+      {
+       "title": "Parquet - Databricks",
+       "url": "https://www.databricks.com/glossary/what-is-parquet",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "iBkTNbk8Xz626F_a3Bo5J",
+     "title": "Feature Scaling & Normalization",
+     "slug": "feature-scaling--normalization",
+     "links": [
+      {
+       "title": "Normalization vs. Standardization: How to Know the Difference",
+       "url": "https://www.datacamp.com/tutorial/normalization-vs-standardization",
+       "kind": "article"
+      },
+      {
+       "title": "Standardization vs Normalization Clearly Explained!",
+       "url": "https://www.youtube.com/watch?v=sxEqtjLC0aM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qRHeaD2udDaItAxmiIiUg",
+     "title": "Other Data Formats",
+     "slug": "other-data-formats",
+     "links": []
+    },
+    {
+     "id": "y3-nWiDjlY6ZwqmxBUvhd",
+     "title": "Dimensionality Reduction",
+     "slug": "dimensionality-reduction",
+     "links": [
+      {
+       "title": "What is Dimensionality Reduction?",
+       "url": "https://www.ibm.com/think/topics/dimensionality-reduction",
+       "kind": "article"
+      },
+      {
+       "title": "Machine Learning - Dimensionality Reduction",
+       "url": "https://www.youtube.com/watch?v=AU_hBML2H1c",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "preprocessing-techniques",
+   "links": [
+    {
+     "title": "Data Preprocessing: A Complete Guide with Python Examples",
+     "url": "https://www.datacamp.com/blog/data-preprocessing",
+     "kind": "article"
+    },
+    {
+     "title": "16 Data Pre Processing Techniques in 20 Minutes | Data Preprocessing in machine learning",
+     "url": "https://www.youtube.com/watch?v=oggHzC_L9uc",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "rzhVFzl5H5MWtcvr8ayRk",
+   "title": "What is Machine Learning?",
+   "subtopics": [
+    {
+     "id": "cigwKoltemM0q-M5O50Is",
+     "title": "Feature Selection",
+     "slug": "feature-selection",
+     "links": [
+      {
+       "title": "What is Feature Selection? | IBM",
+       "url": "https://www.ibm.com/think/topics/feature-selection",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "what-is-machine-learning",
+   "links": [
+    {
+     "title": "What is Machine Learning (ML)?",
+     "url": "https://www.ibm.com/topics/machine-learning",
+     "kind": "article"
+    },
+    {
+     "title": "What is Machine Learning?",
+     "url": "https://www.youtube.com/watch?v=9gGnTQTYNaE",
+     "kind": "video"
+    },
+    {
+     "title": "Complete Machine Learning in One Video | Machine Learning Tutorial For Beginners 2025 | Simplilearn",
+     "url": "https://www.youtube.com/watch?v=PtYRUoJRE9s",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Ns2zKn8BL_kTEI6O65pCp",
+   "title": "Types of Machine Learning",
+   "subtopics": [
+    {
+     "id": "5MUwKGfSTKlam8KCG0A1U",
+     "title": "Supervised Learning",
+     "slug": "supervised-learning",
+     "links": [
+      {
+       "title": "What is Supervised Learning?",
+       "url": "https://cloud.google.com/discover/what-is-supervised-learning",
+       "kind": "article"
+      },
+      {
+       "title": "Supervised Machine Learning",
+       "url": "https://www.datacamp.com/blog/supervised-machine-learning",
+       "kind": "article"
+      },
+      {
+       "title": "Supervised Machine Learning Explained For Beginners",
+       "url": "https://www.youtube.com/watch?v=Mu3POlNoLdc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "36ryjK5isV1MD4MgZP2Jn",
+     "title": "Unsupervised Learning",
+     "slug": "unsupervised-learning",
+     "links": [
+      {
+       "title": "What is Unsupervised Learning?",
+       "url": "https://cloud.google.com/discover/what-is-unsupervised-learning",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to Unsupervised Learning",
+       "url": "https://www.datacamp.com/blog/introduction-to-unsupervised-learning",
+       "kind": "article"
+      },
+      {
+       "title": "Unsupervised Machine Learning Explained For Beginners",
+       "url": "https://www.youtube.com/watch?v=yteYU_QpUxs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Yho0zf9F-ROhEnTxRMq_M",
+     "title": "Semi-supervised Learning",
+     "slug": "semi-supervised-learning",
+     "links": [
+      {
+       "title": "What is Semi-Supervised Learning?",
+       "url": "https://www.ibm.com/think/topics/semi-supervised-learning",
+       "kind": "article"
+      },
+      {
+       "title": "What is Semi-Supervised Learning?",
+       "url": "https://www.youtube.com/watch?v=C3Lr6Waw66g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lgO7luG7-R_FY5nwFjRE0",
+     "title": "Self-supervised Learning",
+     "slug": "self-supervised-learning",
+     "links": [
+      {
+       "title": "What Is Self-Supervised Learning?",
+       "url": "https://www.ibm.com/think/topics/self-supervised-learning",
+       "kind": "article"
+      },
+      {
+       "title": "What is Self Supervised Learning?",
+       "url": "https://www.youtube.com/watch?v=sJzuNAisXHA",
+       "kind": "video"
+      },
+      {
+       "title": "Mark Zuckerberg: AI Learns More Efficiently With Self-Supervised Learning",
+       "url": "https://www.youtube.com/watch?v=R8DduzhT3-w",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "NC1A2SQVyc1n-KEf6yl-4",
+     "title": "Reinforcement Learning",
+     "slug": "reinforcement-learning",
+     "links": [
+      {
+       "title": "What is reinforcement learning?",
+       "url": "https://online.york.ac.uk/resources/what-is-reinforcement-learning/",
+       "kind": "article"
+      },
+      {
+       "title": "Resources to Learn Reinforcement Learning",
+       "url": "https://towardsdatascience.com/best-free-courses-and-resources-to-learn-reinforcement-learning-ed6633608cb2/",
+       "kind": "article"
+      },
+      {
+       "title": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+       "url": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+       "kind": "article"
+      },
+      {
+       "title": "Reinforcement Learning in 3 Hours | Full Course using Python",
+       "url": "https://www.youtube.com/watch?v=Mut_u40Sqz4",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "types-of-machine-learning",
+   "links": [
+    {
+     "title": "5 types of machine learning",
+     "url": "https://lumenalta.com/insights/5-types-of-machine-learning",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "ZVbnAF9I1r8qWFFYG6nXv",
+   "title": "Scikit-learn",
+   "subtopics": [
+    {
+     "id": "bIhGv4886V4RWJD3tX0a0",
+     "title": "Data Loading",
+     "slug": "data-loading",
+     "links": [
+      {
+       "title": "Scikit-Learn Full Crash Course - Python Machine Learning",
+       "url": "https://www.youtube.com/watch?v=SIEaLBXr0rk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5xxAg18h74pDAUPy6P8NQ",
+     "title": "Train - Test Data",
+     "slug": "train---test-data",
+     "links": [
+      {
+       "title": "Split Your Dataset With scikit-learn's train_test_split()",
+       "url": "https://realpython.com/train-test-split-python-data/",
+       "kind": "article"
+      },
+      {
+       "title": "Train Test Split with Python Machine Learning (Scikit-Learn)",
+       "url": "https://www.youtube.com/watch?v=SjOfbbfI2qY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-W2uAccH7Y2XIwhfl9mDF",
+     "title": "Data Preparation",
+     "slug": "data-preparation",
+     "links": [
+      {
+       "title": "Scikit-learn Crash Course - Machine Learning Library for Python",
+       "url": "https://www.youtube.com/watch?v=0B5eIE_1vpU&t=188s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ddhph9saFgfMi-uUFGK75",
+     "title": "Model Selection",
+     "slug": "model-selection",
+     "links": []
+    },
+    {
+     "id": "m4vmnxRMBf7zwNnwrMEnk",
+     "title": "Tuning",
+     "slug": "tuning",
+     "links": [
+      {
+       "title": "A Comprehensive Guide to Cross-Validation with Scikit-Learn and Python",
+       "url": "https://www.youtube.com/watch?v=glLNo1ZnmPA",
+       "kind": "video"
+      },
+      {
+       "title": "Hands-On Hyperparameter Tuning with Scikit-Learn: Tips and Tricks",
+       "url": "https://www.youtube.com/watch?v=LrCylIe0RJM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "vBnqnIh_xSn0OuY9oQ5e-",
+     "title": "Prediction",
+     "slug": "prediction",
+     "links": [
+      {
+       "title": "Metrics and scoring: quantifying the quality of predictions",
+       "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+       "kind": "article"
+      },
+      {
+       "title": "How to Make Predictions with scikit-learn",
+       "url": "https://machinelearningmastery.com/make-predictions-scikit-learn/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "scikit-learn",
+   "links": [
+    {
+     "title": "Scikit-learn Crash Course - Machine Learning Library for Python",
+     "url": "https://www.youtube.com/watch?v=0B5eIE_1vpU",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "ajKU5CPlbn7BbWHEhUNaB",
+   "title": "What is Supervised Learning?",
+   "subtopics": [],
+   "slug": "what-is-supervised-learning",
+   "links": [
+    {
+     "title": "What is Supervised Learning?",
+     "url": "https://cloud.google.com/discover/what-is-supervised-learning",
+     "kind": "article"
+    },
+    {
+     "title": "Supervised Machine Learning",
+     "url": "https://www.datacamp.com/blog/supervised-machine-learning",
+     "kind": "article"
+    },
+    {
+     "title": "Supervised Machine Learning Explained For Beginners",
+     "url": "https://www.youtube.com/watch?v=Mu3POlNoLdc",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "cffITx6oAcnvJlK1VLdi8",
+   "title": "Classification",
+   "subtopics": [
+    {
+     "id": "x7vlCNAxfJzobj9HcTaJy",
+     "title": "K-Nearest Neighbors (KNN)",
+     "slug": "k-nearest-neighbors-knn",
+     "links": [
+      {
+       "title": "Nearest Neighbors | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/neighbors.html",
+       "kind": "article"
+      },
+      {
+       "title": "K-Nearest Neighbors (KNN) Classification with scikit-learn",
+       "url": "https://www.datacamp.com/tutorial/k-nearest-neighbor-classification-scikit-learn",
+       "kind": "article"
+      },
+      {
+       "title": "How to Build Your First KNN Python Model in scikit-learn (K Nearest Neighbors)",
+       "url": "https://www.youtube.com/watch?v=Nz73vXn5afE",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "classification",
+   "links": [
+    {
+     "title": "What is Classification in Machine Learning?",
+     "url": "https://www.ibm.com/think/topics/classification-machine-learning",
+     "kind": "article"
+    },
+    {
+     "title": "Classification in Machine Learning: A Guide for Beginners",
+     "url": "https://www.datacamp.com/blog/classification-machine-learning",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "gKu6tnpTO2PhDDMYp2u7F",
+   "title": "Regression",
+   "subtopics": [
+    {
+     "id": "xGO1X9aZRgKcgzi6r1xq8",
+     "title": "Linear Regression",
+     "slug": "linear-regression",
+     "links": [
+      {
+       "title": "Linear Regression | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+       "kind": "article"
+      },
+      {
+       "title": "Sklearn Linear Regression: A Complete Guide with Examples",
+       "url": "https://www.datacamp.com/tutorial/sklearn-linear-regression",
+       "kind": "article"
+      },
+      {
+       "title": "Hands-On Linear Regression with Scikit-Learn in Python",
+       "url": "https://www.youtube.com/watch?v=ukZn2RJb7TU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "aHOjajXwkDMOssqW1VGrm",
+     "title": "Logistic Regression",
+     "slug": "logistic-regression",
+     "links": [
+      {
+       "title": "Logistic Regression | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding Logistic Regression in Python",
+       "url": "https://www.datacamp.com/tutorial/understanding-logistic-regression-python",
+       "kind": "article"
+      },
+      {
+       "title": "Hands-On Machine Learning: Logistic Regression with Python and Scikit-Learn",
+       "url": "https://m.youtube.com/watch?v=aL21Y-u0SRs&pp=0gcJCfwAo7VqN5tD",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hfr2MU8QkVt9KhVi1Okpv",
+     "title": "Polynomial Regression",
+     "slug": "polynomial-regression",
+     "links": [
+      {
+       "title": "Polynomial Features | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PolynomialFeatures.html",
+       "kind": "article"
+      },
+      {
+       "title": "Polynomial Regression in Python using scikit-learn (with a practical example)",
+       "url": "https://data36.com/polynomial-regression-python-scikit-learn/",
+       "kind": "article"
+      },
+      {
+       "title": "Build a Polynomial Regression Model in Python using Scikit-Learn",
+       "url": "https://medium.com/@renadalhendy/build-a-polynomial-regression-model-in-python-using-scikit-learn-1b5fd31beb02",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "_jS66rGAWecXH3zVF-5ds",
+     "title": "Support Vector Machines",
+     "slug": "support-vector-machines",
+     "links": [
+      {
+       "title": "Support Vector Classification (SVC) - scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html",
+       "kind": "article"
+      },
+      {
+       "title": "Support Vector Machines with Scikit-learn Tutorial",
+       "url": "https://www.datacamp.com/tutorial/svm-classification-scikit-learn-python",
+       "kind": "article"
+      },
+      {
+       "title": "Mastering Support Vector Machines with Python and Scikit-Learn",
+       "url": "https://www.youtube.com/watch?v=kPkwf1x7zpU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "EXogp25SPW1bBfb1gRDAe",
+     "title": "Lasso",
+     "slug": "lasso",
+     "links": [
+      {
+       "title": "Lasso | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Lasso.html",
+       "kind": "article"
+      },
+      {
+       "title": "What is lasso regression?",
+       "url": "https://www.ibm.com/think/topics/lasso-regression",
+       "kind": "article"
+      },
+      {
+       "title": "Lasso Regression with Scikit-Learn (Beginner Friendly)",
+       "url": "https://www.youtube.com/watch?v=LmpBt0tenJE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "1aX_vO5zxfTV8_kUIFHkR",
+     "title": "Ridge",
+     "slug": "ridge",
+     "links": [
+      {
+       "title": "Ridge | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html",
+       "kind": "article"
+      },
+      {
+       "title": "Mastering Ridge Regression in Python with scikit-learnv",
+       "url": "https://www.youtube.com/watch?v=GMF4Td7KtB0",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "regression",
+   "links": []
+  },
+  {
+   "id": "9oWdnQd-vwVJi62JQLgJ5",
+   "title": "What is Unsupervised Learning?",
+   "subtopics": [
+    {
+     "id": "arlmRF5pYglsbHb-HR-2x",
+     "title": "Decision Trees, Random Forest",
+     "slug": "decision-trees-random-forest",
+     "links": []
+    },
+    {
+     "id": "0-6BV-MggAyD7g3JH45B7",
+     "title": "ElasticNet Regularization",
+     "slug": "elasticnet-regularization",
+     "links": [
+      {
+       "title": "ElasticNet| scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNet.html",
+       "kind": "article"
+      },
+      {
+       "title": "https://www.youtube.com/watch?v=xl6KAAVytEk",
+       "url": "https://www.youtube.com/watch?v=xl6KAAVytEk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "JuTTbL_pm1ltGvhUsIzQd",
+     "title": "Gradient Boosting Machines",
+     "slug": "gradient-boosting-machines",
+     "links": [
+      {
+       "title": "Gradient Boosting Classifier | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingClassifier.html",
+       "kind": "article"
+      },
+      {
+       "title": "A Guide to The Gradient Boosting Algorithm",
+       "url": "https://www.datacamp.com/tutorial/guide-to-the-gradient-boosting-algorithm",
+       "kind": "article"
+      },
+      {
+       "title": "Boosting Algorithms in Machine Learning, Part I: AdaBoost",
+       "url": "https://medium.com/data-science/boosting-algorithms-in-machine-learning-part-i-adaboost-b9d86041a521",
+       "kind": "article"
+      },
+      {
+       "title": "Boosting Algorithms in Machine Learning, Part II: Gradient Boosting",
+       "url": "https://towardsdatascience.com/boosting-algorithms-in-machine-learning-part-ii-gradient-boosting-c155ae505fe9/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "what-is-unsupervised-learning",
+   "links": [
+    {
+     "title": "What is Unsupervised Learning?",
+     "url": "https://cloud.google.com/discover/what-is-unsupervised-learning",
+     "kind": "article"
+    },
+    {
+     "title": "Introduction to Unsupervised Learning",
+     "url": "https://www.datacamp.com/blog/introduction-to-unsupervised-learning",
+     "kind": "article"
+    },
+    {
+     "title": "Unsupervised Machine Learning Explained For Beginners",
+     "url": "https://www.youtube.com/watch?v=yteYU_QpUxs",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "CBSGvGPoI53p7BezXNm6M",
+   "title": "Clustering",
+   "subtopics": [],
+   "slug": "clustering",
+   "links": [
+    {
+     "title": "Clustering | scikit-learn",
+     "url": "https://scikit-learn.org/stable/modules/clustering.html",
+     "kind": "article"
+    },
+    {
+     "title": "What is clustering?",
+     "url": "https://developers.google.com/machine-learning/clustering/overview",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "vQI-4uFQJ6694nm1SCpDR",
+   "title": "Dimensionality Reduction",
+   "subtopics": [
+    {
+     "id": "eErzKbR8sRNlrYcwNSRSh",
+     "title": "Exclusive",
+     "slug": "exclusive",
+     "links": [
+      {
+       "title": "K-means | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
+       "kind": "article"
+      },
+      {
+       "title": "Unsupervised Clustering: A Guide",
+       "url": "https://builtin.com/articles/unsupervised-clustering",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "K-x_L3z8JTSHwtTeHm4EG",
+     "title": "Principal Component Analysis",
+     "slug": "principal-component-analysis",
+     "links": [
+      {
+       "title": "PCA | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html",
+       "kind": "article"
+      },
+      {
+       "title": "What is principal component analysis (PCA)?",
+       "url": "https://www.ibm.com/think/topics/principal-component-analysis",
+       "kind": "article"
+      },
+      {
+       "title": "PCA Analysis in Python Explained (Scikit - Learn)",
+       "url": "https://www.youtube.com/watch?v=6uwa9EkUqpg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BzUunjJrUMlh6K1NOOD87",
+     "title": "Overlapping",
+     "slug": "overlapping",
+     "links": [
+      {
+       "title": "Unsupervised Clustering: A Guide",
+       "url": "https://builtin.com/articles/unsupervised-clustering",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "owSUO9Ut9sggd1OiWr3O7",
+     "title": "Autoencoders",
+     "slug": "autoencoders",
+     "links": [
+      {
+       "title": "What Is an Autoencoder? | IBM",
+       "url": "https://www.ibm.com/think/topics/autoencoder",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "jJ8cXfHV2LG5PJGZRTHxB",
+     "title": "Hierarchical",
+     "slug": "hierarchical",
+     "links": [
+      {
+       "title": "Hierarchical clustering | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/clustering.html#hierarchical-clustering",
+       "kind": "article"
+      },
+      {
+       "title": "What is Hierarchical Clustering?",
+       "url": "https://www.ibm.com/think/topics/hierarchical-clustering",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "VrLaUipVKWvwnFF0ZbIlo",
+     "title": "Probabilistic",
+     "slug": "probabilistic",
+     "links": [
+      {
+       "title": "Gaussian mixture models",
+       "url": "https://scikit-learn.org/stable/modules/mixture.html#mixture",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "dimensionality-reduction",
+   "links": [
+    {
+     "title": "What is Dimensionality Reduction?",
+     "url": "https://www.ibm.com/think/topics/dimensionality-reduction",
+     "kind": "article"
+    },
+    {
+     "title": "Machine Learning - Dimensionality Reduction",
+     "url": "https://www.youtube.com/watch?v=AU_hBML2H1c",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "EtU_9MOklVBvnvyg30Yfx",
+   "title": "What is Reinforcement Learning?",
+   "subtopics": [
+    {
+     "id": "9o-ZT9oZIE3hCXD6eWZI0",
+     "title": "Deep-Q Networks",
+     "slug": "deep-q-networks",
+     "links": [
+      {
+       "title": "The Deep Q-Learning Algorithm",
+       "url": "https://huggingface.co/learn/deep-rl-course/en/unit3/deep-q-algorithm",
+       "kind": "article"
+      },
+      {
+       "title": "Deep Q-Learning/Deep Q-Network (DQN) Explained | Python Pytorch Deep Reinforcement Learning",
+       "url": "https://www.youtube.com/watch?v=EUrWGTCGzlA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "mja35tndhAT5z_ysv-hDe",
+     "title": "Precision",
+     "slug": "precision",
+     "links": [
+      {
+       "title": "Precision | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "what-is-reinforcement-learning",
+   "links": [
+    {
+     "title": "What is reinforcement learning?",
+     "url": "https://online.york.ac.uk/resources/what-is-reinforcement-learning/",
+     "kind": "article"
+    },
+    {
+     "title": "Resources to Learn Reinforcement Learning",
+     "url": "https://towardsdatascience.com/best-free-courses-and-resources-to-learn-reinforcement-learning-ed6633608cb2/",
+     "kind": "article"
+    },
+    {
+     "title": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+     "url": "https://huggingface.co/learn/deep-rl-course/unit0/introduction",
+     "kind": "article"
+    },
+    {
+     "title": "Reinforcement Learning in 3 Hours | Full Course using Python",
+     "url": "https://www.youtube.com/watch?v=Mut_u40Sqz4",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "99TI95HVGrXIYr-PIDxhC",
+   "title": "What is Model Evaluation?",
+   "subtopics": [
+    {
+     "id": "PZ-WxKGTcWTrXmYI_inD_",
+     "title": "Policy Gradient",
+     "slug": "policy-gradient",
+     "links": [
+      {
+       "title": "Policy Gradient Theorem Explained: A Hands-On Introduction",
+       "url": "https://www.datacamp.com/tutorial/policy-gradient-theorem",
+       "kind": "article"
+      },
+      {
+       "title": "An introduction to Policy Gradient methods - Deep Reinforcement Learning",
+       "url": "https://www.youtube.com/watch?v=5P7I-xPq8u8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "DH33Na9zz_WGmbD-Dxvq1",
+     "title": "Recall",
+     "slug": "recall",
+     "links": [
+      {
+       "title": "Recall | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "what-is-model-evaluation",
+   "links": []
+  },
+  {
+   "id": "vmERbhRIevLLNc7Ny2pWp",
+   "title": "Why is it important?",
+   "subtopics": [
+    {
+     "id": "4Vy6lW9vF_SWwbKLU0qno",
+     "title": "Actor-Critic Methods",
+     "slug": "actor-critic-methods",
+     "links": [
+      {
+       "title": "Actor-critic algorithm",
+       "url": "https://en.wikipedia.org/wiki/Actor-critic_algorithm",
+       "kind": "article"
+      },
+      {
+       "title": "Everything You Need To Master Actor Critic Methods | Tensorflow 2 Tutorial",
+       "url": "https://www.youtube.com/watch?v=LawaN3BdI00",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "7fOp3t283GeOn6Tf4kEuN",
+     "title": "Log Loss",
+     "slug": "log-loss",
+     "links": [
+      {
+       "title": "log_loss | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.log_loss.html",
+       "kind": "article"
+      },
+      {
+       "title": "Intuition behind Log-loss Score",
+       "url": "https://towardsdatascience.com/intuition-behind-log-loss-score-4e0c9979680a/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wxq5dkrpgvs3axmLmeHCk",
+     "title": "Q-Learning",
+     "slug": "q-learning",
+     "links": [
+      {
+       "title": "An Introduction to Q-Learning: A Tutorial For Beginners",
+       "url": "https://www.datacamp.com/tutorial/introduction-q-learning-beginner-tutorial",
+       "kind": "article"
+      },
+      {
+       "title": "A Gentle Introduction to Q-Learning",
+       "url": "https://machinelearningmastery.com/a-gentle-introduction-to-q-learning/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Q-Learning (back to basics)",
+       "url": "https://www.youtube.com/watch?v=nOBm4aYEYR4",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "why-is-it-important",
+   "links": []
+  },
+  {
+   "id": "5dKl6SUQhOsZfUtVR5hzw",
+   "title": "Metrics to Evaluate",
+   "subtopics": [
+    {
+     "id": "3wib9UH0_OLhKjqKoZEMv",
+     "title": "Accuracy",
+     "slug": "accuracy",
+     "links": [
+      {
+       "title": "Accuracy | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.accuracy_score.html",
+       "kind": "article"
+      },
+      {
+       "title": "Machine Learning Model Accuracy",
+       "url": "https://www.giskard.ai/glossary/machine-learning-model-accuracy",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "FdNY8QUbPPpeHFgD8TTaD",
+     "title": "F1-Score",
+     "slug": "f1-score",
+     "links": [
+      {
+       "title": "F1-score | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "anEGWHVpcp75e3jQrj_LZ",
+     "title": "ROC-AUC",
+     "slug": "roc-auc",
+     "links": [
+      {
+       "title": "ROC-AUC score | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html",
+       "kind": "article"
+      },
+      {
+       "title": "AUC and the ROC Curve in Machine Learning",
+       "url": "https://www.datacamp.com/tutorial/auc",
+       "kind": "article"
+      },
+      {
+       "title": "Classification: ROC and AUC",
+       "url": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "oyL0M2OP4NTNbIO3zq-Hz",
+     "title": "Confusion Matrix",
+     "slug": "confusion-matrix",
+     "links": [
+      {
+       "title": "Confusion matrix | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html",
+       "kind": "article"
+      },
+      {
+       "title": "What is A Confusion Matrix in Machine Learning? The Model Evaluation Tool Explained",
+       "url": "https://www.datacamp.com/tutorial/what-is-a-confusion-matrix-in-machine-learning",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "metrics-to-evaluate",
+   "links": [
+    {
+     "title": "Metrics and scoring: quantifying the quality of predictions | scikit-learn",
+     "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "0hi0LdCtj9Paimgfc-l1O",
+   "title": "Validation Techniques",
+   "subtopics": [
+    {
+     "id": "vRS7DW2WUaXiHk9oJgg3z",
+     "title": "K-Fold Cross Validation",
+     "slug": "k-fold-cross-validation",
+     "links": [
+      {
+       "title": "Cross-validation: evaluating estimator performance | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+       "kind": "article"
+      },
+      {
+       "title": "A Comprehensive Guide to K-Fold Cross Validation",
+       "url": "https://www.datacamp.com/tutorial/k-fold-cross-validation",
+       "kind": "article"
+      },
+      {
+       "title": "Complete Guide to Cross Validation",
+       "url": "https://www.youtube.com/watch?v=-8s9KuNo5SA&t=925s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "GKMhIXEuSKdW75-24Zopb",
+     "title": "LOOCV",
+     "slug": "loocv",
+     "links": [
+      {
+       "title": "LOOCV for Evaluating Machine Learning Algorithms",
+       "url": "https://www.google.com/search?q=LOOCV&rlz=1C5GCEM_enES1173ES1173&oq=LOOCV&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQRRg70gEGNzZqMGo0qAIAsAIA&sourceid=chrome&ie=UTF-8",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "validation-techniques",
+   "links": [
+    {
+     "title": "Cross-validation: evaluating estimator performance | scikit-learn",
+     "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+     "kind": "article"
+    },
+    {
+     "title": "The 5 Stages of Machine Learning Validation",
+     "url": "https://towardsdatascience.com/the-5-stages-of-machine-learning-validation-162193f8e5db/",
+     "kind": "article"
+    },
+    {
+     "title": "What is the Difference Between Test and Validation Datasets?",
+     "url": "https://machinelearningmastery.com/difference-test-validation-datasets/",
+     "kind": "article"
+    },
+    {
+     "title": "Validating Machine Learning Model and Avoiding Common Challenges",
+     "url": "https://www.youtube.com/watch?v=TnIh2b2Rw6%5D%28https://www.youtube.com/watch?v=TnIh2b2Rw6Y%29",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "4dxZmLg0UEaaVEORupOOC",
+   "title": "Neural Network (NN) Basics",
+   "subtopics": [],
+   "slug": "neural-network-nn-basics",
+   "links": [
+    {
+     "title": "Neural Networks Explained in 5 minutes",
+     "url": "https://www.youtube.com/watch?v=jmmW0F0biz0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "A_Kx3pEj0jpnLJzdOpcQ9",
+   "title": "Deep Learning Libraries",
+   "subtopics": [],
+   "slug": "deep-learning-libraries",
+   "links": []
+  },
+  {
+   "id": "_Z2miSW4PwILMRtBFajBn",
+   "title": "Deep Learning Architectures",
+   "subtopics": [
+    {
+     "id": "8425N_E43Dv5mcmEcXRIa",
+     "title": "Perceptron, Multi-layer Perceptrons",
+     "slug": "perceptron-multi-layer-perceptrons",
+     "links": [
+      {
+       "title": "What is Perceptron",
+       "url": "https://www.simplilearn.com/tutorials/deep-learning-tutorial/perceptron",
+       "kind": "article"
+      },
+      {
+       "title": "The Perceptron Explained",
+       "url": "https://www.youtube.com/watch?v=i1G7PXZMnSc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ru8_xMyFxye1hyzCUYvnj",
+     "title": "TensorFlow",
+     "slug": "tensorflow",
+     "links": [
+      {
+       "title": "Mastering Deep Learning with TensorFlow: From Beginner to Expert",
+       "url": "https://towardsdatascience.com/an-introduction-to-tensorflow-fa5b17051f6b/",
+       "kind": "article"
+      },
+      {
+       "title": "Python TensorFlow for Machine Learning – Neural Network Text Classification Tutorial",
+       "url": "https://www.youtube.com/watch?v=VtRLrQ3Ev-U",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zoXnXI4Wf5sxddHqYwQjP",
+     "title": "Keras",
+     "slug": "keras",
+     "links": [
+      {
+       "title": "Keras Crash Course | Deep Learning, Image Modelling, RNNs and More",
+       "url": "https://www.youtube.com/watch?v=a8op1jBG7oM",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "LWLqa61GK5ukYzHpjinYi",
+     "title": "Forward propagation",
+     "slug": "forward-propagation",
+     "links": [
+      {
+       "title": "Forward Propagation in Neural Networks: A Complete Guide",
+       "url": "https://www.datacamp.com/tutorial/forward-propagation-neural-networks",
+       "kind": "article"
+      },
+      {
+       "title": "Forward Propagation in Neural Networks",
+       "url": "https://www.youtube.com/watch?v=99CcviQchd8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "yKtRmgwrJ75VVz7_txZ-S",
+     "title": "Scikit-learn",
+     "slug": "scikit-learn",
+     "links": [
+      {
+       "title": "Neural network models | scikit-learn",
+       "url": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html",
+       "kind": "article"
+      },
+      {
+       "title": "How to train and test a neural network using scikit-learn and Keras in Jupyter Notebook.",
+       "url": "https://www.youtube.com/watch?v=_JG71FIP1rk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "7RSW-Pypf3QpZp4O21AGl",
+     "title": "PyTorch",
+     "slug": "pytorch",
+     "links": [
+      {
+       "title": "What is PyTorc? | IBM",
+       "url": "https://www.ibm.com/think/topics/pytorch",
+       "kind": "article"
+      },
+      {
+       "title": "PyTorch for Deep Learning & Machine Learning – Full Course",
+       "url": "https://www.youtube.com/watch?v=V_xro1bcAuA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0meihv22e11GwqnRdSJ9g",
+     "title": "Back Propagation",
+     "slug": "back-propagation",
+     "links": [
+      {
+       "title": "What is backpropagation?",
+       "url": "https://www.ibm.com/think/topics/backpropagation",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding Backpropagation",
+       "url": "https://towardsdatascience.com/understanding-backpropagation-abcc509ca9d0/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "MtoYStcZBduLSbjRuPjq0",
+     "title": "Convolution",
+     "slug": "convolution",
+     "links": [
+      {
+       "title": "Convolutional Neural Networks cheatsheet",
+       "url": "https://stanford.edu/~shervine/teaching/cs-230/cheatsheet-convolutional-neural-networks",
+       "kind": "article"
+      },
+      {
+       "title": "But what is a convolution?",
+       "url": "https://www.youtube.com/watch?v=KuXjwB4LzSA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "deep-learning-architectures",
+   "links": [
+    {
+     "title": "What is a neural network?",
+     "url": "https://www.cloudflare.com/en-gb/learning/ai/what-is-neural-network/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "BtO2wH7YYqE25HShI6sd9",
+   "title": "Convolutional Neural Network",
+   "subtopics": [
+    {
+     "id": "I-GEE7PvpQmhQSfZmxqwA",
+     "title": "Pooling",
+     "slug": "pooling",
+     "links": [
+      {
+       "title": "A Gentle Introduction to Pooling Layers for Convolutional Neural Networks",
+       "url": "https://machinelearningmastery.com/pooling-layers-for-convolutional-neural-networks/",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding CNN | Pooling in CNNN",
+       "url": "https://www.youtube.com/watch?v=azRi6Bz7yc0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RXTci1N6i6D9HqTbsLYIy",
+     "title": "Activation Functions",
+     "slug": "activation-functions",
+     "links": [
+      {
+       "title": "Activation Functions in Neural Networks: How to Choose the Right One",
+       "url": "https://towardsdatascience.com/activation-functions-in-neural-networks-how-to-choose-the-right-one-cb20414c04e5/",
+       "kind": "article"
+      },
+      {
+       "title": "Neural networks: Activation functions",
+       "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+       "kind": "article"
+      },
+      {
+       "title": "Activation Functions In Neural Networks Explained",
+       "url": "https://www.youtube.com/watch?v=Fu273ovPBmQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "a2PGTDnXKp759vFZzkjSF",
+     "title": "Padding",
+     "slug": "padding",
+     "links": [
+      {
+       "title": "Padding In Convolutional Neural Networks",
+       "url": "https://www.digitalocean.com/community/tutorials/padding-in-convolutional-neural-networks",
+       "kind": "article"
+      },
+      {
+       "title": "Convolution padding and stride",
+       "url": "https://www.youtube.com/watch?v=oDAPkZ53zKk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "YWxSI45e5K_4YOrvmh6LV",
+     "title": "Strides",
+     "slug": "strides",
+     "links": [
+      {
+       "title": "Padding and Stride",
+       "url": "https://d2l.ai/chapter_convolutional-neural-networks/padding-and-strides.html",
+       "kind": "article"
+      },
+      {
+       "title": "Convolution padding and stride",
+       "url": "https://www.youtube.com/watch?v=oDAPkZ53zKk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "KcfFjpxFTFxI6HR6hBPrl",
+     "title": "Loss Functions",
+     "slug": "loss-functions",
+     "links": [
+      {
+       "title": "Loss Functions and Their Use In Neural Networks",
+       "url": "https://towardsdatascience.com/loss-functions-and-their-use-in-neural-networks-a470e703f1e9/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Loss Function? | IBM",
+       "url": "https://www.ibm.com/think/topics/loss-function",
+       "kind": "article"
+      },
+      {
+       "title": "Loss in a Neural Network explained",
+       "url": "https://www.youtube.com/watch?v=Skc8nqJirJg",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "convolutional-neural-network",
+   "links": [
+    {
+     "title": "What are Convolutional Neural Networks?",
+     "url": "https://www.ibm.com/think/topics/convolutional-neural-networks",
+     "kind": "article"
+    },
+    {
+     "title": "An Introduction to Convolutional Neural Networks (CNNs)",
+     "url": "https://www.datacamp.com/tutorial/introduction-to-convolutional-neural-networks-cnns",
+     "kind": "article"
+    },
+    {
+     "title": "Hot Dog or Not Hot Dog – Convolutional Neural Network Course for Beginners",
+     "url": "https://www.youtube.com/watch?v=nVhau51w6dM",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "H0cscBaExZPNZuFubBUv7",
+   "title": "Recurrent Neural Networks",
+   "subtopics": [],
+   "slug": "recurrent-neural-networks",
+   "links": [
+    {
+     "title": "What is a Recurrent Neural Network (RNN)?",
+     "url": "https://www.ibm.com/think/topics/recurrent-neural-networks",
+     "kind": "article"
+    },
+    {
+     "title": "What is RNN? - Recurrent Neural Networks Explained",
+     "url": "https://aws.amazon.com/what-is/recurrent-neural-network/",
+     "kind": "article"
+    },
+    {
+     "title": "Recurrent Neural Networks (RNNs), Clearly Explained",
+     "url": "https://www.youtube.com/watch?v=AsNTP8Kwu80",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "gCGHtxqD4V_Ite_AXMspf",
+   "title": "Applications of CNNs",
+   "subtopics": [
+    {
+     "id": "LpggrF1MMvAxtO9EJe3wY",
+     "title": "RNN",
+     "slug": "rnn",
+     "links": [
+      {
+       "title": "Recurrent Neural Network Tutorial (RNN)",
+       "url": "https://www.datacamp.com/tutorial/tutorial-for-recurrent-neural-network",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ZWDSLqxmfg3aPBZFH479q",
+     "title": "GRU",
+     "slug": "gru",
+     "links": [
+      {
+       "title": "Understanding Gated Recurrent Unit (GRU) in Deep Learning",
+       "url": "https://medium.com/@anishnama20/understanding-gated-recurrent-unit-gru-in-deep-learning-2e54923f3e2",
+       "kind": "article"
+      },
+      {
+       "title": "GRU Recurrent Neural Networks – A Smart Way to Predict Sequences in Python",
+       "url": "https://towardsdatascience.com/gru-recurrent-neural-networks-a-smart-way-to-predict-sequences-in-python-80864e4fe9f6/",
+       "kind": "article"
+      },
+      {
+       "title": "Simple Explanation of GRU (Gated Recurrent Units)",
+       "url": "https://www.youtube.com/watch?v=tOuXgORsXJ4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LdUwTWfCIcowwC-e6q3ac",
+     "title": "LSTM",
+     "slug": "lstm",
+     "links": [
+      {
+       "title": "A Gentle Introduction to Long Short-Term Memory Networks by the Experts",
+       "url": "https://machinelearningmastery.com/gentle-introduction-long-short-term-memory-networks-experts/",
+       "kind": "article"
+      },
+      {
+       "title": "Long Short-Term Memory (LSTM), Clearly Explained",
+       "url": "https://www.youtube.com/watch?v=YCzL96nL7j0",
+       "kind": "video"
+      },
+      {
+       "title": "Simple Explanation of LSTM",
+       "url": "https://www.youtube.com/watch?v=LfnrRPFhku",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jPvZdgye7cBf0bPMVGf7a",
+     "title": "Image & Video Recognition",
+     "slug": "image--video-recognition",
+     "links": []
+    },
+    {
+     "id": "E4k6WgNXdnNoApR675VKb",
+     "title": "Image Classification",
+     "slug": "image-classification",
+     "links": []
+    }
+   ],
+   "slug": "applications-of-cnns",
+   "links": [
+    {
+     "title": "Top 10 Real-World Applications of Convolutional Neural Networks",
+     "url": "https://thedatascientist.com/top-10-real-world-applications-of-convolutional-neural-networks-in-2025/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "-tzeA13f2jYDm4aO5JciT",
+   "title": "Attention Mechanisms",
+   "subtopics": [
+    {
+     "id": "oTKC1o1OOnPiTh60a8yVc",
+     "title": "Self-Attention",
+     "slug": "self-attention",
+     "links": [
+      {
+       "title": "What is self-attention?",
+       "url": "https://www.ibm.com/think/topics/self-attention",
+       "kind": "article"
+      },
+      {
+       "title": "Why is Self Attention called \"Self\"? | Self Attention Vs Luong Attention in Depth Lecture",
+       "url": "https://www.youtube.com/watch?v=o4ZVA0TuDRg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "iSX9YExs1gS4L2CBQux5w",
+     "title": "Image Segmentation",
+     "slug": "image-segmentation",
+     "links": []
+    },
+    {
+     "id": "rDIg16eb6B6um1P8uMy51",
+     "title": "Transformers",
+     "slug": "transformers",
+     "links": [
+      {
+       "title": "What is a Transformer Model?",
+       "url": "https://www.ibm.com/think/topics/transformer-model",
+       "kind": "article"
+      },
+      {
+       "title": "How Transformers Work: A Detailed Exploration of Transformer Architecture",
+       "url": "https://www.datacamp.com/tutorial/how-transformers-work",
+       "kind": "article"
+      },
+      {
+       "title": "Transformers, explained: Understand the model behind GPT, BERT, and T5",
+       "url": "https://www.youtube.com/watch?v=SZorAJ4I-sA&t",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_eKuBhCCwUHnEGwHNQY-g",
+     "title": "Recommendation Systems",
+     "slug": "recommendation-systems",
+     "links": []
+    },
+    {
+     "id": "J1aGPkZqDZfUwpVmC88AL",
+     "title": "Multi-head Attention",
+     "slug": "multi-head-attention",
+     "links": [
+      {
+       "title": "Understanding Multi-Head Attention in Transformers",
+       "url": "https://www.datacamp.com/es/tutorial/multi-head-attention-transformers",
+       "kind": "article"
+      },
+      {
+       "title": "Multi-head Attention",
+       "url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/multihead-attention.html",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "attention-mechanisms",
+   "links": [
+    {
+     "title": "Attention Is All You Need",
+     "url": "https://arxiv.org/abs/1706.03762",
+     "kind": "article"
+    },
+    {
+     "title": "What is an attention mechanism?",
+     "url": "https://www.ibm.com/think/topics/attention-mechanism",
+     "kind": "article"
+    },
+    {
+     "title": "Attention mechanism: Overview",
+     "url": "https://www.youtube.com/watch?v=fjJOgb-E41w",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "kvf2CUKBe4qSbZla4Brh3",
+   "title": "Autoencoders",
+   "subtopics": [],
+   "slug": "autoencoders",
+   "links": [
+    {
+     "title": "What is an autoencoder? | IBM",
+     "url": "https://www.ibm.com/think/topics/autoencoder",
+     "kind": "article"
+    },
+    {
+     "title": "Intro to Autoencoders | TensorFlow",
+     "url": "https://www.tensorflow.org/tutorials/generative/autoencoder",
+     "kind": "article"
+    },
+    {
+     "title": "Autoencoders",
+     "url": "https://www.youtube.com/watch?v=hZ4a4NgM3u0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "IR0wVIcu1MxOOBiLBnn8S",
+   "title": "Generative Adversarial Networks",
+   "subtopics": [],
+   "slug": "generative-adversarial-networks",
+   "links": [
+    {
+     "title": "What is a GAN? | AWS",
+     "url": "https://aws.amazon.com/what-is/gan/",
+     "kind": "article"
+    },
+    {
+     "title": "Generative Adversarial Networks | HuggingFace",
+     "url": "https://huggingface.co/learn/computer-vision-course/en/unit5/generative-models/gans",
+     "kind": "article"
+    },
+    {
+     "title": "What are GANs (Generative Adversarial Networks)?",
+     "url": "https://www.youtube.com/watch?v=TpMIssRdhco",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Tv3sZvus76dmu0X9AqCIU",
+   "title": "Explainable AI",
+   "subtopics": [],
+   "slug": "explainable-ai",
+   "links": [
+    {
+     "title": "What is Explainable AI (XAI)?",
+     "url": "https://www.ibm.com/think/topics/explainable-ai",
+     "kind": "article"
+    },
+    {
+     "title": "Explainable AI (XAI) | Giskard",
+     "url": "https://www.giskard.ai/glossary/explainable-ai-xai",
+     "kind": "article"
+    },
+    {
+     "title": "Explainable AI: Demystifying AI Agents Decision-Making",
+     "url": "https://www.youtube.com/watch?v=yJkCuEu3K68",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "JVXe2QDQaqiJYPupIMhWe",
+   "title": "Natural Language Processing",
+   "subtopics": [
+    {
+     "id": "QbftToskhtBlTz1jyiRkb",
+     "title": "Tokenization",
+     "slug": "tokenization",
+     "links": [
+      {
+       "title": "What is Tokenization? Types, Use Cases, Implementation",
+       "url": "https://www.datacamp.com/blog/what-is-tokenization",
+       "kind": "article"
+      },
+      {
+       "title": "The Art of Tokenization: Breaking Down Text for AI",
+       "url": "https://towardsdatascience.com/the-art-of-tokenization-breaking-down-text-for-ai-43c7bccaed25/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "pP0VeUSK9CDodgz-BQmrP",
+     "title": "Lemmatization",
+     "slug": "lemmatization",
+     "links": [
+      {
+       "title": "What Are Stemming and Lemmatization?",
+       "url": "https://www.ibm.com/think/topics/stemming-lemmatization",
+       "kind": "article"
+      },
+      {
+       "title": "Stemming, Lemmatization- Which One is Worth Going For?",
+       "url": "https://towardsdatascience.com/stemming-lemmatization-which-one-is-worth-going-for-77e6ec01ad9c/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "CaHbAXDIJQXcQ9DZqziod",
+     "title": "Embeddings",
+     "slug": "embeddings",
+     "links": [
+      {
+       "title": "Getting Started With Embeddings",
+       "url": "https://huggingface.co/blog/getting-started-with-embeddings",
+       "kind": "article"
+      },
+      {
+       "title": "A Guide on Word Embeddings in NLP",
+       "url": "https://www.turing.com/kb/guide-on-word-embeddings-in-nlp",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "sChxcuQ2OruKVx8P4wAK_",
+     "title": "Attention Models",
+     "slug": "attention-models",
+     "links": [
+      {
+       "title": "What is an attention mechanism?",
+       "url": "https://www.ibm.com/think/topics/attention-mechanism",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "UO1GEUe8e22uRB6DAxfpe",
+     "title": "Stemming",
+     "slug": "stemming",
+     "links": [
+      {
+       "title": "What are stemming and lemmatization?",
+       "url": "https://www.ibm.com/think/topics/stemming-lemmatization",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "natural-language-processing",
+   "links": [
+    {
+     "title": "Natural Language Processing",
+     "url": "https://www.deeplearning.ai/resources/natural-language-processing/",
+     "kind": "article"
+    },
+    {
+     "title": "What is Natural Language Processing (NLP)? | AWS",
+     "url": "https://aws.amazon.com/what-is/nlp/",
+     "kind": "article"
+    },
+    {
+     "title": "Stanford’s Natural Language Processing with Deep Learning",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4",
+     "kind": "video"
+    }
+   ]
+  }
+ ]
+}

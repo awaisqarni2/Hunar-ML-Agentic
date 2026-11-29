@@ -1,0 +1,1053 @@
+{
+ "key": "android",
+ "roadmap_sh_slug": "android",
+ "title": "Android Developer",
+ "description": "Step by step guide to becoming an Android developer in @currentYear@",
+ "source_url": "https://roadmap.sh/android",
+ "source_json_url": "https://roadmap.sh/android.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/android/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "Suws-7f_6Z1ChpfcnxX2M",
+   "title": "Pick a Language",
+   "subtopics": [
+    {
+     "id": "qIzUv8-GgQnkqChEdgD50",
+     "title": "Kotlin",
+     "slug": "kotlin",
+     "links": [
+      {
+       "title": "Learn Kotlin Programming for Beginners - Free Code Camp",
+       "url": "https://youtu.be/EExSSotojVI?si=4VPW8ZHa2UMX0HH1",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RBABbkzD_uNFwEO-hssZO",
+     "title": "Java",
+     "slug": "java",
+     "links": []
+    }
+   ],
+   "slug": "pick-a-language",
+   "links": []
+  },
+  {
+   "id": "HlUUGj3dOZ68t4gIjerXh",
+   "title": "The Fundamentals",
+   "subtopics": [
+    {
+     "id": "ZRGsokU313Ky-anWbWK6q",
+     "title": "Development IDE",
+     "slug": "development-ide",
+     "links": [
+      {
+       "title": "Android Studio Tutorial (2024 Edition) - Part 1",
+       "url": "https://www.youtube.com/watch?v=saKrGCWlJDs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jl1FsQ5-WGKeFyaILNt_p",
+     "title": "Basics of Kotlin",
+     "slug": "basics-of-kotlin",
+     "links": []
+    },
+    {
+     "id": "j69erqfosSZMDlmKcnnn0",
+     "title": "Basics of OOP",
+     "slug": "basics-of-oop",
+     "links": []
+    },
+    {
+     "id": "cNeT1dJDfgn0ndPzSxhSL",
+     "title": "Data Structures and Algorithms",
+     "slug": "data-structures-and-algorithms",
+     "links": [
+      {
+       "title": "Data Structures and Algorithms in Android",
+       "url": "https://medium.com/@pranamsharma.1997/importance-of-data-structure-and-algorithms-in-android-app-development-75eed9f73909",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "FVxNjbDBxgf6vkZWw1Awt",
+     "title": "What is and how to use Gradle?",
+     "slug": "what-is-and-how-to-use-gradle",
+     "links": [
+      {
+       "title": "Gradle Course for Beginners - 55minutes",
+       "url": "https://www.youtube.com/watch?v=R6Z-Sxb837I",
+       "kind": "video"
+      },
+      {
+       "title": "Introduction to Gradle for Complete Beginners - 25minutes",
+       "url": "https://youtu.be/-dtcEMLNmn0?si=NuIP-3wNpUrxfTxA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5m_7DvInF8C_4Ml1xVI6L",
+     "title": "Create a Basic Hello World App",
+     "slug": "create-a-basic-hello-world-app",
+     "links": []
+    }
+   ],
+   "slug": "the-fundamentals",
+   "links": []
+  },
+  {
+   "id": "5s1CqsYCOXjNroDHaGKGa",
+   "title": "Version Control",
+   "subtopics": [
+    {
+     "id": "rqSZ2ATeHbOdIQE9Jlb0B",
+     "title": "Git",
+     "slug": "git",
+     "links": [
+      {
+       "title": "Git by Example - Learn Version Control with Bite-sized Lessons",
+       "url": "https://antonz.org/git-by-example/",
+       "kind": "article"
+      },
+      {
+       "title": "Git & GitHub Crash Course For Beginners",
+       "url": "https://www.youtube.com/watch?v=vA5TTz6BXhY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "H-2eb8fLwz8IKYXbeSVKK",
+     "title": "GitHub",
+     "slug": "github",
+     "links": []
+    },
+    {
+     "id": "5LFZdUiFYYU_1sYsouyan",
+     "title": "Bitbucket",
+     "slug": "bitbucket",
+     "links": [
+      {
+       "title": "Bitbucket for Developers",
+       "url": "https://www.atlassian.com/software/bitbucket",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Q47BtQphp59NkkZoeNXmP",
+     "title": "GitLab",
+     "slug": "gitlab",
+     "links": []
+    },
+    {
+     "id": "PcHmU1c9hqKyzSjwlRPHk",
+     "title": "Services",
+     "slug": "services",
+     "links": []
+    },
+    {
+     "id": "hv_9imIQpthxEaMLXEUHI",
+     "title": "Intent",
+     "slug": "intent",
+     "links": []
+    }
+   ],
+   "slug": "version-control",
+   "links": [
+    {
+     "title": "Version Control Systems",
+     "url": "https://en.wikipedia.org/wiki/Version_control",
+     "kind": "article"
+    },
+    {
+     "title": "What is Git? Explained in 2 minutes",
+     "url": "https://www.youtube.com/watch?v=2ReR1YJrNOM",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "5Li8J5iR_ZuyIlxX0LYei",
+   "title": "App Components",
+   "subtopics": [
+    {
+     "id": "nwuVlPmzwJ17mtVQ8Hi9w",
+     "title": "Activity",
+     "slug": "activity",
+     "links": [
+      {
+       "title": "Mastering Android Activities",
+       "url": "https://medium.com/deuk/mastering-the-android-activity-lifecycle-best-practices-1d10f15d060a",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "nkcdjrswv0WCzUs48BAt9",
+     "title": "Content Provider",
+     "slug": "content-provider",
+     "links": []
+    },
+    {
+     "id": "gGdz3j33x0gfrFDp_rw8Z",
+     "title": "Implicit Intents",
+     "slug": "implicit-intents",
+     "links": []
+    },
+    {
+     "id": "FVg438cVBBzqJFkGWVbQM",
+     "title": "Activity LifeCycle",
+     "slug": "activity-lifecycle",
+     "links": []
+    },
+    {
+     "id": "tFuAToid1Fkmu96BDtW7K",
+     "title": "Broadcast Receiver",
+     "slug": "broadcast-receiver",
+     "links": []
+    },
+    {
+     "id": "TmIeCF3xVCe5Sy3ITmM31",
+     "title": "Explicit Intents",
+     "slug": "explicit-intents",
+     "links": []
+    },
+    {
+     "id": "oUjetA2eduvQIeLcQlLcu",
+     "title": "State Changes",
+     "slug": "state-changes",
+     "links": []
+    },
+    {
+     "id": "b-sfh6NoS-APqaNKm5L5S",
+     "title": "Intent Filters",
+     "slug": "intent-filters",
+     "links": []
+    },
+    {
+     "id": "-O-G9bg36ut8NnZcdOaop",
+     "title": "Tasks & Backstack",
+     "slug": "tasks--backstack",
+     "links": []
+    }
+   ],
+   "slug": "app-components",
+   "links": [
+    {
+     "title": "Android App Components",
+     "url": "https://medium.com/android-hunger/android-app-components-activities-fragments-and-intents-ed7373455555",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "4_e76QafrB419S2INOeKd",
+   "title": "Interface & Navigation",
+   "subtopics": [
+    {
+     "id": "60Vm-77rseUqpMiFvp-dA",
+     "title": "Jetpack Compose",
+     "slug": "jetpack-compose",
+     "links": [
+      {
+       "title": "Jetpack Compose Crash Course",
+       "url": "https://www.youtube.com/watch?v=6_wK_Ud8--0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BVgO9n7tGlVdiS72-hFSd",
+     "title": "Text",
+     "slug": "text",
+     "links": [
+      {
+       "title": "Mastering Text in Jetpack Compose: A Comprehensive Guide | by Ramadan Sayed | Medium",
+       "url": "https://medium.com/@ramadan123sayed/mastering-text-in-jetpack-compose-a-comprehensive-guide-5d3fb9ab5bcf",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Mtx0bY0drmaTw8sCM5YTl",
+     "title": "Image",
+     "slug": "image",
+     "links": []
+    },
+    {
+     "id": "yE0qAQZiEC9R8WvCdskpr",
+     "title": "Column / Row",
+     "slug": "column--row",
+     "links": []
+    },
+    {
+     "id": "Z4Tbd5ClnqCXGPGG09F-G",
+     "title": "BottomSheet",
+     "slug": "bottomsheet",
+     "links": [
+      {
+       "title": "Full Guide to Bottom Sheets - UX With Material3",
+       "url": "https://www.youtube.com/watch?v=VxgWUdOKgtI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xV475jHTlLuHtpHZeXb7P",
+     "title": "App Shortcuts",
+     "slug": "app-shortcuts",
+     "links": []
+    },
+    {
+     "id": "mMKN4a8lqo38M0iL1Qwhy",
+     "title": "Lazy Column / Row",
+     "slug": "lazy-column--row",
+     "links": [
+      {
+       "title": "Lazy layouts in Compose",
+       "url": "https://www.youtube.com/watch?v=1ANt65eoNhQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "WhfzFOUpm0DFEj7Oeq21R",
+     "title": "Button",
+     "slug": "button",
+     "links": [
+      {
+       "title": "A Comprehensive Guide to Buttons and Actions in Jetpack Compose | by Ramadan Sayed | Medium",
+       "url": "https://medium.com/@ramadan123sayed/a-comprehensive-guide-to-buttons-and-actions-in-jetpack-compose-50968cf030f7",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "boMz0HZlMAsLdCZlpUo-H",
+     "title": "TextField",
+     "slug": "textfield",
+     "links": [
+      {
+       "title": "Comprehensive Guide to TextFields in Jetpack Compose",
+       "url": "https://medium.com/@ramadan123sayed/comprehensive-guide-to-textfields-in-jetpack-compose-f009c4868c54",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "amTxz7mS98lkhOrNMJXG_",
+     "title": "TabRow",
+     "slug": "tabrow",
+     "links": [
+      {
+       "title": "Navigate Drawer Tutorial",
+       "url": "https://www.digitalocean.com/community/tutorials/android-navigation-drawer-example-tutorial",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Xn1VQ-xOT67ZfJJTM4r1p",
+     "title": "Dialog",
+     "slug": "dialog",
+     "links": [
+      {
+       "title": "Google developers: Animations",
+       "url": "https://www.youtube.com/watch?v=N_x7SV3I3P0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "o5rzmnaQeiSh9ocvfJPpK",
+     "title": "Navigation Components",
+     "slug": "navigation-components",
+     "links": []
+    },
+    {
+     "id": "Dp2DOX10u2xJUjB8Okhzh",
+     "title": "Box",
+     "slug": "box",
+     "links": [
+      {
+       "title": "A Comprehensive Guide to Box in Jetpack Compose",
+       "url": "https://medium.com/@ramadan123sayed/a-comprehensive-guide-to-box-in-jetpack-compose-a0eb3838b897",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "pEBpXv3Jf1AzBNHlvVrG8",
+     "title": "Icon",
+     "slug": "icon",
+     "links": [
+      {
+       "title": "IconButton in Jetpack Compose. Ever wondered how to use icons as… | by Dhivya | Medium",
+       "url": "https://medium.com/@dhivyakgf/iconbutton-in-jetpack-compose-bc1f1268c745",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "EzLjX4iRT7AxkAOsJYnSU",
+     "title": "Card",
+     "slug": "card",
+     "links": [
+      {
+       "title": "Mastering Jetpack Compose Cards: Complete Guide to Material 3 Cards | by Ramadan Sayed | Medium",
+       "url": "https://medium.com/@ramadan123sayed/mastering-jetpack-compose-cards-complete-guide-to-material-3-cards-a41ce7af4716",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "pHxtpvd7U8CbIW6yebcVX",
+     "title": "Animations",
+     "slug": "animations",
+     "links": []
+    },
+    {
+     "id": "mhxUDPHI-6NHwOxsdVn65",
+     "title": "Drawer",
+     "slug": "drawer",
+     "links": [
+      {
+       "title": "Crafting an Elegant Navigation Drawer in Jetpack Compose | by Abhishek Pathak | Medium",
+       "url": "https://medium.com/@myofficework000/crafting-an-elegant-navigation-drawer-in-jetpack-compose-49fac924e30f",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "U8iMGGOd2EgPxSuwSG39Z",
+     "title": "Scaffold",
+     "slug": "scaffold",
+     "links": [
+      {
+       "title": "Understanding Scaffold in Jetpack Compose: A Comprehensive Guide",
+       "url": "https://medium.com/@ramadan123sayed/understanding-scaffold-in-jetpack-compose-a-comprehensive-guide-e248c2406412",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "UAerxLQ1ZB6N6LS1IhfNk",
+     "title": "NavHost",
+     "slug": "navhost",
+     "links": [
+      {
+       "title": "Navigation in Jetpack Compose. | by Chase | Medium",
+       "url": "https://medium.com/@jpmtech/navigation-in-jetpack-compose-c9e1fcfd2cdd",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "lEdmnJhs-WN-A6glX2DeA",
+     "title": "ViewModel state",
+     "slug": "viewmodel-state",
+     "links": [
+      {
+       "title": "Compose State vs ViewModel: Complete Android Developer Guide 2025",
+       "url": "https://www.brahimoubbad.com/2025/05/compose-state-vs-viewmodel-complete.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "qNzC8sQqQaDnG1oy1jiO0",
+     "title": "ConstraintLayout",
+     "slug": "constraintlayout",
+     "links": [
+      {
+       "title": "Constraint Layout — Jetpack Compose",
+       "url": "https://medium.com/@jayeshseth/constraint-layout-jetpack-compose-a3545f3dee00",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "8axL6Fa5fm1xWPP07MUbD",
+     "title": "remember / State",
+     "slug": "remember--state",
+     "links": [
+      {
+       "title": "Understanding remember in Jetpack Compose: A Deep Dive from First Principles",
+       "url": "https://medium.com/@sandeepkella23/understanding-remember-in-jetpack-compose-a-deep-dive-from-first-principles-2587b2098323",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "XTMhA-rYiXP7aVFk2nDLY",
+     "title": "Side effects",
+     "slug": "side-effects",
+     "links": [
+      {
+       "title": "Complete Guide to Side Effects in Jetpack Compose",
+       "url": "https://proandroiddev.com/complete-guide-to-side-effects-in-jetpack-compose-5be32b09514a",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "znvZp24L-PcQwkSObtixs",
+     "title": "TextView",
+     "slug": "textview",
+     "links": [
+      {
+       "title": "TextView",
+       "url": "https://developer.android.com/reference/android/widget/TextView",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "A4rtNULX_MoV93IH1Lgqw",
+     "title": "ImageView",
+     "slug": "imageview",
+     "links": [
+      {
+       "title": "Android Developers: ImageView",
+       "url": "https://developer.android.com/reference/android/widget/ImageView",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "2iDJrxjXOt7o2fPp2HfRl",
+     "title": "Fragments",
+     "slug": "fragments",
+     "links": []
+    },
+    {
+     "id": "xIvplWfe-uDr9iHjPT1Mx",
+     "title": "RecycleView",
+     "slug": "recycleview",
+     "links": []
+    },
+    {
+     "id": "3fFNMhQIuuh-NRzSXYpXO",
+     "title": "Constraint",
+     "slug": "constraint",
+     "links": []
+    }
+   ],
+   "slug": "interface--navigation",
+   "links": []
+  },
+  {
+   "id": "jePGzTejFe4ryA5qFFmjl",
+   "title": "Design & Architecture",
+   "subtopics": [
+    {
+     "id": "Xv0es_z64vh-QzivMeAT3",
+     "title": "Authentication",
+     "slug": "authentication",
+     "links": []
+    },
+    {
+     "id": "xB4evbD07n1VrHOIpowV4",
+     "title": "Crashlytics",
+     "slug": "crashlytics",
+     "links": [
+      {
+       "title": "Firebase: Crashlytics",
+       "url": "https://www.youtube.com/watch?v=LhjTAkifr6g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Bz-BkfzsDHAbAw3HD7WCd",
+     "title": "MVI",
+     "slug": "mvi",
+     "links": [
+      {
+       "title": "MVI with Kotlin",
+       "url": "https://proandroiddev.com/mvi-architecture-with-kotlin-flows-and-channels-d36820b2028d",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "pSU-NZtjBh-u0WKTYfjk_",
+     "title": "MVVM",
+     "slug": "mvvm",
+     "links": [
+      {
+       "title": "Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "design--architecture",
+   "links": [
+    {
+     "title": "Model-View-Controller (MVC)",
+     "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller",
+     "kind": "article"
+    },
+    {
+     "title": "Model-View-Presenter (MVP)",
+     "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter",
+     "kind": "article"
+    },
+    {
+     "title": "Model-View-ViewModel (MVVM)",
+     "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel",
+     "kind": "article"
+    },
+    {
+     "title": "Model-View-Intent (MVI)",
+     "url": "https://www.raywenderlich.com/817602-mvi-architecture-for-android-tutorial-getting-started",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "0fNQWRxst8xRstIfPaPO6",
+   "title": "Storage",
+   "subtopics": [
+    {
+     "id": "PKql1HY0PLMfp50FRELXL",
+     "title": "Shared Preferences",
+     "slug": "shared-preferences",
+     "links": [
+      {
+       "title": "SharedPreferences in Android",
+       "url": "https://www.youtube.com/watch?v=rJ3uwqko9Ew",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "GWq3s1iTxQOp1BstHscJ9",
+     "title": "DataStore",
+     "slug": "datastore",
+     "links": [
+      {
+       "title": "Introduction to DataStore",
+       "url": "https://www.youtube.com/watch?v=9ws-cJzlJkU&list=PLWz5rJ2EKKc8to3Ere-ePuco69yBUmQ9C",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Bfg4So5RlI09zFNcburJd",
+     "title": "Room Database",
+     "slug": "room-database",
+     "links": [
+      {
+       "title": "The Full Beginner's Guide for Room in Android",
+       "url": "https://www.youtube.com/watch?v=bOd3wO0uFr8&t=10s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "1Tz-Shj_Tuz2U8llEAcLr",
+     "title": "Remote Config",
+     "slug": "remote-config",
+     "links": [
+      {
+       "title": "Getting Started with Remote Config",
+       "url": "https://www.youtube.com/watch?v=pcnnbjAAIkI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "aF_xFIqTjQbENtC7pkXvJ",
+     "title": "MVP",
+     "slug": "mvp",
+     "links": [
+      {
+       "title": "Model View Presenter",
+       "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "w1A6wPKSd3Yh2luuHV-aE",
+     "title": "MVC",
+     "slug": "mvc",
+     "links": [
+      {
+       "title": "MVC",
+       "url": "https://developer.mozilla.org/en-US/docs/Glossary/MVC",
+       "kind": "article"
+      },
+      {
+       "title": "Model View Controller",
+       "url": "https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "A4kdaj6AFueUgPI7hwKi5",
+     "title": "File System",
+     "slug": "file-system",
+     "links": [
+      {
+       "title": "Android File System",
+       "url": "https://www.androidauthority.com/android-file-system-1010817/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "e3vHFaFFMV7kI9q6yf5e9",
+     "title": "Cloud Messaging",
+     "slug": "cloud-messaging",
+     "links": [
+      {
+       "title": "Firebase Cloud Messaging",
+       "url": "https://www.youtube.com/watch?v=sioEY4tWmLI&list=PLl-K7zZEsYLkuHRCtHTpi6JYHka8oHLft",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "storage",
+   "links": []
+  },
+  {
+   "id": "j5qmSMOdhpGZo1XOUVx1k",
+   "title": "Security",
+   "subtopics": [
+    {
+     "id": "3EEfKAd-ppIQpdQSEhbA1",
+     "title": "FireStore",
+     "slug": "firestore",
+     "links": []
+    },
+    {
+     "id": "ZF5XgO7I_J9928bD3CVXo",
+     "title": "Repository Pattern",
+     "slug": "repository-pattern",
+     "links": [
+      {
+       "title": "Repository Pattern",
+       "url": "https://en.wikipedia.org/wiki/Repository_pattern",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "security",
+   "links": []
+  },
+  {
+   "id": "cFYZ2C7yNnY6NHKUNP2Z4",
+   "title": "Asynchronism",
+   "subtopics": [],
+   "slug": "asynchronism",
+   "links": [
+    {
+     "title": "Asynchronous Task Execution",
+     "url": "https://medium.com/@cpvasani48/asynchronous-task-execution-in-android-a-guide-with-example-44732744f3b8",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "Yb6aKJMMCxU1QVltWg3Dr",
+   "title": "Network",
+   "subtopics": [
+    {
+     "id": "784fiIdKrQDlIm3VIiJQN",
+     "title": "Builder Pattern",
+     "slug": "builder-pattern",
+     "links": [
+      {
+       "title": "Android Builder Pattern",
+       "url": "https://medium.com/kayvan-kaseb/builder-design-pattern-in-android-a38dccb75485",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "D4ZXQOKJkyFYNZIy-MJ9Y",
+     "title": "Google Admob",
+     "slug": "google-admob",
+     "links": []
+    },
+    {
+     "id": "DeOxj6RzQBYfEWV-M1Ybm",
+     "title": "Factory Pattern",
+     "slug": "factory-pattern",
+     "links": []
+    },
+    {
+     "id": "dDMRYiqrKyOBnRRQc8zsp",
+     "title": "Retro",
+     "slug": "retro",
+     "links": [
+      {
+       "title": "Retrofit in Android Studio",
+       "url": "https://www.youtube.com/watch?v=KJSBsRKqNwU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "i_cKmTnGAYw8xpHwZHjAd",
+     "title": "Coroutines",
+     "slug": "coroutines",
+     "links": []
+    },
+    {
+     "id": "BeGrA5BDBMZP1Jy7n-wl-",
+     "title": "Threads",
+     "slug": "threads",
+     "links": []
+    },
+    {
+     "id": "m5rumeynEbS8T27pelr0-",
+     "title": "Google Play Services",
+     "slug": "google-play-services",
+     "links": []
+    },
+    {
+     "id": "N_auRfGKkeIIc-qiHLkR_",
+     "title": "Observer Pattern",
+     "slug": "observer-pattern",
+     "links": [
+      {
+       "title": "Observer Pattern",
+       "url": "https://en.wikipedia.org/wiki/Observer_pattern",
+       "kind": "article"
+      },
+      {
+       "title": "Observer Pattern",
+       "url": "https://refactoring.guru/design-patterns/observer",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "5pVuwOItAhUxxJX8ysAsn",
+     "title": "OkHttp",
+     "slug": "okhttp",
+     "links": []
+    },
+    {
+     "id": "zXsNEyRbb8UpEOAUv6FpY",
+     "title": "RxJava",
+     "slug": "rxjava",
+     "links": []
+    },
+    {
+     "id": "4h37WBpYxRRyw9oH8ge7o",
+     "title": "RxKotlin",
+     "slug": "rxkotlin",
+     "links": []
+    },
+    {
+     "id": "S5FVF9rMgVSSDKXJW2GYb",
+     "title": "Google Maps",
+     "slug": "google-maps",
+     "links": []
+    },
+    {
+     "id": "W-WTIiQml8dLK6i_V69JK",
+     "title": "Flow",
+     "slug": "flow",
+     "links": []
+    },
+    {
+     "id": "ww0fTbdXwVr-QIOClU7ng",
+     "title": "Apollo-Android",
+     "slug": "apollo-android",
+     "links": []
+    },
+    {
+     "id": "OAb_JD64uGm2tPoue7w6t",
+     "title": "WorkManager",
+     "slug": "workmanager",
+     "links": []
+    }
+   ],
+   "slug": "network",
+   "links": []
+  },
+  {
+   "id": "ZEdn2yy-IwHN3kOYr2ZbC",
+   "title": "Common Services",
+   "subtopics": [
+    {
+     "id": "7rbsp1o5bzIJP11BRIoeG",
+     "title": "RxKotlin",
+     "slug": "rxkotlin",
+     "links": []
+    },
+    {
+     "id": "xk0vnWr7uESdzYRxwFjoK",
+     "title": "RxJava",
+     "slug": "rxjava",
+     "links": []
+    },
+    {
+     "id": "VFOD4JrV8kZ2583G3oT95",
+     "title": "Timber",
+     "slug": "timber",
+     "links": []
+    },
+    {
+     "id": "TiokceMGU9caqiR0lbFYL",
+     "title": "LiveData",
+     "slug": "livedata",
+     "links": []
+    },
+    {
+     "id": "-ONSC-ImGSELbamKmjIlH",
+     "title": "Espresso",
+     "slug": "espresso",
+     "links": []
+    },
+    {
+     "id": "gvGAwjk_nhEgxzZ_c3f6b",
+     "title": "JUnit",
+     "slug": "junit",
+     "links": [
+      {
+       "title": "Junit for android",
+       "url": "https://www.youtube.com/watch?v=jE1vQGVHaQA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "common-services",
+   "links": []
+  },
+  {
+   "id": "77F9F3oI5CPgwgM_hxWfa",
+   "title": "Linting",
+   "subtopics": [
+    {
+     "id": "3i4g9ZWgLxKb2UMgRJi4Q",
+     "title": "Leak Canary",
+     "slug": "leak-canary",
+     "links": []
+    },
+    {
+     "id": "qtXM9K7wyjOFuEMlZrB3C",
+     "title": "Dependency Injection",
+     "slug": "dependency-injection",
+     "links": []
+    },
+    {
+     "id": "7RKN1FNtRE_BE6QeAQrKb",
+     "title": "Chucker",
+     "slug": "chucker",
+     "links": [
+      {
+       "title": "Network Traffic Inspection with Chucker",
+       "url": "https://medium.com/tech-takeaways/simple-android-network-traffic-inspection-with-chucker-and-seismic-1e6162c51f64",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "linting",
+   "links": []
+  },
+  {
+   "id": "ZOQm5OlzCA-h_yxywwDrW",
+   "title": "Testing",
+   "subtopics": [
+    {
+     "id": "zMbXQH17Q52opdbitPzj7",
+     "title": "Ktlint",
+     "slug": "ktlint",
+     "links": []
+    },
+    {
+     "id": "RUvuCp_JK5MQQT13SSHUV",
+     "title": "Detekt",
+     "slug": "detekt",
+     "links": []
+    },
+    {
+     "id": "CK7Ce632fdTgxeFsRUVvd",
+     "title": "Dagger",
+     "slug": "dagger",
+     "links": []
+    },
+    {
+     "id": "ooo_k2k_vUBR_jQ7Ke6Et",
+     "title": "Hilt",
+     "slug": "hilt",
+     "links": []
+    },
+    {
+     "id": "UMqZ-jmXKDXKuu8bzqDH_",
+     "title": "Koin",
+     "slug": "koin",
+     "links": [
+      {
+       "title": "@officialKotlin Coroutines",
+       "url": "https://kotlinlang.org/docs/reference/coroutines-overview.html",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "testing",
+   "links": []
+  },
+  {
+   "id": "6KbSUAoT_jTudFoIbwMpA",
+   "title": "Debugging",
+   "subtopics": [
+    {
+     "id": "ACUJlDDR0jqEohsFzWEoQ",
+     "title": "Jetpack Benchmark",
+     "slug": "jetpack-benchmark",
+     "links": []
+    }
+   ],
+   "slug": "debugging",
+   "links": []
+  },
+  {
+   "id": "kc6buUsLAeZeUb4Tk0apM",
+   "title": "Distribution",
+   "subtopics": [
+    {
+     "id": "T7q_quNaIAuGi96OdnDT1",
+     "title": "Firebase Distribution",
+     "slug": "firebase-distribution",
+     "links": []
+    },
+    {
+     "id": "_FSlD_qTz5Xo0x3pB6sZI",
+     "title": "Signed APK",
+     "slug": "signed-apk",
+     "links": []
+    },
+    {
+     "id": "HgRdgi2Hu4C8YLG5PXfoo",
+     "title": "Google Playstore",
+     "slug": "google-playstore",
+     "links": []
+    }
+   ],
+   "slug": "distribution",
+   "links": []
+  }
+ ]
+}

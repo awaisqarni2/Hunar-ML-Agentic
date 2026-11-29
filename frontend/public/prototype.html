@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUNAR. — Multi-Agent Career Coach</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        hunar: {
+                            bg: '#070C14',
+                            rail: '#0A1220',
+                            card: '#0F1A2E',
+                            cardHover: '#14233D',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            emerald: '#10B981',
+                            emeraldGlow: 'rgba(16, 185, 129, 0.2)',
+                            userBubble: '#111E33',
+                            aiBubble: '#0F1929',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(7, 12, 20, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.4);
+        }
+        .glass-panel {
+            background: rgba(15, 26, 46, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .glass-dock {
+            background: rgba(10, 18, 32, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px 0 rgba(16, 185, 129, 0.08);
+        }
+        .auth-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 12, 20, 0) 65%);
+        }
+    </style>
+</head>
+<body class="bg-hunar-bg text-slate-100 font-sans h-screen overflow-hidden flex flex-col md:flex-row antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- ========================================== -->
+    <!-- 0. SINGLE-PAGE AUTHENTICATION GATEWAY      -->
+    <!-- ========================================== -->
+    <div id="auth-screen" class="fixed inset-0 z-50 bg-hunar-bg auth-glow flex items-center justify-center p-4 overflow-y-auto transition-all duration-500">
+        <!-- Decorative Background Grid -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none"></div>
+
+        <div class="relative w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl bg-slate-900/85 backdrop-blur-2xl border border-slate-800/90 shadow-2xl overflow-hidden my-auto">
+            
+            <!-- Left Branding & Multi-Agent Preview Column -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-slate-950 via-hunar-rail to-slate-900 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800/80 relative overflow-hidden">
+                <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div>
+                    <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-md mb-6">
+                        <span class="font-black tracking-tighter text-lg text-white">H<span class="text-emerald-400 text-xl leading-none">.</span></span>
+                        <span class="text-xs font-bold tracking-wider uppercase text-slate-300">HUNAR AI</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                        Your Multi-Agent <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Career Co-Pilot</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-3 leading-relaxed">
+                        Orchestrate 84-day personalized technical roadmaps, daily hands-on sprints, and real-time mock system design interviews.
+                    </p>
+                </div>
+
+                <!-- Mini Agent Status Cards -->
+                <div class="space-y-2.5 my-8 hidden sm:block">
+                    <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800/80 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-sm">🎯</div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-200">Career Strategist Agent</div>
+                            <div class="text-[11px] text-slate-500">Dynamic 84-day curriculum builder</div>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800/80 flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-sm">🧠</div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-200">Technical Mentor Agent</div>
+                            <div class="text-[11px] text-slate-500">Code reviews, PyTorch &amp; RAG architecture</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Login / Register Form Column -->
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+                
+                <!-- Auth Mode Toggle Pills -->
+                <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-950 border border-slate-800 mb-6">
+                    <button type="button" id="tab-btn-login" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-xs font-bold transition-all duration-200 bg-slate-800 text-white shadow">
+                        Sign In
+                    </button>
+                    <button type="button" id="tab-btn-register" onclick="switchAuthMode('register')" class="py-2 rounded-xl text-xs font-bold transition-all duration-200 text-slate-400 hover:text-slate-200">
+                        Create Account
+                    </button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Welcome back</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Sign in to resume your Day 12 career sprint.</p>
+                    </div>
+
+                    <div class="space-y-3 pt-1">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="email" id="login-email" required value="awais@hunar.ai" placeholder="you@domain.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label class="block text-xs font-semibold text-slate-300">Password</label>
+                                <button type="button" onclick="showToast('Password reset link sent to your email')" class="text-[11px] text-emerald-400 hover:underline">Forgot password?</button>
+                            </div>
+                            <div class="relative">
+                                <i data-lucide="lock" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="password" id="login-password" required value="••••••••••••" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                                <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 mt-2">
+                        <span>Launch Workspace</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5">
+                    <div>
+                        <h2 class="text-xl font-bold text-white">Initialize your AI Coach</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Create an account to generate your custom 84-day roadmap.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+                            <div class="relative">
+                                <i data-lucide="user" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="reg-name" required placeholder="e.g. Awais Khan" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Target Role</label>
+                            <div class="relative">
+                                <i data-lucide="briefcase" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <select id="reg-role" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+                                    <option value="AI Engineer">AI Engineer</option>
+                                    <option value="Staff AI Architect">Staff AI Architect</option>
+                                    <option value="Full-Stack Developer">Full-Stack Developer</option>
+                                    <option value="MLOps Engineer">MLOps Engineer</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="email" id="reg-email" required placeholder="you@domain.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Create Password</label>
+                        <div class="relative">
+                            <i data-lucide="lock" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="password" id="reg-password" required minlength="6" placeholder="Min. 6 characters" class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                            <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 mt-1">
+                        <span>Create Account &amp; Generate Roadmap</span>
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. SLIM ICON-RAIL LEFT SIDEBAR            -->
+    <!-- ========================================== -->
+    <aside class="w-full md:w-20 md:h-screen bg-hunar-rail border-b md:border-b-0 md:border-r border-slate-800/60 flex md:flex-col items-center justify-between p-3 z-40 shrink-0">
+        
+        <!-- Top Logo -->
+        <div class="flex items-center justify-center pt-1 md:pt-3">
+            <button onclick="switchTab('chat')" title="HUNAR. — Multi-Agent Career Coach" class="group relative p-2 rounded-2xl bg-gradient-to-b from-slate-800/80 to-slate-900/90 border border-slate-700/60 hover:border-emerald-500/50 transition-all duration-300 shadow-lg">
+                <div class="w-8 h-8 flex items-center justify-center font-black tracking-tighter text-lg text-white">
+                    H<span class="text-emerald-400 text-xl leading-none">.</span>
+                </div>
+                <div class="absolute left-full ml-3 px-2.5 py-1 bg-slate-900 text-emerald-400 text-xs font-bold rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50 border border-emerald-500/20">
+                    HUNAR. AI
+                </div>
+            </button>
+        </div>
+
+        <!-- Middle Navigation Icons -->
+        <nav class="flex md:flex-col items-center gap-1.5 md:gap-3 my-auto">
+            
+            <button onclick="switchTab('chat')" id="nav-chat" class="nav-btn active group relative p-3 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all duration-200">
+                <i data-lucide="message-square-text" class="w-5 h-5"></i>
+                <div class="active-indicator absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#10B981]"></div>
+                <div class="absolute left-full ml-3 px-2.5 py-1 bg-slate-900 text-slate-200 text-xs font-medium rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50 border border-slate-800">
+                    Chat &amp; Co-Pilot
+                </div>
+            </button>
+
+            <button onclick="switchTab('today')" id="nav-today" class="nav-btn group relative p-3 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all duration-200">
+                <i data-lucide="check-square" class="w-5 h-5"></i>
+                <div class="active-indicator hidden absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#10B981]"></div>
+                <div class="absolute left-full ml-3 px-2.5 py-1 bg-slate-900 text-slate-200 text-xs font-medium rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50 border border-slate-800">
+                    Today's Plan
+                </div>
+            </button>
+
+            <button onclick="switchTab('roadmap')" id="nav-roadmap" class="nav-btn group relative p-3 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all duration-200">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                <div class="active-indicator hidden absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#10B981]"></div>
+                <div class="absolute left-full ml-3 px-2.5 py-1 bg-slate-900 text-slate-200 text-xs font-medium rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50 border border-slate-800">
+                    84-Day Roadmap
+                </div>
+            </button>
+
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn group relative p-3 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all duration-200">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                <div class="active-indicator hidden absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#10B981]"></div>
+                <div class="absolute left-full ml-3 px-2.5 py-1 bg-slate-900 text-slate-200 text-xs font-medium rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50 border border-slate-800">
+                    Dashboard Overview
+                </div>
+            </button>
+
+            <button onclick="switchTab('progress')" id="nav-progress" class="nav-btn group relative p-3 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all duration-200">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                <div class="active-indicator hidden absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#10B981]"></div>
+                <div class="absolute left-full ml-3 px-2.5 py-1 bg-slate-900 text-slate-200 text-xs font-medium rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50 border border-slate-800">
+                    Skill Analytics &amp; Progress
+                </div>
+            </button>
+
+            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn group relative p-3 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all duration-200">
+                <i data-lucide="sliders" class="w-5 h-5"></i>
+                <div class="active-indicator hidden absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-emerald-400 rounded-r-full shadow-[0_0_10px_#10B981]"></div>
+                <div class="absolute left-full ml-3 px-2.5 py-1 bg-slate-900 text-slate-200 text-xs font-medium rounded-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-50 border border-slate-800">
+                    Preferences &amp; Agent Settings
+                </div>
+            </button>
+
+        </nav>
+
+        <!-- User Avatar -->
+        <div class="relative pb-1 md:pb-3">
+            <button id="user-menu-btn" onclick="toggleUserPopover()" class="group relative flex items-center justify-center p-0.5 rounded-full ring-2 ring-emerald-500/40 hover:ring-emerald-400 transition-all duration-200 focus:outline-none">
+                <div id="rail-user-initial" class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-bold text-slate-950 text-base shadow-md">
+                    A
+                </div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-hunar-rail rounded-full"></span>
+            </button>
+
+            <!-- User Popover Menu -->
+            <div id="user-popover" class="hidden absolute bottom-full left-0 md:left-full md:bottom-2 ml-2 mb-2 w-64 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+                    <div id="popover-user-initial" class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-bold text-emerald-400 text-lg">
+                        A
+                    </div>
+                    <div class="overflow-hidden">
+                        <h4 id="popover-user-name" class="font-bold text-slate-100 text-sm truncate">Awais</h4>
+                        <p id="popover-user-role" class="text-xs text-emerald-400 font-medium truncate">AI Engineer</p>
+                        <p id="popover-user-email" class="text-[11px] text-slate-400 truncate">awais@hunar.ai</p>
+                    </div>
+                </div>
+                <div class="py-2 space-y-1">
+                    <a href="#settings" onclick="switchTab('settings'); toggleUserPopover();" class="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-lg transition">
+                        <i data-lucide="user" class="w-4 h-4 text-slate-400"></i> Edit Profile
+                    </a>
+                    <a href="#progress" onclick="switchTab('progress'); toggleUserPopover();" class="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-lg transition">
+                        <i data-lucide="award" class="w-4 h-4 text-slate-400"></i> Career Goal: Lead Architect
+                    </a>
+                </div>
+                <div class="pt-2 border-t border-slate-800">
+                    <button onclick="triggerLogout()" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-rose-400 hover:bg-rose-500/10 rounded-lg transition">
+                        <i data-lucide="log-out" class="w-4 h-4 text-rose-400"></i> Log out
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- 2. RIGHT MAIN WORKSPACE                   -->
+    <!-- ========================================== -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative bg-gradient-to-b from-hunar-bg to-[#0B121F]">
+        
+        <!-- Header Bar -->
+        <header class="h-16 border-b border-slate-800/60 px-4 md:px-8 flex items-center justify-between glass-panel z-20 shrink-0 relative">
+            
+            <!-- Left Header Section: Interactive Chat Title & Session Switcher Trigger -->
+            <div class="flex items-center gap-2.5">
+                <div class="relative">
+                    <button id="chat-switcher-trigger" onclick="toggleChatHistoryPopover()" class="group flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-slate-900/60 hover:bg-slate-800/90 border border-slate-800 hover:border-emerald-500/40 transition-all duration-200">
+                        <i data-lucide="message-square-text" class="w-5 h-5 text-emerald-400"></i>
+                        <span id="header-chat-title" class="text-sm font-bold text-slate-100 tracking-tight max-w-[140px] sm:max-w-[220px] truncate">Chat</span>
+                        
+                        <!-- Status Pill matching user screenshot -->
+                        <span id="header-chat-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 gap-1.5 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="badge-text">Roadmap • Day 12 of 84</span>
+                        </span>
+
+                        <i data-lucide="chevron-down" id="switcher-chevron" class="w-4 h-4 text-slate-400 group-hover:text-emerald-400 transition-transform duration-200"></i>
+                    </button>
+
+                    <!-- RECENT CHATS POPOVER SWITCHER -->
+                    <div id="chat-history-popover" class="hidden absolute top-full left-0 mt-2 w-80 sm:w-96 bg-slate-900/95 backdrop-blur-2xl border border-slate-800 rounded-2xl shadow-2xl z-50 p-3.5 space-y-3 animate-in fade-in zoom-in-95 duration-150">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-800/80">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="history" class="w-4 h-4 text-emerald-400"></i>
+                                <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Recent Conversations</h3>
+                            </div>
+                            <button onclick="createNewChat(); toggleChatHistoryPopover();" class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition shadow-sm">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> New
+                            </button>
+                        </div>
+
+                        <!-- Search Filter -->
+                        <div class="relative">
+                            <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                            <input type="text" id="chat-search-input" onkeyup="filterChatHistory()" placeholder="Search chat history..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+
+                        <!-- Dynamic List of Chat Sessions -->
+                        <div id="chat-history-list" class="max-h-72 overflow-y-auto space-y-1 pr-1">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dedicated New Chat Button in Header -->
+                <button onclick="createNewChat()" title="Start New Chat Session" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 hover:border-emerald-500/50 transition-all duration-200 flex items-center gap-1.5 text-xs font-semibold shrink-0">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">New Chat</span>
+                </button>
+            </div>
+
+            <!-- Right Header: Multi-Agent Status Indicator -->
+            <div class="flex items-center gap-3">
+                <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800/80 text-xs">
+                    <div class="flex -space-x-1.5">
+                        <span class="w-5 h-5 rounded-full bg-emerald-500/30 border border-emerald-400 flex items-center justify-center text-[10px] text-emerald-300 font-bold">🎯</span>
+                        <span class="w-5 h-5 rounded-full bg-indigo-500/30 border border-indigo-400 flex items-center justify-center text-[10px] text-indigo-300 font-bold">🧠</span>
+                        <span class="w-5 h-5 rounded-full bg-teal-500/30 border border-teal-400 flex items-center justify-center text-[10px] text-teal-300 font-bold">📄</span>
+                    </div>
+                    <span class="text-slate-300 font-medium">Multi-Agent Active</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="text-emerald-400 font-mono text-[11px]">Career Strategist</span>
+                </div>
+
+                <button onclick="switchTab('settings')" class="p-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 transition">
+                    <i data-lucide="bell" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Container -->
+        <div id="content-container" class="flex-1 overflow-y-auto relative flex flex-col">
+            
+            <!-- VIEW 1: CHAT VIEW -->
+            <section id="view-chat" class="tab-view flex-1 flex flex-col justify-between max-w-4xl w-full mx-auto px-4 md:px-6 pt-6 pb-36">
+                
+                <!-- Chat Stream -->
+                <div id="chat-stream" class="space-y-6">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+
+            </section>
+
+            <!-- VIEW 2: TODAY'S PLAN (INTERACTIVE TASK DETAILS & RESOURCES) -->
+            <section id="view-today" class="tab-view hidden flex-1 max-w-5xl w-full mx-auto px-4 md:px-8 py-8 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/60 p-6 rounded-3xl border border-slate-800">
+                    <div>
+                        <div class="flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1">
+                            <i data-lucide="calendar" class="w-4 h-4"></i> Day 12 Focus Mode
+                        </div>
+                        <h2 class="text-2xl font-bold text-white">Today's AI Engineering Sprint</h2>
+                        <p class="text-sm text-slate-400 mt-1">Mastering FlashAttention-2, PyTorch Hooks &amp; Distributed Memory Optimization</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <div id="today-tasks-counter" class="text-2xl font-bold text-emerald-400">2 / 4</div>
+                            <div class="text-[11px] text-slate-400">Tasks Completed</div>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="trophy" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Actionable Checklist (Click card for learning details)</h3>
+                            <span class="text-xs text-slate-500">Tap card to expand media &amp; docs</span>
+                        </div>
+                        
+                        <!-- TASK 1 -->
+                        <div class="rounded-2xl bg-slate-900/80 border border-emerald-500/30 overflow-hidden transition-all duration-200">
+                            <div onclick="toggleTaskDetail('task-1')" class="p-4 flex items-start gap-3 cursor-pointer hover:bg-slate-800/40 select-none">
+                                <input type="checkbox" id="today-check-1" checked onclick="event.stopPropagation(); toggleTodayTaskStatus(1)" class="mt-1 w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-700 focus:ring-emerald-400">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h4 id="today-title-1" class="text-sm font-semibold text-slate-200 line-through">Review FlashAttention Paper Notes</h4>
+                                        <i data-lucide="chevron-down" id="task-chevron-1" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-0.5">Understand IO-awareness, GPU SRAM tiling mechanics &amp; memory bandwidth limits.</p>
+                                    <div class="flex items-center gap-2 mt-2">
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">Done • 30 mins</span>
+                                        <span class="text-[11px] text-slate-500 hover:text-emerald-400 flex items-center gap-1"><i data-lucide="book-open" class="w-3 h-3"></i> 2 Resources</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Expanded Drawer Task 1 -->
+                            <div id="task-detail-1" class="hidden border-t border-slate-800/80 bg-slate-950/60 p-4 space-y-4 animate-in fade-in duration-150">
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Covered Topics
+                                    </h5>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">GPU SRAM Tiling</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Memory-IO Bottlenecks</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Online Softmax Technique</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Backward Pass Recomputation</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="youtube" class="w-3.5 h-3.5 text-rose-400"></i> Curated YouTube Video
+                                    </h5>
+                                    <a href="https://www.youtube.com/results?search_query=FlashAttention+GPU+Memory+and+Tiling+explained" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition group">
+                                        <div class="w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 group-hover:scale-105 transition-transform">
+                                            <i data-lucide="play" class="w-5 h-5 fill-rose-400/20"></i>
+                                        </div>
+                                        <div class="flex-1 overflow-hidden">
+                                            <h6 class="text-xs font-bold text-slate-100 group-hover:text-emerald-400 truncate">FlashAttention GPU Memory &amp; Tiling Explained</h6>
+                                            <p class="text-[11px] text-slate-400">AI Coffee Break with Letitia • 14:20 mins</p>
+                                        </div>
+                                        <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 shrink-0"></i>
+                                    </a>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="link" class="w-3.5 h-3.5"></i> Study Resources &amp; Documentation
+                                    </h5>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <a href="https://arxiv.org/abs/2205.14135" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-between transition text-xs">
+                                            <span class="text-slate-300 font-medium truncate">FlashAttention Official ArXiv Paper</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">Docs</span>
+                                        </a>
+                                        <a href="https://github.com/Dao-AILab/flash-attention" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-between transition text-xs">
+                                            <span class="text-slate-300 font-medium truncate">Dao-AILab FlashAttention GitHub</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-[10px] font-mono">Repo</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <button onclick="switchTab('chat'); sendQuickPrompt('Explain how FlashAttention uses SRAM tiling to prevent HBM memory bottlenecks.');" class="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition flex items-center justify-center gap-2">
+                                    <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Ask Coach about FlashAttention SRAM Tiling
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TASK 2 -->
+                        <div class="rounded-2xl bg-slate-900/80 border border-emerald-500/30 overflow-hidden transition-all duration-200">
+                            <div onclick="toggleTaskDetail('task-2')" class="p-4 flex items-start gap-3 cursor-pointer hover:bg-slate-800/40 select-none">
+                                <input type="checkbox" id="today-check-2" checked onclick="event.stopPropagation(); toggleTodayTaskStatus(2)" class="mt-1 w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-700 focus:ring-emerald-400">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h4 id="today-title-2" class="text-sm font-semibold text-slate-200 line-through">Implement PyTorch Custom Attention Hook</h4>
+                                        <i data-lucide="chevron-down" id="task-chevron-2" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-0.5">Benchmark memory reduction vs standard Scaled Dot-Product Attention.</p>
+                                    <div class="flex items-center gap-2 mt-2">
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">Done • 45 mins</span>
+                                        <span class="text-[11px] text-slate-500 hover:text-emerald-400 flex items-center gap-1"><i data-lucide="book-open" class="w-3 h-3"></i> 2 Resources</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Expanded Drawer Task 2 -->
+                            <div id="task-detail-2" class="hidden border-t border-slate-800/80 bg-slate-950/60 p-4 space-y-4 animate-in fade-in duration-150">
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Covered Topics
+                                    </h5>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">PyTorch Hooks</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Forward &amp; Backward Hooks</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Tensor Memory Profiler</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Torch CUDA Memory Allocator</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="youtube" class="w-3.5 h-3.5 text-rose-400"></i> Curated YouTube Video
+                                    </h5>
+                                    <a href="https://www.youtube.com/results?search_query=PyTorch+Hooks+and+Custom+Autograd+tutorial" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition group">
+                                        <div class="w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 group-hover:scale-105 transition-transform">
+                                            <i data-lucide="play" class="w-5 h-5 fill-rose-400/20"></i>
+                                        </div>
+                                        <div class="flex-1 overflow-hidden">
+                                            <h6 class="text-xs font-bold text-slate-100 group-hover:text-emerald-400 truncate">PyTorch Hooks and Custom Autograd Functions</h6>
+                                            <p class="text-[11px] text-slate-400">PyTorch Official Tutorial • 18:45 mins</p>
+                                        </div>
+                                        <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 shrink-0"></i>
+                                    </a>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="link" class="w-3.5 h-3.5"></i> Study Resources &amp; Documentation
+                                    </h5>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <a href="https://pytorch.org/docs/stable/notes/modules.html" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-between transition text-xs">
+                                            <span class="text-slate-300 font-medium truncate">PyTorch Official Hooks Documentation</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">Docs</span>
+                                        </a>
+                                        <a href="https://github.com/pytorch/examples" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-between transition text-xs">
+                                            <span class="text-slate-300 font-medium truncate">Attention Hook Implementation Guide</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[10px] font-mono">Guide</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <button onclick="switchTab('chat'); sendQuickPrompt('Show me code snippet for PyTorch custom attention register_forward_hook');" class="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition flex items-center justify-center gap-2">
+                                    <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Request Code Example from Coach
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TASK 3 -->
+                        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 overflow-hidden transition-all duration-200">
+                            <div onclick="toggleTaskDetail('task-3')" class="p-4 flex items-start gap-3 cursor-pointer hover:bg-slate-800/40 select-none">
+                                <input type="checkbox" id="today-check-3" onclick="event.stopPropagation(); toggleTodayTaskStatus(3)" class="mt-1 w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-700 focus:ring-emerald-400">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h4 id="today-title-3" class="text-sm font-semibold text-slate-200">Multi-GPU vLLM Inference Benchmark</h4>
+                                        <i data-lucide="chevron-down" id="task-chevron-3" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-0.5">Deploy quantized Llama-3-8B model with vLLM PagedAttention engine.</p>
+                                    <div class="flex items-center gap-2 mt-2">
+                                        <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[10px] font-mono">In Progress • 60 mins</span>
+                                        <span class="text-[11px] text-slate-500 hover:text-emerald-400 flex items-center gap-1"><i data-lucide="book-open" class="w-3 h-3"></i> 2 Resources</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Expanded Drawer Task 3 -->
+                            <div id="task-detail-3" class="hidden border-t border-slate-800/80 bg-slate-950/60 p-4 space-y-4 animate-in fade-in duration-150">
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Covered Topics
+                                    </h5>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">PagedAttention</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Continuous Batching</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Tensor Parallelism (TP)</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Quantized Model Serving</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="youtube" class="w-3.5 h-3.5 text-rose-400"></i> Curated YouTube Video
+                                    </h5>
+                                    <a href="https://www.youtube.com/results?search_query=vLLM+PagedAttention+Architecture+deep+dive" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition group">
+                                        <div class="w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 group-hover:scale-105 transition-transform">
+                                            <i data-lucide="play" class="w-5 h-5 fill-rose-400/20"></i>
+                                        </div>
+                                        <div class="flex-1 overflow-hidden">
+                                            <h6 class="text-xs font-bold text-slate-100 group-hover:text-emerald-400 truncate">vLLM Architecture &amp; PagedAttention Deep Dive</h6>
+                                            <p class="text-[11px] text-slate-400">Anyscale / vLLM Team • 22:10 mins</p>
+                                        </div>
+                                        <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 shrink-0"></i>
+                                    </a>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="link" class="w-3.5 h-3.5"></i> Study Resources &amp; Documentation
+                                    </h5>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <a href="https://docs.vllm.ai/" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-between transition text-xs">
+                                            <span class="text-slate-300 font-medium truncate">vLLM Official Docs &amp; Benchmarks</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">Docs</span>
+                                        </a>
+                                        <a href="https://github.com/vllm-project/vllm" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-between transition text-xs">
+                                            <span class="text-slate-300 font-medium truncate">vLLM Docker Deployment Setup</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-[10px] font-mono">Repo</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <button onclick="switchTab('chat'); sendQuickPrompt('How do I configure vLLM with tensor parallel size 2 on dual GPUs?');" class="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition flex items-center justify-center gap-2">
+                                    <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Ask Coach for vLLM Multi-GPU Setup
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TASK 4 -->
+                        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 overflow-hidden transition-all duration-200">
+                            <div onclick="toggleTaskDetail('task-4')" class="p-4 flex items-start gap-3 cursor-pointer hover:bg-slate-800/40 select-none">
+                                <input type="checkbox" id="today-check-4" onclick="event.stopPropagation(); toggleTodayTaskStatus(4)" class="mt-1 w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-700 focus:ring-emerald-400">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h4 id="today-title-4" class="text-sm font-semibold text-slate-200">System Design Mock: Real-time RAG Pipeline</h4>
+                                        <i data-lucide="chevron-down" id="task-chevron-4" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-0.5">Design low-latency vector retrieval architecture with Qdrant + Redis.</p>
+                                    <div class="flex items-center gap-2 mt-2">
+                                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-mono">Pending • 40 mins</span>
+                                        <span class="text-[11px] text-slate-500 hover:text-emerald-400 flex items-center gap-1"><i data-lucide="book-open" class="w-3 h-3"></i> 2 Resources</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Expanded Drawer Task 4 -->
+                            <div id="task-detail-4" class="hidden border-t border-slate-800/80 bg-slate-950/60 p-4 space-y-4 animate-in fade-in duration-150">
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Covered Topics
+                                    </h5>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Vector Indexing (HNSW)</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Hybrid Search (BM25 + Dense)</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Cross-Encoder Reranking</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Sub-20ms Retrieval Latency</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="youtube" class="w-3.5 h-3.5 text-rose-400"></i> Curated YouTube Video
+                                    </h5>
+                                    <a href="https://www.youtube.com/results?search_query=Production+RAG+Systems+at+scale+architectures" target="_blank" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition group">
+                                        <div class="w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 group-hover:scale-105 transition-transform">
+                                            <i data-lucide="play" class="w-5 h-5 fill-rose-400/20"></i>
+                                        </div>
+                                        <div class="flex-1 overflow-hidden">
+                                            <h6 class="text-xs font-bold text-slate-100 group-hover:text-emerald-400 truncate">Production RAG Systems at Scale</h6>
+                                            <p class="text-[11px] text-slate-400">Pinecone / Qdrant Tech Talk • 31:05 mins</p>
+                                        </div>
+                                        <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-emerald-400 shrink-0"></i>
+                                    </a>
+                                </div>
+
+                                <div>
+                                    <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                        <i data-lucide="link" class="w-3.5 h-3.5"></i> Study Resources &amp; Documentation
+                                    </h5>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <a href="https://qdrant.tech/documentation/" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-between transition text-xs">
+                                            <span class="text-slate-300 font-medium truncate">Qdrant HNSW Performance Tuning</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono">Docs</span>
+                                        </a>
+                                        <a href="https://github.com/qdrant/qdrant" target="_blank" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-between transition text-xs">
+                                            <span class="text-slate-300 font-medium truncate">Hybrid Search Pipeline Architecture</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[10px] font-mono">Guide</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <button onclick="switchTab('chat'); sendQuickPrompt('Run a mock interview with me on sub-20ms RAG vector search.');" class="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition flex items-center justify-center gap-2">
+                                    <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Start Mock System Design Session
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Sprint Agent Coach</h3>
+                        <div class="p-5 rounded-2xl bg-gradient-to-b from-slate-900 to-hunar-card border border-slate-800 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
+                                    <i data-lucide="zap" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Curriculum Agent Tip</h4>
+                                    <p class="text-[11px] text-slate-400">Tailored for Awais</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                "Focus heavily on GPU memory profiling today. Senior AI Engineers who master memory bottleneck debugging are 3x more likely to pass top-tier LLM Infra interviews."
+                            </p>
+                            <button onclick="switchTab('chat'); sendQuickPrompt('Explain vLLM PagedAttention in simple terms')" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-400 transition flex items-center justify-center gap-2">
+                                <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Ask Agent for Help
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: 84-DAY ROADMAP (COLLAPSIBLE PHASES & DAY-BY-DAY CURRICULUM) -->
+            <section id="view-roadmap" class="tab-view hidden flex-1 max-w-5xl w-full mx-auto px-4 md:px-8 py-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">84-Day AI Career Blueprint</h2>
+                        <p class="text-sm text-slate-400 mt-1">Targeting: Senior / Lead AI Systems Engineer</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleAllRoadmapPhases()" id="toggle-all-phases-btn" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5">
+                            <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-emerald-400"></i> Expand / Collapse All
+                        </button>
+                        <div class="px-4 py-2 rounded-2xl bg-slate-900 border border-slate-800 text-xs font-semibold text-emerald-400">
+                            Total Progress: <span id="overall-roadmap-progress">28%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 COLLAPSIBLE PHASES CONTAINER -->
+                <div class="space-y-4" id="roadmap-phases-accordion">
+                    
+                    <!-- PHASE 1: DAYS 1 - 21 -->
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden transition-all duration-200">
+                        <div onclick="toggleRoadmapPhase('phase-1')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-800/50 select-none">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-bold text-xs">
+                                    1
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Days 1 - 21</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-semibold">Completed</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-white mt-0.5">Phase 1: Python &amp; LLM Foundations</h3>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="hidden sm:block text-right">
+                                    <div class="text-xs font-bold text-emerald-400" id="phase-1-percentage">100% Complete</div>
+                                    <div class="text-[10px] text-slate-500">21 Days • Core Concepts</div>
+                                </div>
+                                <i data-lucide="chevron-down" id="phase-chevron-1" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+                            </div>
+                        </div>
+
+                        <!-- Phase 1 Drawer Content -->
+                        <div id="phase-1-drawer" class="hidden border-t border-slate-800/80 bg-slate-950/60 p-4 space-y-2">
+                            <!-- Day Rows populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- PHASE 2: DAYS 22 - 42 -->
+                    <div class="rounded-2xl bg-slate-900 border border-indigo-500/50 overflow-hidden shadow-xl transition-all duration-200">
+                        <div onclick="toggleRoadmapPhase('phase-2')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-800/50 select-none">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-indigo-500 border-2 border-indigo-400 text-white flex items-center justify-center font-bold text-xs ring-4 ring-indigo-500/20">
+                                    2
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                                            Days 22 - 42
+                                        </span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-semibold">Active Sprint</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-white mt-0.5">Phase 2: RAG, Vector Databases &amp; Embeddings</h3>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="hidden sm:block text-right">
+                                    <div class="text-xs font-bold text-indigo-400" id="phase-2-percentage">45% Complete</div>
+                                    <div class="text-[10px] text-slate-500">21 Days • Retrieval Architecture</div>
+                                </div>
+                                <i data-lucide="chevron-down" id="phase-chevron-2" class="w-5 h-5 text-indigo-400 transition-transform duration-200"></i>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 Drawer Content -->
+                        <div id="phase-2-drawer" class="border-t border-slate-800/80 bg-slate-950/60 p-4 space-y-2">
+                            <!-- Day Rows populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- PHASE 3: DAYS 43 - 63 -->
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden transition-all duration-200">
+                        <div onclick="toggleRoadmapPhase('phase-3')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-800/50 select-none">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-slate-400 flex items-center justify-center font-bold text-xs">
+                                    3
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Days 43 - 63</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">Upcoming</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-white mt-0.5">Phase 3: Multi-Agent Systems &amp; LangGraph</h3>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="hidden sm:block text-right">
+                                    <div class="text-xs font-bold text-slate-400" id="phase-3-percentage">0% Complete</div>
+                                    <div class="text-[10px] text-slate-500">21 Days • Orchestration</div>
+                                </div>
+                                <i data-lucide="chevron-down" id="phase-chevron-3" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 Drawer Content -->
+                        <div id="phase-3-drawer" class="hidden border-t border-slate-800/80 bg-slate-950/60 p-4 space-y-2">
+                            <!-- Day Rows populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- PHASE 4: DAYS 64 - 84 -->
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden transition-all duration-200">
+                        <div onclick="toggleRoadmapPhase('phase-4')" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-800/50 select-none">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-slate-400 flex items-center justify-center font-bold text-xs">
+                                    4
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Days 64 - 84</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-semibold">Capstone</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-white mt-0.5">Phase 4: Production Deployment &amp; LLM Infra</h3>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="hidden sm:block text-right">
+                                    <div class="text-xs font-bold text-slate-400" id="phase-4-percentage">0% Complete</div>
+                                    <div class="text-[10px] text-slate-500">21 Days • Enterprise Infra</div>
+                                </div>
+                                <i data-lucide="chevron-down" id="phase-chevron-4" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
+                            </div>
+                        </div>
+
+                        <!-- Phase 4 Drawer Content -->
+                        <div id="phase-4-drawer" class="hidden border-t border-slate-800/80 bg-slate-950/60 p-4 space-y-2">
+                            <!-- Day Rows populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- VIEW 4: DASHBOARD -->
+            <section id="view-dashboard" class="tab-view hidden flex-1 max-w-6xl w-full mx-auto px-4 md:px-8 py-8 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">84%</div>
+                            <div class="text-xs text-slate-400">Readiness Score</div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">12 Days</div>
+                            <div class="text-xs text-slate-400">Active Streak 🔥</div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400">
+                            <i data-lucide="code" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">28 Modules</div>
+                            <div class="text-xs text-slate-400">Completed</div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">Level 4</div>
+                            <div class="text-xs text-slate-400">AI Architect Rank</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2 p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i data-lucide="bar-chart-2" class="w-5 h-5 text-emerald-400"></i>
+                            AI Competency Index (Awais)
+                        </h3>
+                        <div class="space-y-3 pt-2">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">PyTorch &amp; Deep Learning Fundamentals</span>
+                                    <span class="text-emerald-400 font-bold">92%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-400 h-full rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">LLM Fine-Tuning (LoRA/QLoRA)</span>
+                                    <span class="text-emerald-400 font-bold">85%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-400 h-full rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-300">Distributed Training &amp; GPU Memory</span>
+                                    <span class="text-indigo-400 font-bold">78%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-indigo-400 h-full rounded-full" style="width: 78%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-white mb-2">Resume Match Engine</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                HUNAR Agent regularly compares your profile against top AI roles in San Francisco, London, &amp; Remote.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+                            <div class="text-3xl font-black text-emerald-400">91%</div>
+                            <div class="text-xs font-semibold text-emerald-300 mt-1">Match for Senior AI Engineer</div>
+                        </div>
+                        <button onclick="switchTab('chat'); sendQuickPrompt('Analyze my resume for Senior AI Engineer roles');" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+                            Run Resume Deep Audit
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: PROGRESS -->
+            <section id="view-progress" class="tab-view hidden flex-1 max-w-5xl w-full mx-auto px-4 md:px-8 py-8 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Skill Analytics &amp; Mastery</h2>
+                    <p class="text-sm text-slate-400 mt-1">Real-time benchmark derived from multi-agent feedback</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-400">CUDA &amp; Triton Kernels</span>
+                            <span class="text-amber-400 font-bold">Level 2</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Intermediate</h4>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-amber-400 h-full rounded-full" style="width: 55%"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-400">Vector Databases</span>
+                            <span class="text-emerald-400 font-bold">Level 4</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Advanced</h4>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-400 h-full rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-400">Kubernetes &amp; MLOps</span>
+                            <span class="text-emerald-400 font-bold">Level 3</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Proficient</h4>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-400 h-full rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: SETTINGS -->
+            <section id="view-settings" class="tab-view hidden flex-1 max-w-4xl w-full mx-auto px-4 md:px-8 py-8 space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Preferences &amp; Agent Configuration</h2>
+                    <p class="text-sm text-slate-400 mt-1">Manage profile, multi-agent behavioral weights, and AI preferences</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-6">
+                    <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3">User Profile</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Full Name</label>
+                            <input id="settings-user-name" type="text" value="Awais" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Current Role</label>
+                            <input id="settings-user-role" type="text" value="AI Engineer" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex justify-end">
+                        <button onclick="saveSettingsProfile()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 3. FIXED BOTTOM CENTERED INPUT DOCK        -->
+        <!-- ========================================== -->
+        <div id="input-dock-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-full max-w-2xl px-4 z-30 transition-all duration-300">
+            
+            <!-- Attachment Popover Menu -->
+            <div id="attachment-menu" class="hidden absolute bottom-full left-4 mb-3 w-56 bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl p-2 space-y-1 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <button onclick="triggerFileUpload('Resume/CV')" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-200 hover:text-white hover:bg-slate-800/80 rounded-xl transition">
+                    <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i> Upload Resume (.pdf)
+                </button>
+                <button onclick="triggerFileUpload('Code Repository')" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-200 hover:text-white hover:bg-slate-800/80 rounded-xl transition">
+                    <i data-lucide="code-2" class="w-4 h-4 text-indigo-400"></i> Attach GitHub Project
+                </button>
+                <button onclick="createNewChat()" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-200 hover:text-white hover:bg-slate-800/80 rounded-xl transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-teal-400"></i> Start New Chat Session
+                </button>
+            </div>
+
+            <!-- Input Dock Inner Capsule -->
+            <div class="glass-dock rounded-full border border-slate-700/60 p-2 flex items-center gap-2 shadow-2xl">
+                
+                <!-- Plus Button on Left in Circle -->
+                <button id="plus-btn" onclick="toggleAttachmentMenu()" title="Attach file or action" class="w-10 h-10 rounded-full bg-slate-800/80 hover:bg-slate-700 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition-all duration-200 focus:outline-none">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Center Text Field -->
+                <input id="chat-input" type="text" placeholder='Ask Hunar anything... e.g. "What&#39;s my plan for today?"' class="flex-1 bg-transparent px-3 text-sm text-slate-100 placeholder-slate-400 focus:outline-none" onkeydown="handleKeyPress(event)">
+
+                <!-- Right Circular Send Button -->
+                <button id="send-btn" onclick="handleSend()" title="Send Message" class="w-10 h-10 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/20 transition-all duration-200 focus:outline-none">
+                    <i data-lucide="arrow-up" class="w-5 h-5 font-bold"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Global Toast Notification -->
+    <div id="toast" class="fixed top-5 right-5 bg-slate-900 border border-emerald-500/40 text-slate-100 text-xs px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2 translate-x-full opacity-0 transition-all duration-300 z-50">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-msg">Action completed</span>
+    </div>
+
+    <!-- Hidden File Input for Attachments -->
+    <input type="file" id="hidden-file-input" class="hidden" onchange="fileSelected(event)">
+
+    <!-- ========================================== -->
+    <!-- INTERACTIVE JAVASCRIPT LOGIC              -->
+    <!-- ========================================== -->
+    <script>
+        // Default Chat Sessions Data Model
+        const DEFAULT_CHATS = [
+            {
+                id: 'chat-default-1',
+                title: 'AI Career & Day 12 Sprint',
+                badge: 'Roadmap • Day 12 of 84',
+                timestamp: '10:53 AM',
+                editing: false,
+                messages: [
+                    { sender: 'user', text: 'hi', time: '10:53 AM' },
+                    {
+                        sender: 'ai',
+                        agent: 'Hunar AI',
+                        badge: 'Career Strategist',
+                        badgeClass: 'bg-emerald-500/10 text-emerald-300',
+                        text: 'I can help with your learning plan. Ask me for a roadmap, today\'s tasks, your progress, or to update your profile.',
+                        cards: true,
+                        time: '10:53 AM'
+                    },
+                    { sender: 'user', text: 'what is my name', time: '10:55 AM' },
+                    {
+                        sender: 'ai',
+                        agent: 'Hunar AI',
+                        badge: 'Profile Agent',
+                        badgeClass: 'bg-teal-500/10 text-teal-300',
+                        text: 'Your profile is set up as <strong>Awais</strong> (AI Engineer), currently targeting the <strong>Lead AI Architect</strong> track.',
+                        time: '10:55 AM'
+                    }
+                ]
+            },
+            {
+                id: 'chat-default-2',
+                title: 'FlashAttention-2 GPU Tiling',
+                badge: 'Deep Learning • Phase 1',
+                timestamp: 'Yesterday',
+                editing: false,
+                messages: [
+                    { sender: 'user', text: 'How does FlashAttention reduce HBM reads?', time: 'Yesterday' },
+                    {
+                        sender: 'ai',
+                        agent: 'Hunar AI',
+                        badge: 'Tech Mentor',
+                        badgeClass: 'bg-indigo-500/10 text-indigo-300',
+                        text: 'FlashAttention splits Q, K, and V matrices into smaller blocks that fit directly inside fast on-chip GPU SRAM, computing softmax online without materializing the massive N×N attention matrix in slow HBM.',
+                        time: 'Yesterday'
+                    }
+                ]
+            }
+        ];
+
+        // Load Chats & Active Session from LocalStorage
+        let chats = JSON.parse(localStorage.getItem('hunar_chats')) || DEFAULT_CHATS;
+        if (!Array.isArray(chats) || chats.length === 0) {
+            chats = DEFAULT_CHATS;
+        }
+        let currentChatId = localStorage.getItem('hunar_active_chat') || chats[0].id;
+        if (!chats.some(c => c.id === currentChatId)) {
+            currentChatId = chats[0].id;
+        }
+
+        // Toggle Chat History Switcher Popover
+        function toggleChatHistoryPopover() {
+            const popover = document.getElementById('chat-history-popover');
+            const chevron = document.getElementById('switcher-chevron');
+            if (popover) {
+                popover.classList.toggle('hidden');
+                if (chevron) {
+                    chevron.classList.toggle('rotate-180');
+                }
+            }
+        }
+
+        // Roadmap Data Model covering Days 1 through 84
+        const ROADMAP_PHASES_DATA = [
+            {
+                id: 'phase-1',
+                title: 'Phase 1: Python & LLM Foundations',
+                days: [
+                    { day: 1, title: 'Python AsyncIO & Event Loop Mechanics', desc: 'Asynchronous streaming, coroutines, tasks, and concurrency for LLM APIs.', duration: '45 mins', completed: true },
+                    { day: 3, title: 'PyTorch Autograd & Tensor Computations', desc: 'Custom gradient calculations, tensor memory layouts, and GPU allocation.', duration: '60 mins', completed: true },
+                    { day: 7, title: 'Transformer Attention Mechanism from Scratch', desc: 'Scaled Dot-Product Attention, Query-Key-Value projection matrices.', duration: '90 mins', completed: true },
+                    { day: 12, title: 'FlashAttention-2 & Memory Optimization', desc: 'GPU SRAM tiling, memory-IO reduction, and PyTorch attention hooks.', duration: '60 mins', completed: true },
+                    { day: 18, title: 'Tokenization Algorithms (BPE & WordPiece)', desc: 'Byte-Pair Encoding, token vocabularies, and prompt length optimization.', duration: '40 mins', completed: true },
+                    { day: 21, title: 'Phase 1 Assessment & Core Milestone Review', desc: 'Build an optimized baseline transformer pipeline from scratch.', duration: '120 mins', completed: true }
+                ]
+            },
+            {
+                id: 'phase-2',
+                title: 'Phase 2: RAG, Vector Databases & Embeddings',
+                days: [
+                    { day: 22, title: 'Dense Embeddings & Semantic Chunking', desc: 'Overlapping chunk strategies, embedding distance metrics (Cosine vs Dot).', duration: '45 mins', completed: true },
+                    { day: 25, title: 'Vector Database Indexing (HNSW & IVF-PQ)', desc: 'Hierarchical Navigable Small World graphs and product quantization in Qdrant.', duration: '60 mins', completed: true },
+                    { day: 28, title: 'Hybrid Search (BM25 + Dense Vectors)', desc: 'Reciprocal Rank Fusion (RRF) for combining keyword and semantic search.', duration: '50 mins', completed: false },
+                    { day: 33, title: 'Cross-Encoder Reranking Models', desc: 'Cohere and BGE rerankers for sub-second precision filtering.', duration: '45 mins', completed: false },
+                    { day: 37, title: 'Contextual Retrieval & Graph RAG', desc: 'Knowledge graphs with Neo4j + vector stores for enterprise context.', duration: '75 mins', completed: false },
+                    { day: 42, title: 'Phase 2 Capstone: Production RAG System', desc: 'Sub-20ms P99 retrieval pipeline benchmarked against financial docs.', duration: '120 mins', completed: false }
+                ]
+            },
+            {
+                id: 'phase-3',
+                title: 'Phase 3: Multi-Agent Systems & LangGraph',
+                days: [
+                    { day: 43, title: 'Agent Directed Graphs & State Schemas', desc: 'StateGraph definitions, nodes, conditional edges, and cycle execution.', duration: '60 mins', completed: false },
+                    { day: 48, title: 'LangGraph Memory, Checkpoints & Reducers', desc: 'Thread persistence, SQLite state savers, and custom state update reducers.', duration: '60 mins', completed: false },
+                    { day: 53, title: 'Multi-Agent Routing & Supervisor Patterns', desc: 'Hierarchical agent teams, task delegation, and fallback handling.', duration: '75 mins', completed: false },
+                    { day: 58, title: 'Human-in-the-Loop & Tool Calling Protocols', desc: 'Interactive approval checkpoints, dynamic tool execution, and guardrails.', duration: '60 mins', completed: false },
+                    { day: 63, title: 'Phase 3 Assessment: Career Co-Pilot Agent', desc: 'Multi-agent system with memory, web search, and user profile sync.', duration: '120 mins', completed: false }
+                ]
+            },
+            {
+                id: 'phase-4',
+                title: 'Phase 4: Production Deployment & LLM Infra',
+                days: [
+                    { day: 64, title: 'LLM Model Quantization (AWQ, GGUF & FP8)', desc: 'Weight quantization strategies for high-throughput GPU inference.', duration: '60 mins', completed: false },
+                    { day: 70, title: 'High-Throughput Serving with vLLM & TGI', desc: 'PagedAttention, continuous batching, and multi-GPU tensor parallel serving.', duration: '90 mins', completed: false },
+                    { day: 76, title: 'LLM Observability & Guardrails (Langfuse/Arize)', desc: 'Token usage metrics, latency tracing, prompt injection defense.', duration: '60 mins', completed: false },
+                    { day: 84, title: 'Final Capstone & Senior AI Engineer Certification', desc: 'Deploy end-to-end multi-agent production system to Kubernetes cluster.', duration: '180 mins', completed: false }
+                ]
+            }
+        ];
+
+        let roadmapState = JSON.parse(localStorage.getItem('hunar_roadmap_data')) || ROADMAP_PHASES_DATA;
+
+        // User Profile & Authentication State
+        let userProfile = JSON.parse(localStorage.getItem('hunar_user_profile')) || {
+            name: 'Awais',
+            role: 'AI Engineer',
+            email: 'awais@hunar.ai',
+            authenticated: false
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            applyUserProfileToUI();
+            if (userProfile.authenticated) {
+                document.getElementById('auth-screen').classList.add('hidden');
+            }
+            renderActiveChat();
+            renderChatHistoryList();
+            renderRoadmapDrawers();
+            updateRoadmapStats();
+        });
+
+        // Switch between Login and Register tabs on Auth Screen
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const loginTabBtn = document.getElementById('tab-btn-login');
+            const registerTabBtn = document.getElementById('tab-btn-register');
+
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                loginTabBtn.className = 'py-2 rounded-xl text-xs font-bold transition-all duration-200 bg-slate-800 text-white shadow';
+                registerTabBtn.className = 'py-2 rounded-xl text-xs font-bold transition-all duration-200 text-slate-400 hover:text-slate-200';
+            } else {
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                registerTabBtn.className = 'py-2 rounded-xl text-xs font-bold transition-all duration-200 bg-slate-800 text-white shadow';
+                loginTabBtn.className = 'py-2 rounded-xl text-xs font-bold transition-all duration-200 text-slate-400 hover:text-slate-200';
+            }
+        }
+
+        // Toggle Password Visibility
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        }
+
+        // Handle Login Form Submit
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const derivedName = email.split('@')[0];
+            const formattedName = derivedName.charAt(0).toUpperCase() + derivedName.slice(1);
+
+            userProfile = {
+                name: userProfile.email === email ? userProfile.name : formattedName,
+                role: userProfile.role || 'AI Engineer',
+                email: email,
+                authenticated: true
+            };
+            completeAuthentication(`Welcome back, ${userProfile.name}!`);
+        }
+
+        // Handle Register Form Submit
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const role = document.getElementById('reg-role').value;
+            const email = document.getElementById('reg-email').value.trim();
+
+            userProfile = {
+                name: name || 'Awais',
+                role: role || 'AI Engineer',
+                email: email,
+                authenticated: true
+            };
+            completeAuthentication(`Account created! Welcome to HUNAR, ${userProfile.name}.`);
+        }
+
+        // Persist user profile and transition into Workspace
+        function completeAuthentication(toastMessage) {
+            localStorage.setItem('hunar_user_profile', JSON.stringify(userProfile));
+            applyUserProfileToUI();
+            const authScreen = document.getElementById('auth-screen');
+            authScreen.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                authScreen.classList.add('hidden');
+                authScreen.classList.remove('opacity-0', 'pointer-events-none');
+            }, 300);
+            showToast(toastMessage);
+        }
+
+        // Sync User Profile details across Sidebar, Popover & Settings
+        function applyUserProfileToUI() {
+            const initial = (userProfile.name || 'A').charAt(0).toUpperCase();
+            const railInitial = document.getElementById('rail-user-initial');
+            const popInitial = document.getElementById('popover-user-initial');
+            const popName = document.getElementById('popover-user-name');
+            const popRole = document.getElementById('popover-user-role');
+            const popEmail = document.getElementById('popover-user-email');
+            const setName = document.getElementById('settings-user-name');
+            const setRole = document.getElementById('settings-user-role');
+
+            if (railInitial) railInitial.innerText = initial;
+            if (popInitial) popInitial.innerText = initial;
+            if (popName) popName.innerText = userProfile.name;
+            if (popRole) popRole.innerText = userProfile.role;
+            if (popEmail) popEmail.innerText = userProfile.email;
+            if (setName) setName.value = userProfile.name;
+            if (setRole) setRole.value = userProfile.role;
+        }
+
+        function saveSettingsProfile() {
+            const newName = document.getElementById('settings-user-name').value.trim();
+            const newRole = document.getElementById('settings-user-role').value.trim();
+            if (newName) userProfile.name = newName;
+            if (newRole) userProfile.role = newRole;
+            localStorage.setItem('hunar_user_profile', JSON.stringify(userProfile));
+            applyUserProfileToUI();
+            showToast('Profile & agent settings updated!');
+        }
+
+        // Toggle Task Details Drawer on Today Page
+        function toggleTaskDetail(taskId) {
+            const detailEl = document.getElementById(taskId);
+            const chevronId = taskId.replace('task-detail', 'task-chevron');
+            const chevronEl = document.getElementById(chevronId);
+
+            if (detailEl) {
+                detailEl.classList.toggle('hidden');
+                if (chevronEl) {
+                    chevronEl.classList.toggle('rotate-180');
+                }
+            }
+        }
+
+        // Toggle Today Task Checkbox
+        function toggleTodayTaskStatus(taskNum) {
+            const check = document.getElementById(`today-check-${taskNum}`);
+            const title = document.getElementById(`today-title-${taskNum}`);
+            if (check && title) {
+                if (check.checked) {
+                    title.classList.add('line-through');
+                } else {
+                    title.classList.remove('line-through');
+                }
+            }
+
+            // Update Counter
+            let count = 0;
+            for (let i = 1; i <= 4; i++) {
+                const c = document.getElementById(`today-check-${i}`);
+                if (c && c.checked) count++;
+            }
+            const counterEl = document.getElementById('today-tasks-counter');
+            if (counterEl) counterEl.innerText = `${count} / 4`;
+            showToast(`Task ${taskNum} status updated!`);
+        }
+
+        // Roadmap Accordion Toggle
+        function toggleRoadmapPhase(phaseId) {
+            const drawer = document.getElementById(`${phaseId}-drawer`);
+            const chevronNum = phaseId.split('-')[1];
+            const chevron = document.getElementById(`phase-chevron-${chevronNum}`);
+
+            if (drawer) {
+                drawer.classList.toggle('hidden');
+                if (chevron) {
+                    chevron.classList.toggle('rotate-180');
+                }
+            }
+        }
+
+        // Global Expand / Collapse All Phases
+        let allPhasesExpanded = false;
+        function toggleAllRoadmapPhases() {
+            allPhasesExpanded = !allPhasesExpanded;
+            for (let i = 1; i <= 4; i++) {
+                const drawer = document.getElementById(`phase-${i}-drawer`);
+                const chevron = document.getElementById(`phase-chevron-${i}`);
+                if (drawer) {
+                    if (allPhasesExpanded) {
+                        drawer.classList.remove('hidden');
+                        if (chevron) chevron.classList.add('rotate-180');
+                    } else {
+                        drawer.classList.add('hidden');
+                        if (chevron) chevron.classList.remove('rotate-180');
+                    }
+                }
+            }
+            showToast(allPhasesExpanded ? 'Expanded all 4 Phases' : 'Collapsed all Phases');
+        }
+
+        // Render Day Rows in Roadmap Drawers
+        function renderRoadmapDrawers() {
+            roadmapState.forEach((phase, idx) => {
+                const drawer = document.getElementById(`${phase.id}-drawer`);
+                if (!drawer) return;
+
+                let html = '';
+                phase.days.forEach(dayItem => {
+                    html += `
+                        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+                            <div class="flex items-start gap-3">
+                                <input type="checkbox" ${dayItem.completed ? 'checked' : ''} onchange="toggleDayCompletion('${phase.id}', ${dayItem.day})" class="mt-1 w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-700 focus:ring-emerald-400 cursor-pointer">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px] font-bold">
+                                            Day ${dayItem.day} ${dayItem.day === 12 ? '— Today' : ''}
+                                        </span>
+                                        <h4 class="text-xs font-bold ${dayItem.completed ? 'text-slate-300 line-through' : 'text-slate-100'}">${escapeHtml(dayItem.title)}</h4>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 mt-1">${escapeHtml(dayItem.desc)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+                                <span class="text-[10px] font-mono text-slate-500 bg-slate-950 px-2 py-1 rounded border border-slate-800">${dayItem.duration}</span>
+                                <button onclick="switchTab('chat'); sendQuickPrompt('Help me study Day ${dayItem.day}: ${escapeHtml(dayItem.title)}');" class="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-xs font-semibold transition border border-emerald-500/30 flex items-center gap-1">
+                                    <i data-lucide="message-square" class="w-3 h-3"></i> Discuss
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                drawer.innerHTML = html;
+            });
+
+            lucide.createIcons();
+        }
+
+        // Toggle Day Completion Checkbox in Roadmap
+        function toggleDayCompletion(phaseId, dayNum) {
+            const phase = roadmapState.find(p => p.id === phaseId);
+            if (!phase) return;
+
+            const dayObj = phase.days.find(d => d.day === dayNum);
+            if (dayObj) {
+                dayObj.completed = !dayObj.completed;
+                localStorage.setItem('hunar_roadmap_data', JSON.stringify(roadmapState));
+                renderRoadmapDrawers();
+                updateRoadmapStats();
+                showToast(`Day ${dayNum} status saved`);
+            }
+        }
+
+        // Calculate and Update Phase & Overall Roadmap Progress
+        function updateRoadmapStats() {
+            let totalDays = 0;
+            let completedDays = 0;
+
+            roadmapState.forEach((phase, idx) => {
+                const phaseTotal = phase.days.length;
+                const phaseCompleted = phase.days.filter(d => d.completed).length;
+                const phasePct = Math.round((phaseCompleted / phaseTotal) * 100);
+
+                totalDays += phaseTotal;
+                completedDays += phaseCompleted;
+
+                const pctEl = document.getElementById(`${phase.id}-percentage`);
+                if (pctEl) {
+                    pctEl.innerText = `${phasePct}% Complete`;
+                }
+            });
+
+            const overallPct = Math.round((completedDays / totalDays) * 100);
+            const overallEl = document.getElementById('overall-roadmap-progress');
+            if (overallEl) {
+                overallEl.innerText = `${overallPct}%`;
+            }
+        }
+
+        // Render Active Chat Messages into View
+        function renderActiveChat() {
+            const chatStream = document.getElementById('chat-stream');
+            const activeChat = chats.find(c => c.id === currentChatId) || chats[0];
+            
+            if (!activeChat) return;
+
+            // Update Header Bar Text and Badge
+            document.getElementById('header-chat-title').innerText = activeChat.title;
+            document.getElementById('badge-text').innerText = activeChat.badge || 'Active Session';
+
+            if (!activeChat.messages || activeChat.messages.length === 0) {
+                // Render Empty State / Prompt Starter Chips
+                chatStream.innerHTML = `
+                    <div class="py-12 flex flex-col items-center text-center space-y-4 max-w-lg mx-auto animate-in fade-in duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-slate-950 font-black text-2xl shadow-xl shadow-emerald-500/20">
+                            H
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">New HUNAR AI Session</h3>
+                            <p class="text-xs text-slate-400 mt-1">Ask any question or pick a starter prompt below to trigger your multi-agent co-pilot:</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full pt-4">
+                            <button onclick="sendQuickPrompt('What should I do today?')" class="p-3 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-left transition text-xs font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                                <span>What should I do today?</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            </button>
+                            <button onclick="sendQuickPrompt('Review my Day 12 sprint tasks')" class="p-3 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-left transition text-xs font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                                <span>Review Day 12 sprint tasks</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            </button>
+                            <button onclick="sendQuickPrompt('Explain LangGraph state machines')" class="p-3 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-left transition text-xs font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                                <span>Explain LangGraph state machines</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            </button>
+                            <button onclick="sendQuickPrompt('Check my 84-day roadmap progress')" class="p-3 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-left transition text-xs font-medium text-slate-300 hover:text-white flex items-center justify-between">
+                                <span>Check 84-day progress</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            let html = `
+                <div class="flex items-center justify-center my-2">
+                    <div class="h-px bg-slate-800 flex-1"></div>
+                    <span class="px-4 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] font-semibold text-slate-400 tracking-wider uppercase">
+                        ${activeChat.badge || 'Session Log'}
+                    </span>
+                    <div class="h-px bg-slate-800 flex-1"></div>
+                </div>
+            `;
+
+            activeChat.messages.forEach(msg => {
+                if (msg.sender === 'user') {
+                    html += `
+                        <div class="flex flex-col items-end gap-1 group">
+                            <div class="bg-gradient-to-r from-slate-900 to-hunar-userBubble border border-slate-800 text-slate-100 rounded-2xl rounded-tr-xs px-5 py-3 max-w-xl shadow-md">
+                                <p class="text-sm">${escapeHtml(msg.text)}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="flex gap-3 items-start group">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-slate-950 font-black text-xs shrink-0 shadow-lg shadow-emerald-950/40 mt-0.5">
+                                H
+                            </div>
+                            <div class="flex flex-col gap-1 max-w-2xl">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-emerald-400">${msg.agent || 'Hunar AI'}</span>
+                                    <span class="text-[10px] px-1.5 py-0.2 rounded ${msg.badgeClass || 'bg-emerald-500/10 text-emerald-300'} font-mono">${msg.badge || 'Agent'}</span>
+                                </div>
+                                <div class="bg-hunar-aiBubble border border-slate-800/80 text-slate-200 rounded-2xl rounded-tl-xs px-5 py-3.5 shadow-md space-y-3">
+                                    <div class="text-sm leading-relaxed">${msg.text}</div>
+                                    ${msg.cards ? `
+                                        <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800/80 space-y-2 mt-2">
+                                            <div class="flex items-center justify-between text-xs">
+                                                <span class="text-slate-400 font-medium">Target Role:</span>
+                                                <span class="text-emerald-400 font-bold">Staff AI Architect</span>
+                                            </div>
+                                            <div class="flex items-center justify-between text-xs">
+                                                <span class="text-slate-400 font-medium">Current Sprint:</span>
+                                                <span class="text-indigo-300">Phase 2 • LLMs &amp; Distributed Systems</span>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                                            <button onclick="sendQuickPrompt('What is my plan for today?')" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-left transition flex items-center justify-between group/card">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                                                    <span class="text-xs font-medium text-slate-300 group-hover/card:text-white">What's my plan today?</span>
+                                                </div>
+                                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500 group-hover/card:text-emerald-400"></i>
+                                            </button>
+                                            <button onclick="sendQuickPrompt('Show me my LLM fine-tuning roadmap')" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-left transition flex items-center justify-between group/card">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="map" class="w-4 h-4 text-indigo-400"></i>
+                                                    <span class="text-xs font-medium text-slate-300 group-hover/card:text-white">Review LLM Roadmap</span>
+                                                </div>
+                                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500 group-hover/card:text-emerald-400"></i>
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            chatStream.innerHTML = html;
+            lucide.createIcons();
+
+            const container = document.getElementById('content-container');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Render Chat History Popover List
+        function renderChatHistoryList(filterTerm = '') {
+            const listEl = document.getElementById('chat-history-list');
+            const filtered = chats.filter(c => c.title.toLowerCase().includes(filterTerm.toLowerCase()));
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-500 py-3 text-center">No chats found.</p>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(chat => {
+                const isActive = chat.id === currentChatId;
+                
+                if (chat.editing) {
+                    html += `
+                        <div class="p-2 rounded-xl bg-slate-800/90 border border-emerald-500/50 flex items-center gap-2">
+                            <input type="text" id="rename-input-${chat.id}" value="${escapeHtml(chat.title)}" class="flex-1 px-2 py-1 rounded bg-slate-950 text-xs text-white border border-slate-700 focus:outline-none focus:border-emerald-400" onkeydown="if(event.key==='Enter') saveRenameChat('${chat.id}')">
+                            <button onclick="saveRenameChat('${chat.id}')" class="p-1 rounded text-emerald-400 hover:bg-slate-700"><i data-lucide="check" class="w-4 h-4"></i></button>
+                            <button onclick="cancelRenameChat('${chat.id}')" class="p-1 rounded text-slate-400 hover:bg-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="group/item flex items-center justify-between p-2.5 rounded-xl ${isActive ? 'bg-emerald-500/10 border border-emerald-500/40 text-white' : 'hover:bg-slate-800/60 text-slate-300 hover:text-white'} transition-all duration-150">
+                            <button onclick="selectChat('${chat.id}')" class="flex-1 text-left flex items-center gap-2.5 overflow-hidden mr-2">
+                                <i data-lucide="message-square" class="w-4 h-4 ${isActive ? 'text-emerald-400' : 'text-slate-500 group-hover/item:text-slate-300'} shrink-0"></i>
+                                <div class="overflow-hidden">
+                                    <p class="text-xs font-medium truncate ${isActive ? 'text-emerald-300 font-semibold' : ''}">${escapeHtml(chat.title)}</p>
+                                    <span class="text-[10px] text-slate-500">${chat.timestamp} • ${chat.messages ? chat.messages.length : 0} msgs</span>
+                                </div>
+                            </button>
+
+                            <div class="flex items-center gap-1 opacity-0 group-hover/item:opacity-100 transition-opacity">
+                                <button onclick="startRenameChat(event, '${chat.id}')" title="Rename" class="p-1.5 rounded-lg hover:bg-slate-700/80 text-slate-400 hover:text-slate-200">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="deleteChat(event, '${chat.id}')" title="Delete Chat" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-400">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            listEl.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // Switch Active Chat
+        function selectChat(chatId) {
+            currentChatId = chatId;
+            localStorage.setItem('hunar_active_chat', chatId);
+            renderActiveChat();
+            renderChatHistoryList();
+            document.getElementById('chat-history-popover').classList.add('hidden');
+            const chevron = document.getElementById('switcher-chevron');
+            if (chevron) chevron.classList.remove('rotate-180');
+            switchTab('chat');
+        }
+
+        // Create New Chat
+        function createNewChat() {
+            const newId = 'chat-' + Date.now();
+            const newChat = {
+                id: newId,
+                title: 'New Chat Session',
+                badge: 'Career Session',
+                timestamp: 'Just now',
+                editing: false,
+                messages: []
+            };
+            chats.unshift(newChat);
+            saveChatsToStorage();
+            selectChat(newId);
+            showToast('New Chat session created');
+        }
+
+        // Rename Chat
+        function startRenameChat(e, chatId) {
+            e.stopPropagation();
+            chats.forEach(c => c.editing = (c.id === chatId));
+            renderChatHistoryList();
+            setTimeout(() => {
+                const el = document.getElementById(`rename-input-${chatId}`);
+                if (el) el.focus();
+            }, 50);
+        }
+
+        function saveRenameChat(chatId) {
+            const el = document.getElementById(`rename-input-${chatId}`);
+            if (el && el.value.trim()) {
+                const chat = chats.find(c => c.id === chatId);
+                if (chat) {
+                    chat.title = el.value.trim();
+                    chat.editing = false;
+                    saveChatsToStorage();
+                    if (chatId === currentChatId) {
+                        document.getElementById('header-chat-title').innerText = chat.title;
+                    }
+                    showToast('Chat renamed');
+                }
+            }
+            renderChatHistoryList();
+        }
+
+        function cancelRenameChat(chatId) {
+            const chat = chats.find(c => c.id === chatId);
+            if (chat) chat.editing = false;
+            renderChatHistoryList();
+        }
+
+        // Delete Chat
+        function deleteChat(e, chatId) {
+            e.stopPropagation();
+            if (chats.length <= 1) {
+                showToast('At least one chat session required.');
+                return;
+            }
+            chats = chats.filter(c => c.id !== chatId);
+            if (currentChatId === chatId) {
+                currentChatId = chats[0].id;
+            }
+            saveChatsToStorage();
+            renderActiveChat();
+            renderChatHistoryList();
+            showToast('Chat deleted');
+        }
+
+        // Search Filter
+        function filterChatHistory() {
+            const val = document.getElementById('chat-search-input').value;
+            renderChatHistoryList(val);
+        }
+
+        // Save to Storage
+        function saveChatsToStorage() {
+            localStorage.setItem('hunar_chats', JSON.stringify(chats));
+        }
+
+        // Tab Switcher
+        const pageTitles = {
+            'chat': { title: 'Chat', icon: 'message-square-text' },
+            'today': { title: "Today's Plan", icon: 'check-square' },
+            'roadmap': { title: '84-Day Roadmap', icon: 'map-pin' },
+            'dashboard': { title: 'Dashboard', icon: 'layout-grid' },
+            'progress': { title: 'Skill Progress', icon: 'trending-up' },
+            'settings': { title: 'Settings', icon: 'sliders' }
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.add('hidden'));
+            
+            const targetView = document.getElementById(`view-${tabId}`);
+            if (targetView) targetView.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-white', 'bg-slate-800/60');
+                btn.classList.add('text-slate-400');
+                const indicator = btn.querySelector('.active-indicator');
+                if (indicator) indicator.classList.add('hidden');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'text-white', 'bg-slate-800/60');
+                activeBtn.classList.remove('text-slate-400');
+                const indicator = activeBtn.querySelector('.active-indicator');
+                if (indicator) indicator.classList.remove('hidden');
+            }
+
+            const dock = document.getElementById('input-dock-container');
+            if (tabId !== 'chat') {
+                dock.classList.add('opacity-40', 'hover:opacity-100');
+            } else {
+                dock.classList.remove('opacity-40');
+            }
+        }
+
+        // Popovers dismissal
+        function toggleUserPopover() {
+            document.getElementById('user-popover').classList.toggle('hidden');
+        }
+
+        function toggleAttachmentMenu() {
+            document.getElementById('attachment-menu').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const userMenuBtn = document.getElementById('user-menu-btn');
+            const userPopover = document.getElementById('user-popover');
+            if (userMenuBtn && userPopover && !userMenuBtn.contains(e.target) && !userPopover.contains(e.target)) {
+                userPopover.classList.add('hidden');
+            }
+
+            const plusBtn = document.getElementById('plus-btn');
+            const attachmentMenu = document.getElementById('attachment-menu');
+            if (plusBtn && attachmentMenu && !plusBtn.contains(e.target) && !attachmentMenu.contains(e.target)) {
+                attachmentMenu.classList.add('hidden');
+            }
+
+            const chatTrigger = document.getElementById('chat-switcher-trigger');
+            const chatPopover = document.getElementById('chat-history-popover');
+            if (chatTrigger && chatPopover && !chatTrigger.contains(e.target) && !chatPopover.contains(e.target)) {
+                chatPopover.classList.add('hidden');
+                const chevron = document.getElementById('switcher-chevron');
+                if (chevron) chevron.classList.remove('rotate-180');
+            }
+        });
+
+        // Chat Input & Send Logic
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') handleSend();
+        }
+
+        function sendQuickPrompt(promptText) {
+            switchTab('chat');
+            const input = document.getElementById('chat-input');
+            input.value = promptText;
+            handleSend();
+        }
+
+        function handleSend() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            switchTab('chat');
+
+            const activeChat = chats.find(c => c.id === currentChatId);
+            if (!activeChat) return;
+
+            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (activeChat.messages.length === 0) {
+                // Auto title chat based on prompt
+                activeChat.title = message.length > 32 ? message.substring(0, 30) + '...' : message;
+                document.getElementById('header-chat-title').innerText = activeChat.title;
+            }
+
+            activeChat.messages.push({
+                sender: 'user',
+                text: message,
+                time: timeStr
+            });
+
+            saveChatsToStorage();
+            renderActiveChat();
+            renderChatHistoryList();
+
+            input.value = '';
+
+            setTimeout(() => {
+                generateAgentResponse(message, activeChat, timeStr);
+            }, 700);
+        }
+
+        function generateAgentResponse(userMsg, activeChat, timeStr) {
+            const lower = userMsg.toLowerCase();
+            let responseContent = "";
+            let agentBadge = "Career Strategist";
+            let agentColor = "text-emerald-400 bg-emerald-500/10";
+
+            if (lower.includes('today') || lower.includes('plan')) {
+                agentBadge = "Curriculum Agent";
+                agentColor = "text-indigo-300 bg-indigo-500/10";
+                responseContent = `
+                    <p class="text-sm">Here is your customized schedule for <strong>Day 12 of 84</strong>:</p>
+                    <ul class="list-disc list-inside text-xs space-y-1 text-slate-300 pt-1">
+                        <li><strong>Task 1:</strong> FlashAttention-2 GPU Tiling mechanics review (Done)</li>
+                        <li><strong>Task 2:</strong> PyTorch custom memory hook implementation (Done)</li>
+                        <li><strong>Task 3:</strong> Multi-GPU vLLM Inference Benchmark (In Progress)</li>
+                    </ul>
+                    <button onclick="switchTab('today')" class="mt-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition">
+                        Open Today's Sprint View →
+                    </button>
+                `;
+            } else if (lower.includes('roadmap') || lower.includes('llm') || lower.includes('langgraph')) {
+                agentBadge = "Roadmap Architect";
+                agentColor = "text-teal-300 bg-teal-500/10";
+                responseContent = `
+                    <p class="text-sm">LangGraph state machines manage multi-agent loops with typed state schemas.</p>
+                    <p class="text-xs text-slate-300 mt-1">In your 84-Day Blueprint, mastering LangGraph state persistence prepares you directly for Phase 2 &amp; Phase 3 enterprise multi-agent deployments.</p>
+                `;
+            } else {
+                responseContent = `
+                    <p class="text-sm">I have updated your AI Engineering session query with the Multi-Agent Router.</p>
+                    <p class="text-xs text-slate-300 mt-1">Your query was analyzed against your goal of <strong>Lead AI Architect</strong>. Let me know if you want me to break this down into today's code tasks.</p>
+                `;
+            }
+
+            activeChat.messages.push({
+                sender: 'ai',
+                agent: 'Hunar AI',
+                badge: agentBadge,
+                badgeClass: agentColor,
+                text: responseContent,
+                time: timeStr
+            });
+
+            saveChatsToStorage();
+            renderActiveChat();
+        }
+
+        function triggerFileUpload(type) {
+            document.getElementById('attachment-menu').classList.add('hidden');
+            const fileInput = document.getElementById('hidden-file-input');
+            fileInput.setAttribute('data-type', type);
+            fileInput.click();
+        }
+
+        function fileSelected(event) {
+            const file = event.target.files[0];
+            const type = event.target.getAttribute('data-type') || 'File';
+            if (file) {
+                showToast(`Attached ${type}: ${file.name}`);
+                const input = document.getElementById('chat-input');
+                input.value = `[Attached ${type}: ${file.name}] Analyze this file for my career baseline.`;
+                switchTab('chat');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.innerText = text;
+            return div.innerHTML;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 2500);
+        }
+
+        function triggerLogout() {
+            document.getElementById('user-popover').classList.add('hidden');
+            userProfile.authenticated = false;
+            localStorage.setItem('hunar_user_profile', JSON.stringify(userProfile));
+            const authScreen = document.getElementById('auth-screen');
+            authScreen.classList.remove('hidden');
+            showToast('Signed out securely');
+        }
+    </script>
+
+</body>
+</html>

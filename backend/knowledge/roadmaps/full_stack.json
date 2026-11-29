@@ -1,0 +1,556 @@
+{
+ "key": "full_stack",
+ "roadmap_sh_slug": "full-stack",
+ "title": "Full Stack Developer",
+ "description": "Step by step guide to becoming a modern full stack developer in @currentYear@",
+ "source_url": "https://roadmap.sh/full-stack",
+ "source_json_url": "https://roadmap.sh/full-stack.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/full-stack/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "B0kARTODvCBi0iOF8iiqI",
+   "title": "HTML",
+   "subtopics": [],
+   "slug": "html",
+   "links": [
+    {
+     "title": "HTML Full Course for Beginners",
+     "url": "https://youtu.be/mJgBOIoGihA",
+     "kind": "video"
+    },
+    {
+     "title": "HTML Full Course - Build a Website Tutorial",
+     "url": "https://www.youtube.com/watch?v=pQN-pnXPaVg",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "dAJHWmGeiYdzZ1ZjrWz1S",
+   "title": "CSS",
+   "subtopics": [],
+   "slug": "css",
+   "links": [
+    {
+     "title": "Web.dev by Google — Learn CSS",
+     "url": "https://web.dev/learn/css/",
+     "kind": "article"
+    },
+    {
+     "title": "CSS Complete Course",
+     "url": "https://youtu.be/n4R2E7O-Ngo",
+     "kind": "video"
+    },
+    {
+     "title": "HTML and CSS Tutorial",
+     "url": "https://www.youtube.com/watch?v=D-h8L5hgW-w",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "T9PB6WQf-Fa9NXKKvVOy_",
+   "title": "JavaScript",
+   "subtopics": [
+    {
+     "id": "WsdUAEaI7FX6DKKhPXUHp",
+     "title": "Checkpoint - Static Webpages",
+     "slug": "checkpoint---static-webpages",
+     "links": []
+    },
+    {
+     "id": "2DFzoIUjKdAKGjfu_SCfa",
+     "title": "Checkpoint - Interactivity",
+     "slug": "checkpoint---interactivity",
+     "links": []
+    }
+   ],
+   "slug": "javascript",
+   "links": [
+    {
+     "title": "The Modern JavaScript Tutorial",
+     "url": "https://javascript.info/",
+     "kind": "article"
+    },
+    {
+     "title": "Build 30 Javascript projects in 30 days",
+     "url": "https://javascript30.com/",
+     "kind": "article"
+    },
+    {
+     "title": "JavaScript Crash Course for Beginners",
+     "url": "https://youtu.be/hdI2bqOjy3c?t=2",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "mGgx_QTEPmVKf6AijX9fi",
+   "title": "npm",
+   "subtopics": [
+    {
+     "id": "zFGWxgLPcZoW7KIzlnSV9",
+     "title": "Checkpoint - Collaborative Work",
+     "slug": "checkpoint---collaborative-work",
+     "links": []
+    },
+    {
+     "id": "R4aeJNOrfWyVp3ea-qF4H",
+     "title": "Checkpoint - External Packages",
+     "slug": "checkpoint---external-packages",
+     "links": []
+    }
+   ],
+   "slug": "npm",
+   "links": [
+    {
+     "title": "Modern JavaScript for Dinosaurs",
+     "url": "https://peterxjang.com/blog/modern-javascript-explained-for-dinosaurs.html",
+     "kind": "article"
+    },
+    {
+     "title": "An Absolute Beginners Guide to Using npm",
+     "url": "https://nodesource.com/blog/an-absolute-beginners-guide-to-using-npm/",
+     "kind": "article"
+    },
+    {
+     "title": "NPM Crash Course",
+     "url": "https://www.youtube.com/watch?v=jHDhaSSKmB0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "khoUtTUxdf8udAzN9_CAb",
+   "title": "React",
+   "subtopics": [],
+   "slug": "react",
+   "links": [
+    {
+     "title": "React JS Course for Beginners",
+     "url": "https://www.youtube.com/watch?v=nTeuhbP7wdE",
+     "kind": "video"
+    },
+    {
+     "title": "React Course - Beginners Tutorial for React",
+     "url": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "CVCqdPkq_hGQfI8EEi5RC",
+   "title": "Tailwind CSS",
+   "subtopics": [],
+   "slug": "tailwind-css",
+   "links": [
+    {
+     "title": "Tailwind CSS Full Course for Beginners",
+     "url": "https://www.youtube.com/watch?v=lCxcTsOHrjo",
+     "kind": "video"
+    },
+    {
+     "title": "Tailwind CSS Crash Course",
+     "url": "https://www.youtube.com/watch?v=UBOj6rqRUME",
+     "kind": "video"
+    },
+    {
+     "title": "Should You Use Tailwind CSS?",
+     "url": "https://www.youtube.com/watch?v=hdGsFpZ0J2E",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "8sPXL8iClpPqje03ksses",
+   "title": "GitHub",
+   "subtopics": [],
+   "slug": "github",
+   "links": [
+    {
+     "title": "How to Use Git in a Professional Dev Team",
+     "url": "https://ooloo.io/project/github-flow",
+     "kind": "article"
+    },
+    {
+     "title": "Git vs. GitHub: What's the difference?",
+     "url": "https://www.youtube.com/watch?v=wpISo9TNjfU",
+     "kind": "video"
+    },
+    {
+     "title": "Git and GitHub for Beginners",
+     "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "We2APJpOPTr-VNfowG0kI",
+   "title": "Git",
+   "subtopics": [
+    {
+     "id": "7JU1cVggMDoZUV-adGsf-",
+     "title": "Checkpoint - Frontend Apps",
+     "slug": "checkpoint---frontend-apps",
+     "links": []
+    }
+   ],
+   "slug": "git",
+   "links": [
+    {
+     "title": "Tutorial: Git for Absolutely Everyone",
+     "url": "https://thenewstack.io/tutorial-git-for-absolutely-everyone/",
+     "kind": "article"
+    },
+    {
+     "title": "Git & GitHub Crash Course For Beginners",
+     "url": "https://www.youtube.com/watch?v=SWYqp7iY_Tc",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "_aA6Hp4KkgJeptqo8oKTg",
+   "title": "Node.js",
+   "subtopics": [
+    {
+     "id": "JGu0TKwAw-ieiG92BytYI",
+     "title": "Checkpoint — CLI Apps",
+     "slug": "checkpoint--cli-apps",
+     "links": []
+    }
+   ],
+   "slug": "nodejs",
+   "links": [
+    {
+     "title": "Node.js and Express.js Full Course",
+     "url": "https://www.youtube.com/watch?v=Oe421EPjeBE",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "HGhnbMg6jh6cAmUH4DtOx",
+   "title": "PostgreSQL",
+   "subtopics": [
+    {
+     "id": "3EtGLO6cwkLc1-o9gwFNk",
+     "title": "Checkpoint — Simple CRUD Apps",
+     "slug": "checkpoint--simple-crud-apps",
+     "links": []
+    }
+   ],
+   "slug": "postgresql",
+   "links": [
+    {
+     "title": "Learn PostgreSQL - Full Tutorial for Beginners",
+     "url": "https://www.postgresqltutorial.com/",
+     "kind": "article"
+    },
+    {
+     "title": "Postgres tutorial for Beginners",
+     "url": "https://www.youtube.com/watch?v=eMIxuk0nOkU",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Onfd7Sl8LG2sjh2aQY7gb",
+   "title": "Redis",
+   "subtopics": [],
+   "slug": "redis",
+   "links": [
+    {
+     "title": "Redis in 100 Seconds",
+     "url": "https://www.youtube.com/watch?v=G1rOthIU-uo",
+     "kind": "video"
+    },
+    {
+     "title": "Redis Caching in Node.js",
+     "url": "https://www.youtube.com/watch?v=oaJq1mQ3dFI",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "vHojhJYjiN0IwruEqi1Dv",
+   "title": "JWT Auth",
+   "subtopics": [],
+   "slug": "jwt-auth",
+   "links": [
+    {
+     "title": "What is JWT?",
+     "url": "https://www.akana.com/blog/what-is-jwt",
+     "kind": "article"
+    },
+    {
+     "title": "What Is JWT and Why Should You Use JWT",
+     "url": "https://www.youtube.com/watch?v=7Q17ubqLfaM",
+     "kind": "video"
+    },
+    {
+     "title": "JWT Authentication Tutorial - Node.js",
+     "url": "https://www.youtube.com/watch?v=mbsmsi7l3r4",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "vmHbWdmMHF53otXIrqzRV",
+   "title": "RESTful APIs",
+   "subtopics": [
+    {
+     "id": "v4NF25lJElAtkU0Rm6Fob",
+     "title": "Checkpoint — Complete App",
+     "slug": "checkpoint--complete-app",
+     "links": []
+    },
+    {
+     "id": "5zyYpu9cyuTFwQCjTbHpS",
+     "title": "Route53",
+     "slug": "route53",
+     "links": [
+      {
+       "title": "Amazon Route 53",
+       "url": "https://www.youtube.com/watch?v=RGWgfhZByAI",
+       "kind": "video"
+      },
+      {
+       "title": "AWS Route 53 Domain Name",
+       "url": "https://www.youtube.com/watch?v=jDz4j_kkyLA",
+       "kind": "video"
+      },
+      {
+       "title": "DNS with AWS Route 53",
+       "url": "https://www.youtube.com/watch?v=yRIY7BJohfo&t=2s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "B-cphY7Imnv6JBMujVIF7",
+     "title": "SES",
+     "slug": "ses",
+     "links": [
+      {
+       "title": "Contact Form Submission With AWS SES",
+       "url": "https://www.youtube.com/watch?v=HiHflLTqiwU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "6oBIxYj8WPcUHidQ99tus",
+     "title": "EC2",
+     "slug": "ec2",
+     "links": [
+      {
+       "title": "Up and Running with AWS EC2",
+       "url": "https://cs.fyi/guide/up-and-running-with-aws-ec2",
+       "kind": "article"
+      },
+      {
+       "title": "EC2 Essentials",
+       "url": "https://cloudcasts.io/course/ec2-essentials",
+       "kind": "article"
+      },
+      {
+       "title": "Deploy Node App on AWS EC2",
+       "url": "https://youtu.be/oHAQ3TzUTro",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "QtL-bLKtWIdH00K6k_PdC",
+     "title": "VPC",
+     "slug": "vpc",
+     "links": [
+      {
+       "title": "Up and Running with AWS VPC",
+       "url": "https://cs.fyi/guide/up-and-running-with-aws-vpc",
+       "kind": "article"
+      },
+      {
+       "title": "VPC Basics",
+       "url": "https://cloudcasts.io/course/vpc-basics",
+       "kind": "article"
+      },
+      {
+       "title": "AWS VPC & Subnets For Beginners",
+       "url": "https://youtu.be/TUTqYEZZUdc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "n2Xp_ijJ2OS8xhE7xMWxk",
+     "title": "S3",
+     "slug": "s3",
+     "links": [
+      {
+       "title": "Upload Images to S3 from Node Back End",
+       "url": "https://www.youtube.com/watch?v=NZElg91l_ms",
+       "kind": "video"
+      },
+      {
+       "title": "S3 Bucket Hosting a Static Website",
+       "url": "https://www.youtube.com/watch?v=RoY3ekCCxKc&list=PL0X6fGhFFNTcU-_MCPe9dkH6sqmgfhy_M",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "restful-apis",
+   "links": [
+    {
+     "title": "What is a REST API?",
+     "url": "https://www.redhat.com/en/topics/api/what-is-a-rest-api",
+     "kind": "article"
+    },
+    {
+     "title": "Learn REST: A RESTful Tutorial",
+     "url": "https://restapitutorial.com/",
+     "kind": "article"
+    },
+    {
+     "title": "What Is A RESTful API? Explanation of REST & HTTP",
+     "url": "https://www.youtube.com/watch?v=Q-BpqyOT3a8",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "SHTSvMDqI7X1_ZT7-m--n",
+   "title": "Linux Basics",
+   "subtopics": [],
+   "slug": "linux-basics",
+   "links": [
+    {
+     "title": "Unix / Linux Tutorial",
+     "url": "https://www.tutorialspoint.com/unix/index.htm",
+     "kind": "article"
+    },
+    {
+     "title": "Linux Operating System - Crash Course",
+     "url": "https://www.youtube.com/watch?v=ROjZy1WbCIA",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "cUOfvOlQ_0Uu1VX3i67kJ",
+   "title": "Basic AWS Services",
+   "subtopics": [
+    {
+     "id": "J2_IWAb1s9zZcxOY3NXm2",
+     "title": "Checkpoint — Deployment",
+     "slug": "checkpoint--deployment",
+     "links": [
+      {
+       "title": "Deploy Node App on AWS EC2",
+       "url": "https://youtu.be/oHAQ3TzUTro",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "basic-aws-services",
+   "links": [
+    {
+     "title": "VPC Basics",
+     "url": "https://cloudcasts.io/course/vpc-basics",
+     "kind": "article"
+    },
+    {
+     "title": "EC2 Essentials",
+     "url": "https://cloudcasts.io/course/ec2-essentials",
+     "kind": "article"
+    },
+    {
+     "title": "Deploy Node App on AWS EC2",
+     "url": "https://youtu.be/oHAQ3TzUTro",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "y1SFX7uvWaCy4OYBnECLu",
+   "title": "Monit",
+   "subtopics": [
+    {
+     "id": "sO_9-l4FECbaqiaFnyeXO",
+     "title": "Checkpoint — Automation",
+     "slug": "checkpoint--automation",
+     "links": []
+    },
+    {
+     "id": "liaY1GnlOateB_ZKBjNpY",
+     "title": "Checkpoint — CI / CD",
+     "slug": "checkpoint--ci--cd",
+     "links": []
+    },
+    {
+     "id": "NQmEl27eBPYhivcXdOEz3",
+     "title": "Checkpoint — Monitoring",
+     "slug": "checkpoint--monitoring",
+     "links": []
+    }
+   ],
+   "slug": "monit",
+   "links": []
+  },
+  {
+   "id": "rFXupYpUFfp7vZO8zh614",
+   "title": "Ansible",
+   "subtopics": [],
+   "slug": "ansible",
+   "links": [
+    {
+     "title": "Ansible Full Course for Beginners",
+     "url": "https://www.youtube.com/watch?v=9Ua2b06oAr4",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "863KMXcFJzInvTp_-Ldmz",
+   "title": "GitHub Actions",
+   "subtopics": [],
+   "slug": "github-actions",
+   "links": [
+    {
+     "title": "5 Ways to DevOps-ify your App",
+     "url": "https://www.youtube.com/watch?v=eB0nUzAI7M8",
+     "kind": "video"
+    },
+    {
+     "title": "DevOps CI/CD Explained in 100 Seconds",
+     "url": "https://www.youtube.com/watch?v=scEDHsr3APg",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "2kKHuQZScu7hCDgQWxl5u",
+   "title": "Terraform",
+   "subtopics": [
+    {
+     "id": "YVMyHFSCVF-GgXydq-SFJ",
+     "title": "Checkpoint — Infrastructure",
+     "slug": "checkpoint--infrastructure",
+     "links": []
+    }
+   ],
+   "slug": "terraform",
+   "links": [
+    {
+     "title": "Intro to Terraform",
+     "url": "https://www.youtube.com/watch?v=h970ZBgKINg&ab_channel=HashiCorp",
+     "kind": "video"
+    }
+   ]
+  }
+ ]
+}

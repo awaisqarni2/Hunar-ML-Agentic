@@ -1,0 +1,4778 @@
+{
+ "key": "cyber_security",
+ "roadmap_sh_slug": "cyber-security",
+ "title": "Cyber Security Expert",
+ "description": "Step by step guide to becoming a Cyber Security Expert in @currentYear@",
+ "source_url": "https://roadmap.sh/cyber-security",
+ "source_json_url": "https://roadmap.sh/cyber-security.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/cyber-security/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "oimYzZYFXKjgvc7D4c-2u",
+   "title": "Fundamental IT Skills",
+   "subtopics": [
+    {
+     "id": "WCeJrvWl837m1BIjuA1Mu",
+     "title": "pwn.college",
+     "slug": "sans-holiday-hack-challenge",
+     "links": []
+    },
+    {
+     "id": "Ih0YZt8u9vDwYo8y1t41n",
+     "title": "Computer Hardware Components",
+     "slug": "computer-hardware-components",
+     "links": [
+      {
+       "title": "What is computer hardware?",
+       "url": "https://www.ibm.com/think/topics/hardware",
+       "kind": "article"
+      },
+      {
+       "title": "Computer Components for Dummies",
+       "url": "https://www.youtube.com/watch?v=cZs6kh0WFRY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hwAUFLYpc_ftCfXq95dey",
+     "title": "NFC",
+     "slug": "nfc",
+     "links": [
+      {
+       "title": "The Beginner's Guide to NFCs",
+       "url": "https://www.spiceworks.com/tech/networking/articles/what-is-near-field-communication/",
+       "kind": "article"
+      },
+      {
+       "title": "NFC Guide: All You Need to Know About Near Field Communication",
+       "url": "https://squareup.com/us/en/the-bottom-line/managing-your-finances/nfc",
+       "kind": "article"
+      },
+      {
+       "title": "NFC Explained: What is NFC? How NFC Works? Applications of NFC",
+       "url": "https://youtu.be/eWPtt2hLnJk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "DbWf5LdqiByPiJa4xHtl_",
+     "title": "Bluetooth",
+     "slug": "bluetooth",
+     "links": [
+      {
+       "title": "Bluetooth in Cyber Security",
+       "url": "https://www.zenarmor.com/docs/network-basics/what-is-bluetooth",
+       "kind": "article"
+      },
+      {
+       "title": "Everything about Bluetooth Security",
+       "url": "https://www.youtube.com/watch?v=i9mzl51ammA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "F1QVCEmGkgvz-_H5lTxY2",
+     "title": "Connection Types and their function",
+     "slug": "connection-types-and-their-function",
+     "links": [
+      {
+       "title": "Network connection types explained",
+       "url": "https://nordvpn.com/blog/network-connection-types/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Ethernet?",
+       "url": "https://www.techtarget.com/searchnetworking/definition/Ethernet",
+       "kind": "article"
+      },
+      {
+       "title": "What is WiFi and how does it work?",
+       "url": "https://computer.howstuffworks.com/wireless-network.htm",
+       "kind": "article"
+      },
+      {
+       "title": "How bluetooth works",
+       "url": "https://electronics.howstuffworks.com/bluetooth.htm",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "fUBNKHNPXbemRYrnzH3VT",
+     "title": "WiFi",
+     "slug": "wifi",
+     "links": [
+      {
+       "title": "Wireless Networks - Howstuffworks",
+       "url": "https://computer.howstuffworks.com/wireless-network.htm",
+       "kind": "article"
+      },
+      {
+       "title": "That's How Wi-Fi Works",
+       "url": "https://youtu.be/hePLDVbULZc",
+       "kind": "video"
+      },
+      {
+       "title": "Wireless Networking Explained",
+       "url": "https://www.youtube.com/watch?v=Uz-RTurph3c",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "KsZ63c3KQLLn373c5CZnp",
+     "title": "Infrared",
+     "slug": "infrared",
+     "links": [
+      {
+       "title": "Infrared Definition",
+       "url": "https://nordvpn.com/cybersecurity/glossary/infrared/?srsltid=AfmBOop7r5E41gRA5itc1NmwrS9qpjfiFnW6UKBwVLuu_MifaKdLHoTe",
+       "kind": "article"
+      },
+      {
+       "title": "Infrared",
+       "url": "https://www.larksuite.com/en_us/topics/cybersecurity-glossary/infrared",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "pJUhQin--BGMuXHPwx3JJ",
+     "title": "OS-Independent Troubleshooting",
+     "slug": "os-independent-troubleshooting",
+     "links": [
+      {
+       "title": "OS-Independent Troubleshooting Flashcards",
+       "url": "https://quizlet.com/ph/837474114/os-independent-troubleshooting-flash-cards/",
+       "kind": "article"
+      },
+      {
+       "title": "Troubleshooting Guide",
+       "url": "https://cdnsm5-ss6.sharpschool.com/userfiles/servers/server_20856499/file/teacher%20pages/lindsay%20dolezal/it%20essentials/5.6.pdf",
+       "kind": "article"
+      },
+      {
+       "title": "Operating System Troubleshooting - CompTIA A+",
+       "url": "https://www.youtube.com/watch?v=6gainrNiypc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lbAgU5lR1O7L_5mCbNz_D",
+     "title": "CompTIA A+",
+     "slug": "comptia-a",
+     "links": [
+      {
+       "title": "CompTIA A+ Course",
+       "url": "https://www.youtube.com/watch?v=1CZXXNKAY5o",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "p34Qwlj2sjwEPR2ay1WOK",
+     "title": "CompTIA Linux+",
+     "slug": "comptia-linux",
+     "links": [
+      {
+       "title": "CompTIA Linux+ Certification Training Labs",
+       "url": "https://github.com/labex-labs/comptia-linux-plus-training-labs",
+       "kind": "article"
+      },
+      {
+       "title": "Linux+ Exam Prep",
+       "url": "https://www.youtube.com/watch?v=niPWk7tgD2Q&list=PL78ppT-_wOmuwT9idLvuoKOn6UYurFKCp",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_7RjH4Goi0x6Noy6za0rP",
+     "title": "Understand Basics of Popular Suites",
+     "slug": "understand-basics-of-popular-suites",
+     "links": []
+    },
+    {
+     "id": "-5haJATqlmj0SFSFAqN6A",
+     "title": "MS Office Suite",
+     "slug": "ms-office-suite",
+     "links": [
+      {
+       "title": "Every Office 365 App Explained",
+       "url": "https://www.youtube.com/watch?v=2W0T2qGZ9Dc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4RGbNOfMPDbBcvUFWTTCV",
+     "title": "CompTIA Network+",
+     "slug": "comptia-network",
+     "links": [
+      {
+       "title": "CompTIA Network+ Course",
+       "url": "https://www.youtube.com/watch?v=xmpYfyNmWbw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4RD22UZATfL8dc71YkJwQ",
+     "title": "CCNA",
+     "slug": "ccna",
+     "links": [
+      {
+       "title": "Network Chuck Free CCNA Course",
+       "url": "https://www.youtube.com/playlist?list=PLIhvC56v63IJVXv0GJcl9vO5Z6znCVb1P",
+       "kind": "video"
+      },
+      {
+       "title": "Jeremy's IT Lab",
+       "url": "https://www.youtube.com/@JeremysITLab",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "T0aU8ZQGShmF9uXhWY4sD",
+     "title": "Basics of Computer Networking",
+     "slug": "basics-of-computer-networking",
+     "links": [
+      {
+       "title": "Networking basics - What you need to know",
+       "url": "https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/networking-basics.html",
+       "kind": "article"
+      },
+      {
+       "title": "Computer Networking in 100 seconds",
+       "url": "https://www.youtube.com/watch?v=keeqnciDVOo",
+       "kind": "video"
+      },
+      {
+       "title": "Computer Networks: Crash Course Computer Science #28",
+       "url": "https://www.youtube.com/watch?v=3QhU9jd03a0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "E7yfALgu9E2auOYDOTmex",
+     "title": "iCloud",
+     "slug": "icloud",
+     "links": []
+    },
+    {
+     "id": "AxeDcKK3cUtEojtHQPBw7",
+     "title": "CompTIA Security+",
+     "slug": "comptia-security",
+     "links": []
+    },
+    {
+     "id": "IOK_FluAv34j3Tj_NvwdO",
+     "title": "Google Suite",
+     "slug": "google-suite",
+     "links": []
+    },
+    {
+     "id": "AAo7DXB7hyBzO6p05gx1i",
+     "title": "CEH",
+     "slug": "ceh",
+     "links": [
+      {
+       "title": "Certified Ethical Hacker Online Training",
+       "url": "https://iclass.eccouncil.org/our-courses/certified-ethical-hacker-ceh/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "lqFp4VLY_S-5tAbhNQTew",
+     "title": "CISA",
+     "slug": "cisa",
+     "links": [
+      {
+       "title": "What is a Certified Information Systems Auditor?",
+       "url": "https://www.investopedia.com/terms/c/certified-information-systems-auditor.asp",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "s86x24SHPEbbOB9lYNU-w",
+     "title": "CISM",
+     "slug": "cism",
+     "links": [
+      {
+       "title": "Certified Information Security Manager (CISM)",
+       "url": "https://en.wikipedia.org/wiki/Certified_Information_Security_Manager",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "BNUKEQ4YpZmIhSPQdkHgU",
+     "title": "Windows",
+     "slug": "windows",
+     "links": [
+      {
+       "title": "Windows 11 Full Tutorial - A 2 Hour Course to Learn and Master Windows 11",
+       "url": "https://www.youtube.com/watch?v=UKn-r3X2CLk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4frVcjYI1VlVU9hQgpwcT",
+     "title": "Linux",
+     "slug": "linux",
+     "links": [
+      {
+       "title": "Linux Commands Cheat Sheet",
+       "url": "https://assets.hostinger.com/content/tutorials/pdf/Linux-Commands-Cheat-Sheet.pdf",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to Linux",
+       "url": "https://youtu.be/sWbUDq4S6Y8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dztwr-DSckggQbcNIi4_2",
+     "title": "MacOS",
+     "slug": "macos",
+     "links": [
+      {
+       "title": "Mac Tutorial for Beginners 2024",
+       "url": "https://www.youtube.com/watch?v=3jeeFc2Vo1U",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "nlmATCTgHoIoMcEOW8bUW",
+     "title": "GSEC",
+     "slug": "gsec",
+     "links": []
+    },
+    {
+     "id": "t4h9rEKWz5Us0qJKXhxlX",
+     "title": "GPEN",
+     "slug": "gpen",
+     "links": [
+      {
+       "title": "What is the GPEN Certification?",
+       "url": "https://hackernoon.com/what-is-the-giac-penetration-tester-gpen-certification",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "rwniCTWfYpKP5gi02Pa9f",
+     "title": "GWAPT",
+     "slug": "gwapt",
+     "links": []
+    },
+    {
+     "id": "E8Z7qFFW-I9ivr0HzoXCq",
+     "title": "Basics of Subnetting",
+     "slug": "basics-of-subnetting",
+     "links": [
+      {
+       "title": "Networking Basics: What is IPv4 Subnetting?",
+       "url": "https://www.cbtnuggets.com/blog/technology/networking/networking-basics-what-is-ipv4-subnetting",
+       "kind": "article"
+      },
+      {
+       "title": "Subnetting",
+       "url": "https://www.youtube.com/playlist?list=PLIhvC56v63IKrRHh3gvZZBAGvsvOhwrRF",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "fundamental-it-skills",
+   "links": [
+    {
+     "title": "8 In-Demand IT Skills to Boost Your Resume in 2025",
+     "url": "https://www.coursera.org/articles/key-it-skills-for-your-career",
+     "kind": "article"
+    },
+    {
+     "title": "Top IT Skills in Demand",
+     "url": "https://www.comptia.org/en/blog/top-it-skills-in-demand",
+     "kind": "article"
+    },
+    {
+     "title": "IT Skills: Definition and Examples",
+     "url": "https://www.indeed.com/career-advice/finding-a-job/it-skills",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "UY6xdt_V3YMkZxZ1hZLvW",
+   "title": "Operating Systems",
+   "subtopics": [
+    {
+     "id": "ZiUT-lyIBfHTzG-dwSy96",
+     "title": "GIAC",
+     "slug": "giac",
+     "links": []
+    },
+    {
+     "id": "SwVGVP2bbCFs2uNg9Qtxb",
+     "title": "OSCP",
+     "slug": "oscp",
+     "links": [
+      {
+       "title": "How to Prepare for OSCP Exam",
+       "url": "https://cybersecurityguide.org/programs/cybersecurity-certifications/oscp/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "rA1skdztev3-8VmAtIlmr",
+     "title": "CREST",
+     "slug": "crest",
+     "links": [
+      {
+       "title": "A brief overview of CREST",
+       "url": "https://www.youtube.com/watch?v=Cci5qrv8fHY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2nQfhnvBjJg1uDZ28aE4v",
+     "title": "Public vs Private IP Addresses",
+     "slug": "public-vs-private-ip-addresses",
+     "links": [
+      {
+       "title": "Public vs Private IP Addresses",
+       "url": "https://www.avast.com/c-ip-address-public-vs-private",
+       "kind": "article"
+      },
+      {
+       "title": "What is the difference between public and private ip?",
+       "url": "https://www.youtube.com/watch?v=R6Czae6Iow4&t=1s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BqvijNoRzSGYLCMP-6hhr",
+     "title": "CISSP",
+     "slug": "cissp",
+     "links": [
+      {
+       "title": "CISSP Certification Course",
+       "url": "https://www.youtube.com/watch?v=M1_v5HBVHWo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "02aaEP9E5tlefeGBxf_Rj",
+     "title": "Installation and Configuration",
+     "slug": "installation-and-configuration",
+     "links": []
+    },
+    {
+     "id": "W_oloLu2Euz5zRSy7v_T8",
+     "title": "loopback",
+     "slug": "loopback",
+     "links": [
+      {
+       "title": "Understanding the Loopback Address and Loopback Interfaces",
+       "url": "https://study-ccna.com/loopback-interface-loopback-address/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "PPIH1oHW4_ZDyD3U3shDg",
+     "title": "CIDR",
+     "slug": "cidr",
+     "links": [
+      {
+       "title": "What is CIDR?",
+       "url": "https://aws.amazon.com/what-is/cidr/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Network CIDR Notation?",
+       "url": "https://www.youtube.com/watch?v=tpa9QSiiiUo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0TWwox-4pSwuXojI8ixFO",
+     "title": "localhost",
+     "slug": "localhost",
+     "links": [
+      {
+       "title": "What is localhost?",
+       "url": "https://www.freecodecamp.org/news/what-is-localhost/",
+       "kind": "article"
+      },
+      {
+       "title": "What is localhost? | Explained",
+       "url": "https://www.youtube.com/watch?v=m98GX51T5dI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "AjywuCZdBi9atGUbetlUL",
+     "title": "VMWare",
+     "slug": "vmware",
+     "links": [
+      {
+       "title": "What is VMWare",
+       "url": "https://www.youtube.com/watch?v=zPNCp9AV-vA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "vGVFhZXYOZOy4qFpLLbxp",
+     "title": "VirtualBox",
+     "slug": "virtualbox",
+     "links": [
+      {
+       "title": "How to use VirtualBox",
+       "url": "https://www.youtube.com/watch?v=nvdnQX9UkMY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "yXOGqlufAZ69uiBzKFfh6",
+     "title": "Different Versions and Differences",
+     "slug": "different-versions-and-differences",
+     "links": []
+    },
+    {
+     "id": "f-v8qtweWXFY_Ryo3oYUF",
+     "title": "subnet mask",
+     "slug": "subnet-mask",
+     "links": [
+      {
+       "title": "What Is a Subnet Mask?",
+       "url": "https://www.spiceworks.com/tech/networking/articles/what-is-subnet-mask/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a subnet mask?",
+       "url": "https://www.youtube.com/watch?v=s_Ntt6eTn94",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BisNooct1vJDKaBKsGR7_",
+     "title": "esxi",
+     "slug": "esxi",
+     "links": [
+      {
+       "title": "What is VMWare ESXi?",
+       "url": "https://www.liquidweb.com/blog/what-is-vmware-esxi/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "jqX1A5hFF3Qznqup4lfiF",
+     "title": "proxmox",
+     "slug": "proxmox",
+     "links": [
+      {
+       "title": "Proxmox Virtual Environment",
+       "url": "https://en.wikipedia.org/wiki/Proxmox_Virtual_Environment",
+       "kind": "article"
+      },
+      {
+       "title": "What is Proxmox virtualization?",
+       "url": "https://www.youtube.com/watch?v=GMAvmHEWAMU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "MGitS_eJBoY99zOR-W3F4",
+     "title": "Navigating using GUI and CLI",
+     "slug": "navigating-using-gui-and-cli",
+     "links": []
+    },
+    {
+     "id": "5rKaFtjYx0n2iF8uTLs8X",
+     "title": "default gateway",
+     "slug": "default-gateway",
+     "links": [
+      {
+       "title": "What is a Default Gateway?",
+       "url": "https://nordvpn.com/blog/what-is-a-default-gateway/?srsltid=AfmBOoosi5g4acnT9Gv_B86FMGr72hWDhk8J-4jr1HvxPCSu96FikCyw",
+       "kind": "article"
+      },
+      {
+       "title": "Routers and Default Gateways",
+       "url": "https://www.youtube.com/watch?v=JOomC1wFrbU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "bTfL7cPOmBBFl-eHxUJI6",
+     "title": "Understand Permissions",
+     "slug": "understand-permissions",
+     "links": [
+      {
+       "title": "Linux File Permissions (Linux Journey)",
+       "url": "https://linuxjourney.com/lesson/file-permissions",
+       "kind": "article"
+      },
+      {
+       "title": "Linux Crash Course - Understanding File Permissions",
+       "url": "https://www.youtube.com/watch?v=4N4Q576i3zA",
+       "kind": "video"
+      },
+      {
+       "title": "Managing Windows permissions with CLI (Icacls)",
+       "url": "https://www.youtube.com/watch?v=ddtc2rgtgAI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "CIoLaRv5I3sCr9tBnZHEi",
+     "title": "Hypervisor",
+     "slug": "hypervisor",
+     "links": [
+      {
+       "title": "What is a hypervisor?",
+       "url": "https://www.redhat.com/en/topics/virtualization/what-is-a-hypervisor",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Hypervisor?",
+       "url": "https://www.youtube.com/watch?v=LMAEbB2a50M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LocGETHz6ANYinNd5ZLsS",
+     "title": "GuestOS",
+     "slug": "guestos",
+     "links": [
+      {
+       "title": "Guest Operating System - NIST Glossary",
+       "url": "https://csrc.nist.gov/glossary/term/guest_operating_system/",
+       "kind": "article"
+      },
+      {
+       "title": "Guest Operating System",
+       "url": "https://nordvpn.com/cybersecurity/glossary/guest-operating-system/?srsltid=AfmBOop0L-VFCtuYvEBQgHy7dCIa3sfzNVa-Zn6l0SniAYDpftfOgH7N",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Ot3LGpM-CT_nKsNqIKIye",
+     "title": "Installing Software and Applications",
+     "slug": "installing-software-and-applications",
+     "links": []
+    },
+    {
+     "id": "p7w3C94xjLwSMm5qA8XlL",
+     "title": "HostOS",
+     "slug": "hostos",
+     "links": [
+      {
+       "title": "Host Operating System Definition",
+       "url": "https://nordvpn.com/cybersecurity/glossary/host-operating-system/",
+       "kind": "article"
+      },
+      {
+       "title": "Host vs Guest OS",
+       "url": "https://www.datto.com/blog/whats-the-difference-host-vs-guest-os/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "251sxqoHggQ4sZ676iX5w",
+     "title": "VM",
+     "slug": "vm",
+     "links": [
+      {
+       "title": "What is a Virtual Machine and how does it work?",
+       "url": "https://azure.microsoft.com/en-gb/resources/cloud-computing-dictionary/what-is-a-virtual-machine",
+       "kind": "article"
+      },
+      {
+       "title": "Virtualization Explained",
+       "url": "https://www.youtube.com/watch?v=UBVVq-xz5i0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "d5Cv3EXf6OXW19yPJ4x6e",
+     "title": "VLAN",
+     "slug": "vlan",
+     "links": [
+      {
+       "title": "What is a VLAN?",
+       "url": "https://www.solarwinds.com/resources/it-glossary/vlan",
+       "kind": "article"
+      },
+      {
+       "title": "VLAN Explained",
+       "url": "https://www.youtube.com/watch?v=jC6MJTh9fRE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "gfpvDQz61I3zTB7tGu7vp",
+     "title": "DMZ",
+     "slug": "dmz",
+     "links": [
+      {
+       "title": "What is a DMZ Network?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/what-is-dmz",
+       "kind": "article"
+      },
+      {
+       "title": "DMZ explained",
+       "url": "https://www.youtube.com/watch?v=48QZfBeU4ps",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "M52V7hmG4ORf4TIVw3W3J",
+     "title": "ARP",
+     "slug": "arp",
+     "links": [
+      {
+       "title": "ARP - Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Address_Resolution_Protocol",
+       "kind": "article"
+      },
+      {
+       "title": "What is Address Resolution Protocol?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/what-is-arp",
+       "kind": "article"
+      },
+      {
+       "title": "ARP Explained",
+       "url": "https://www.youtube.com/watch?v=cn8Zxh9bPio",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ZTC5bLWEIQcdmowc7sk_E",
+     "title": "VM",
+     "slug": "vm",
+     "links": [
+      {
+       "title": "What is a Virtual Machine and how does it work?",
+       "url": "https://azure.microsoft.com/en-gb/resources/cloud-computing-dictionary/what-is-a-virtual-machine",
+       "kind": "article"
+      },
+      {
+       "title": "Virtualization Explained",
+       "url": "https://www.youtube.com/watch?v=UBVVq-xz5i0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zRXyoJMap9irOYo3AdHE8",
+     "title": "Performing CRUD on Files",
+     "slug": "performing-crud-on-files",
+     "links": [
+      {
+       "title": "What is CRUD?",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/observability/crud/",
+       "kind": "article"
+      },
+      {
+       "title": "CRUD Operations",
+       "url": "https://www.freecodecamp.org/news/crud-operations-explained/",
+       "kind": "article"
+      },
+      {
+       "title": "What is CRUD?",
+       "url": "https://www.youtube.com/watch?v=iNkspbIfcic",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Kkd3f_0OYNCdpDgrJ-_Ju",
+     "title": "NAT",
+     "slug": "nat",
+     "links": [
+      {
+       "title": "What Is Network Address Translation (NAT)?",
+       "url": "https://www.cisco.com/site/us/en/learn/topics/networking/what-is-network-address-translation-nat.html",
+       "kind": "article"
+      },
+      {
+       "title": "NAT explained",
+       "url": "https://www.youtube.com/watch?v=FTUV0t6JaDA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "T4312p70FqRBkzVfWKMaR",
+     "title": "DHCP",
+     "slug": "dhcp",
+     "links": [
+      {
+       "title": "Dynamic Host Configuration Protocol (DHCP)",
+       "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top",
+       "kind": "article"
+      },
+      {
+       "title": "What is DHCP and how does it work?",
+       "url": "https://www.youtube.com/watch?v=ldtUSSZJCGg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ORIdKG8H97VkBUYpiDtXf",
+     "title": "DNS",
+     "slug": "dns",
+     "links": [
+      {
+       "title": "What is DNS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/dns/what-is-dns/",
+       "kind": "article"
+      },
+      {
+       "title": "DNS Explained in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=UVR9lhUGAyU",
+       "kind": "video"
+      },
+      {
+       "title": "What is DNS?",
+       "url": "https://www.youtube.com/watch?v=nyH0nYhMW9M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FdoqB2---uDAyz6xZjk_u",
+     "title": "IP",
+     "slug": "ip",
+     "links": [
+      {
+       "title": "Check Your IP Address",
+       "url": "https://ipleak.net",
+       "kind": "article"
+      },
+      {
+       "title": "What is an IP Address and What does it mean?",
+       "url": "https://www.kaspersky.com/resource-center/definitions/what-is-an-ip-address",
+       "kind": "article"
+      },
+      {
+       "title": "What's an IP address?",
+       "url": "https://www.youtube.com/watch?v=6is6Gulh7qE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xeRWOX1fWQDLNLWMAFTEe",
+     "title": "Troubleshooting",
+     "slug": "troubleshooting",
+     "links": [
+      {
+       "title": "Problem Solve",
+       "url": "https://www.techtarget.com/searchsecurity/info/problemsolve",
+       "kind": "article"
+      },
+      {
+       "title": "Steps for Network Troubleshooting",
+       "url": "https://www.youtube.com/watch?v=1i3XdhC2ZAs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lwSFIbIX-xOZ0QK2sGFb1",
+     "title": "Router",
+     "slug": "router",
+     "links": [
+      {
+       "title": "What is a Router",
+       "url": "https://www.cloudflare.com/en-gb/learning/network-layer/what-is-a-router/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a router and How does it work?",
+       "url": "https://www.youtube.com/watch?v=UIJzHLpG9bM",
+       "kind": "video"
+      },
+      {
+       "title": "Everything Routers do",
+       "url": "https://youtu.be/AzXys5kxpAM?si=nEsCH6jG2Lj6Ua8N",
+       "kind": "video"
+      },
+      {
+       "title": "How Routers forward Packets?",
+       "url": "https://youtu.be/Ep-x_6kggKA?si=II5xBPoXjYEjLvWX",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "r9byGV8XuBPzoqj5ZPf2W",
+     "title": "Switch",
+     "slug": "switch",
+     "links": [
+      {
+       "title": "What is a Network Switch?",
+       "url": "https://www.cloudflare.com/en-gb/learning/network-layer/what-is-a-network-switch/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Switch?",
+       "url": "https://www.youtube.com/watch?v=9eH16Fxeb9o",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "gTozEpxJeG1NTkVBHH-05",
+     "title": "VPN",
+     "slug": "vpn",
+     "links": [
+      {
+       "title": "What is a VPN?",
+       "url": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-vpn",
+       "kind": "article"
+      },
+      {
+       "title": "VPN (Virtual Private Network) Explained",
+       "url": "https://www.youtube.com/watch?v=R-JUOpCgTZc",
+       "kind": "video"
+      },
+      {
+       "title": "Virtual Private Networks - Professor Messer",
+       "url": "https://www.youtube.com/watch?v=YFyt8aY8PfI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "D2YYv1iTRGken75sHO0Gt",
+     "title": "dig",
+     "slug": "dig",
+     "links": [
+      {
+       "title": "How to look up DNS records with dig",
+       "url": "https://www.youtube.com/watch?v=iESSCDnC74k",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2M3PRbGzo14agbEPe32ww",
+     "title": "netstat",
+     "slug": "netstat",
+     "links": [
+      {
+       "title": "netstat command",
+       "url": "https://docs.oracle.com/cd/E19504-01/802-5753/6i9g71m3i/index.html",
+       "kind": "article"
+      },
+      {
+       "title": "netstat Command Explained",
+       "url": "https://www.youtube.com/watch?v=8UZFpCQeXnM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "u-6xuZUyOrogh1bU4cwER",
+     "title": "ipconfig",
+     "slug": "ipconfig",
+     "links": [
+      {
+       "title": "ipconfig command",
+       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding ipconfig",
+       "url": "https://www.whatismyip.com/ipconfig/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "GuuY-Q6FZzfspB3wrH64r",
+     "title": "ping",
+     "slug": "ping",
+     "links": [
+      {
+       "title": "What is ping?",
+       "url": "https://www.solarwinds.com/resources/it-glossary/ping",
+       "kind": "article"
+      },
+      {
+       "title": "Ping command explained",
+       "url": "https://www.youtube.com/watch?v=7sv5pL-XgSg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "WDrSO7wBNn-2jB8mcyT7j",
+     "title": "Common Commands",
+     "slug": "common-commands",
+     "links": [
+      {
+       "title": "60 Linux commands you must know",
+       "url": "https://www.youtube.com/watch?v=gd7BXuUQ91w",
+       "kind": "video"
+      },
+      {
+       "title": "Top 40 Windows commands to know",
+       "url": "https://www.youtube.com/watch?v=Jfvg3CS1X3A",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "y8GaUNpaCT1Ai88wPOk6d",
+     "title": "tcpdump",
+     "slug": "tcpdump",
+     "links": [
+      {
+       "title": "tcpdump man page",
+       "url": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+       "kind": "article"
+      },
+      {
+       "title": "TCP Dump - What is it and how to use it?",
+       "url": "https://www.youtube.com/watch?v=e45Kt1IYdCI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xFuWk7M-Vctk_xb7bHbWs",
+     "title": "route",
+     "slug": "route",
+     "links": [
+      {
+       "title": "route command",
+       "url": "https://www.man7.org/linux/man-pages/man8/route.8.html",
+       "kind": "article"
+      },
+      {
+       "title": "route command explained",
+       "url": "https://www.youtube.com/watch?v=uOqBollh_x4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xqwIEyGfdZFxk6QqbPswe",
+     "title": "nmap",
+     "slug": "nmap",
+     "links": [
+      {
+       "title": "NMAP Cheat Sheet",
+       "url": "https://www.tutorialspoint.com/nmap-cheat-sheet",
+       "kind": "article"
+      },
+      {
+       "title": "Nmap Tutorial to find Network Vulnerabilities",
+       "url": "https://www.youtube.com/watch?v=4t4kBkMsDbQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hkO3Ga6KctKODr4gos6qX",
+     "title": "arp",
+     "slug": "arp",
+     "links": [
+      {
+       "title": "ARP - Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Address_Resolution_Protocol",
+       "kind": "article"
+      },
+      {
+       "title": "What is Address Resolution Protocol?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/what-is-arp",
+       "kind": "article"
+      },
+      {
+       "title": "ARP Explained",
+       "url": "https://www.youtube.com/watch?v=cn8Zxh9bPio",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LrwTMH_1fTd8iB9wJg-0t",
+     "title": "MAN",
+     "slug": "man",
+     "links": [
+      {
+       "title": "What is a Metropolitan Area Network?",
+       "url": "https://www.cloudflare.com/en-gb/learning/network-layer/what-is-a-metropolitan-area-network/",
+       "kind": "article"
+      },
+      {
+       "title": "Network Types: MAN",
+       "url": "https://youtu.be/4_zSIXb7tLQ?si=1jTQ5C9PT4WUOztP&t=183",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xWxusBtMEWnd-6n7oqjHz",
+     "title": "LAN",
+     "slug": "lan",
+     "links": [
+      {
+       "title": "What is a LAN?",
+       "url": "https://www.cisco.com/c/en_uk/products/switches/what-is-a-lan-local-area-network.html",
+       "kind": "article"
+      },
+      {
+       "title": "LAN vs. WAN: What's the Difference?",
+       "url": "https://www.youtube.com/watch?v=5OoX_cRLaNM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "vCkTJMkDXcQmwsmeNUAX5",
+     "title": "WAN",
+     "slug": "wan",
+     "links": [
+      {
+       "title": "What is a WAN?",
+       "url": "https://www.cloudflare.com/en-gb/learning/network-layer/what-is-a-wan/",
+       "kind": "article"
+      },
+      {
+       "title": "WAN...it's not the internet!",
+       "url": "https://www.youtube.com/watch?v=xPi4uZu4uF0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "QCVYF1rmPsMVtklBNDNaB",
+     "title": "WLAN",
+     "slug": "wlan",
+     "links": [
+      {
+       "title": "What Is a Wireless LAN?",
+       "url": "https://www.cisco.com/c/en/us/products/wireless/wireless-lan.html",
+       "kind": "article"
+      },
+      {
+       "title": "Wireless Networking Explained | Cisco CCNA 200-301",
+       "url": "https://www.youtube.com/watch?v=Uz-RTurph3c",
+       "kind": "video"
+      },
+      {
+       "title": "Wireless Technologies",
+       "url": "https://www.youtube.com/watch?v=_VwpcLiBkAQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jr8JlyqmN3p7Ol3_kD9AH",
+     "title": "iptables",
+     "slug": "iptables",
+     "links": [
+      {
+       "title": "iptables man page",
+       "url": "https://linux.die.net/man/8/iptables",
+       "kind": "article"
+      },
+      {
+       "title": "iptables complete guide",
+       "url": "https://www.youtube.com/watch?v=6Ra17Qpj68c",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cSz9Qx3PGwmhq3SSKYKfg",
+     "title": "tracert",
+     "slug": "tracert",
+     "links": [
+      {
+       "title": "traceroute man page",
+       "url": "https://linux.die.net/man/8/traceroute",
+       "kind": "article"
+      },
+      {
+       "title": "tracert",
+       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert",
+       "kind": "article"
+      },
+      {
+       "title": "Traceroute (tracert) Explained",
+       "url": "https://www.youtube.com/watch?v=up3bcBLZS74",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tk4iG5i1Ml9w9KRO1tGJU",
+     "title": "nslookup",
+     "slug": "nslookup",
+     "links": [
+      {
+       "title": "nslookup",
+       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+       "kind": "article"
+      },
+      {
+       "title": "What is Nslookup?",
+       "url": "https://www.youtube.com/watch?v=n6pT8lbyhog",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "k6UX0BJho5arjGD2RWPgH",
+     "title": "Packet Sniffers",
+     "slug": "packet-sniffers",
+     "links": [
+      {
+       "title": "Packet Sniffing Explained",
+       "url": "https://www.avast.com/c-packet-sniffing",
+       "kind": "article"
+      },
+      {
+       "title": "What is Packet Sniffing?",
+       "url": "https://www.youtube.com/watch?v=5oioSbgBQ8I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "R5HEeh6jwpQDo27rz1KSH",
+     "title": "DHCP",
+     "slug": "dhcp",
+     "links": [
+      {
+       "title": "Dynamic Host Configuration Protocol (DHCP)",
+       "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top",
+       "kind": "article"
+      },
+      {
+       "title": "What is DHCP and how does it work?",
+       "url": "https://www.youtube.com/watch?v=ldtUSSZJCGg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "r1IKvhpwg2umazLGlQZL1",
+     "title": "DNS",
+     "slug": "dns",
+     "links": [
+      {
+       "title": "What is DNS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/dns/what-is-dns/",
+       "kind": "article"
+      },
+      {
+       "title": "DNS Explained in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=UVR9lhUGAyU",
+       "kind": "video"
+      },
+      {
+       "title": "What is DNS?",
+       "url": "https://www.youtube.com/watch?v=nyH0nYhMW9M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tf0TymdPHbplDHvuVIIh4",
+     "title": "NTP",
+     "slug": "ntp",
+     "links": [
+      {
+       "title": "What is NTP?",
+       "url": "https://www.pubnub.com/learn/glossary/ntp-protocol/",
+       "kind": "article"
+      },
+      {
+       "title": "Network Time Protocol (NTP)",
+       "url": "https://www.youtube.com/watch?v=BAo5C2qbLq8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hN8p5YBcSaPm-byQUIz8L",
+     "title": "IPAM",
+     "slug": "ipam",
+     "links": [
+      {
+       "title": "What is IPAM?",
+       "url": "https://www.infoblox.com/glossary/ipam-ip-address-management/",
+       "kind": "article"
+      },
+      {
+       "title": "IP Address Management",
+       "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/ipam/ipam-top",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "operating-systems",
+   "links": [
+    {
+     "title": "What is an operating system? - IBM",
+     "url": "https://www.ibm.com/think/topics/operating-systems",
+     "kind": "article"
+    },
+    {
+     "title": "What is a Operating System?",
+     "url": "https://en.wikipedia.org/wiki/Operating_system",
+     "kind": "article"
+    },
+    {
+     "title": "What is an operating system as fast as possible",
+     "url": "https://www.youtube.com/watch?v=pVzRTmdd9j0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "gSLr-Lc119eX9Ig-kDzJ2",
+   "title": "Networking Knowledge",
+   "subtopics": [
+    {
+     "id": "iJRQHzh5HXADuWpCouwxv",
+     "title": "Port Scanners",
+     "slug": "port-scanners",
+     "links": [
+      {
+       "title": "Top 5 Free Open Port Check Tools in 2026",
+       "url": "https://www.upguard.com/blog/best-open-port-scanners",
+       "kind": "article"
+      },
+      {
+       "title": "How To Use Nmap To Scan For Open Ports",
+       "url": "https://www.youtube.com/watch?v=ifbwTt3_oCg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "K05mEAsjImyPge0hDtsU0",
+     "title": "Protocol Analyzers",
+     "slug": "protocol-analyzers",
+     "links": [
+      {
+       "title": "What is a Protocol Analyzer?",
+       "url": "https://www.liveaction.com/glossary/protocol-analyzer/",
+       "kind": "article"
+      },
+      {
+       "title": "Protocol Analyzers",
+       "url": "https://www.youtube.com/watch?v=hTMhlB-o0Ow",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "P0ZhAXd_H-mTOMr13Ag31",
+     "title": "Star",
+     "slug": "star",
+     "links": [
+      {
+       "title": "Star Topology",
+       "url": "https://www.computerhope.com/jargon/s/startopo.htm",
+       "kind": "article"
+      },
+      {
+       "title": "Star Topology",
+       "url": "https://www.youtube.com/watch?v=EQ3rW22-Py0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9vEUVJ8NTh0wKyIE6-diY",
+     "title": "Ring",
+     "slug": "ring",
+     "links": [
+      {
+       "title": "What is Ring Topology?",
+       "url": "https://www.lenovo.com/gb/en/glossary/what-is-ring-topology/",
+       "kind": "article"
+      },
+      {
+       "title": "Network Topologies - Ring",
+       "url": "https://www.youtube.com/watch?v=hjeDN2xnc50",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "PYeF15e7iVB9seFrrO7W6",
+     "title": "Mesh",
+     "slug": "mesh",
+     "links": [
+      {
+       "title": "What is Mesh Topology?",
+       "url": "https://www.lenovo.com/gb/en/glossary/mesh-topology",
+       "kind": "article"
+      },
+      {
+       "title": "Mesh Topology explained",
+       "url": "https://www.computerhope.com/jargon/m/mesh.htm",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "0DWh4WmLK_ENDuqQmQcu4",
+     "title": "Bus",
+     "slug": "bus",
+     "links": [
+      {
+       "title": "Bus in Computing",
+       "url": "https://en.wikipedia.org/wiki/Bus_%28computing%29",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Bus?",
+       "url": "https://www.lenovo.com/gb/en/glossary/bus/?srsltid=AfmBOoocoXVvqdupLu13XAm0FZMOHjRtjnnCCFxa59tEa-bQwhiVhac2",
+       "kind": "article"
+      },
+      {
+       "title": "Computer Buses",
+       "url": "https://www.youtube.com/watch?v=aBCaCrC3z0k",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "OXUd1UPPsBhNoUGLKZJGV",
+     "title": "Understand the OSI Model",
+     "slug": "understand-the-osi-model",
+     "links": [
+      {
+       "title": "What is OSI Model? - AWS",
+       "url": "https://aws.amazon.com/what-is/osi-model/",
+       "kind": "article"
+      },
+      {
+       "title": "What is OSI Model?",
+       "url": "https://www.youtube.com/watch?v=Ilk7UXzV_Qc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ViF-mpR17MB3_KJ1rV8mS",
+     "title": "Common Protocols and their Uses",
+     "slug": "common-protocols-and-their-uses",
+     "links": [
+      {
+       "title": "What Is a Network Protocol?",
+       "url": "https://www.comptia.org/en-us/blog/what-is-a-network-protocol/",
+       "kind": "article"
+      },
+      {
+       "title": "Networking For Hackers! (Common Network Protocols)",
+       "url": "https://www.youtube.com/watch?v=p3vaaD9pn9I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lG6afUOx3jSQFxbH92otL",
+     "title": "Kerberos",
+     "slug": "kerberos",
+     "links": [
+      {
+       "title": "What is Kerberos?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/kerberos-authentication",
+       "kind": "article"
+      },
+      {
+       "title": "Kerberos Authentication Explained",
+       "url": "https://www.youtube.com/watch?v=5N242XcKAsM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tH3RLnJseqOzRIbZMklHD",
+     "title": "RADIUS",
+     "slug": "radius",
+     "links": [
+      {
+       "title": "How RADIUS Authentication Works",
+       "url": "https://www.youtube.com/watch?v=LLrb3em-_po",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lV3swvD6QGLmD9iVfbKIF",
+     "title": "LDAP",
+     "slug": "ldap",
+     "links": [
+      {
+       "title": "What Is LDAP & How Does It Work?",
+       "url": "https://www.okta.com/uk/identity-101/what-is-ldap/",
+       "kind": "article"
+      },
+      {
+       "title": "What is LDAP",
+       "url": "https://www.youtube.com/watch?v=vy3e6ekuqqg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xL32OqDKm6O043TYgVV1r",
+     "title": "SSO",
+     "slug": "sso",
+     "links": [
+      {
+       "title": "What is SSO? | How single sign-on works",
+       "url": "https://www.cloudflare.com/en-gb/learning/access-management/what-is-sso/",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Single Sign-on (SSO)? How It Works",
+       "url": "https://www.youtube.com/watch?v=O1cRJWYF-g4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "8Mog890Lj-gVBpWa05EzT",
+     "title": "SSH",
+     "slug": "ssh",
+     "links": [
+      {
+       "title": "What is SSH? | Secure Shell (SSH) protocol",
+       "url": "https://www.cloudflare.com/en-gb/learning/access-management/what-is-ssh/",
+       "kind": "article"
+      },
+      {
+       "title": "How does SSH work",
+       "url": "https://www.youtube.com/watch?v=5JvLV2-ngCI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ia6M1FKPNpqLDiWx7CwDh",
+     "title": "RDP",
+     "slug": "rdp",
+     "links": [
+      {
+       "title": "What is the Remote Desktop Protocol (RDP)?",
+       "url": "https://www.cloudflare.com/en-gb/learning/access-management/what-is-the-remote-desktop-protocol/",
+       "kind": "article"
+      },
+      {
+       "title": "What is RDP and how to use it?",
+       "url": "https://www.youtube.com/watch?v=flPnBSz-lqw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ftYYMxRpVer-jgSswHLNa",
+     "title": "FTP",
+     "slug": "ftp",
+     "links": [
+      {
+       "title": "File Transfer Protocol",
+       "url": "https://en.wikipedia.org/wiki/File_Transfer_Protocol",
+       "kind": "article"
+      },
+      {
+       "title": "FTP meaning and uses",
+       "url": "https://www.investopedia.com/terms/f/ftp-file-transfer-protocol.asp",
+       "kind": "article"
+      },
+      {
+       "title": "What is FTP?",
+       "url": "https://www.youtube.com/watch?v=HI0Oh4NJqcI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "YEy6o-clTBKZp1yOkLwNb",
+     "title": "SFTP",
+     "slug": "sftp",
+     "links": [
+      {
+       "title": "What is SFTP?",
+       "url": "https://www.precisely.com/glossary/sftp",
+       "kind": "article"
+      },
+      {
+       "title": "How to use SFTP Commands to Copy Files to/from a Server",
+       "url": "https://www.youtube.com/watch?v=22lBJIfO9qQ&t=4s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0tx2QYDYXhm85iYrCWd9U",
+     "title": "Common Ports and their Uses",
+     "slug": "common-ports-and-their-uses",
+     "links": [
+      {
+       "title": "Common network ports you should know",
+       "url": "https://opensource.com/article/18/10/common-network-ports",
+       "kind": "article"
+      },
+      {
+       "title": "Common Network Ports",
+       "url": "https://www.youtube.com/watch?v=dh8h-4u7Wak",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "WXRaVCYwuGQsjJ5wyvbea",
+     "title": "Certificates",
+     "slug": "certificates",
+     "links": [
+      {
+       "title": "What is an SSL Certificate?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ssl/what-is-an-ssl-certificate/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Certificate Authority",
+       "url": "https://www.ssl.com/article/what-is-a-certificate-authority-ca/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "vYvFuz7lAJXZ1vK_4999a",
+     "title": "Local Auth",
+     "slug": "local-auth",
+     "links": [
+      {
+       "title": "Local authentication, registration, and other settings",
+       "url": "https://learn.microsoft.com/en-us/power-pages/security/authentication/set-authentication-identity",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "3Awm221OJHxXNLiL9yxfd",
+     "title": "HTTP / HTTPS",
+     "slug": "http--https",
+     "links": [
+      {
+       "title": "An Overview of HTTP",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+       "kind": "article"
+      },
+      {
+       "title": "What is HTTPS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ssl/what-is-https/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "LKK1A5-xawA7yCIAWHS8P",
+     "title": "SSL / TLS",
+     "slug": "ssl--tls",
+     "links": [
+      {
+       "title": "What is SSL? | SSL definition",
+       "url": "https://www.cloudflare.com/en-gb/learning/ssl/what-is-ssl/",
+       "kind": "article"
+      },
+      {
+       "title": "TLS Basics",
+       "url": "https://www.internetsociety.org/deploy360/tls/basics/",
+       "kind": "article"
+      },
+      {
+       "title": "TLS vs SSL - What's the Difference?",
+       "url": "https://www.youtube.com/watch?v=J7fI_jH7L84",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dJ0NUsODFhk52W2zZxoPh",
+     "title": "SSL and TLS Basics",
+     "slug": "ssl-and-tls-basics",
+     "links": [
+      {
+       "title": "What’s the Difference Between SSL and TLS?",
+       "url": "https://aws.amazon.com/compare/the-difference-between-ssl-and-tls/",
+       "kind": "article"
+      },
+      {
+       "title": "TLS vs SSL - What's the Difference?",
+       "url": "https://www.youtube.com/watch?v=J7fI_jH7L84",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "umbMBQ0yYmB5PgWfY6zfO",
+     "title": "Basics of NAS and SAN",
+     "slug": "basics-of-nas-and-san",
+     "links": [
+      {
+       "title": "NAS vs SAN - What are the differences?",
+       "url": "https://www.backblaze.com/blog/whats-the-diff-nas-vs-san/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a NAS",
+       "url": "https://www.youtube.com/watch?v=ZwhT-KI16jo",
+       "kind": "video"
+      },
+      {
+       "title": "What is a Storage Area Network",
+       "url": "https://www.youtube.com/watch?v=7eGw4vhyeTA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "networking-knowledge",
+   "links": [
+    {
+     "title": "What are Network Protocols?",
+     "url": "https://www.solarwinds.com/resources/it-glossary/network-protocols",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "_hYN0gEi9BL24nptEtXWU",
+   "title": "Security Skills and Knowledge",
+   "subtopics": [
+    {
+     "id": "HavEL0u65ZxHt92TfbLzk",
+     "title": "Core Concepts of Zero Trust",
+     "slug": "core-concepts-of-zero-trust",
+     "links": [
+      {
+       "title": "What is a Zero Trust Network?",
+       "url": "https://www.cloudflare.com/en-gb/learning/security/glossary/what-is-zero-trust/",
+       "kind": "article"
+      },
+      {
+       "title": "Zero Trust Explained in 4 minutes",
+       "url": "https://www.youtube.com/watch?v=yn6CPQ9RioA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "rzY_QsvnC1shDTPQ-til0",
+     "title": "Understand Common Hacking Tools",
+     "slug": "understand-common-hacking-tools",
+     "links": [
+      {
+       "title": "100 Top Hacking Tools and Ethical Hacking Tools",
+       "url": "https://www.eccouncil.org/cybersecurity-exchange/ethical-hacking/best-ethical-hacking-tools/",
+       "kind": "article"
+      },
+      {
+       "title": "I Tried 100+ Hacking Tools",
+       "url": "https://www.youtube.com/watch?v=4WqymtvuWZQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "kqT0FRLt9Ak9P8PhHldO-",
+     "title": "Roles of Compliance and Auditors",
+     "slug": "roles-of-compliance-and-auditors",
+     "links": [
+      {
+       "title": "What is a Compliance Audit?",
+       "url": "https://www.auditboard.com/blog/compliance-audit/",
+       "kind": "article"
+      },
+      {
+       "title": "Compliance Office and Internal Audit Roles and Responsibilities",
+       "url": "https://www.compliance.com/resources/compliance-office-and-internal-audit-roles-and-responsibilities/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "7tDxTcKJNAUxbHLPCnPFO",
+     "title": "Blue / Red / Purple Teams",
+     "slug": "blue--red--purple-teams",
+     "links": [
+      {
+       "title": "What is a Blue Team?",
+       "url": "https://www.checkpoint.com/cyber-hub/cyber-security/what-is-a-blue-team/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Red Teaming?",
+       "url": "https://www.ibm.com/think/topics/red-teaming",
+       "kind": "article"
+      },
+      {
+       "title": "Purple Teaming Explained",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/purple-teaming/",
+       "kind": "article"
+      },
+      {
+       "title": "Red Team VS Blue Team: What's the Difference?",
+       "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/advisory-services/red-team-vs-blue-team/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Lg7mz4zeCToEzZBFxYuaU",
+     "title": "Understand Common Exploit Frameworks",
+     "slug": "understand-common-exploit-frameworks",
+     "links": [
+      {
+       "title": "Metasploit for Beginners",
+       "url": "https://www.youtube.com/watch?v=8lR27r8Y_ik",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ggAja18sBUUdCfVsT0vCv",
+     "title": "Understand the Definition of Risk",
+     "slug": "understand-the-definition-of-risk",
+     "links": [
+      {
+       "title": "What is Cybersecurity Risk?",
+       "url": "https://securityscorecard.com/blog/what-is-cybersecurity-risk-factors-to-consider/",
+       "kind": "article"
+      },
+      {
+       "title": "Risk Analysis - Know Your Threat Tolerance",
+       "url": "https://www.youtube.com/watch?v=xt_Cdtvjbd4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XwRCZf-yHJsXVjaRfb3R4",
+     "title": "False Negative / False Positive",
+     "slug": "false-negative--false-positive",
+     "links": [
+      {
+       "title": "Difference Between False Positive and False Negative",
+       "url": "https://www.differencebetween.net/science/difference-between-false-positive-and-false-negative/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a false positive virus?",
+       "url": "https://www.youtube.com/watch?v=WrcAGBvIT14",
+       "kind": "video"
+      },
+      {
+       "title": "False positives and false negatives",
+       "url": "https://www.youtube.com/watch?v=bUNBzMnfHLw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Rae-f9DHDZuwIwW6eRtKF",
+     "title": "Understand Concept of Defense in Depth",
+     "slug": "understand-concept-of-defense-in-depth",
+     "links": [
+      {
+       "title": "What is Defense in Depth?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/defense-in-depth",
+       "kind": "article"
+      },
+      {
+       "title": "Defense-in-Depth - CompTIA Security+",
+       "url": "https://www.youtube.com/watch?v=HLQ4wX8NxQY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9asy3STW4oTYYHcUazaRj",
+     "title": "Understand Backups and Resiliency",
+     "slug": "understand-backups-and-resiliency",
+     "links": [
+      {
+       "title": "Backup & Restore",
+       "url": "https://aws.amazon.com/solutions/resilience/backup-restore/",
+       "kind": "article"
+      },
+      {
+       "title": "Why backup should be a part of your cyber resilience plan?",
+       "url": "https://www.youtube.com/watch?v=S8BIkoHlU_0",
+       "kind": "video"
+      },
+      {
+       "title": "AWS re:Invent 2023 - Backup and disaster recovery strategies for increased resilience",
+       "url": "https://www.youtube.com/watch?v=E073XISxrSU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "M6uwyD4ibguxytf1od-og",
+     "title": "True Negative / True Positive",
+     "slug": "true-negative--true-positive",
+     "links": [
+      {
+       "title": "False Positives and False Negatives in Information Security",
+       "url": "https://www.guardrails.io/blog/false-positives-and-false-negatives-in-information-security/",
+       "kind": "article"
+      },
+      {
+       "title": "False Positives and False Negatives",
+       "url": "https://www.youtube.com/watch?v=bUNBzMnfHLw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ec6EairjFJLCHc7b-1xxe",
+     "title": "Understand Concept of Runbooks",
+     "slug": "understand-concept-of-runbooks",
+     "links": [
+      {
+       "title": "What is a runbook?",
+       "url": "https://www.pagerduty.com/resources/learn/what-is-a-runbook/",
+       "kind": "article"
+      },
+      {
+       "title": "Create Automation Runbooks with AWS Systems Manager",
+       "url": "https://www.youtube.com/watch?v=fQ_KahCPBeU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "H38Vb7xvuBJXVzgPBdRdT",
+     "title": "Cyber Kill Chain",
+     "slug": "cyber-kill-chain",
+     "links": [
+      {
+       "title": "Learn the Cyber Kill Chain",
+       "url": "https://www.youtube.com/watch?v=oCUrkc_0tmw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "wN5x5pY53B8d0yopa1z8F",
+     "title": "Basics of Threat Intel, OSINT",
+     "slug": "basics-of-threat-intel-osint",
+     "links": [
+      {
+       "title": "Threat Intelligence",
+       "url": "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "7KLGFfco-hw7a62kXtS3d",
+     "title": "Understand Basics of Forensics",
+     "slug": "understand-basics-of-forensics",
+     "links": [
+      {
+       "title": "Introduction to Digital Forensics (TryHackMe)",
+       "url": "https://tryhackme.com/room/introdigitalforensics",
+       "kind": "article"
+      },
+      {
+       "title": "Digital Forensics",
+       "url": "https://www.youtube.com/watch?v=UtDWApdO8Zk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "pnfVrOjDeG1uYAeqHxhJP",
+     "title": "MFA & 2FA",
+     "slug": "mfa--2fa",
+     "links": [
+      {
+       "title": "What is MFA?",
+       "url": "https://www.onelogin.com/learn/what-is-mfa",
+       "kind": "article"
+      },
+      {
+       "title": "What is 2FA?",
+       "url": "https://www.microsoft.com/en-gb/security/business/security-101/what-is-two-factor-authentication-2fa",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "bj5YX8zhlam0yoNckL8e4",
+     "title": "Honeypots",
+     "slug": "honeypots",
+     "links": [
+      {
+       "title": "How Honeypots help security",
+       "url": "https://www.kaspersky.com/resource-center/threats/what-is-a-honeypot",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Honeypot?",
+       "url": "https://www.youtube.com/watch?v=FtR9sFJlkSA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zQx_VUS1zRmF4zCGjJD5-",
+     "title": "Understand Handshakes",
+     "slug": "understand-handshakes",
+     "links": [
+      {
+       "title": "TLS Handshake Explained",
+       "url": "https://www.youtube.com/watch?v=86cQJ0MMses",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_x3BgX93N-Pt1_JK7wk0p",
+     "title": "Basics and Concepts of Threat Hunting",
+     "slug": "basics-and-concepts-of-threat-hunting",
+     "links": [
+      {
+       "title": "What is Threat Hunting",
+       "url": "https://www.ibm.com/topics/threat-hunting",
+       "kind": "article"
+      },
+      {
+       "title": "What is Threat Hunting? Threat Hunting Types and Techniques",
+       "url": "https://www.fortinet.com/resources/cyberglossary/threat-hunting",
+       "kind": "article"
+      },
+      {
+       "title": "Cyber Security Threat Hunting Explained",
+       "url": "https://www.youtube.com/watch?v=VNp35Uw_bSM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_S25EOGS3P8647zLM5i-g",
+     "title": "Operating System Hardening",
+     "slug": "operating-system-hardening",
+     "links": [
+      {
+       "title": "OS Hardening: 15 Best Practices",
+       "url": "https://perception-point.io/guides/os-isolation/os-hardening-10-best-practices/",
+       "kind": "article"
+      },
+      {
+       "title": "Operating System (OS) Hardening: Pros, Cons, and Importance",
+       "url": "https://linfordco.com/blog/operating-system-hardening/",
+       "kind": "article"
+      },
+      {
+       "title": "Hardening Techniques",
+       "url": "https://www.youtube.com/watch?v=wXoC46Qr_9Q",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "uz6ELaLEu9U4fHVfnQiOa",
+     "title": "Understand CIA Triad",
+     "slug": "understand-cia-triad",
+     "links": [
+      {
+       "title": "The CIA Triad",
+       "url": "https://www.fortinet.com/resources/cyberglossary/cia-triad",
+       "kind": "article"
+      },
+      {
+       "title": "The CIA Triad - Professor Messer",
+       "url": "https://www.youtube.com/watch?v=SBcDGb9l6yo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lcxAXtO6LoGd85nOFnLo8",
+     "title": "Basics of Vulnerability Management",
+     "slug": "basics-of-vulnerability-management",
+     "links": [
+      {
+       "title": "What is Vulnerability Management? - Rapid7",
+       "url": "https://www.rapid7.com/fundamentals/vulnerability-management-and-scanning/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Vulnerability Management? - CrowdStrike",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/vulnerability-management/",
+       "kind": "article"
+      },
+      {
+       "title": "Vulnerability Management explained by experts",
+       "url": "https://www.youtube.com/watch?v=RE6_Lo2wSIg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "aDF7ZcOX9uR8l0W4aqhYn",
+     "title": "Understand Concept of Isolation",
+     "slug": "understand-concept-of-isolation",
+     "links": [
+      {
+       "title": "The Power of Isolation in Cyber security",
+       "url": "https://peel-cyber.co.uk/the-power-of-isolation-in-cyber-security/",
+       "kind": "article"
+      },
+      {
+       "title": "Bridging the Air Gap - Understanding Digital Isolation",
+       "url": "https://www.youtube.com/watch?v=0rv2996e3S0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cvI8-sxY5i8lpelW9iY_5",
+     "title": "Privilege Escalation",
+     "slug": "privilege-escalation",
+     "links": [
+      {
+       "title": "What is Privilege Escalation?",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/privilege-escalation/",
+       "kind": "article"
+      },
+      {
+       "title": "Privilege Escalation",
+       "url": "https://www.youtube.com/watch?v=ksjU3Iu195Q",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "uoGA4T_-c-2ip_zfEUcJJ",
+     "title": "Basics of Reverse Engineering",
+     "slug": "basics-of-reverse-engineering",
+     "links": [
+      {
+       "title": "What is reverse engineering?",
+       "url": "https://www.youtube.com/watch?v=gh2RXE9BIN8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FJsEBOFexbDyAj86XWBCc",
+     "title": "Basics of IDS and IPS",
+     "slug": "basics-of-ids-and-ips",
+     "links": [
+      {
+       "title": "What is an Intrusion Prevention System?",
+       "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-an-intrusion-prevention-system-ips",
+       "kind": "article"
+      },
+      {
+       "title": "What is Intrusion Detection Systems (IDS)",
+       "url": "https://www.fortinet.com/resources/cyberglossary/intrusion-detection-system",
+       "kind": "article"
+      },
+      {
+       "title": "Intrusion Prevention System (IPS)",
+       "url": "https://www.youtube.com/watch?v=7QuYupuic3Q",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "fyOYVqiBqyKC4aqc6-y0q",
+     "title": "Web Based Attacks and OWASP10",
+     "slug": "web-based-attacks-and-owasp10",
+     "links": [
+      {
+       "title": "OWASP Top Ten",
+       "url": "https://youtube.com/playlist?list=PLyqga7AXMtPOguwtCCXGZUKvd2CDCmUgQ&si=ZYRbcDSRvqTOnDOo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "NkAAQikwH-A6vrF8fWpuB",
+     "title": "Penetration Testing Rules of Engagement",
+     "slug": "penetration-testing-rules-of-engagement",
+     "links": [
+      {
+       "title": "Why are Rules of Engagement Important to a Penetration Test?",
+       "url": "https://www.triaxiomsecurity.com/rules-of-engagement-important-to-penetration-test/",
+       "kind": "article"
+      },
+      {
+       "title": "CompTIA Pentest+ : Rules of Engagement",
+       "url": "https://www.youtube.com/watch?v=Rt-4j8k6J2U",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "v7CD_sHqLWbm9ibXXESIK",
+     "title": "Learn how Malware works and Types",
+     "slug": "learn-how-malware-works-and-types",
+     "links": []
+    },
+    {
+     "id": "PUgPgpKio4Npzs86qEXa7",
+     "title": "Perimiter vs DMZ vs Segmentation",
+     "slug": "perimiter-vs-dmz-vs-segmentation",
+     "links": []
+    },
+    {
+     "id": "WG7DdsxESm31VcLFfkVTz",
+     "title": "Authentication vs Authorization",
+     "slug": "authentication-vs-authorization",
+     "links": [
+      {
+       "title": "Two-factor authentication (2FA)",
+       "url": "https://authy.com/what-is-2fa/",
+       "kind": "article"
+      },
+      {
+       "title": "Biometrics (fingerprint, facial recognition, etc.)",
+       "url": "https://me-en.kaspersky.com/resource-center/definitions/biometrics",
+       "kind": "article"
+      },
+      {
+       "title": "Security tokens or certificates",
+       "url": "https://www.comodo.com/e-commerce/ssl-certificates/certificate.php",
+       "kind": "article"
+      },
+      {
+       "title": "Role-based access control (RBAC)",
+       "url": "https://en.wikipedia.org/wiki/Role-based_access_control",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "KSwl6sX2W47vUmytpm8LH",
+     "title": "Whaling",
+     "slug": "whaling",
+     "links": [
+      {
+       "title": "What is a Whaling Attack?",
+       "url": "https://usa.kaspersky.com/resource-center/definitions/what-is-a-whaling-attack",
+       "kind": "article"
+      },
+      {
+       "title": "What is a whaling attack and how to stay protected",
+       "url": "https://www.youtube.com/watch?v=jQONycdUOAA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "7obusm5UtHwWMcMMEB3lt",
+     "title": "Phishing",
+     "slug": "phishing",
+     "links": [
+      {
+       "title": "How to Recognize and Avoid Phishing Scams",
+       "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+       "kind": "article"
+      },
+      {
+       "title": "Recognize and Report Phishing",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+       "kind": "article"
+      },
+      {
+       "title": "Protect yourself from phishing",
+       "url": "https://support.microsoft.com/en-us/windows/protect-yourself-from-phishing-0c7ea947-ba98-3bd9-7184-430e1f860a44",
+       "kind": "video"
+      },
+      {
+       "title": "Phishing attacks are SCARY easy to do!! (let me show you!)",
+       "url": "https://www.youtube.com/watch?v=u9dBGWVwMMA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "M65fCl72qlF0VTbGNT6du",
+     "title": "Whishing",
+     "slug": "whishing",
+     "links": [
+      {
+       "title": "Wi-fi Phishing Explained",
+       "url": "https://it-explained.com/words/wi-fi-phishing-explained-explained",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "jqWhR6oTyX6yolUBv71VC",
+     "title": "Salting",
+     "slug": "salting",
+     "links": [
+      {
+       "title": "OWASP Password Storage Cheat Sheet",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+       "kind": "article"
+      },
+      {
+       "title": "Salt (Cryptography)",
+       "url": "https://en.wikipedia.org/wiki/Salt_%28cryptography%29",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "0UZmAECMnfioi-VeXcvg8",
+     "title": "Hashing",
+     "slug": "hashing",
+     "links": [
+      {
+       "title": "What is hashing and how does it work?",
+       "url": "https://www.techtarget.com/searchdatamanagement/definition/hashing",
+       "kind": "article"
+      },
+      {
+       "title": "Hashing Algorithm Overview: Types, Methodologies & Usage",
+       "url": "https://www.okta.com/identity-101/hashing-algorithms/",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding Cryptography Types:",
+       "url": "https://geekflare.com/cybersecurity/cryptography-types/",
+       "kind": "article"
+      },
+      {
+       "title": "Hashing Explained",
+       "url": "https://www.youtube.com/watch?v=EOe1XUykdP4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "rmR6HJqEhHDgX55Xy5BAW",
+     "title": "Key Exchange",
+     "slug": "key-exchange",
+     "links": [
+      {
+       "title": "Key Exchange",
+       "url": "https://nordvpn.com/cybersecurity/glossary/key-exchange/?srsltid=AfmBOoocoykou-7M3OHUQq7APIsGDVjOR8P6wIcIvNA2fgOt1620RZwG",
+       "kind": "article"
+      },
+      {
+       "title": "Secret Key Exchange",
+       "url": "https://www.youtube.com/watch?v=NmM9HA2MQGI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XyaWZZ45axJMKXoWwsyFj",
+     "title": "dig",
+     "slug": "dig",
+     "links": [
+      {
+       "title": "How to use Linux dig command",
+       "url": "https://www.google.com/search?client=firefox-b-d&q=linux+dig+command",
+       "kind": "article"
+      },
+      {
+       "title": "How to look up DNS records with dig",
+       "url": "https://www.youtube.com/watch?v=3AOKomsmeUY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Hoou7kWyfB2wx_yFHug_H",
+     "title": "nmap",
+     "slug": "nmap",
+     "links": [
+      {
+       "title": "NMAP Cheat Sheet",
+       "url": "https://www.tutorialspoint.com/nmap-cheat-sheet",
+       "kind": "article"
+      },
+      {
+       "title": "Nmap Tutorial to find Network Vulnerabilities",
+       "url": "https://www.youtube.com/watch?v=4t4kBkMsDbQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "yfTpp-ePuDB931FnvNB-Y",
+     "title": "ping",
+     "slug": "ping",
+     "links": [
+      {
+       "title": "What is ping?",
+       "url": "https://www.solarwinds.com/resources/it-glossary/ping",
+       "kind": "article"
+      },
+      {
+       "title": "Ping command explained",
+       "url": "https://www.youtube.com/watch?v=7sv5pL-XgSg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "fzdZF-nzIL69kaA7kwOCn",
+     "title": "arp",
+     "slug": "arp",
+     "links": [
+      {
+       "title": "ARP - Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Address_Resolution_Protocol",
+       "kind": "article"
+      },
+      {
+       "title": "What is Address Resolution Protocol?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/what-is-arp",
+       "kind": "article"
+      },
+      {
+       "title": "ARP Explained",
+       "url": "https://www.youtube.com/watch?v=cn8Zxh9bPio",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "D2ptX6ja_HvFEafMIzWOy",
+     "title": "cat",
+     "slug": "cat",
+     "links": [
+      {
+       "title": "Cat Command in Linux",
+       "url": "https://linuxize.com/post/linux-cat-command/",
+       "kind": "article"
+      },
+      {
+       "title": "Linux cat command",
+       "url": "https://phoenixnap.com/kb/linux-cat-command",
+       "kind": "article"
+      },
+      {
+       "title": "The cat command",
+       "url": "https://www.youtube.com/shorts/lTOje2weu_o?app=desktop",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9xbU_hrEOUtMm-Q09Fe6t",
+     "title": "dd",
+     "slug": "dd",
+     "links": [
+      {
+       "title": "When and how to use the dd command",
+       "url": "https://www.baeldung.com/linux/dd-command",
+       "kind": "article"
+      },
+      {
+       "title": "How to use the dd command in Linux",
+       "url": "https://www.youtube.com/watch?v=hsDxcJhCRLI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "d4U6Jq-CUB1nNN2OCFoum",
+     "title": "Smishing",
+     "slug": "smishing",
+     "links": [
+      {
+       "title": "What is smishing (SMS phishing)?",
+       "url": "https://www.ibm.com/topics/smishing",
+       "kind": "article"
+      },
+      {
+       "title": "What is smishing? How phishing via text message works",
+       "url": "https://www.youtube.com/watch?v=ZOZGQeG8avQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cbEMUyg_btIPjdx-XqIM5",
+     "title": "Spam vs Spim",
+     "slug": "spam-vs-spim",
+     "links": [
+      {
+       "title": "What Is Spam?",
+       "url": "https://www.proofpoint.com/us/threat-reference/spam",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Spim?",
+       "url": "https://www.brosix.com/blog/what-is-spim/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "7svh9qaaPp0Hz23yinIye",
+     "title": "Private vs Public Keys",
+     "slug": "private-vs-public-keys",
+     "links": [
+      {
+       "title": "SSH Keys Explained",
+       "url": "https://www.sectigo.com/resource-library/what-is-an-ssh-key",
+       "kind": "article"
+      },
+      {
+       "title": "Public Key vs Private Key: How are they Different?",
+       "url": "https://venafi.com/blog/what-difference-between-public-key-and-private-key/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "762Wf_Eh-3zq69CZZiIjR",
+     "title": "tail",
+     "slug": "tail",
+     "links": [
+      {
+       "title": "tail man page",
+       "url": "https://man7.org/linux/man-pages/man1/tail.1.html",
+       "kind": "article"
+      },
+      {
+       "title": "Linux Tail Command",
+       "url": "https://www.youtube.com/watch?v=7Y6Ho9JUxTE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Cclbt4bNfkHwFwZOvJuLK",
+     "title": "hping",
+     "slug": "hping",
+     "links": [
+      {
+       "title": "What is hping?",
+       "url": "https://www.okta.com/uk/identity-101/hping/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "VNmrb5Dm4UKUgL8JBfhnE",
+     "title": "head",
+     "slug": "head",
+     "links": [
+      {
+       "title": "The Head and Tail commands in Linux",
+       "url": "https://www.baeldung.com/linux/head-tail-commands",
+       "kind": "article"
+      },
+      {
+       "title": "Head and Tail commands",
+       "url": "https://www.youtube.com/watch?v=5EqL6Fc7NNw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Dfz-6aug0juUpMmOJLCJ9",
+     "title": "grep",
+     "slug": "grep",
+     "links": [
+      {
+       "title": "grep command in Linux",
+       "url": "https://www.digitalocean.com/community/tutorials/grep-command-in-linux-unix",
+       "kind": "article"
+      },
+      {
+       "title": "The grep command",
+       "url": "https://www.youtube.com/watch?v=Tc_jntovCM0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "OUarb1oS1-PX_3OXNR0rV",
+     "title": "nslookup",
+     "slug": "nslookup",
+     "links": [
+      {
+       "title": "nslookup",
+       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+       "kind": "article"
+      },
+      {
+       "title": "What is Nslookup?",
+       "url": "https://www.youtube.com/watch?v=n6pT8lbyhog",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FD0bkmxNpPXiUB_NevEUf",
+     "title": "Shoulder Surfing",
+     "slug": "shoulder-surfing",
+     "links": [
+      {
+       "title": "What is Shoulder Surfing, and How can you avoid it?",
+       "url": "https://nordvpn.com/blog/shoulder-surfing/?srsltid=AfmBOorl5NPpW_Tnhas9gB2HiblorqwXyK0NJae7uaketrnDwbjJmiYV",
+       "kind": "article"
+      },
+      {
+       "title": "What is Shoulder Surfing?",
+       "url": "https://www.mcafee.com/learn/what-is-shoulder-surfing/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Shoulder Surfing? 9 ways to protect yourself",
+       "url": "https://www.bigrock.in/blog/products/security/what-is-shoulder-surfing-9-ways-to-protect-yourself-from-shoulder-surfing/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "o-keJgF9hmifQ_hUD91iN",
+     "title": "Tailgating",
+     "slug": "tailgating",
+     "links": [
+      {
+       "title": "Tailgating attacks",
+       "url": "https://www.proofpoint.com/us/threat-reference/tailgating-attacks-cybersecurity",
+       "kind": "article"
+      },
+      {
+       "title": "Tailgating and Piggybacking - Social Engineering Tactics Explained",
+       "url": "https://www.youtube.com/watch?v=4SpvulRcVQ0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "fxyJxrf3mnFTa3wXk1MCW",
+     "title": "PKI",
+     "slug": "pki",
+     "links": [
+      {
+       "title": "What is PKI?",
+       "url": "https://cpl.thalesgroup.com/faq/public-key-infrastructure-pki/what-public-key-infrastructure-pki",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Public Key Infrastructure (PKI) & How Does It Work?",
+       "url": "https://www.okta.com/identity-101/public-key-infrastructure/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "kxlg6rpfqqoBfmMMg3EkJ",
+     "title": "Obfuscation",
+     "slug": "obfuscation",
+     "links": [
+      {
+       "title": "How does Obfuscation work?",
+       "url": "https://www.hypr.com/security-encyclopedia/obfuscation",
+       "kind": "article"
+      },
+      {
+       "title": "Obfuscation - CompTIA Security+",
+       "url": "https://www.youtube.com/watch?v=LfuTMzZke4g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jJtS0mgCYc0wbjuXssDRO",
+     "title": "tracert",
+     "slug": "tracert",
+     "links": [
+      {
+       "title": "traceroute man page",
+       "url": "https://linux.die.net/man/8/traceroute",
+       "kind": "article"
+      },
+      {
+       "title": "tracert",
+       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert",
+       "kind": "article"
+      },
+      {
+       "title": "Traceroute (tracert) Explained",
+       "url": "https://www.youtube.com/watch?v=up3bcBLZS74",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "gNan93Mg9Ym2AF3Q2gqoi",
+     "title": "winhex",
+     "slug": "winhex",
+     "links": [
+      {
+       "title": "What is WinHex?",
+       "url": "https://www.lenovo.com/in/en/glossary/winhex/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "bIwpjIoxSUZloxDuQNpMu",
+     "title": "autopsy",
+     "slug": "autopsy",
+     "links": [
+      {
+       "title": "Disk analysis with Autopsy",
+       "url": "https://www.youtube.com/watch?v=o6boK9dG-Lc&t=236s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "IXNGFF4sOFbQ_aND-ELK0",
+     "title": "ipconfig",
+     "slug": "ipconfig",
+     "links": [
+      {
+       "title": "ipconfig command",
+       "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding ipconfig",
+       "url": "https://www.whatismyip.com/ipconfig/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Iu0Qtk13RjrhHpSlm0uyh",
+     "title": "Dumpster Diving",
+     "slug": "dumpster-diving",
+     "links": [
+      {
+       "title": "Dumpster Diving",
+       "url": "https://www.techtarget.com/searchsecurity/definition/dumpster-diving",
+       "kind": "article"
+      },
+      {
+       "title": "What is Dumpster Diving",
+       "url": "https://powerdmarc.com/dumpster-diving-in-cybersecurity/",
+       "kind": "article"
+      },
+      {
+       "title": "Dumpster Diving for Sensitive Information",
+       "url": "https://www.youtube.com/watch?v=Pom86gq4mk4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "W7iQUCjODGYgE4PjC5TZI",
+     "title": "curl",
+     "slug": "curl",
+     "links": [
+      {
+       "title": "What is the cURL command?",
+       "url": "https://blog.hubspot.com/website/curl-command",
+       "kind": "article"
+      },
+      {
+       "title": "You need to know how to use cURL",
+       "url": "https://www.youtube.com/watch?v=q2sqkvXzsw8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Sm9bxKUElINHND8FdZ5f2",
+     "title": "wireshark",
+     "slug": "wireshark",
+     "links": [
+      {
+       "title": "How to Use Wireshark: Comprehensive Tutorial + Tips",
+       "url": "https://www.varonis.com/blog/how-to-use-wireshark",
+       "kind": "article"
+      },
+      {
+       "title": "How to use Wireshark",
+       "url": "https://www.youtube.com/watch?v=zWoHJ3oGRGY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "wspNQPmqWRjKoFm6x_bVw",
+     "title": "memdump",
+     "slug": "memdump",
+     "links": []
+    },
+    {
+     "id": "AY-hoPGnAZSd1ExaYX8LR",
+     "title": "Diamond Model",
+     "slug": "diamond-model",
+     "links": [
+      {
+       "title": "The Diamond Model: Simple Intelligence-Driven Intrusion Analysis",
+       "url": "https://kravensecurity.com/diamond-model-analysis/",
+       "kind": "article"
+      },
+      {
+       "title": "The Diamond Model for Intrusion Detection",
+       "url": "https://www.youtube.com/watch?v=3AOKomsmeUY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "7Bmp4x6gbvWMuVDdGRUGj",
+     "title": "Kill Chain",
+     "slug": "kill-chain",
+     "links": [
+      {
+       "title": "Learn the Cyber Kill Chain",
+       "url": "https://www.youtube.com/watch?v=oCUrkc_0tmw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "v9njgIxZyabJZ5iND3JGc",
+     "title": "Zero day",
+     "slug": "zero-day",
+     "links": [
+      {
+       "title": "What is a Zero-day Attack?",
+       "url": "https://www.kaspersky.com/resource-center/definitions/zero-day-exploit",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Zero Day Threat?",
+       "url": "https://www.youtube.com/watch?v=w5MV1Jeo76g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_jJhL1RtaqHJmlcWrd-Ak",
+     "title": "FTK Imager",
+     "slug": "ftk-imager",
+     "links": [
+      {
+       "title": "Imaging a Directory Using FTK Imager",
+       "url": "https://www.youtube.com/watch?v=trWDlPif84o",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "auR7fNyd77W2UA-PjXeJS",
+     "title": "ATT&CK",
+     "slug": "attck",
+     "links": [
+      {
+       "title": "MITRE ATT&CK Framework",
+       "url": "https://www.youtube.com/watch?v=Yxv1suJYMI8",
+       "kind": "video"
+      },
+      {
+       "title": "Introduction To The MITRE ATT&CK Framework",
+       "url": "https://www.youtube.com/watch?v=LCec9K0aAkM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "O1VceThdxRlgQ6DcGyY7Y",
+     "title": "Social Engineering",
+     "slug": "social-engineering",
+     "links": [
+      {
+       "title": "What Is Social Engineering?",
+       "url": "https://www.cisco.com/c/en/us/products/security/what-is-social-engineering.html",
+       "kind": "article"
+      },
+      {
+       "title": "Social Engineering Explained",
+       "url": "https://www.youtube.com/shorts/DdCSraNCxhs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "oRssaVG-K-JwlL6TAHhXw",
+     "title": "ISO",
+     "slug": "iso",
+     "links": [
+      {
+       "title": "ISO/IEC 27001 - Information Security Management",
+       "url": "https://en.wikipedia.org/wiki/ISO/IEC_27001",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "fjEdufrZAfW4Rl6yDU8Hk",
+     "title": "RMF",
+     "slug": "rmf",
+     "links": [
+      {
+       "title": "RMF explained in 5 minutes",
+       "url": "https://www.youtube.com/watch?v=X5yqPFp__rc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "UU_inxa8Y2lLP2BRhdLDT",
+     "title": "Reconnaissance",
+     "slug": "reconnaissance",
+     "links": [
+      {
+       "title": "What is Cyber Reconnaissance",
+       "url": "https://www.sentinelone.com/cybersecurity-101/threat-intelligence/what-is-cyber-reconnaissance/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Cybersecurity Reconnaissance?",
+       "url": "https://cymulate.com/cybersecurity-glossary/cyber-reconnaissance/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ZEgxmvjWPp5NofLFz_FTJ",
+     "title": "Impersonation",
+     "slug": "impersonation",
+     "links": [
+      {
+       "title": "What is an Impersonation Attack?",
+       "url": "https://www.upguard.com/blog/impersonation-attack",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "zR6djXnfTSFVEfvJonQjf",
+     "title": "ParrotOS",
+     "slug": "parrotos",
+     "links": []
+    },
+    {
+     "id": "w6wXkoLrv0_d-Ah0txUHd",
+     "title": "Kali Linux",
+     "slug": "kali-linux",
+     "links": []
+    },
+    {
+     "id": "SOkJUTd1NUKSwYMIprv4m",
+     "title": "NIST",
+     "slug": "nist",
+     "links": [
+      {
+       "title": "What is NIST?",
+       "url": "https://www.encryptionconsulting.com/education-center/nist/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "sSihnptkoEqUsHjDpckhG",
+     "title": "CIS",
+     "slug": "cis",
+     "links": [
+      {
+       "title": "CIS Overview",
+       "url": "https://www.youtube.com/watch?v=f-Z7h5dI6uQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "HjfgaSEZjW9BOXy_Ixzkk",
+     "title": "CSF",
+     "slug": "csf",
+     "links": [
+      {
+       "title": "NIST Cybersecurity Framework Explained",
+       "url": "https://www.youtube.com/watch?v=_KXqDNVmpu8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dcvuKHq0nHgHLcLwtl4IJ",
+     "title": "Watering Hole Attack",
+     "slug": "watering-hole-attack",
+     "links": [
+      {
+       "title": "Watering Hole Attack",
+       "url": "https://en.wikipedia.org/wiki/Watering_hole_attack",
+       "kind": "article"
+      },
+      {
+       "title": "Watering Hole Attacks",
+       "url": "https://www.youtube.com/watch?v=uBoVWqkfZjk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cO70zHvHgBAH29khF-hBW",
+     "title": "Drive by Attack",
+     "slug": "drive-by-attack",
+     "links": [
+      {
+       "title": "What is a Drive-By Attack?",
+       "url": "https://www.ericom.com/glossary/what-is-a-drive-by-attack/",
+       "kind": "article"
+      },
+      {
+       "title": "Drive-By Download attack",
+       "url": "https://www.youtube.com/watch?v=xL4DyblbnKg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "c2kY3wZVFKZYxMARhLIwO",
+     "title": "SIEM",
+     "slug": "siem",
+     "links": [
+      {
+       "title": "Security 101: What is a SIEM? - Microsoft",
+       "url": "https://www.microsoft.com/security/business/security-101/what-is-siem",
+       "kind": "article"
+      },
+      {
+       "title": "SIEM Explained - Professor Messer",
+       "url": "https://www.youtube.com/watch?v=JEcETdy5WxU",
+       "kind": "video"
+      },
+      {
+       "title": "Wazuh | Open source SIEM",
+       "url": "https://www.youtube.com/watch?v=3CaG2GI1kn0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "i0ulrA-GJrNhIVmzdWDrn",
+     "title": "SOAR",
+     "slug": "soar",
+     "links": [
+      {
+       "title": "What is SOAR?",
+       "url": "https://www.paloaltonetworks.co.uk/cyberpedia/what-is-soar",
+       "kind": "article"
+      },
+      {
+       "title": "What is SOAR (Security, Orchestration, Automation & Response)",
+       "url": "https://www.youtube.com/watch?v=k7ju95jDxFA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "10qbxX8DCrfyH7tgYexxQ",
+     "title": "LOLBAS",
+     "slug": "lolbas",
+     "links": [
+      {
+       "title": "Understanding the risks of LOLBAS in security",
+       "url": "https://pentera.io/blog/the-lol-isnt-so-funny-when-it-bites-you-in-the-bas/",
+       "kind": "article"
+      },
+      {
+       "title": "LOLBAS T1105, MS Process Abuse",
+       "url": "https://www.youtube.com/watch?v=fq2_VvAU29g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Jd9t8e9r29dHRsN40dDOk",
+     "title": "GTFOBINS",
+     "slug": "gtfobins",
+     "links": [
+      {
+       "title": "Mastering Privilege Escalation: A Comprehensive Guide on GTFOBins",
+       "url": "https://www.youtube.com/watch?v=gx6CTtWohLQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Rnpx7VkhrBkSQTni6UuTR",
+     "title": "WADCOMS",
+     "slug": "wadcoms",
+     "links": [
+      {
+       "title": "WADComs: Windows/Active Directory Interactive Cheat Sheet",
+       "url": "https://john-woodman.com/research/wadcoms/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "0LeDwj_tMaXjQBBOUJ5CL",
+     "title": "Typo Squatting",
+     "slug": "typo-squatting",
+     "links": [
+      {
+       "title": "What is Typosquatting",
+       "url": "https://www.mcafee.com/learn/what-is-typosquatting/#:~:text=Typosquatting%2C%20also%20known%20as%20URL,%E2%80%9CGoogle.com%E2%80%9D",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Q0i-plPQkb_NIvOQBVaDd",
+     "title": "Brute Force vs Password Spray",
+     "slug": "brute-force-vs-password-spray",
+     "links": []
+    },
+    {
+     "id": "9Z6HPHPj4escSVDWftFEx",
+     "title": "FTP vs SFTP",
+     "slug": "ftp-vs-sftp",
+     "links": [
+      {
+       "title": "FTP defined and explained",
+       "url": "https://www.fortinet.com/resources/cyberglossary/file-transfer-protocol-ftp-meaning",
+       "kind": "article"
+      },
+      {
+       "title": "How to use SFTP commands",
+       "url": "https://www.youtube.com/watch?v=22lBJIfO9qQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "6ILPXeUDDmmYRiA_gNTSr",
+     "title": "SSL vs TLS",
+     "slug": "ssl-vs-tls",
+     "links": [
+      {
+       "title": "What’s the Difference Between SSL and TLS?",
+       "url": "https://aws.amazon.com/compare/the-difference-between-ssl-and-tls/",
+       "kind": "article"
+      },
+      {
+       "title": "TLS vs SSL - What's the Difference?",
+       "url": "https://www.youtube.com/watch?v=J7fI_jH7L84",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "gNFVtBxSYP5Uw3o3tlJ0M",
+     "title": "IPSEC",
+     "slug": "ipsec",
+     "links": [
+      {
+       "title": "What is IPSec?",
+       "url": "https://www.cloudflare.com/en-gb/learning/network-layer/what-is-ipsec/",
+       "kind": "article"
+      },
+      {
+       "title": "IP Sec VPN Fundamentals",
+       "url": "https://www.youtube.com/watch?v=15amNny_kKI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "KbFwL--xF-eYjGy8PZdrM",
+     "title": "Event Logs",
+     "slug": "event-logs",
+     "links": [
+      {
+       "title": "What is an Event Log?",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/observability/event-log/",
+       "kind": "article"
+      },
+      {
+       "title": "What are event logs and why do they matter?",
+       "url": "https://www.blumira.com/blog/what-are-event-logs-and-why-do-they-matter",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "7oFwRkmoZom8exMDtMslX",
+     "title": "syslogs",
+     "slug": "syslogs",
+     "links": [
+      {
+       "title": "What is syslog?",
+       "url": "https://www.solarwinds.com/resources/it-glossary/syslog",
+       "kind": "article"
+      },
+      {
+       "title": "Free CCNA | Syslog",
+       "url": "https://www.youtube.com/watch?v=RaQPSKQ4J5A",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xXz-SwvXA2cLfdCd-hLtW",
+     "title": "netflow",
+     "slug": "netflow",
+     "links": [
+      {
+       "title": "What is NetFlow?",
+       "url": "https://www.youtube.com/watch?v=aqTpUmUibB8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "TIxEkfBrN6EXQ3IKP1B7u",
+     "title": "Packet Captures",
+     "slug": "packet-captures",
+     "links": [
+      {
+       "title": "Packet Capture: What is it and What You Need to Know",
+       "url": "https://www.varonis.com/blog/packet-capture",
+       "kind": "article"
+      },
+      {
+       "title": "Wireshark Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=qTaOZrDnMzQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "np0PwKy-EvIa_f_LC6Eem",
+     "title": "Firewall Logs",
+     "slug": "firewall-logs",
+     "links": [
+      {
+       "title": "What is Firewall Logging and Why is it Important?",
+       "url": "https://cybriant.com/what-is-firewall-logging-and-why-is-it-important/",
+       "kind": "article"
+      },
+      {
+       "title": "Reviewing Firewall Logs",
+       "url": "https://www.youtube.com/watch?v=XiJ30f8V_T4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LLGXONul7JfZGUahnK0AZ",
+     "title": "DNSSEC",
+     "slug": "dnssec",
+     "links": [
+      {
+       "title": "How DNSSEC works",
+       "url": "https://www.cloudflare.com/en-gb/dns/dnssec/how-dnssec-works/",
+       "kind": "article"
+      },
+      {
+       "title": "What is DNSSEC?",
+       "url": "https://www.youtube.com/watch?v=Fk2oejzgSVQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "z_fDvTgKw51Uepo6eMQd9",
+     "title": "LDAPS",
+     "slug": "ldaps",
+     "links": [
+      {
+       "title": "How to enable LDAPS",
+       "url": "https://www.dell.com/support/kbdoc/en-uk/000212661/how-to-enable-secure-lightweight-directory-access-protocol-ldaps-on-an-active-directory-domain-controller",
+       "kind": "article"
+      },
+      {
+       "title": "LDAP vs LDAPS - What's the difference?",
+       "url": "https://www.youtube.com/watch?v=J2qtayKzMmA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_9lQSG6fn69Yd9rs1pQdL",
+     "title": "SRTP",
+     "slug": "srtp",
+     "links": [
+      {
+       "title": "SRTP (Secure RTP)",
+       "url": "https://developer.mozilla.org/en-US/docs/Glossary/RTP",
+       "kind": "article"
+      },
+      {
+       "title": "Implementing Secure SIP Communications",
+       "url": "https://www.ictfax.com/implementing-secure-sip-communications-in-ictfax/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "9rmDvycXFcsGOq3v-_ziD",
+     "title": "S/MIME",
+     "slug": "smime",
+     "links": [
+      {
+       "title": "S/MIME for message signing and encryption in Exchange Online",
+       "url": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/smime-exo/smime-exo",
+       "kind": "article"
+      },
+      {
+       "title": "S/MIME - Secure MIME protocol - Functions, Services",
+       "url": "https://www.youtube.com/watch?v=0hzmoB7yYfw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "IF5H0ZJ72XnqXti3jRWYF",
+     "title": "DoS vs DDoS",
+     "slug": "dos-vs-ddos",
+     "links": [
+      {
+       "title": "DoS vs DDoS",
+       "url": "https://www.fortinet.com/resources/cyberglossary/dos-vs-ddos",
+       "kind": "article"
+      },
+      {
+       "title": "What is Denial-of-Service attack?",
+       "url": "https://www.youtube.com/watch?v=Z7xG3b0aL_I",
+       "kind": "video"
+      },
+      {
+       "title": "What is a DDoS attack?",
+       "url": "https://www.youtube.com/watch?v=z503nLsfe5s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ODlVT6MhV-RVUbRMG0mHi",
+     "title": "MITM",
+     "slug": "mitm",
+     "links": [
+      {
+       "title": "Man-in-the-middle attack",
+       "url": "https://en.wikipedia.org/wiki/Man-in-the-middle_attack",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "pK2iRArULlK-B3iSVo4-n",
+     "title": "CSRF",
+     "slug": "csrf",
+     "links": [
+      {
+       "title": "Cross-Site Request Forgery",
+       "url": "https://owasp.org/www-community/attacks/csrf",
+       "kind": "article"
+      },
+      {
+       "title": "Cross-Site Request Forgery Explained",
+       "url": "https://www.youtube.com/watch?v=eWEgUcHPle0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LteSouUtAj3JWWOzcjQPl",
+     "title": "Spoofing",
+     "slug": "spoofing",
+     "links": [
+      {
+       "title": "Definition and Explanation of Spoofing",
+       "url": "https://www.kaspersky.com/resource-center/definitions/spoofing",
+       "kind": "article"
+      },
+      {
+       "title": "What is spoofing?",
+       "url": "https://www.youtube.com/watch?v=jIS9XUC4TB4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "P-Am25WJV8cFd_KsX7cdj",
+     "title": "SQL Injection",
+     "slug": "sql-injection",
+     "links": [
+      {
+       "title": "PortSwigger - SQL Injection",
+       "url": "https://portswigger.net/web-security/sql-injection",
+       "kind": "article"
+      },
+      {
+       "title": "SQL Injections are scary",
+       "url": "https://www.youtube.com/watch?v=2OPVViV-GQk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2jo1r9O_rCnDwRv1_4Wo-",
+     "title": "XSS",
+     "slug": "xss",
+     "links": [
+      {
+       "title": "Cross Site Scripting (XSS) - OWASP",
+       "url": "https://owasp.org/www-community/attacks/xss/",
+       "kind": "article"
+      },
+      {
+       "title": "Cross Site Scripting Prevention Cheat Sheet",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+       "kind": "article"
+      },
+      {
+       "title": "Cross-site Scripting",
+       "url": "https://www.youtube.com/watch?v=PKgw0CLZIhE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "3140n5prZYySsuBHjqGOJ",
+     "title": "Antivirus",
+     "slug": "antivirus",
+     "links": [
+      {
+       "title": "What is Antivirus Software?",
+       "url": "https://www.webroot.com/gb/en/resources/tips-articles/what-is-anti-virus-software",
+       "kind": "article"
+      },
+      {
+       "title": "What is an Antivirus and how does it keep us safe?",
+       "url": "https://www.youtube.com/watch?v=jW626WMWNAE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9QtY1hMJ7NKLFztYK-mHY",
+     "title": "Antimalware",
+     "slug": "antimalware",
+     "links": [
+      {
+       "title": "Anti-malware Definition",
+       "url": "https://www.computertechreviews.com/definition/anti-malware/",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding Anti-Virus Software",
+       "url": "https://www.cisa.gov/news-events/news/understanding-anti-virus-software",
+       "kind": "article"
+      },
+      {
+       "title": "How Does Antivirus and Antimalware Software Work?",
+       "url": "https://www.youtube.com/watch?v=bTU1jbVXlmM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "QvHWrmMzO8IvNQ234E_wf",
+     "title": "EDR",
+     "slug": "edr",
+     "links": [
+      {
+       "title": "What is Endpoint Detection and Response?",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/endpoint-security/endpoint-detection-and-response-edr/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Endpoint Detection and Response (EDR)? - IBM",
+       "url": "https://www.youtube.com/watch?v=55GaIolVVqI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "iolsTC-63d_1wzKGul-cT",
+     "title": "DLP",
+     "slug": "dlp",
+     "links": [
+      {
+       "title": "What is DLP (data loss prevention)?",
+       "url": "https://www.cloudflare.com/en-gb/learning/access-management/what-is-dlp/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Data Loss Prevention (DLP)?",
+       "url": "https://www.techtarget.com/whatis/definition/data-loss-prevention-DLP",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "OAukNfV5T0KTnIF9jKYRF",
+     "title": "MAC-based",
+     "slug": "mac-based",
+     "links": [
+      {
+       "title": "What is Mandatory Access Control?",
+       "url": "https://nordlayer.com/learn/access-control/mandatory-access-control/",
+       "kind": "article"
+      },
+      {
+       "title": "Mandatory Access Control (MAC) Models",
+       "url": "https://www.youtube.com/watch?v=mNN-fEboRAA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "6oAzYfwsHQYNVbi7c2Tly",
+     "title": "NAC-based",
+     "slug": "nac-based",
+     "links": [
+      {
+       "title": "What is Network Access Control",
+       "url": "https://www.fortinet.com/resources/cyberglossary/what-is-network-access-control",
+       "kind": "article"
+      },
+      {
+       "title": "Network Access Control",
+       "url": "https://www.youtube.com/watch?v=hXeFJ05J4pQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "O1fY2n40yjZtJUEeoItKr",
+     "title": "Evil Twin",
+     "slug": "evil-twin",
+     "links": [
+      {
+       "title": "Evil Twin (Wireless Networks)",
+       "url": "https://en.wikipedia.org/wiki/Evil_twin_%28wireless_networks%29",
+       "kind": "article"
+      },
+      {
+       "title": "How Hackers Can Grab Your Passwords Over Wi-Fi with Evil Twin Attacks",
+       "url": "https://www.youtube.com/watch?v=HyxQqDq3qs4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "u4hySof6if5hiONSaW-Uf",
+     "title": "VLAN Hopping",
+     "slug": "vlan-hopping",
+     "links": [
+      {
+       "title": "What is VLAN Hopping?",
+       "url": "https://www.packetlabs.net/posts/what-is-vlan-hopping/",
+       "kind": "article"
+      },
+      {
+       "title": "VLAN Hopping",
+       "url": "https://www.youtube.com/watch?v=pDumMKDK4Wc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tWDo5R3KU5KOjDdtv801x",
+     "title": "Firewall & Nextgen Firewall",
+     "slug": "firewall--nextgen-firewall",
+     "links": [
+      {
+       "title": "What is a Firewall?",
+       "url": "https://www.kaspersky.com/resource-center/definitions/firewall",
+       "kind": "article"
+      },
+      {
+       "title": "What is a next-generation firewall (NGFW)?",
+       "url": "https://www.cloudflare.com/en-gb/learning/security/what-is-next-generation-firewall-ngfw/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "l5EnhOCnkN-RKvgrS9ylH",
+     "title": "HIPS",
+     "slug": "hips",
+     "links": [
+      {
+       "title": "What is an Intrusion Prevention System?",
+       "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-an-intrusion-prevention-system-ips",
+       "kind": "article"
+      },
+      {
+       "title": "What is Host intrusion prevention system (HIPS)?",
+       "url": "https://cyberpedia.reasonlabs.com/EN/host%20intrusion%20prevention%20system%20%28hips%29.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "LIPtxl_oKZRcbvXT4EdNf",
+     "title": "NIDS",
+     "slug": "nids",
+     "links": [
+      {
+       "title": "What is an Intrusion Detection System?",
+       "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-an-intrusion-detection-system-ids",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Network Intrusion Detection system (NIDS)?",
+       "url": "https://bunny.net/academy/security/what-is-network-intrusion-detection-nids/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "W7bcydXdwlubXF2PHKOuq",
+     "title": "Port Blocking",
+     "slug": "port-blocking",
+     "links": [
+      {
+       "title": "What is Port Blocking?",
+       "url": "https://cyberpedia.reasonlabs.com/EN/port%20blocking.html",
+       "kind": "article"
+      },
+      {
+       "title": "Is Your Router Blocking Your Ports? Here's How to Find Out?",
+       "url": "https://softhandtech.com/how-can-i-tell-if-a-port-is-blocked-on-my-router/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "FxuMJmDoDkIsPFp2iocFg",
+     "title": "Group Policy",
+     "slug": "group-policy",
+     "links": [
+      {
+       "title": "Learn Windows Group Policy the easy way!",
+       "url": "https://www.youtube.com/watch?v=rEhTzP-ScBo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "urtsyYWViEzbqYLoNfQAh",
+     "title": "DNS Poisoning",
+     "slug": "dns-poisoning",
+     "links": [
+      {
+       "title": "What is DNS Cache Poisoning? | DNS spoofing",
+       "url": "https://www.cloudflare.com/learning/dns/dns-cache-poisoning/",
+       "kind": "article"
+      },
+      {
+       "title": "What Is DNS Poisoning?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/dns-poisoning",
+       "kind": "article"
+      },
+      {
+       "title": "DNS Poisoning (DNS Spoofing): Definition, Technique & Defense",
+       "url": "https://www.okta.com/identity-101/dns-poisoning/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "7w9qj16OD4pUzq-ItdxeK",
+     "title": "NIPS",
+     "slug": "nips",
+     "links": [
+      {
+       "title": "What is an Intrusion Prevention System?",
+       "url": "https://www.paloaltonetworks.co.uk/cyberpedia/what-is-an-intrusion-prevention-system-ips",
+       "kind": "article"
+      },
+      {
+       "title": "Intrusion Prevention - SY0-601 CompTIA Security+",
+       "url": "https://www.youtube.com/watch?v=WPPSsFnWOYg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jWl1VWkZn3n1G2eHq6EnX",
+     "title": "Host Based Firewall",
+     "slug": "host-based-firewall",
+     "links": [
+      {
+       "title": "What is a host-based firewall?",
+       "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-a-host-based-firewall",
+       "kind": "article"
+      },
+      {
+       "title": "Host-based Firewalls",
+       "url": "https://www.youtube.com/watch?v=aRHhm980oaE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "SLKwuLHHpC7D1FqrpPRAe",
+     "title": "Sandboxing",
+     "slug": "sandboxing",
+     "links": [
+      {
+       "title": "What is Sandboxing?",
+       "url": "https://www.checkpoint.com/cyber-hub/threat-prevention/what-is-sandboxing/",
+       "kind": "article"
+      },
+      {
+       "title": "Sandboxing in under 4 minutes",
+       "url": "https://www.youtube.com/watch?v=kn32PHG2wcU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "oFgyQYL3Ws-l7B5AF-bTR",
+     "title": "Sinkholes",
+     "slug": "sinkholes",
+     "links": [
+      {
+       "title": "DNS Sinkholes: What is it and how to start using",
+       "url": "https://www.threatintelligence.com/blog/dns-sinkhole",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "8JM95sonFUhZCdaynUA_M",
+     "title": "ACLs",
+     "slug": "acls",
+     "links": [
+      {
+       "title": "Access Control List: Definition, Types & Usages",
+       "url": "https://www.okta.com/uk/identity-101/access-control-list/",
+       "kind": "article"
+      },
+      {
+       "title": "Access Control Lists",
+       "url": "https://www.youtube.com/watch?v=IwLyr0mKK1w",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "e-MDyUR3GEv-e4Qsx_5vV",
+     "title": "Patching",
+     "slug": "patching",
+     "links": [
+      {
+       "title": "What is Patch Management?",
+       "url": "https://www.ibm.com/topics/patch-management",
+       "kind": "article"
+      },
+      {
+       "title": "Open-source security in the AI exploit era: Patch without changing a thing",
+       "url": "https://thenewstack.io/patchmageddon-open-source-security22842502/",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Patch Management, and Why Does Your Company Need It?",
+       "url": "https://www.youtube.com/watch?v=O5XXlJear0w",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LfWJJaT3fv0p6fUeS8b84",
+     "title": "Deauth Attack",
+     "slug": "deauth-attack",
+     "links": [
+      {
+       "title": "Wi-Fi Deauthentication Attack",
+       "url": "https://medium.com/@balaramapunna123/wi-fi-deauthentication-attack-76cdd91d5fc",
+       "kind": "article"
+      },
+      {
+       "title": "Deauthentication Attacks",
+       "url": "https://www.baeldung.com/cs/deauthentication-attacks",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "1jwtExZzR9ABKvD_S9zFG",
+     "title": "EAP vs PEAP",
+     "slug": "eap-vs-peap",
+     "links": [
+      {
+       "title": "Extensible Authentication Protocol (EAP) for network access",
+       "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access?tabs=eap-tls%2Cserveruserprompt-eap-tls%2Ceap-sim",
+       "kind": "article"
+      },
+      {
+       "title": "Protected Extensible Authentication Protocol (PEAP)",
+       "url": "https://en.wikipedia.org/wiki/Protected_Extensible_Authentication_Protocol",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "HSCGbM2-aTnJWUX6jGaDP",
+     "title": "WPS",
+     "slug": "wps",
+     "links": [
+      {
+       "title": "WPS – What is it, and how does it work?",
+       "url": "https://passwork.pro/blog/what-is-wps/",
+       "kind": "article"
+      },
+      {
+       "title": "Wi-Fi Protected Setup",
+       "url": "https://en.wikipedia.org/wiki/Wi-Fi_Protected_Setup",
+       "kind": "article"
+      },
+      {
+       "title": "What is WPS in WiFi",
+       "url": "https://www.youtube.com/watch?v=pO1r4PWf2yg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "35oCRzhzpVfitQPL4K9KC",
+     "title": "ACL",
+     "slug": "acl",
+     "links": [
+      {
+       "title": "Access Control List: Definition, Types & Usages",
+       "url": "https://www.okta.com/uk/identity-101/access-control-list/",
+       "kind": "article"
+      },
+      {
+       "title": "Access Control Lists",
+       "url": "https://www.youtube.com/watch?v=IwLyr0mKK1w",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "UF3BV1sEEOrqh5ilnfM1B",
+     "title": "Jump Server",
+     "slug": "jump-server",
+     "links": [
+      {
+       "title": "What is a Jump Server?",
+       "url": "https://www.ssh.com/academy/iam/jump-server",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Bastion Host and Why is it so important?",
+       "url": "https://www.youtube.com/watch?v=pI6glWVEkcY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LEgJtu1GZKOtoAXyOGWLE",
+     "title": "Endpoint Security",
+     "slug": "endpoint-security",
+     "links": [
+      {
+       "title": "What is Endpoint Security?",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/endpoint-security/",
+       "kind": "article"
+      },
+      {
+       "title": "Endpoints are the IT Frontdoor - Guard them!",
+       "url": "https://www.youtube.com/watch?v=Njqid_JpqTs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "mIX8PsIGuwgPCGQZ6ok2H",
+     "title": "Replay Attack",
+     "slug": "replay-attack",
+     "links": [
+      {
+       "title": "What Is a Replay Attack?",
+       "url": "https://usa.kaspersky.com/resource-center/definitions/replay-attack",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "MBnDE0VyVh2u2p-r90jVk",
+     "title": "WPA vs WPA2 vs WPA3 vs WEP",
+     "slug": "wpa-vs-wpa2-vs-wpa3-vs-wep",
+     "links": [
+      {
+       "title": "What Is Wi-Fi Security? WEP, WPA, WPA2 & WPA3 Differences",
+       "url": "https://nilesecure.com/network-security/what-is-wi-fi-security-wep-wpa-wpa2-wpa3-differences",
+       "kind": "article"
+      },
+      {
+       "title": "WiFi Security: What is WEP, WPA, and WPA2",
+       "url": "https://www.youtube.com/watch?v=jErjdGfbgoE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ee7LfbhwJbiWjJ3b_bbni",
+     "title": "Rogue Access Point",
+     "slug": "rogue-access-point",
+     "links": [
+      {
+       "title": "Rogue Access Points",
+       "url": "https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:online-data-security/xcae6f4a7ff015e7d:cyber-attacks/a/rogue-access-points-mitm-attacks",
+       "kind": "article"
+      },
+      {
+       "title": "What is Rogue Access Point",
+       "url": "https://pentescope.com/rogue-access-point-detection-and-prevention/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "rxzcAzHjzIc9lkWSw0fef",
+     "title": "VirusTotal",
+     "slug": "virustotal",
+     "links": [
+      {
+       "title": "CISA's definition of VirusTotal",
+       "url": "https://www.cisa.gov/resources-tools/services/virustotal",
+       "kind": "article"
+      },
+      {
+       "title": "Walkthrough VirusTotal Intelligence Interface",
+       "url": "https://www.youtube.com/watch?v=WoHVM8pCfsQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lMiW2q-b72KUl-2S7M6Vb",
+     "title": "urlscan",
+     "slug": "urlscan",
+     "links": [
+      {
+       "title": "Cybersecurity Tool for Beginner Security Analysts - URLScan",
+       "url": "https://www.youtube.com/watch?v=tA60bJstrQQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "GZHFR43UzN0WIIxGKZOdX",
+     "title": "any.run",
+     "slug": "anyrun",
+     "links": [
+      {
+       "title": "Malware analysis with ANY.RUN",
+       "url": "https://www.youtube.com/watch?v=QH_u7DHKzzI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "n8ZOZxNhlnw7DpzoXe_f_",
+     "title": "Buffer Overflow",
+     "slug": "buffer-overflow",
+     "links": [
+      {
+       "title": "What Is Buffer Overflow?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/buffer-overflow",
+       "kind": "article"
+      },
+      {
+       "title": "Buffer Overflow Attack",
+       "url": "https://www.imperva.com/learn/application-security/buffer-overflow/",
+       "kind": "article"
+      },
+      {
+       "title": "Buffer Overflows Made Easy",
+       "url": "https://www.youtube.com/watch?v=qSnPayW6F7U",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "w6V4JOtXKCMPAkKIQxvMg",
+     "title": "Preparation",
+     "slug": "preparation",
+     "links": [
+      {
+       "title": "What is Incident Response",
+       "url": "https://www.microsoft.com/en-gb/security/business/security-101/what-is-incident-response",
+       "kind": "article"
+      },
+      {
+       "title": "Cyber Security Incident Response Explained",
+       "url": "https://www.youtube.com/watch?v=ePZGqlcB1O8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XsRoldaBXUSiGbvY1TjQd",
+     "title": "Identification",
+     "slug": "identification",
+     "links": [
+      {
+       "title": "How to identify Cybersecurity vulnerabilities",
+       "url": "https://fieldeffect.com/blog/how-to-identify-cybersecurity-vulnerabilities",
+       "kind": "article"
+      },
+      {
+       "title": "What is an Intrusion Detection System",
+       "url": "https://www.ibm.com/topics/intrusion-detection-system",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "l7WnKuR2HTD4Vf9U2TxkK",
+     "title": "Containment",
+     "slug": "containment",
+     "links": [
+      {
+       "title": "Microsoft Security Incident Management: Containment, Eradication, and Recovery",
+       "url": "https://learn.microsoft.com/en-us/compliance/assurance/assurance-sim-containment-eradication-recovery",
+       "kind": "article"
+      },
+      {
+       "title": "Containment - AWS",
+       "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/containment.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "h__KxKa0Q74_egY7GOe-L",
+     "title": "Joe Sandbox",
+     "slug": "joe-sandbox",
+     "links": [
+      {
+       "title": "Cybersecurity Sandbox for Security Analysts",
+       "url": "https://www.youtube.com/watch?v=FJGmRzY1igY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "lFt1k1Q-NlWWqyDA3gWD1",
+     "title": "urlvoid",
+     "slug": "urlvoid",
+     "links": [
+      {
+       "title": "How to Check a Suspicious Web Link Without Clicking It",
+       "url": "https://www.youtube.com/watch?v=C1D0tNnTDe4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-RnlvUltJ9IDtH0HEnMbN",
+     "title": "WHOIS",
+     "slug": "whois",
+     "links": [
+      {
+       "title": "How to use the whois command on Linux",
+       "url": "https://www.howtogeek.com/680086/how-to-use-the-whois-command-on-linux/",
+       "kind": "article"
+      },
+      {
+       "title": "Whois lookup",
+       "url": "https://www.whois.com/whois/",
+       "kind": "article"
+      },
+      {
+       "title": "Passive Reconnaissance - Whois Lookup Tutorial",
+       "url": "https://www.youtube.com/watch?v=12MITs5KK40",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "nOND14t7ISgSH3zNpV3F8",
+     "title": "Memory Leak",
+     "slug": "memory-leak",
+     "links": [
+      {
+       "title": "What are memory leaks?",
+       "url": "https://learn.snyk.io/lesson/memory-leaks/",
+       "kind": "article"
+      },
+      {
+       "title": "What are memory leaks?",
+       "url": "https://www.youtube.com/watch?v=00Kdpgl6fsY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "N17xAIo7sgbB0nrIDMWju",
+     "title": "Eradication",
+     "slug": "eradication",
+     "links": [
+      {
+       "title": "Eradication - AWS",
+       "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/eradication.html",
+       "kind": "article"
+      },
+      {
+       "title": "What is eradication in Cybersecurity?",
+       "url": "https://heimdalsecurity.com/blog/what-is-eradication-in-cybersecurity/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "vFjbZAJq8OfLb3_tsc7oT",
+     "title": "Recovery",
+     "slug": "recovery",
+     "links": [
+      {
+       "title": "Incident Response Plan: Framework and Steps",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/incident-response/incident-response-steps/",
+       "kind": "article"
+      },
+      {
+       "title": "Incident Response Process",
+       "url": "https://www.youtube.com/watch?v=fU_w8Ou9RVg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ErRol7AT02HTn3umsPD_0",
+     "title": "Lessons Learned",
+     "slug": "lessons-learned",
+     "links": []
+    },
+    {
+     "id": "sMuKqf27y4iG0GrCdF5DN",
+     "title": "Pass the Hash",
+     "slug": "pass-the-hash",
+     "links": [
+      {
+       "title": "What is a pass-the-hash attack?",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/pass-the-hash/",
+       "kind": "article"
+      },
+      {
+       "title": "Pass the Hash Attack",
+       "url": "https://www.netwrix.com/pass_the_hash_attack_explained.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "lv6fI3WeJawuCbwKtMRIh",
+     "title": "Stakeholders",
+     "slug": "stakeholders",
+     "links": []
+    },
+    {
+     "id": "05tH6WhToC615JTFN-TPc",
+     "title": "HR",
+     "slug": "hr",
+     "links": [
+      {
+       "title": "What is HR?",
+       "url": "https://www.investopedia.com/terms/h/humanresources.asp",
+       "kind": "article"
+      },
+      {
+       "title": "What does HR actually do?",
+       "url": "https://www.lucidchart.com/blog/what-does-hr-do",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "C5bCIdPi0gGkY_r4qqoXZ",
+     "title": "Legal",
+     "slug": "legal",
+     "links": [
+      {
+       "title": "Key Functions of a Legal Team",
+       "url": "https://uk.practicallaw.thomsonreuters.com/w-009-3932?transitionType=Default&contextData=%28sc.Default%29&firstPage=true",
+       "kind": "article"
+      },
+      {
+       "title": "The Legal Team’s Responsibility in Corporate Cybersecurity",
+       "url": "https://www.trustwave.com/en-us/resources/blogs/trustwave-blog/expert-insight-the-legal-teams-responsibility-in-corporate-cybersecurity/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "zqRaMmqcLfx400kJ-h0LO",
+     "title": "Zero Day",
+     "slug": "zero-day",
+     "links": [
+      {
+       "title": "What is a Zero-day Attack?",
+       "url": "https://www.kaspersky.com/resource-center/definitions/zero-day-exploit",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Zero Day Threat?",
+       "url": "https://www.youtube.com/watch?v=w5MV1Jeo76g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "HPlPGKs7NLqmBidHJkOZg",
+     "title": "Known vs Unknown",
+     "slug": "known-vs-unknown",
+     "links": [
+      {
+       "title": "From Known to Unknown",
+       "url": "https://securitysandman.com/2025/01/06/from-known-to-unknown-shifting-cybersecurity-to-proactive-ai-detection/",
+       "kind": "article"
+      },
+      {
+       "title": "Catching all Threats - Known, Unknown, and Unknown Unknown",
+       "url": "https://www.scworld.com/perspective/catching-all-threats-known-unknown-and-unknown-unknown-before-they-can-harm-you",
+       "kind": "article"
+      },
+      {
+       "title": "Detecting known threats",
+       "url": "https://www.youtube.com/watch?v=hOaHDVMQ9_s",
+       "kind": "video"
+      },
+      {
+       "title": "How to deal with unknown threats",
+       "url": "https://www.youtube.com/watch?v=CH4tX_MVLh0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "l0BvDtwWoRSEjm6O0WDPy",
+     "title": "APT",
+     "slug": "apt",
+     "links": [
+      {
+       "title": "Advanced Persistent Threat (APT)",
+       "url": "https://www.crowdstrike.com/cybersecurity-101/advanced-persistent-threat-apt/",
+       "kind": "article"
+      },
+      {
+       "title": "What is an Advanced Persistent Threat?",
+       "url": "https://www.youtube.com/watch?v=sGthMsDlqew",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "05Gbgy6aawYlYIx38u8DE",
+     "title": "Compliance",
+     "slug": "compliance",
+     "links": [
+      {
+       "title": "What is Cyber Security Compliance?",
+       "url": "https://www.comptia.org/content/articles/what-is-cybersecurity-compliance",
+       "kind": "article"
+      },
+      {
+       "title": "Cyber Security Compliance 101",
+       "url": "https://sprinto.com/blog/cyber-security-compliance/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "s9tHpzYRj2HCImwQhnjFM",
+     "title": "Management",
+     "slug": "management",
+     "links": [
+      {
+       "title": "Who Holds the Ultimate Responsibility for Cyber Security?",
+       "url": "https://resolutionit.com/news/who-holds-the-ultimate-responsibility-for-cyber-security/",
+       "kind": "article"
+      },
+      {
+       "title": "Cybersecurity – a responsibility of top management",
+       "url": "https://www.valmet.com/insights/articles/experts-voice/cybersecurity--a-responsibility-of-top-management/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "L0ROYh2DNlkybNDO2ezJY",
+     "title": "Directory Traversal",
+     "slug": "directory-traversal",
+     "links": [
+      {
+       "title": "Portswigger's guide on File Path Traversal",
+       "url": "https://portswigger.net/web-security/file-path-traversal",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "security-skills-and-knowledge",
+   "links": []
+  },
+  {
+   "id": "vVaBQ5VtsE_ZeXbCOF8ux",
+   "title": "Cloud Skills and Knowledge",
+   "subtopics": [
+    {
+     "id": "ThLsXkqLw--uddHz0spCH",
+     "title": "Understand the Concept of Security in the Cloud",
+     "slug": "understand-the-concept-of-security-in-the-cloud",
+     "links": [
+      {
+       "title": "What Is Cloud Security? - Google Cloud",
+       "url": "https://cloud.google.com/learn/what-is-cloud-security",
+       "kind": "article"
+      },
+      {
+       "title": "Cloud Security",
+       "url": "https://www.checkpoint.com/cyber-hub/cloud-security/what-is-cloud-security/",
+       "kind": "article"
+      },
+      {
+       "title": "What is cloud security",
+       "url": "https://www.youtube.com/watch?v=jI8IKpjiCSM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "sVw5KVNxPEatBRKb2ZbS_",
+     "title": "SaaS",
+     "slug": "saas",
+     "links": [
+      {
+       "title": "Software as a Service?",
+       "url": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-saas",
+       "kind": "article"
+      },
+      {
+       "title": "What is SaaS?",
+       "url": "https://www.youtube.com/watch?v=UEHdYNXiIUU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "PQ_np6O-4PK2V-r5lywQg",
+     "title": "PaaS",
+     "slug": "paas",
+     "links": [
+      {
+       "title": "What is PaaS?",
+       "url": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-paas",
+       "kind": "article"
+      },
+      {
+       "title": "PaaS Explained",
+       "url": "https://www.youtube.com/watch?v=QAbqJzd0PEE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "1nPifNUm-udLChIqLC_uK",
+     "title": "IaaS",
+     "slug": "iaas",
+     "links": [
+      {
+       "title": "What is IaaS?",
+       "url": "https://azure.microsoft.com/en-gb/resources/cloud-computing-dictionary/what-is-iaas",
+       "kind": "article"
+      },
+      {
+       "title": "IaaS Explained",
+       "url": "https://www.youtube.com/watch?v=XRdmfo4M_YA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "KGjYM4Onr5GQf1Yv9IabI",
+     "title": "Understand the differences between cloud and on-premises",
+     "slug": "understand-the-differences-between-cloud-and-on-premises",
+     "links": [
+      {
+       "title": "What is On-Premises Data Centers vs. Cloud Computing?",
+       "url": "https://www.hpe.com/uk/en/what-is/on-premises-vs-cloud.html",
+       "kind": "article"
+      },
+      {
+       "title": "On Premise vs Cloud : Is Cloud Computing the future?",
+       "url": "https://www.youtube.com/watch?v=FuPh2o-GMDA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RJctUpvlUJGAdwBNtDSXw",
+     "title": "Understand the concept of Infrastructure as Code",
+     "slug": "understand-the-concept-of-infrastructure-as-code",
+     "links": [
+      {
+       "title": "What is Infrastructure as Code? - IaC Explained - AWS",
+       "url": "https://aws.amazon.com/what-is/iac/",
+       "kind": "article"
+      },
+      {
+       "title": "What is infrastructure as code (IaC)? - Azure DevOps",
+       "url": "https://learn.microsoft.com/en-us/devops/deliver/what-is-infrastructure-as-code",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ecpMKP1cQXXsfKETDUrSf",
+     "title": "Private",
+     "slug": "private",
+     "links": [
+      {
+       "title": "What is a Private Cloud?",
+       "url": "https://aws.amazon.com/what-is/private-cloud/",
+       "kind": "article"
+      },
+      {
+       "title": "Private Cloud Rules",
+       "url": "https://www.youtube.com/watch?v=Tzqy8lW0bk4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ZDj7KBuyZsKyEMZViMoXW",
+     "title": "Public",
+     "slug": "public",
+     "links": [
+      {
+       "title": "A Public Cloud?",
+       "url": "https://azure.microsoft.com/en-gb/resources/cloud-computing-dictionary/what-is-a-public-cloud",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Public Cloud",
+       "url": "https://www.youtube.com/watch?v=KaCyfQ7luVY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ywRlTuTfh5-NHnv4ZyW1t",
+     "title": "Hybrid",
+     "slug": "hybrid",
+     "links": [
+      {
+       "title": "What is a Hybrid Cloud?",
+       "url": "https://cloud.google.com/learn/what-is-hybrid-cloud",
+       "kind": "article"
+      },
+      {
+       "title": "What is Hybrid cloud?",
+       "url": "https://www.youtube.com/watch?v=3kGFBBy3Lyg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-83ltMEl3le3yD68OFnTM",
+     "title": "Understand the Concept of Serverless",
+     "slug": "understand-the-concept-of-serverless",
+     "links": [
+      {
+       "title": "What is Serverless Computing?",
+       "url": "https://www.cloudflare.com/en-gb/learning/serverless/what-is-serverless/",
+       "kind": "article"
+      },
+      {
+       "title": "What is serverless?",
+       "url": "https://www.youtube.com/watch?v=vxJobGtqKVM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XL3FVeGFDhAl_gSol6Tjt",
+     "title": "Understand the basics and general flow of deploying in the cloud",
+     "slug": "understand-the-basics-and-general-flow-of-deploying-in-the-cloud",
+     "links": [
+      {
+       "title": "What is Cloud Deployment?",
+       "url": "https://www.cognizant.com/us/en/glossary/cloud-deployment",
+       "kind": "article"
+      },
+      {
+       "title": "Deploying a Website to AWS in Under 1 Minute",
+       "url": "https://www.youtube.com/watch?v=goiW0g7A0WE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0LztOTc3NG3OujCVwlcVU",
+     "title": "AWS",
+     "slug": "aws",
+     "links": [
+      {
+       "title": "AWS Overview",
+       "url": "https://www.youtube.com/watch?v=a9__D53WsUs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tOLA5QPKi6LHl1ljsOMwX",
+     "title": "GCP",
+     "slug": "gcp",
+     "links": [
+      {
+       "title": "Google Cloud Platform Video Course",
+       "url": "https://www.youtube.com/watch?v=fZOz13joN0o",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "GklBi7Qx1akN_cS9UMrha",
+     "title": "Azure",
+     "slug": "azure",
+     "links": [
+      {
+       "title": "Azure DevOps Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=4BibQ69MD8c",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2jsTgT7k8MeaDtx6RJhOP",
+     "title": "S3",
+     "slug": "s3",
+     "links": [
+      {
+       "title": "Getting started with AWS S3",
+       "url": "https://www.youtube.com/watch?v=e6w9LwZJFIA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9OastXVfiG1YRMm68ecnn",
+     "title": "Dropbox",
+     "slug": "dropbox",
+     "links": [
+      {
+       "title": "Dropbox Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=b0Nk9muiUcQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Wqy6ki13hP5c0VhGYEhHj",
+     "title": "iCloud",
+     "slug": "icloud",
+     "links": []
+    },
+    {
+     "id": "4Man3Bd-ySLFlAdxbLOHw",
+     "title": "Box",
+     "slug": "box",
+     "links": [
+      {
+       "title": "Box Cloud Storage Review 2024",
+       "url": "https://www.youtube.com/watch?v=ktNDLO1T96c",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "MWqnhDKm9jXvDDjkeVNxm",
+     "title": "OneDrive",
+     "slug": "onedrive",
+     "links": [
+      {
+       "title": "Microsoft OneDrive Tutorial",
+       "url": "https://www.youtube.com/watch?v=qgw01w0iYjA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "cloud-skills-and-knowledge",
+   "links": [
+    {
+     "title": "7 Cloud Computing skills to know",
+     "url": "https://www.coursera.org/articles/cloud-computing-skills",
+     "kind": "article"
+    },
+    {
+     "title": "What Cloud Skills are Essential?",
+     "url": "https://www.youtube.com/watch?v=udKBDRcj178",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "_RnuQ7952N8GWZfPD60sJ",
+   "title": "Programming Skills",
+   "subtopics": [
+    {
+     "id": "XiHvGy--OkPFfJeKA6-LP",
+     "title": "Python",
+     "slug": "python",
+     "links": [
+      {
+       "title": "Python in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=x7X9w_GIm1s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jehVvdz8BnruKjqHMKu5v",
+     "title": "Go",
+     "slug": "go",
+     "links": [
+      {
+       "title": "Go in 100 seconds",
+       "url": "https://www.youtube.com/watch?v=446E-r0rXHI",
+       "kind": "video"
+      },
+      {
+       "title": "Go Tutorial for beginners",
+       "url": "https://www.youtube.com/watch?v=yyUHQIec83I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2SThr6mHpX6rpW-gmsqxG",
+     "title": "JavaScript",
+     "slug": "javascript",
+     "links": [
+      {
+       "title": "What is JavaScript?",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript",
+       "kind": "article"
+      },
+      {
+       "title": "100 JavaScript concepts you need to know",
+       "url": "https://www.youtube.com/watch?v=lkIFF4maKMU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "fTZ4PqH-AMhYA_65w4wFO",
+     "title": "Google Drive",
+     "slug": "google-drive",
+     "links": []
+    },
+    {
+     "id": "8jj9hpe9jQIgCc8Txyw3O",
+     "title": "C++",
+     "slug": "c",
+     "links": [
+      {
+       "title": "C++ Introduction",
+       "url": "https://www.w3schools.com/cpp/cpp_intro.asp",
+       "kind": "article"
+      },
+      {
+       "title": "C++ Full Course - BroCode",
+       "url": "https://www.youtube.com/watch?v=-TkoO8Z07hI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "tao0Bb_JR0Ubl62HO8plp",
+     "title": "Bash",
+     "slug": "bash",
+     "links": []
+    },
+    {
+     "id": "paY9x2VJA98FNGBFGRXp2",
+     "title": "Power Shell",
+     "slug": "power-shell",
+     "links": [
+      {
+       "title": "Microsoft's PowerShell Documentation",
+       "url": "https://docs.microsoft.com/en-us/powershell/",
+       "kind": "article"
+      },
+      {
+       "title": "PowerShell Course",
+       "url": "https://www.youtube.com/watch?v=ZOoCaWyifmI",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "programming-skills",
+   "links": []
+  }
+ ]
+}

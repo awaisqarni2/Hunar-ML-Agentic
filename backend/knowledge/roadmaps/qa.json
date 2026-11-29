@@ -1,0 +1,1974 @@
+{
+ "key": "qa",
+ "roadmap_sh_slug": "qa",
+ "title": "QA Engineer",
+ "description": "Steps to follow in order to become a modern QA Engineer in @currentYear@",
+ "source_url": "https://roadmap.sh/qa",
+ "source_json_url": "https://roadmap.sh/qa.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/qa/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "m1wX27XBWKXZcTMH2U1xp",
+   "title": "Learn the Fundamentals",
+   "subtopics": [
+    {
+     "id": "JInFH3JRvAxjvpIFKjUiP",
+     "title": "What is Quality Assurance?",
+     "slug": "what-is-quality-assurance",
+     "links": [
+      {
+       "title": "What is Quality Assurance(QA)? Process, Methods, Examples",
+       "url": "https://www.guru99.com/all-about-quality-assurance.html",
+       "kind": "article"
+      },
+      {
+       "title": "What Do Software Testers Do?",
+       "url": "https://www.ministryoftesting.com/articles/what-do-software-testers-do",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Zja25damM2vXMOYCyRZiq",
+     "title": "Test Oracles",
+     "slug": "test-oracles",
+     "links": [
+      {
+       "title": "Test Oracle in Software Testing",
+       "url": "https://www.youtube.com/watch?v=DR22zNNetp0&t=1s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "vZv4Ow5bg_PbKoF557G9S",
+     "title": "QA Mindset",
+     "slug": "qa-mindset",
+     "links": [
+      {
+       "title": "The Software Tester’s Mindset",
+       "url": "https://softwaretester.careers/the-software-testers-mindset/",
+       "kind": "article"
+      },
+      {
+       "title": "Skills QA needs",
+       "url": "https://theqalead.com/careers/quality-assurance-skills/",
+       "kind": "article"
+      },
+      {
+       "title": "How to Think Like a Tester",
+       "url": "https://medium.com/@blakenorrish/how-to-think-like-a-tester-7a174ff6aeaf",
+       "kind": "article"
+      },
+      {
+       "title": "ISTQB® Foundation Level Syllabus 2024 - v4.0",
+       "url": "https://astqb.org/assets/documents/ISTQB_CTFL_Syllabus-v4.0.pdf",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "1976f2-opqLqV4ImPJlt0",
+     "title": "Test Prioritization",
+     "slug": "test-prioritization",
+     "links": [
+      {
+       "title": "A Tour of what is Test Prioritization?",
+       "url": "https://www.browserstack.com/guide/test-case-prioritization",
+       "kind": "article"
+      },
+      {
+       "title": "Test Prioritization",
+       "url": "https://www.professionalqa.com/test-prioritization",
+       "kind": "article"
+      },
+      {
+       "title": "Test Prioritization fundamentals!",
+       "url": "https://testomat.io/features/test-case-priorities/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "uFOVuenPyOKZGgoJXkwRZ",
+     "title": "Testing Approaches",
+     "slug": "testing-approaches",
+     "links": [
+      {
+       "title": "Functional Testing Approaches and Agile Considerations",
+       "url": "https://www.qualitylogic.com/knowledge-center/functional-testing-approaches-agile-considerations/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ZqgeqqZTGA-y7jVNyPCt4",
+     "title": "Project Management",
+     "slug": "project-management",
+     "links": [
+      {
+       "title": "What are the Main Objectives of Project Management?",
+       "url": "https://www.guru99.com/introduction-project-management-pmp-certification.html",
+       "kind": "article"
+      },
+      {
+       "title": "Project Management in Software Testing",
+       "url": "https://huddle.eurostarsoftwaretesting.com/project-management-in-software-testing/",
+       "kind": "article"
+      },
+      {
+       "title": "Project Management Life Cycle Phases: What are the stages?",
+       "url": "https://www.guru99.com/initiation-phase-project-management-life-cycle.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "pH9h2tjO6raO_g4W8EgKq",
+     "title": "Manage your Testing",
+     "slug": "manage-your-testing",
+     "links": [
+      {
+       "title": "Test Management Process in Software Testing",
+       "url": "https://www.guru99.com/test-management-phases-a-complete-guide-for-testing-project.html",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Test Management? Process, Benefits, Tools",
+       "url": "https://www.testmuai.com/test-management/what-is-test-management/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "y4QnZ2xQyc4x6Kr-eGBer",
+     "title": "White Box Testing",
+     "slug": "white-box-testing",
+     "links": [
+      {
+       "title": "White Box Testing – What is, Techniques, Example & Types",
+       "url": "https://www.guru99.com/white-box-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "A Complete Guide With Techniques, Examples, & Tools",
+       "url": "https://www.softwaretestinghelp.com/white-box-testing-techniques-with-example/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "IajllMZxKGa28EK88uAuh",
+     "title": "Spiral",
+     "slug": "spiral",
+     "links": [
+      {
+       "title": "Spiral Model in Software Engineering: A Practical Guide",
+       "url": "https://www.netguru.com/blog/spiral-model-software-engineering",
+       "kind": "article"
+      },
+      {
+       "title": "Waterfall, Agile, Spiral: Which SDLC Model is Right?",
+       "url": "https://devtron.ai/blog/waterfall-vs-agile-vs-spiral-sdlc-methodologies-compared/#spiral-sdlc-model",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wVqbs8Rh0WjLQqJZ0XiF0",
+     "title": "Atlassian",
+     "slug": "atlassian",
+     "links": [
+      {
+       "title": "What is Jira?",
+       "url": "https://www.simplilearn.com/tutorials/jira/what-is-jira-and-how-to-use-jira-testing-software",
+       "kind": "article"
+      },
+      {
+       "title": "JIRA Tutorial: A Complete Hands-On How-To-Use JIRA Guide",
+       "url": "https://www.softwaretestinghelp.com/atlassian-jira-tutorial-1/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "xLPE9CqqiYz0miMFI3ThY",
+     "title": "Assembla",
+     "slug": "assembla",
+     "links": [
+      {
+       "title": "Assembla",
+       "url": "https://get.assembla.com/projects/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Assembla?",
+       "url": "https://www.selecthub.com/project-management-software/assembla",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "FE_Wp2RPWFDHNaQIBLqH6",
+     "title": "qTest",
+     "slug": "qtest",
+     "links": [
+      {
+       "title": "QTest Tutorial",
+       "url": "https://www.tutorialspoint.com/qtest/qtest_introduction.htm",
+       "kind": "article"
+      },
+      {
+       "title": "Getting Started with qTest and Parameters",
+       "url": "https://www.youtube.com/watch?v=1q8vQ2XF9QE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5Tn6Wtw8QE56LZ9BlRAmW",
+     "title": "TestRail",
+     "slug": "testrail",
+     "links": [
+      {
+       "title": "TestRail Review Tutorial: Learn End-To-End Test Case Management",
+       "url": "https://www.softwaretestinghelp.com/testrail-tutorial/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ZmWEG7Wu-h7bZe6pGxqDg",
+     "title": "Gray Box Testing",
+     "slug": "gray-box-testing",
+     "links": [
+      {
+       "title": "What is Gray Box Testing? Techniques & Example",
+       "url": "https://www.guru99.com/grey-box-testing.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "zELjfWwfEYSc1YO8JLoJn",
+     "title": "V Model",
+     "slug": "v-model",
+     "links": [
+      {
+       "title": "V-Model in Software Testing",
+       "url": "https://www.guru99.com/v-model-software-testing.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "6bS1YjGJHARAUKTywYMU9",
+     "title": "YouTrack",
+     "slug": "youtrack",
+     "links": []
+    },
+    {
+     "id": "dmfMp6ydjtHo6oKv97AzB",
+     "title": "Trello",
+     "slug": "trello",
+     "links": [
+      {
+       "title": "What is Trello and How To Use It?",
+       "url": "https://www.simplilearn.com/tutorials/project-management-tutorial/what-is-trello",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "leiCCxLJgXCpk1a--mE83",
+     "title": "TestLink",
+     "slug": "testlink",
+     "links": []
+    },
+    {
+     "id": "aGvbxmZCHbbt9PgXL1ooJ",
+     "title": "Zephyr",
+     "slug": "zephyr",
+     "links": [
+      {
+       "title": "Zephyr for JIRA Tutorial: Test Management Tool",
+       "url": "https://www.guru99.com/zephyr-agile-jira.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "2zfwE6uzGYc2qnvOZ47LB",
+     "title": "Black Box Testing",
+     "slug": "black-box-testing",
+     "links": [
+      {
+       "title": "What is BLACK Box Testing? Techniques, Example & Types",
+       "url": "https://www.guru99.com/black-box-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "Black Box Testing: An In-Depth Tutorial With Examples And Techniques",
+       "url": "https://www.softwaretestinghelp.com/black-box-testing/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "7h-Xfp2Foiyn7-pI0w7ft",
+     "title": "Waterfall",
+     "slug": "waterfall",
+     "links": [
+      {
+       "title": "What is Waterfall Model in SDLC? Advantages and Disadvantages",
+       "url": "https://www.guru99.com/what-is-sdlc-or-waterfall-model.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "gQLbDFP00itL260i1BiDe",
+     "title": "Testing Techniques",
+     "slug": "testing-techniques",
+     "links": [
+      {
+       "title": "What are Testing Techniques : Types, Advantages & Disadvantages",
+       "url": "https://www.elprocus.com/what-are-testing-techniques-types-advantages-disadvantages/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "o4xmFhw_ilWdhpCiEotck",
+     "title": "Functional Testing",
+     "slug": "functional-testing",
+     "links": [
+      {
+       "title": "Functional Testing vs Performance Testing",
+       "url": "https://www.evaluat.com/blog/functional-testing-vs-performance-testing",
+       "kind": "article"
+      },
+      {
+       "title": "Functional Testing : A Detailed Guide",
+       "url": "https://www.browserstack.com/guide/functional-testing",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "learn-the-fundamentals",
+   "links": []
+  },
+  {
+   "id": "Pb3QkhSCgRByJHuPxVAlU",
+   "title": "SDLC Delivery Model",
+   "subtopics": [
+    {
+     "id": "47NXgbc1OTGE06qXxlQoh",
+     "title": "Agile Model",
+     "slug": "agile-model",
+     "links": [
+      {
+       "title": "Agile Methodology: What is Agile Model in Software Testing?",
+       "url": "https://www.guru99.com/agile-scrum-extreme-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "Manifesto for Agile Software Development",
+       "url": "https://agilemanifesto.org/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Ls_pezva7_ZW2HHn7RvO4",
+     "title": "UAT",
+     "slug": "uat",
+     "links": [
+      {
+       "title": "What is User Acceptance Testing (UAT)?",
+       "url": "https://www.guru99.com/user-acceptance-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "How to plan your UAT",
+       "url": "https://www.youtube.com/watch?v=AU8SV7091-s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cJyQx-LBcOL11nkK-P2JH",
+     "title": "Kanban",
+     "slug": "kanban",
+     "links": [
+      {
+       "title": "Kanban - A Brief Introduction",
+       "url": "https://www.atlassian.com/agile/kanban",
+       "kind": "article"
+      },
+      {
+       "title": "Kanban Model in Software Engineering",
+       "url": "https://www.guru99.com/kanban-cards-boards-methodology.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "2h6mJeIFCU72J7aggTvnQ",
+     "title": "Exploratory Testing",
+     "slug": "exploratory-testing",
+     "links": [
+      {
+       "title": "Exploratory Testing",
+       "url": "https://www.satisfice.com/exploratory-testing",
+       "kind": "article"
+      },
+      {
+       "title": "Exploratory Testing 3.0",
+       "url": "https://www.satisfice.com/blog/archives/1509",
+       "kind": "article"
+      },
+      {
+       "title": "History of Definitions of Exploratory Testing",
+       "url": "https://www.satisfice.com/blog/archives/1504",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "sdlc-delivery-model",
+   "links": [
+    {
+     "title": "QA Role In SDLC: Why Is Quality Assurance Important In IT",
+     "url": "https://cadabra.studio/blog/why-is-quality-assurance-important-qa-role-in-sdlc/",
+     "kind": "article"
+    },
+    {
+     "title": "SDLC Overview",
+     "url": "https://www.tutorialspoint.com/sdlc/sdlc_overview.htm",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "7xGXlwgkcGV6BrDDDN71R",
+   "title": "Testing Methodologies",
+   "subtopics": [
+    {
+     "id": "k3xPwDzA1WUEAwJ6-Q8PW",
+     "title": "Scrum",
+     "slug": "scrum",
+     "links": [
+      {
+       "title": "Scrum Testing Methodology Tutorial",
+       "url": "https://www.guru99.com/scrum-testing-beginner-guide.html",
+       "kind": "article"
+      },
+      {
+       "title": "Scrum - What is, How it works",
+       "url": "https://www.atlassian.com/agile/scrum",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "vYIEsjTKoO1ciypGIDlil",
+     "title": "Non-Functional Testing",
+     "slug": "non-functional-testing",
+     "links": [
+      {
+       "title": "What is Non Functional Testing",
+       "url": "https://www.browserstack.com/guide/what-is-non-functional-testing",
+       "kind": "article"
+      },
+      {
+       "title": "Load vs Stress vs Performance Testing",
+       "url": "https://www.evaluat.com/blog/load-vs-stress-vs-performance-testing",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Lve3xpC1FU91TQqoDOYv7",
+     "title": "Sanity Testing",
+     "slug": "sanity-testing",
+     "links": [
+      {
+       "title": "What is Sanity Testing?",
+       "url": "https://www.browserstack.com/guide/sanity-testing#:~:text=Sanity%20Testing%20or%20Surface%20Level,working%20properly%20without%20any%20bugs.",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "4SLrNPD_No05CKeAVDFn5",
+     "title": "XP",
+     "slug": "xp",
+     "links": [
+      {
+       "title": "What is Extreme Programming (XP)?",
+       "url": "https://www.agilealliance.org/glossary/xp",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Tdj051ANlwwpo03X1hjbF",
+     "title": "SAFe",
+     "slug": "safe",
+     "links": [
+      {
+       "title": "SAFe (Scaled Agile Framework) Tutorial",
+       "url": "https://www.guru99.com/scaled-agile-framework.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "XCeXiKvBblmDArfbWjDvw",
+     "title": "Regression Testing",
+     "slug": "regression-testing",
+     "links": [
+      {
+       "title": "Automated Regression Testing: The Complete 2026 Guide",
+       "url": "https://roadmap.sh/ai-engineer/automated-regression-testing",
+       "kind": "article"
+      },
+      {
+       "title": "Performance Regression Testing as a CI/CD Gate",
+       "url": "https://www.evaluat.com/blog/performance-regression-testing",
+       "kind": "article"
+      },
+      {
+       "title": "What is Regression Testing? Definition, Tools and Examples",
+       "url": "https://katalon.com/resources-center/blog/regression-testing",
+       "kind": "article"
+      },
+      {
+       "title": "Visual Testing Tool for Web, Mobile, Figma and PDFs",
+       "url": "https://www.testmuai.com/visual-testing-tool/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wmMIL-0ytz7a3JygyB-wc",
+     "title": "Load Testing",
+     "slug": "load-testing",
+     "links": [
+      {
+       "title": "Real-Browser Load Testing, Explained",
+       "url": "https://www.evaluat.com/blog/real-browser-load-testing",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "M78baCVYpsk7C6j-VPvPZ",
+     "title": "TDD",
+     "slug": "tdd",
+     "links": [
+      {
+       "title": "What is Test Driven Development (TDD)? Tutorial with Example",
+       "url": "https://www.guru99.com/test-driven-development.html",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to Test Driven Development (TDD)",
+       "url": "https://pt.coursera.org/learn/test-and-behavior-driven-development-tdd-bdd",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "VQOrMKGC-dBJ7CzLclviT",
+     "title": "BDD",
+     "slug": "bdd",
+     "links": [
+      {
+       "title": "What is BDD Testing? A Complete Guide",
+       "url": "https://katalon.com/resources-center/blog/bdd-testing",
+       "kind": "article"
+      },
+      {
+       "title": "What is BDD?",
+       "url": "https://smartbear.com/blog/what-is-bdd-testing/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "MVShii4LZiWW_gPTJzkty",
+     "title": "Smoke Testing",
+     "slug": "smoke-testing",
+     "links": [
+      {
+       "title": "Smoke Testing vs Performance Testing",
+       "url": "https://www.evaluat.com/blog/smoke-testing-vs-performance-testing",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "bapKhjye4oWQxTEZ4fl_c",
+     "title": "Performance Testing",
+     "slug": "performance-testing",
+     "links": [
+      {
+       "title": "What is performance testing? A QA engineer's guide to testing under real traffic",
+       "url": "https://www.evaluat.com/blog/what-is-performance-testing",
+       "kind": "article"
+      },
+      {
+       "title": "Core Web Vitals Under Load, Explained",
+       "url": "https://www.evaluat.com/blog/core-web-vitals-load-testing",
+       "kind": "article"
+      },
+      {
+       "title": "Reading p95 and p99 Response Time",
+       "url": "https://www.evaluat.com/blog/p95-p99-response-time",
+       "kind": "article"
+      },
+      {
+       "title": "API vs Browser Performance Testing",
+       "url": "https://www.evaluat.com/blog/api-vs-browser-performance-testing",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "isNJ0To1bBJvn899DITei",
+     "title": "ATDD",
+     "slug": "atdd",
+     "links": [
+      {
+       "title": "What is ATDD",
+       "url": "https://www.browserstack.com/guide/what-is-test-driven-development",
+       "kind": "article"
+      },
+      {
+       "title": "Acceptance test-driven development",
+       "url": "https://en.wikipedia.org/wiki/Acceptance_test-driven_development",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "BnZDIWW4rl_N1BhWhhTpO",
+     "title": "RCA",
+     "slug": "rca",
+     "links": [
+      {
+       "title": "What is root cause analysis (RCA) in software development?",
+       "url": "https://www.elastic.co/what-is/root-cause-analysis",
+       "kind": "article"
+      },
+      {
+       "title": "What is Root Cause Analysis (RCA)?",
+       "url": "https://www.youtube.com/watch?v=7t3lTYEd_PM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "PMO3M33U6RuvNdINvqIAA",
+     "title": "Unit Testing",
+     "slug": "unit-testing",
+     "links": [
+      {
+       "title": "Unit Testing Tutorial",
+       "url": "https://www.guru99.com/unit-testing-guide.html",
+       "kind": "article"
+      },
+      {
+       "title": "What is Unit Testing?",
+       "url": "https://youtu.be/3kzHmaeozDI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "skrOrieK1T0hHj_mJBNsW",
+     "title": "Stress Testing",
+     "slug": "stress-testing",
+     "links": [
+      {
+       "title": "Stress Testing a Website: Find the Breaking Point",
+       "url": "https://www.evaluat.com/blog/stress-testing-a-website",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "a_vwz-onn6QEoc27N6oBc",
+     "title": "Integration Testing",
+     "slug": "integration-testing",
+     "links": [
+      {
+       "title": "Integration Testing Tutorial",
+       "url": "https://www.guru99.com/integration-testing.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "MahtxMJD3ETHfgk_PQabQ",
+     "title": "Security Testing",
+     "slug": "security-testing",
+     "links": [
+      {
+       "title": "What is Security Testing? Types with Example",
+       "url": "https://www.guru99.com/what-is-security-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "Security Testing: Types, Tools, and Best Practices",
+       "url": "https://brightsec.com/blog/security-testing/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "testing-methodologies",
+   "links": []
+  },
+  {
+   "id": "daUEq4xlh4PIltSdiD4F2",
+   "title": "Manual Testing",
+   "subtopics": [
+    {
+     "id": "ELnCFVRkO_s5qI_3Yzf5U",
+     "title": "Test Cases and Scenarios",
+     "slug": "test-cases-and-scenarios",
+     "links": [
+      {
+       "title": "Test Case vs Test Scenario – Difference Between Them",
+       "url": "https://www.guru99.com/test-case-vs-test-scenario.html",
+       "kind": "article"
+      },
+      {
+       "title": "How to Write Test Cases in Software Testing with Examples",
+       "url": "https://www.guru99.com/test-case.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "RD0vRC-OL2ReYLT1leJMs",
+     "title": "Compatibility",
+     "slug": "compatibility",
+     "links": [
+      {
+       "title": "What is Compatibility Testing? Forward & Backward Example",
+       "url": "https://www.guru99.com/compatibility-testing.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "vP76hqx-8Pri7sxdJDGV5",
+     "title": "Verification and Validation",
+     "slug": "verification-and-validation",
+     "links": [
+      {
+       "title": "Differences Between Verification and Validation",
+       "url": "https://www.guru99.com/verification-v-s-validation-in-a-software-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "Design Verification & Validation Process",
+       "url": "https://www.guru99.com/design-verification-process.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Rj7bQRZZ5CGVO_b1Wwy8X",
+     "title": "Mocking",
+     "slug": "mocking",
+     "links": [
+      {
+       "title": "Software Testing: Mock Testing",
+       "url": "https://medium.com/@david.christianto05/software-testing-mock-testing-76f572b58936",
+       "kind": "article"
+      },
+      {
+       "title": "Mocking in Unit Tests",
+       "url": "https://microsoft.github.io/code-with-engineering-playbook/automated-testing/unit-testing/mocking/",
+       "kind": "article"
+      },
+      {
+       "title": "Mocking in tests",
+       "url": "https://nodejs.org/en/learn/test-runner/mocking#mocking-in-tests",
+       "kind": "article"
+      },
+      {
+       "title": "What is Mocking? - Concepts and Best Practices - Software Testing Series #2",
+       "url": "https://www.youtube.com/watch?v=-VOfK5-FScI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zGzpjxz3nvVH9Eu3NOPbk",
+     "title": "Accessibility Testing",
+     "slug": "accessibility-testing",
+     "links": [
+      {
+       "title": "What is Accessibility Testing? (Examples)",
+       "url": "https://www.guru99.com/accessibility-testing.html",
+       "kind": "article"
+      },
+      {
+       "title": "Accessibility Testing Tutorial (Step By Step Guide)",
+       "url": "https://www.softwaretestinghelp.com/what-is-web-accessibility-testing/",
+       "kind": "article"
+      },
+      {
+       "title": "IBM Accessibility Toolkit",
+       "url": "https://www.ibm.com/able/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "2U8WRKkuF-YCEWtpgTspF",
+     "title": "Test Planning",
+     "slug": "test-planning",
+     "links": [
+      {
+       "title": "Test Plan: What is, How to Create (with Example)",
+       "url": "https://www.guru99.com/test-planning.html",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "manual-testing",
+   "links": [
+    {
+     "title": "Manual Testing Tutorial: What is, Types, Concepts",
+     "url": "https://www.guru99.com/manual-testing.html",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "mPaMQ5h8ZcXKOfcuSwB2-",
+   "title": "Backend Automation",
+   "subtopics": [],
+   "slug": "backend-automation",
+   "links": [
+    {
+     "title": "Backend Testing Tutorial",
+     "url": "https://www.guru99.com/what-is-backend-testing.html",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "hU5OCnEe3tG206xuGsVFd",
+   "title": "Frontend Automation",
+   "subtopics": [
+    {
+     "id": "8zXn8R9OGWTmreBpstj03",
+     "title": "Karateframework",
+     "slug": "karateframework",
+     "links": [
+      {
+       "title": "karate for beginner",
+       "url": "https://www.youtube.com/watch?v=1f6xtJpRx4k&list=PLhW3qG5bs-L-y5Q1zDXJAur1JNZVFB534",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5cMhZ-7YMQ6ccs-AaIi-0",
+     "title": "Cypress",
+     "slug": "cypress",
+     "links": [
+      {
+       "title": "Cypress - End to End Testing Framework",
+       "url": "https://dev.to/bushraalam/cypress-end-to-end-testing-framework-3naa",
+       "kind": "article"
+      },
+      {
+       "title": "Cypress Tips & Tricks",
+       "url": "https://www.youtube.com/watch?v=PZ2OsLBts1E&list=PLP9o9QNnQuAYYRpJzDNWpeuOVTwxmIxcI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ZKOU7dWcrkKzTdt0wxwuO",
+     "title": "Playwright",
+     "slug": "playwright",
+     "links": [
+      {
+       "title": "Playwright for Performance Testing",
+       "url": "https://www.evaluat.com/blog/playwright-performance-testing",
+       "kind": "article"
+      },
+      {
+       "title": "How to test Apps with Playwright and .NETs",
+       "url": "https://www.twilio.com/blog/test-web-apps-with-playwright-and-csharp-dotnet",
+       "kind": "article"
+      },
+      {
+       "title": "End-to-End Tests With ASP.NET and Playwright",
+       "url": "https://khalidabuhakmeh.com/end-to-end-test-with-aspnet-core-xunit-and-playwright",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "cFhOYHgq1_MUSXjDI_fFN",
+     "title": "Webdriver.io",
+     "slug": "webdriverio",
+     "links": [
+      {
+       "title": "WebdriverIO Tutorial",
+       "url": "https://www.youtube.com/watch?v=e8goAKb6CC0&list=PL6AdzyjjD5HBbt9amjf3wIVMaobb28ZYN",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cHI05cf8fLh3XB1Bt6jNP",
+     "title": "Browser / Dev Tools",
+     "slug": "browser--dev-tools",
+     "links": [
+      {
+       "title": "What are Browser Developer Tools?",
+       "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/What_are_browser_developer_tools",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "eE9F3YviSpmgor6V5NMj5",
+     "title": "Soap UI",
+     "slug": "soap-ui",
+     "links": []
+    },
+    {
+     "id": "CHqfXjRRdS_c6XMnfVVx-",
+     "title": "Playwright",
+     "slug": "playwright",
+     "links": [
+      {
+       "title": "Playwright Tutorial: Learn Basics and Setup",
+       "url": "https://www.browserstack.com/guide/playwright-tutorial",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "HP55XWH18THmCNjCq-gBl",
+     "title": "Jasmine",
+     "slug": "jasmine",
+     "links": [
+      {
+       "title": "Easy and Practical Example of Angular Testing with Jasmine",
+       "url": "https://semaphoreci.com/community/tutorials/testing-components-in-angular-2-with-jasmine",
+       "kind": "article"
+      },
+      {
+       "title": "Starting with Jasmine from Scratch",
+       "url": "https://www.testim.io/blog/jasmine-js-a-from-scratch-tutorial-to-start-testing",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "pYkfl-4gMHRj9wIeH8RTP",
+     "title": "HTML, CSS, JavaScript",
+     "slug": "html-css-javascript",
+     "links": []
+    },
+    {
+     "id": "X_nLwzc1QmShivEjfy6v9",
+     "title": "Postman / Newman",
+     "slug": "postman--newman",
+     "links": [
+      {
+       "title": "Learn Postman",
+       "url": "https://learning.postman.com/docs/getting-started/introduction/",
+       "kind": "article"
+      },
+      {
+       "title": "Newman CLI",
+       "url": "https://learning.postman.com/docs/running-collections/using-newman-cli/command-line-integration-with-newman/",
+       "kind": "article"
+      },
+      {
+       "title": "API Testing with Postman",
+       "url": "https://www.youtube.com/watch?v=VywxIQ2ZXw4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "414xO4PX9rU0f39aC7awu",
+     "title": "QA Wolf",
+     "slug": "qa-wolf",
+     "links": [
+      {
+       "title": "Getting started with QA Wolf",
+       "url": "https://app.qawolf.com/docs/create-a-test",
+       "kind": "article"
+      },
+      {
+       "title": "QA Wolf Tutorial",
+       "url": "https://www.youtube.com/watch?v=BRxVu0De-4k&list=PL33T95M59Kkg1zKCU5NHc2g2XYXOs3-DU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "nf76o_NYm0-pSIVBFm7IH",
+     "title": "Robot",
+     "slug": "robot",
+     "links": [
+      {
+       "title": "Basic Step-by-step Robot Framework tutorial",
+       "url": "https://medium.com/swlh/robot-framework-the-basics-dfeadc025bea",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "jn02FD5hjhZFVWaJjjNN3",
+     "title": "Ajax",
+     "slug": "ajax",
+     "links": [
+      {
+       "title": "Getting Started with AJAX",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/Guide/AJAX/Getting_Started",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Ajax?",
+       "url": "https://www.youtube.com/watch?v=3l13qGLTgNw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qvlA7iIOvoWMXm5MCAysZ",
+     "title": "Caching",
+     "slug": "caching",
+     "links": [
+      {
+       "title": "What is Caching and How it Works | AWS",
+       "url": "https://aws.amazon.com/caching/",
+       "kind": "article"
+      },
+      {
+       "title": "Caching - Simply Explained",
+       "url": "https://www.youtube.com/watch?v=6FyXURRVmR0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "gECIgOii7C5MzilSbQP9t",
+     "title": "REST Assured",
+     "slug": "rest-assured",
+     "links": [
+      {
+       "title": "REST Assured Tutorial: How to test API with Example",
+       "url": "https://www.guru99.com/rest-assured.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "s3HMrqNEVogftCIOZYO61",
+     "title": "Selenium",
+     "slug": "selenium",
+     "links": [
+      {
+       "title": "Selenium Tutorial",
+       "url": "https://www.browserstack.com/selenium",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "iQ7xwiA6xmbLyRIkI7tXM",
+     "title": "Cypress",
+     "slug": "cypress",
+     "links": [
+      {
+       "title": "Cypress - End to End Testing Framework",
+       "url": "https://dev.to/bushraalam/cypress-end-to-end-testing-framework-3naa",
+       "kind": "article"
+      },
+      {
+       "title": "Cypress End-to-End Testing",
+       "url": "https://www.youtube.com/watch?v=7N63cMKosIE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_2IwBNhB5SqbPRxGhZyhq",
+     "title": "SWAs, PWAs, JAMStack",
+     "slug": "swas-pwas-jamstack",
+     "links": [
+      {
+       "title": "SWA",
+       "url": "https://www.staticapps.org/",
+       "kind": "article"
+      },
+      {
+       "title": "PWA",
+       "url": "https://web.dev/progressive-web-apps/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "frontend-automation",
+   "links": [
+    {
+     "title": "How We do Automated Testing on our Frontend",
+     "url": "https://dev.to/davidz/how-we-do-automated-testing-on-our-frontend-b10",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "mmDIqSD6MU3ZhWREGI5E2",
+   "title": "Accessibility Tests",
+   "subtopics": [],
+   "slug": "accessibility-tests",
+   "links": []
+  },
+  {
+   "id": "ITtBvrJ8dsW-5LQV8tWgO",
+   "title": "Mobile Automation",
+   "subtopics": [
+    {
+     "id": "ZeJSeYs8fkZLQ-Pc3TqEM",
+     "title": "Jest",
+     "slug": "jest",
+     "links": [
+      {
+       "title": "Jest Crash Course - Unit Testing in JavaScript",
+       "url": "https://www.youtube.com/watch?v=7r4xVDI2vho",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ta1leBdu-Y9LryB-0U-CT",
+     "title": "Nightwatch",
+     "slug": "nightwatch",
+     "links": [
+      {
+       "title": "NightwatchJS Tutorial: Get Started with Automation Testing",
+       "url": "https://www.browserstack.com/guide/nightwatch-framework-tutorial",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "-2RU50LUPwCQ8XRaMslY-",
+     "title": "CSR vs SSR",
+     "slug": "csr-vs-ssr",
+     "links": [
+      {
+       "title": "SSR vs CSR vs SSG",
+       "url": "https://medium.com/@prashantramnyc/server-side-rendering-ssr-vs-client-side-rendering-csr-vs-pre-rendering-using-static-site-89f2d05182ef",
+       "kind": "article"
+      },
+      {
+       "title": "Server Side Rendering vs Client Side Rendering",
+       "url": "https://www.youtube.com/watch?v=rNVcZklcmqU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Lb1ctvpMcKIvsC0WQ5q43",
+     "title": "Wave",
+     "slug": "wave",
+     "links": [
+      {
+       "title": "WAVE Accessibility Testing Tool Tutorial",
+       "url": "https://www.softwaretestinghelp.com/web-accessibility-testing-tools/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "_4jJ8YQeLcaT-z38kxRRR",
+     "title": "AXE",
+     "slug": "axe",
+     "links": [
+      {
+       "title": "Accessibility testing using the axe-core library",
+       "url": "https://www.browserstack.com/docs/automate/selenium/accessibility-testing",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "stMeB1U3SfuefZ-yS8wGF",
+     "title": "Espresso",
+     "slug": "espresso",
+     "links": [
+      {
+       "title": "Espresso Testing Tutorial",
+       "url": "https://www.tutorialspoint.com/espresso_testing/index.htm",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "gZnNHDjFMI003Od7u2RNa",
+     "title": "Detox",
+     "slug": "detox",
+     "links": [
+      {
+       "title": "Test Automation Tools: Detox",
+       "url": "https://www.spritecloud.com/test-automation-tools-detox/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "YKHlLKIlL-Y4ZtHTLfApu",
+     "title": "Puppeteer",
+     "slug": "puppeteer",
+     "links": []
+    },
+    {
+     "id": "6cGPxfJ9ipij40hnmckxV",
+     "title": "Responsive vs Adaptive",
+     "slug": "responsive-vs-adaptive",
+     "links": []
+    },
+    {
+     "id": "Xadg2WZTz6Cc_Ir9FsbgY",
+     "title": "Chrome DevTools",
+     "slug": "chrome-devtools",
+     "links": []
+    },
+    {
+     "id": "UIKUiCfSw5MkrRJZ3Ah3x",
+     "title": "Appium",
+     "slug": "appium",
+     "links": [
+      {
+       "title": "Appium Tutorial for Mobile Application Testing",
+       "url": "https://www.browserstack.com/guide/appium-tutorial-for-testing",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Q6eNkuRI6dPa9X44pwrea",
+     "title": "SwiftTesting",
+     "slug": "swifttesting",
+     "links": []
+    },
+    {
+     "id": "_3HfVT8IDlcgvUM4h6A0_",
+     "title": "Selenium IDE",
+     "slug": "selenium-ide",
+     "links": [
+      {
+       "title": "Selenium IDE Tutorial",
+       "url": "https://www.softwaretestinghelp.com/selenium-ide-script-selenium-tutorial-3/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wUq-qEIh-tazYhgQQUqGG",
+     "title": "BugBug",
+     "slug": "bugbug",
+     "links": [
+      {
+       "title": "BugBug.io Tutorial – The Best No-Code Selenium IDE Alternative for Browser Test Automation",
+       "url": "https://www.youtube.com/watch?v=p09L8bD_Kh0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "mX7bNNP7WjFdlsRK6qIgy",
+     "title": "Ghost Inspector",
+     "slug": "ghost-inspector",
+     "links": [
+      {
+       "title": "What Is Ghost Inspector? Overview & Tour Of Features",
+       "url": "https://theqalead.com/test-management/what-is-ghost-inspector-overview-tour-of-features/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "mobile-automation",
+   "links": [
+    {
+     "title": "Mobile Automation Testing Steps and Process",
+     "url": "https://u-tor.com/topic/mobile-automation-steps",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "wTfvbS62eyitDT8pLsVhj",
+   "title": "Load & Performance Testing",
+   "subtopics": [
+    {
+     "id": "fkUxhrP3LhtIVgIP9Dxar",
+     "title": "Lighthouse",
+     "slug": "lighthouse",
+     "links": [
+      {
+       "title": "Core Web Vitals: Why Lighthouse Scores Differ From Real Users",
+       "url": "https://www.evaluat.com/blog/core-web-vitals-lab-vs-field",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "QjAJIfSQe7WjbyYdGWSP8",
+     "title": "Locust",
+     "slug": "locust",
+     "links": [
+      {
+       "title": "Learn Locust",
+       "url": "https://www.youtube.com/playlist?list=PLJ9A48W0kpRKMCzJARCObgJs3SinOewp5",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "load--performance-testing",
+   "links": [
+    {
+     "title": "Performance Testing: The Complete Guide",
+     "url": "https://www.evaluat.com/blog/performance-testing-guide",
+     "kind": "article"
+    },
+    {
+     "title": "What Is Spike Testing? Preparing for Traffic Surges",
+     "url": "https://www.evaluat.com/blog/what-is-spike-testing",
+     "kind": "article"
+    },
+    {
+     "title": "Soak Testing: Catching Memory Leaks Over Time",
+     "url": "https://www.evaluat.com/blog/soak-testing",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "wsJXMvRbOTh_VXKhmhPmQ",
+   "title": "Security Testing",
+   "subtopics": [],
+   "slug": "security-testing",
+   "links": [
+    {
+     "title": "Security Testing Wiki",
+     "url": "https://en.wikipedia.org/wiki/Security_testing",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "G-F6jQTOAZ2kQ36F-VrBB",
+   "title": "Email Testing",
+   "subtopics": [
+    {
+     "id": "igbQfUpmMSKYyAOVkSCLM",
+     "title": "Webpage Test",
+     "slug": "webpage-test",
+     "links": []
+    },
+    {
+     "id": "75-XdVA4BL6UrcvpC9grx",
+     "title": "Authentication / Authorization",
+     "slug": "authentication--authorization",
+     "links": [
+      {
+       "title": "OWASP Website",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "rFjtp3-cnaUmHiKfjPZBn",
+     "title": "Mailinator",
+     "slug": "mailinator",
+     "links": []
+    },
+    {
+     "id": "J1Yx1VcO20Lc3r3PdGpUW",
+     "title": "Gatling",
+     "slug": "gatling",
+     "links": [
+      {
+       "title": "Learn Gatling",
+       "url": "https://www.youtube.com/playlist?list=PLJ9A48W0kpRJE6s8I1MjWm-z8BGbUYNCw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Jcp29_ASj9QZ_DjDBIapJ",
+     "title": "K6",
+     "slug": "k6",
+     "links": [
+      {
+       "title": "Learn k6",
+       "url": "https://www.youtube.com/playlist?list=PLJ9A48W0kpRJKmVeurt7ltKfrOdr8ZBdt",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "j1DYOQbIUT1tw_9WIPBkE",
+     "title": "Artillery",
+     "slug": "artillery",
+     "links": [
+      {
+       "title": "Learn Artillery",
+       "url": "https://www.youtube.com/playlist?list=PLJ9A48W0kpRJh1_uW2mVNhSIVCMYmNlm7",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "YV6ST78AH4J0i2Rw9zhZj",
+     "title": "Secrets Management",
+     "slug": "secrets-management",
+     "links": [
+      {
+       "title": "AWS Secrets Management Website",
+       "url": "https://aws.amazon.com/secrets-manager/",
+       "kind": "article"
+      },
+      {
+       "title": "Vault Website",
+       "url": "https://www.vaultproject.io/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "mIM9ausl_tSUNPUerIfEr",
+     "title": "Gmail Tester",
+     "slug": "gmail-tester",
+     "links": [
+      {
+       "title": "Using the gmail-tester + Puppeteer to poll Gmail inbox",
+       "url": "https://medium.com/@sergtimosh/using-gmail-tester-puppeteer-to-poll-gmail-inbox-65bbee17618c",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "LGZlOPNYQp0O_vapnciEI",
+     "title": "Vegeta",
+     "slug": "vegeta",
+     "links": []
+    },
+    {
+     "id": "UeeDNUPZ61_HHgcaF9-__",
+     "title": "JMeter",
+     "slug": "jmeter",
+     "links": [
+      {
+       "title": "Learn JMeter",
+       "url": "https://www.youtube.com/playlist?list=PLJ9A48W0kpRIjLkZ32Do9yDZXnnm7_uj_",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "mKM27KrX1CEViOwz1EDtQ",
+     "title": "Vulnerability Scanning",
+     "slug": "vulnerability-scanning",
+     "links": []
+    }
+   ],
+   "slug": "email-testing",
+   "links": [
+    {
+     "title": "About Email Testing",
+     "url": "https://www.campaignmonitor.com/blog/email-marketing/how-email-testing-and-rendering-works-and-why-its-important/",
+     "kind": "article"
+    },
+    {
+     "title": "Checklist: How to Test and QA an Email",
+     "url": "https://sponge.io/checklist-how-to-test-and-qa-an-email/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "3Ngw17hkW2HPs-OOaHzv-",
+   "title": "Testing Data Management",
+   "subtopics": [
+    {
+     "id": "JR-MkszNvv96-S3DpyLeX",
+     "title": "OWASP 10",
+     "slug": "owasp-10",
+     "links": [
+      {
+       "title": "What is the OWASP Top 10?",
+       "url": "https://www.cloudflare.com/learning/security/threats/owasp-top-10/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "x3HEti8-xF9Mxe5ELBM9T",
+     "title": "Attack Vectors",
+     "slug": "attack-vectors",
+     "links": [
+      {
+       "title": "FIRST.org Website",
+       "url": "https://www.first.org/cvss/v3.1/specification-document",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "V54fh772XfHHIFQoyMCOo",
+     "title": "Delphix",
+     "slug": "delphix",
+     "links": []
+    }
+   ],
+   "slug": "testing-data-management",
+   "links": [
+    {
+     "title": "What is Test Data Management?",
+     "url": "https://www.perforce.com/blog/pdx/test-data-management",
+     "kind": "article"
+    },
+    {
+     "title": "What is Test Data Management? Definition, Tools, Best Practices",
+     "url": "https://katalon.com/resources-center/blog/what-is-test-data-management",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "pJvijtG-a0vOq16EFu3Gr",
+   "title": "Monitoring & Logs",
+   "subtopics": [
+    {
+     "id": "QnNUZQlQ2Jhv34daeIuW8",
+     "title": "New Relic",
+     "slug": "new-relic",
+     "links": []
+    },
+    {
+     "id": "iceaqeXRYXoGtagWn_B7b",
+     "title": "RunScope",
+     "slug": "runscope",
+     "links": []
+    },
+    {
+     "id": "DCZyXcx8H2MTPcyKOhn2_",
+     "title": "Kibana",
+     "slug": "kibana",
+     "links": [
+      {
+       "title": "Learn Kibana",
+       "url": "https://www.elastic.co/training/free",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Y2I_dcVZb4xZremXoajjx",
+     "title": "Datadog",
+     "slug": "datadog",
+     "links": []
+    },
+    {
+     "id": "DJDegO78Elo83eHjq8IHN",
+     "title": "Pager Duty",
+     "slug": "pager-duty",
+     "links": [
+      {
+       "title": "Learn PagerDuty",
+       "url": "https://university.pagerduty.com/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "8CztIu0BOPZZRZsqR9asW",
+     "title": "Grafana",
+     "slug": "grafana",
+     "links": []
+    },
+    {
+     "id": "H-2wWlKxD_Q1xVv99GlBj",
+     "title": "Sentry",
+     "slug": "sentry",
+     "links": []
+    }
+   ],
+   "slug": "monitoring--logs",
+   "links": [
+    {
+     "title": "Two Pillars of Modern QA - Errors and Logs",
+     "url": "https://medium.com/@mohsenny/the-two-pillars-of-modern-qa-from-error-prevention-to-post-release-monitoring-4c11cc99fe14",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "MyAAsHteSr4JCPEpqjsy9",
+   "title": "Reporting",
+   "subtopics": [
+    {
+     "id": "o4nkmhEDGwi8yE6DSwZi5",
+     "title": "TestRail",
+     "slug": "testrail",
+     "links": []
+    },
+    {
+     "id": "jaHOo-vZGjTnABxQKMT3_",
+     "title": "Allure",
+     "slug": "allure",
+     "links": []
+    },
+    {
+     "id": "5bNdrymdzqL0VbTqWt8r2",
+     "title": "jUnit",
+     "slug": "junit",
+     "links": [
+      {
+       "title": "What is JUnit?",
+       "url": "https://www.tutorialspoint.com/junit/junit_test_framework.htm",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "reporting",
+   "links": [
+    {
+     "title": "How do you write a QA report?",
+     "url": "https://www.netguru.com/blog/how-to-write-qa-report",
+     "kind": "article"
+    },
+    {
+     "title": "8 Metrics Every Performance Test Report Needs",
+     "url": "https://www.evaluat.com/blog/performance-test-report-metrics",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "s8o5fXu3XHrMduh8snLwu",
+   "title": "Version Control System",
+   "subtopics": [
+    {
+     "id": "WrqKdOTRUiOnc1aIhTZeB",
+     "title": "Git",
+     "slug": "git",
+     "links": [
+      {
+       "title": "Git & GitHub Crash Course For Beginners",
+       "url": "https://www.youtube.com/watch?v=SWYqp7iY_Tc",
+       "kind": "video"
+      },
+      {
+       "title": "Complete Git and GitHub Tutorial",
+       "url": "https://www.youtube.com/watch?v=apGV9Kg7ics",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "3l2dkN1vBy9johFhAgZhT",
+     "title": "Jenkins",
+     "slug": "jenkins",
+     "links": []
+    },
+    {
+     "id": "3oDyxhhbCCqxuCh1sT9VC",
+     "title": "Drone",
+     "slug": "drone",
+     "links": []
+    },
+    {
+     "id": "iW3oaTl7c3a1kNlCKy-13",
+     "title": "GitLab CI",
+     "slug": "gitlab-ci",
+     "links": []
+    },
+    {
+     "id": "j4J5OhHEf7t-LVNkNVW3M",
+     "title": "Bamboo",
+     "slug": "bamboo",
+     "links": [
+      {
+       "title": "Bamboo Getting Started Guide",
+       "url": "https://confluence.atlassian.com/bamboo/getting-started-with-bamboo-289277283.html",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "version-control-system",
+   "links": [
+    {
+     "title": "What is Version Control?",
+     "url": "https://www.atlassian.com/git/tutorials/what-is-version-control",
+     "kind": "article"
+    },
+    {
+     "title": "Version Control System (VCS)",
+     "url": "https://www.youtube.com/watch?v=SVkuliabq4g",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "M6v8VUpVtw5blU2gi4F2r",
+   "title": "Repo Hosting Services",
+   "subtopics": [],
+   "slug": "",
+   "links": []
+  },
+  {
+   "id": "XoYsStVqfMeCHkGBlbRhD",
+   "title": "Repo Hosting Services",
+   "subtopics": [
+    {
+     "id": "z1kZkWTL_RRPZY59aWylU",
+     "title": "Circle CI",
+     "slug": "circle-ci",
+     "links": []
+    },
+    {
+     "id": "Rz1E97EQCxESu44dTQd5t",
+     "title": "Travis CI",
+     "slug": "travis-ci",
+     "links": []
+    },
+    {
+     "id": "sHyFCf7XQKxGxchaYxp2B",
+     "title": "Puppeteer",
+     "slug": "puppeteer",
+     "links": []
+    },
+    {
+     "id": "v4gjV1qolrFXdESrY9bzG",
+     "title": "GitHub",
+     "slug": "github",
+     "links": [
+      {
+       "title": "Git vs. GitHub: What's the difference?",
+       "url": "https://www.youtube.com/watch?v=wpISo9TNjfU",
+       "kind": "video"
+      },
+      {
+       "title": "Git and GitHub for Beginners",
+       "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4xlbvY7NS3cemSZsEQAkD",
+     "title": "Bitbucket",
+     "slug": "bitbucket",
+     "links": [
+      {
+       "title": "Using Git with Bitbucket Cloud",
+       "url": "https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud",
+       "kind": "article"
+      },
+      {
+       "title": "How to Use Bitbucket Cloud",
+       "url": "https://www.youtube.com/watch?v=M44nEyd_5To",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RfwyTgwfb_xu5H9N-8_s9",
+     "title": "GitLab",
+     "slug": "gitlab",
+     "links": []
+    }
+   ],
+   "slug": "repo-hosting-services",
+   "links": [
+    {
+     "title": "BitBucket: The Git solution for professional teams",
+     "url": "https://bitbucket.com",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "-n2yAprKdWg3YVi2vp25d",
+   "title": "CI / CD",
+   "subtopics": [
+    {
+     "id": "0TUq4KRbWTLsLuYI9sgi0",
+     "title": "Playwright",
+     "slug": "playwright",
+     "links": [
+      {
+       "title": "Playwright Tutorial: Learn Basics and Setup",
+       "url": "https://www.browserstack.com/guide/playwright-tutorial",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "k3TBVtepeQEGzKGceDkPJ",
+     "title": "TeamCity",
+     "slug": "teamcity",
+     "links": [
+      {
+       "title": "TeamCity Tutorials",
+       "url": "https://www.jetbrains.com/teamcity/tutorials/",
+       "kind": "article"
+      },
+      {
+       "title": "TeamCity Learning Portal",
+       "url": "https://www.jetbrains.com/teamcity/learn/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "ci--cd",
+   "links": [
+    {
+     "title": "What is CI/CD? Continuous Integration and Continuous Delivery",
+     "url": "https://www.guru99.com/continuous-integration.html",
+     "kind": "article"
+    },
+    {
+     "title": "Continuous Integration vs Delivery vs Deployment",
+     "url": "https://www.guru99.com/continuous-integration-vs-delivery-vs-deployment.html",
+     "kind": "article"
+    },
+    {
+     "title": "CI/CD Pipeline: Learn with Example",
+     "url": "https://www.guru99.com/ci-cd-pipeline.html",
+     "kind": "article"
+    },
+    {
+     "title": "Where Performance Testing Fits in an Agile Release Cycle",
+     "url": "https://www.evaluat.com/blog/performance-testing-agile-release-cycle",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "Pm-Wx7Z3jCUFcafetsQYi",
+   "title": "Headless Testing",
+   "subtopics": [
+    {
+     "id": "m0gT774b59xsSJKrrjTxq",
+     "title": "Zombie.js",
+     "slug": "zombiejs",
+     "links": [
+      {
+       "title": "Getting Started with Zombie.js",
+       "url": "https://www.packt.com/getting-started-zombiejs/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "D7zGshmgwqWluF-W7OTWe",
+     "title": "Cypress",
+     "slug": "cypress",
+     "links": [
+      {
+       "title": "Cypress - End to End Testing Framework",
+       "url": "https://dev.to/bushraalam/cypress-end-to-end-testing-framework-3naa",
+       "kind": "article"
+      },
+      {
+       "title": "Cypress End-to-End Testing",
+       "url": "https://www.youtube.com/watch?v=7N63cMKosIE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "JO--NVMs3saUNjh3mcd7z",
+     "title": "Headless Chrome",
+     "slug": "headless-chrome",
+     "links": [
+      {
+       "title": "Headless Chromium",
+       "url": "https://chromium.googlesource.com/chromium/src/+/lkgr/headless/README.md",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "ryoSezFNeiunCAZygCbaQ",
+     "title": "Headless Fox",
+     "slug": "headless-fox",
+     "links": [
+      {
+       "title": "Using Headless Mode in Firefox",
+       "url": "https://hacks.mozilla.org/2017/12/using-headless-mode-in-firefox/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "u0tKd7HZVN2gGv9Cz3jHz",
+     "title": "Azure DevOps Services",
+     "slug": "azure-devops-services",
+     "links": [
+      {
+       "title": "Azure DevOps Getting Started Guide",
+       "url": "https://docs.microsoft.com/en-us/azure/devops/user-guide/sign-up-invite-teammates?view=azure-devops",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "-Sf7DLr8Ywoorrmsx3bfd",
+     "title": "HTML Unit",
+     "slug": "html-unit",
+     "links": [
+      {
+       "title": "Introduction to HtmlUnit",
+       "url": "https://www.baeldung.com/htmlunit",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "headless-testing",
+   "links": [
+    {
+     "title": "What is Headless Browser Testing and Why is it Important?",
+     "url": "https://www.browserstack.com/guide/what-is-headless-browser-testing",
+     "kind": "article"
+    }
+   ]
+  }
+ ]
+}

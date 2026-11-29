@@ -1,0 +1,2199 @@
+{
+ "key": "devops",
+ "roadmap_sh_slug": "devops",
+ "title": "DevOps Roadmap",
+ "description": "Step by step guide for DevOps, SRE or any other Operations Role in @currentYear@",
+ "source_url": "https://roadmap.sh/devops",
+ "source_json_url": "https://roadmap.sh/devops.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/devops/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "v5FGKQc-_7NYEsWjmTEuq",
+   "title": "Learn a Programming Language",
+   "subtopics": [
+    {
+     "id": "TwVfCYMS9jSaJ6UyYmC-K",
+     "title": "Python",
+     "slug": "python",
+     "links": [
+      {
+       "title": "Python Crash Course",
+       "url": "https://ehmatthes.github.io/pcc_3e/",
+       "kind": "article"
+      },
+      {
+       "title": "Python Full Course for free",
+       "url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "npnMwSDEK2aLGgnuZZ4dO",
+     "title": "Go",
+     "slug": "go",
+     "links": [
+      {
+       "title": "Go by Example - annotated example programs",
+       "url": "https://gobyexample.com/",
+       "kind": "article"
+      },
+      {
+       "title": "Making a RESTful JSON API in Go",
+       "url": "https://thenewstack.io/make-a-restful-json-api-go/",
+       "kind": "article"
+      },
+      {
+       "title": "Go in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=446E-r0rXHI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "eL62bKAoJCMsu7zPlgyhy",
+     "title": "Rust",
+     "slug": "rust",
+     "links": [
+      {
+       "title": "Full Crash Rust Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=R33h77nrMqc&list=PLPoSdR46FgI412aItyJhj2bF66cudB6Qs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "QCdemtWa2mE78poNXeqzr",
+     "title": "JavaScript / Node.js",
+     "slug": "javascript--nodejs",
+     "links": [
+      {
+       "title": "The Modern JavaScript Tutorial",
+       "url": "https://javascript.info/",
+       "kind": "article"
+      },
+      {
+       "title": "JavaScript Crash Course for Beginners",
+       "url": "https://youtu.be/hdI2bqOjy3c",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "learn-a-programming-language",
+   "links": [
+    {
+     "title": "Guide to Picking a Language for DevOps",
+     "url": "https://cs.fyi/guide/programming-language-for-devops",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "qe84v529VbCyydl0BKFk2",
+   "title": "Operating System",
+   "subtopics": [
+    {
+     "id": "UOQimp7QkM3sxmFvk5d3i",
+     "title": "Windows",
+     "slug": "windows",
+     "links": [
+      {
+       "title": "40 Windows Commands you NEED to know",
+       "url": "https://www.youtube.com/watch?v=Jfvg3CS1X3A&",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "syBIAL1mHbJLnTBoSxXI7",
+     "title": "Bash",
+     "slug": "bash",
+     "links": [
+      {
+       "title": "Interactive Shell Scripting Tutorial",
+       "url": "https://www.learnshell.org/en/Welcome",
+       "kind": "article"
+      },
+      {
+       "title": "Bash in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=I4EWvMFj37g",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "PiPHFimToormOPl1EtEe8",
+     "title": "FreeBSD",
+     "slug": "freebsd",
+     "links": [
+      {
+       "title": "FreeBSD in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=NKHzcXwTdB4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cTqVab0VbVcn3W7i0wBrX",
+     "title": "Ubuntu / Debian",
+     "slug": "ubuntu--debian",
+     "links": []
+    }
+   ],
+   "slug": "operating-system",
+   "links": [
+    {
+     "title": "Operating Systems - Wiki",
+     "url": "https://en.wikipedia.org/wiki/Operating_system",
+     "kind": "article"
+    },
+    {
+     "title": "Learn Operating Systems",
+     "url": "https://www.tutorialspoint.com/operating_system/os_overview.htm",
+     "kind": "article"
+    },
+    {
+     "title": "What are Operating Systems?",
+     "url": "https://www.youtube.com/watch?v=pVzRTmdd9j0",
+     "kind": "video"
+    },
+    {
+     "title": "Operating Systems",
+     "url": "https://www.youtube.com/watch?v=vBURTt97EkA&list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "wjJPzrFJBNYOD3SJLzW2M",
+   "title": "Terminal Knowledge",
+   "subtopics": [
+    {
+     "id": "z6IBekR8Xl-6f8WEb05Nw",
+     "title": "Power Shell",
+     "slug": "power-shell",
+     "links": [
+      {
+       "title": "Learn PowerShell in Less Than 2 Hours",
+       "url": "https://www.youtube.com/watch?v=ZOoCaWyifmI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "x-JWvG1iw86ULL9KrQmRu",
+     "title": "Process Monitoring",
+     "slug": "process-monitoring",
+     "links": [
+      {
+       "title": "lsof Cheat Sheet",
+       "url": "https://neverendingsecurity.wordpress.com/2015/04/13/lsof-commands-cheatsheet/",
+       "kind": "article"
+      },
+      {
+       "title": "lsof Documentation",
+       "url": "https://man7.org/linux/man-pages/man8/lsof.8.html",
+       "kind": "article"
+      },
+      {
+       "title": "Linux Crash Course - The lsof Command",
+       "url": "https://www.youtube.com/watch?v=n9nZ1ellaV0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "gIEQDgKOsoEnSv8mpEzGH",
+     "title": "Performance Monitoring",
+     "slug": "performance-monitoring",
+     "links": [
+      {
+       "title": "Linux Commands: Exploring Virtual Memory with vmstat",
+       "url": "https://www.redhat.com/sysadmin/linux-commands-vmstat",
+       "kind": "article"
+      },
+      {
+       "title": "VMstat Man Page",
+       "url": "https://man7.org/linux/man-pages/man8/vmstat.8.html",
+       "kind": "article"
+      },
+      {
+       "title": "vmstat tutorial",
+       "url": "https://phoenixnap.com/kb/vmstat-command",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "97cJYKqv7CPPUXkKNwM4x",
+     "title": "OpenBSD",
+     "slug": "openbsd",
+     "links": [
+      {
+       "title": "Installing OpenBSD on the Fastest iMac G3",
+       "url": "https://www.youtube.com/watch?v=-7gSMEsF3Q0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zhNUK953p6tjREndk3yQZ",
+     "title": "SUSE Linux",
+     "slug": "suse-linux",
+     "links": [
+      {
+       "title": "Unofficial openSUSE Getting Started Guide",
+       "url": "https://opensuse-guide.org/",
+       "kind": "article"
+      },
+      {
+       "title": "OpenSuSE - You Should Try It",
+       "url": "https://www.youtube.com/watch?v=CZwAgf3f8CM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "OaqKLZe-XnngcDhDzCtRt",
+     "title": "Networking Tools",
+     "slug": "networking-tools",
+     "links": [
+      {
+       "title": "10 SCP command examples",
+       "url": "https://www.tecmint.com/scp-commands-examples/",
+       "kind": "article"
+      },
+      {
+       "title": "SCP command explained",
+       "url": "https://phoenixnap.com/kb/linux-scp-command",
+       "kind": "article"
+      },
+      {
+       "title": "Top 5 Linux Networking Commands",
+       "url": "https://www.youtube.com/watch?v=MT85eMsMN6o",
+       "kind": "video"
+      },
+      {
+       "title": "60 Linux Commands you NEED to know",
+       "url": "https://www.youtube.com/watch?v=gd7BXuUQ91w",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "haiYSwNt3rjiiwCDszPk1",
+     "title": "NetBSD",
+     "slug": "netbsd",
+     "links": []
+    },
+    {
+     "id": "7mS6Y_BOAHNgM3OjyFtZ9",
+     "title": "RHEL / Derivatives",
+     "slug": "rhel--derivatives",
+     "links": [
+      {
+       "title": "Learn Linux 101",
+       "url": "https://developer.ibm.com/series/learn-linux-101/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Red Hat Enterprise Linux?",
+       "url": "https://www.youtube.com/watch?v=HEBvdSI0wGQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cUifrP7v55psTb20IZndf",
+     "title": "Text Manipulation",
+     "slug": "text-manipulation",
+     "links": [
+      {
+       "title": "Linux Text Processing Command",
+       "url": "https://earthly.dev/blog/linux-text-processing-commands/",
+       "kind": "article"
+      },
+      {
+       "title": "Learning Awk Is Essential For Linux Users",
+       "url": "https://www.youtube.com/watch?v=9YOZmI-zWok",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Jt8BmtLUH6fHT2pGKoJs3",
+     "title": "Vim / Nano /  Emacs",
+     "slug": "vim--nano---emacs",
+     "links": [
+      {
+       "title": "Vim Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=RZ4p-saaQkc",
+       "kind": "video"
+      },
+      {
+       "title": "Linux Crash Course - nano",
+       "url": "https://www.youtube.com/watch?v=DLeATFgGM-A",
+       "kind": "video"
+      },
+      {
+       "title": "The Absolute Beginner's Guide to Emacs",
+       "url": "https://www.youtube.com/watch?v=48JlgiBpw_I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "F93XnRj0BLswJkzyRggLS",
+     "title": "Forward Proxy",
+     "slug": "forward-proxy",
+     "links": [
+      {
+       "title": "What is Forward Proxy?",
+       "url": "https://www.fortinet.com/resources/cyberglossary/proxy-server",
+       "kind": "article"
+      },
+      {
+       "title": "Forward vs Reverse Proxy",
+       "url": "https://oxylabs.io/blog/reverse-proxy-vs-forward-proxy",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding Proxy, Forward Proxy, and Reverse Proxy",
+       "url": "https://www.youtube.com/watch?v=HrG0MHkSsCA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "eGF7iyigl57myx2ejpmNC",
+     "title": "Reverse Proxy",
+     "slug": "reverse-proxy",
+     "links": [
+      {
+       "title": "What is Reverse Proxy?",
+       "url": "https://www.cloudflare.com/en-gb/learning/cdn/glossary/reverse-proxy/",
+       "kind": "article"
+      },
+      {
+       "title": "NGINX Documentation",
+       "url": "https://www.nginx.com/resources/glossary/reverse-proxy-server/",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding NGINX as a Reverse Proxy",
+       "url": "https://medium.com/globant/understanding-nginx-as-a-reverse-proxy-564f76e856b2",
+       "kind": "article"
+      },
+      {
+       "title": "Proxy vs Reverse Proxy (Real-world Examples)",
+       "url": "https://www.youtube.com/watch?v=4NB0NDtOwIQ",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "terminal-knowledge",
+   "links": [
+    {
+     "title": "What is CLI?",
+     "url": "https://en.wikipedia.org/wiki/Command-line_interface",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "LvhFmlxz5uIy7k_nzx2Bv",
+   "title": "Version Control Systems",
+   "subtopics": [
+    {
+     "id": "uyDm1SpOQdpHjq9zBAdck",
+     "title": "Git",
+     "slug": "git",
+     "links": [
+      {
+       "title": "Git by Example - Learn Version Control with Bite-sized Lessons",
+       "url": "https://antonz.org/git-by-example/",
+       "kind": "article"
+      },
+      {
+       "title": "Git & GitHub Crash Course For Beginners",
+       "url": "https://www.youtube.com/watch?v=vA5TTz6BXhY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "R4XSY4TSjU1M7cW66zUqJ",
+     "title": "Caching Server",
+     "slug": "caching-server",
+     "links": [
+      {
+       "title": "What is Caching?",
+       "url": "https://www.cloudflare.com/en-gb/learning/cdn/what-is-caching/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Cache Server?",
+       "url": "https://networkencyclopedia.com/cache-server/",
+       "kind": "article"
+      },
+      {
+       "title": "Site Cache vs Browser Cache vs Server Cache",
+       "url": "https://nordvpn.com/cybersecurity/glossary/caching-server/",
+       "kind": "article"
+      },
+      {
+       "title": "Cache Systems Every Developer Should Know",
+       "url": "https://www.youtube.com/watch?v=dGAgxozNWFE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "f3tM2uo6LLSOmyeFfLc7h",
+     "title": "Firewall",
+     "slug": "firewall",
+     "links": [
+      {
+       "title": "What is Firewall?",
+       "url": "https://www.checkpoint.com/cyber-hub/network-security/what-is-firewall/",
+       "kind": "article"
+      },
+      {
+       "title": "Types of Firewall",
+       "url": "https://www.cisco.com/c/en_in/products/security/firewalls/what-is-a-firewall.html",
+       "kind": "article"
+      },
+      {
+       "title": "Why do we need Firewalls?",
+       "url": "https://www.tutorialspoint.com/what-is-a-firewall-and-why-do-you-need-one",
+       "kind": "article"
+      },
+      {
+       "title": "Firewalls and Network Security - SimpliLearn",
+       "url": "https://www.youtube.com/watch?v=9GZlVOafYTg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "P0acFNZ413MSKElHqCxr3",
+     "title": "Docker",
+     "slug": "docker",
+     "links": [
+      {
+       "title": "Docker Tutorial",
+       "url": "https://www.youtube.com/watch?v=RqTEHSBrYFw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "i8Sd9maB_BeFurULrHXNq",
+     "title": "Load Balancer",
+     "slug": "load-balancer",
+     "links": [
+      {
+       "title": "What is Load Balancing?",
+       "url": "https://www.nginx.com/resources/glossary/load-balancing/",
+       "kind": "article"
+      },
+      {
+       "title": "Load Balancing concepts and algorithms",
+       "url": "https://www.cloudflare.com/en-gb/learning/performance/what-is-load-balancing/",
+       "kind": "article"
+      },
+      {
+       "title": "NGINX Reverse Proxy and Load Balancing",
+       "url": "https://dzone.com/articles/nginx-reverse-proxy-and-load-balancing",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Load Balancer?",
+       "url": "https://www.youtube.com/watch?v=sCR3SAVdyCc",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "version-control-systems",
+   "links": [
+    {
+     "title": "What is Version Control?",
+     "url": "https://www.atlassian.com/git/tutorials/what-is-version-control",
+     "kind": "article"
+    },
+    {
+     "title": "Version Control System (VCS)",
+     "url": "https://www.youtube.com/watch?v=SVkuliabq4g",
+     "kind": "video"
+    },
+    {
+     "title": "What is a Version Control System and why you should always use it",
+     "url": "https://www.youtube.com/watch?v=IeXhYROClZk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "h10BH3OybHcIN2iDTSGkn",
+   "title": "VCS Hosting",
+   "subtopics": [
+    {
+     "id": "ot9I_IHdnq2yAMffrSrbN",
+     "title": "GitHub",
+     "slug": "github",
+     "links": [
+      {
+       "title": "How to Use Git in a Professional Dev Team",
+       "url": "https://ooloo.io/project/github-flow",
+       "kind": "article"
+      },
+      {
+       "title": "What is GitHub?",
+       "url": "https://www.youtube.com/watch?v=pBy1zgt0XPc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "oQIB0KE0BibjIYmxrpPZS",
+     "title": "GitLab",
+     "slug": "gitlab",
+     "links": [
+      {
+       "title": "GitLab Explained: What is GitLab and Why Use It?",
+       "url": "https://www.youtube.com/watch?v=bnF7f1zGpo4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Z7SsBWgluZWr9iWb2e9XO",
+     "title": "Bitbucket",
+     "slug": "bitbucket",
+     "links": [
+      {
+       "title": "Bitbucket Tutorial | How to use Bitbucket Cloud",
+       "url": "https://www.youtube.com/watch?v=M44nEyd_5To",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "vcs-hosting",
+   "links": [
+    {
+     "title": "GitHub vs GitLab vs Bitbucket - Which Is Better?",
+     "url": "https://www.youtube.com/watch?v=FQGXIIqziQg",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "CQhUflAcv1lhBnmDY0gaz",
+   "title": "Containers",
+   "subtopics": [
+    {
+     "id": "qYRJYIZsmf-inMqKECRkI",
+     "title": "LXC",
+     "slug": "lxc",
+     "links": [
+      {
+       "title": "Getting started with LXC containers",
+       "url": "https://www.youtube.com/watch?v=CWmkSj_B-wo",
+       "kind": "video"
+      },
+      {
+       "title": "LXC - Guide to building a LXC Lab",
+       "url": "https://www.youtube.com/watch?v=cqOtksmsxfg",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "containers",
+   "links": [
+    {
+     "title": "What are Containers?",
+     "url": "https://cloud.google.com/learn/what-are-containers",
+     "kind": "article"
+    },
+    {
+     "title": "What is a Container?",
+     "url": "https://www.docker.com/resources/what-container/",
+     "kind": "article"
+    },
+    {
+     "title": "What are Containers?",
+     "url": "https://www.youtube.com/playlist?list=PLawsLZMfND4nz-WDBZIj8-nbzGFD4S9oz",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "jCWrnQNgjHKyhzd9dwOHz",
+   "title": "What is and how to setup X ?",
+   "subtopics": [
+    {
+     "id": "ukOrSeyK1ElOt9tTjCkfO",
+     "title": "Nginx",
+     "slug": "nginx",
+     "links": [
+      {
+       "title": "Basic NGINX Setup on Ubuntu: Guide to a Functional and Secure Website Serving",
+       "url": "https://swissmade.host/en/blog/basic-nginx-setup-ubuntu-guide-to-a-functional-and-secure-website-serving",
+       "kind": "article"
+      },
+      {
+       "title": "NGINX Explained in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=JKxlsvZXG7c",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "54UZNO2q8M5FiA_XbcU_D",
+     "title": "Caddy",
+     "slug": "caddy",
+     "links": [
+      {
+       "title": "Exploring Caddy, An Open Source Web Server",
+       "url": "https://www.youtube.com/watch?v=tqXL5QLvPRQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RDLmML_HS2c8J4D_U_KYe",
+     "title": "FTP / SFTP",
+     "slug": "ftp--sftp",
+     "links": [
+      {
+       "title": "FTP vs SFTP vs FTPS",
+       "url": "https://www.fortinet.com/resources/cyberglossary/file-transfer-protocol-ftp-meaning",
+       "kind": "article"
+      },
+      {
+       "title": "What is SFTP?",
+       "url": "https://www.kiteworks.com/risk-compliance-glossary/sftp/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Vu955vdsYerCG8G6suqml",
+     "title": "DNS",
+     "slug": "dns",
+     "links": [
+      {
+       "title": "What is DNS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/dns/what-is-dns/",
+       "kind": "article"
+      },
+      {
+       "title": "How DNS Works (comic)",
+       "url": "https://howdns.works/",
+       "kind": "article"
+      },
+      {
+       "title": "DNS and How does it Work?",
+       "url": "https://www.youtube.com/watch?v=Wj0od2ag5sk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dF3otkMMN09tgCzci8Jyv",
+     "title": "Tomcat",
+     "slug": "tomcat",
+     "links": [
+      {
+       "title": "Apache Tomcat Full Tutorial",
+       "url": "https://www.youtube.com/watch?v=rElJIPRw5iM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0_GMTcMeZv3A8dYkHRoW7",
+     "title": "Apache",
+     "slug": "apache",
+     "links": [
+      {
+       "title": "What is Apache Web Server?",
+       "url": "https://www.youtube.com/watch?v=kaaenHXO4t4",
+       "kind": "video"
+      },
+      {
+       "title": "Apache Web Server Setup on Ubuntu 22.04 (with SSL)",
+       "url": "https://www.youtube.com/watch?v=VXSgEvZKp-8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ke-8MeuLx7AS2XjSsPhxe",
+     "title": "HTTP",
+     "slug": "http",
+     "links": [
+      {
+       "title": "Everything you need to know about HTTP",
+       "url": "https://cs.fyi/guide/http-in-depth",
+       "kind": "article"
+      },
+      {
+       "title": "What is HTTP?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ddos/glossary/hypertext-transfer-protocol-http/",
+       "kind": "article"
+      },
+      {
+       "title": "An overview of HTTP",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+       "kind": "article"
+      },
+      {
+       "title": "HTTP Crash Course & Exploration",
+       "url": "https://www.youtube.com/watch?v=iYM2zFP3Zn0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "AJO3jtHvIICj8YKaSXl0U",
+     "title": "HTTPS",
+     "slug": "https",
+     "links": [
+      {
+       "title": "What is HTTPS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ssl/what-is-https/",
+       "kind": "article"
+      },
+      {
+       "title": "Why HTTPS Matters",
+       "url": "https://developers.google.com/web/fundamentals/security/encrypt-in-transit/why-https",
+       "kind": "article"
+      },
+      {
+       "title": "Does HTTPS REALLY Keep You Safe?",
+       "url": "https://www.youtube.com/watch?v=25mXesOV9-8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5iJOE1QxMvf8BQ_8ssiI8",
+     "title": "IIS",
+     "slug": "iis",
+     "links": [
+      {
+       "title": "Learn Windows Web Server IIS",
+       "url": "https://www.youtube.com/watch?v=1VdxPWwtISA",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "what-is-and-how-to-setup-x",
+   "links": []
+  },
+  {
+   "id": "w5d24Sf8GDkLDLGUPxzS9",
+   "title": "Networking & Protocols",
+   "subtopics": [
+    {
+     "id": "0o6ejhfpmO4S8A6djVWva",
+     "title": "SSL / TLS",
+     "slug": "ssl--tls",
+     "links": [
+      {
+       "title": "Cloudflare - What is SSL?",
+       "url": "https://www.cloudflare.com/learning/ssl/what-is-ssl/",
+       "kind": "article"
+      },
+      {
+       "title": "Cloudflare - What is TLS?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ssl/transport-layer-security-tls/",
+       "kind": "article"
+      },
+      {
+       "title": "SSH vs SSL vs TLS",
+       "url": "https://www.youtube.com/watch?v=k3rFFLmQCuY",
+       "kind": "video"
+      },
+      {
+       "title": "SSL/TLS Explained in 7 Minutes",
+       "url": "https://www.youtube.com/watch?v=67Kfsmy_frM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "wcIRMLVm3SdEJWF9RPfn7",
+     "title": "SSH",
+     "slug": "ssh",
+     "links": [
+      {
+       "title": "SSH Intro",
+       "url": "https://www.baeldung.com/cs/ssh-intro",
+       "kind": "article"
+      },
+      {
+       "title": "How SSH Works",
+       "url": "https://www.youtube.com/watch?v=5JvLV2-ngCI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "QZ7bkY-MaEgxYoPDP3nma",
+     "title": "OSI Model",
+     "slug": "osi-model",
+     "links": [
+      {
+       "title": "What is OSI Model?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ddos/glossary/open-systems-interconnection-model-osi/",
+       "kind": "article"
+      },
+      {
+       "title": "OSI Model",
+       "url": "https://www.youtube.com/watch?v=dV8mjZd1OtU",
+       "kind": "video"
+      },
+      {
+       "title": "OSI vs TCP/IP Model",
+       "url": "https://www.youtube.com/watch?v=F5rni9fr1yE",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "networking--protocols",
+   "links": [
+    {
+     "title": "DNS and How does it Work?",
+     "url": "https://www.youtube.com/watch?v=Wj0od2ag5sk",
+     "kind": "video"
+    },
+    {
+     "title": "SSH vs SSL vs TLS",
+     "url": "https://www.youtube.com/watch?v=k3rFFLmQCuY",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "2Wd9SlWGg6QtxgiUVLyZL",
+   "title": "Cloud Providers",
+   "subtopics": [],
+   "slug": "cloud-providers",
+   "links": [
+    {
+     "title": "Cloud Service Provider",
+     "url": "https://www.techtarget.com/searchitchannel/definition/cloud-service-provider-cloud-provider",
+     "kind": "article"
+    },
+    {
+     "title": "What are Cloud Providers?",
+     "url": "https://www.redhat.com/en/topics/cloud-computing/what-are-cloud-providers",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "9p_ufPj6QH9gHbWBQUmGw",
+   "title": "Serverless",
+   "subtopics": [
+    {
+     "id": "E-lSLGzgOPrz-25ER2Hk7",
+     "title": "White / Grey Listing",
+     "slug": "white--grey-listing",
+     "links": [
+      {
+       "title": "Detailed Introduction to greylisting",
+       "url": "https://en.wikipedia.org/wiki/Greylisting_%28email%29",
+       "kind": "article"
+      },
+      {
+       "title": "Greylisting",
+       "url": "https://www.youtube.com/watch?v=ljtU6I0sIiw",
+       "kind": "video"
+      },
+      {
+       "title": "How to Whitelist an Email Address?",
+       "url": "https://www.youtube.com/watch?v=NqQIBtY7ySw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "UfQrIJ-uMNJt9H_VM_Q5q",
+     "title": "AWS Lambda",
+     "slug": "aws-lambda",
+     "links": [
+      {
+       "title": "AWS Lambda Tutorial: Getting Started with Serverless Computing",
+       "url": "https://www.youtube.com/watch?v=RtiWU1DrMaM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "1ieK6B_oqW8qOC6bdmiJe",
+     "title": "AWS",
+     "slug": "aws",
+     "links": []
+    },
+    {
+     "id": "ctor79Vd7EXDMdrLyUcu_",
+     "title": "Azure",
+     "slug": "azure",
+     "links": [
+      {
+       "title": "Microsoft Azure Fundamentals Certification Course (AZ-900)",
+       "url": "https://www.youtube.com/watch?v=5abffC-K40c",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zJy9dOynWgLTDKI1iBluG",
+     "title": "SMTP",
+     "slug": "smtp",
+     "links": [
+      {
+       "title": "What is SMTP? - Cloudflare",
+       "url": "https://www.cloudflare.com/learning/email-security/what-is-smtp",
+       "kind": "article"
+      },
+      {
+       "title": "SMTP - Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol",
+       "kind": "article"
+      },
+      {
+       "title": "What is SMTP and how does it work?",
+       "url": "https://www.youtube.com/watch?v=iUhDT3ZtWS0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5vUKHuItQfkarp7LtACvX",
+     "title": "DMARC",
+     "slug": "dmarc",
+     "links": [
+      {
+       "title": "What is DMARC: Email Security You Need to Know About",
+       "url": "https://www.youtube.com/watch?v=zLxJLKf-ua8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "l8VAewSEXzoyqYFhoplJj",
+     "title": "Cloudflare",
+     "slug": "cloudflare",
+     "links": [
+      {
+       "title": "Introduction to Cloudflare",
+       "url": "https://www.youtube.com/watch?v=24cml1rKGBs",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "zYrOxFQkl3KSe67fh3smD",
+     "title": "Google Cloud",
+     "slug": "google-cloud",
+     "links": [
+      {
+       "title": "5 Tips to Become a Google Cloud Certified Professional Architect",
+       "url": "https://thenewstack.io/5-tips-to-become-a-google-cloud-certified-professional-architect/",
+       "kind": "article"
+      },
+      {
+       "title": "Google Cloud Platform Full Course 2023",
+       "url": "https://www.youtube.com/watch?v=fZOz13joN0o",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "WMuXqa4b5wyRuYAQKQJRj",
+     "title": "IMAP",
+     "slug": "imap",
+     "links": [
+      {
+       "title": "Internet Message Access Protocol",
+       "url": "https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol",
+       "kind": "article"
+      },
+      {
+       "title": "What are POP3, IMAP, and SMTP?",
+       "url": "https://www.youtube.com/watch?v=gLNOVbcyWbI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ewcJfnDFKXN8I5TLpXEaB",
+     "title": "SPF",
+     "slug": "spf",
+     "links": [
+      {
+       "title": "What is a DNS SPF record?",
+       "url": "https://www.cloudflare.com/learning/dns/dns-records/dns-spf-record/",
+       "kind": "article"
+      },
+      {
+       "title": "What is SPF? Sender Policy Framework Explained",
+       "url": "https://www.youtube.com/watch?v=5HG8xJ2lWuc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "mlrlf2McMI7IBhyEdq0Nf",
+     "title": "Azure Functions",
+     "slug": "azure-functions",
+     "links": [
+      {
+       "title": "Getting Started With Azure Functions",
+       "url": "https://www.youtube.com/watch?v=l3beXs3o-0w",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "-h-kNVDNzZYnQAR_4lfXc",
+     "title": "Digital Ocean",
+     "slug": "digital-ocean",
+     "links": [
+      {
+       "title": "Getting Started With Kubernetes on DigitalOcean",
+       "url": "https://www.youtube.com/watch?v=cJKdo-glRD0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "fzO6xVTBxliu24f3W5zaU",
+     "title": "POP3S",
+     "slug": "pop3s",
+     "links": [
+      {
+       "title": "What is POP3?",
+       "url": "https://www.techtarget.com/whatis/definition/POP3-Post-Office-Protocol-3",
+       "kind": "article"
+      },
+      {
+       "title": "What are POP3, IMAP, and SMTP?",
+       "url": "https://www.youtube.com/watch?v=gLNOVbcyWbI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LZDRgDxEZ3klp2PrrJFBX",
+     "title": "Vercel",
+     "slug": "vercel",
+     "links": [
+      {
+       "title": "Vercel: Product Walkthrough",
+       "url": "https://www.youtube.com/watch?v=sPmat30SE4k",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "I327qPYGMcdayRR5WT0Ek",
+     "title": "Hetzner",
+     "slug": "hetzner",
+     "links": [
+      {
+       "title": "How To Setup Hetzner Cloud Server To Host Your Websites",
+       "url": "https://runcloud.io/blog/hetzner",
+       "kind": "article"
+      },
+      {
+       "title": "Coolify Crash Course | Self Host 101",
+       "url": "https://www.youtube.com/watch?v=taJlPG82Ucw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "DjDR8Yn5Q55NvoihElj7m",
+     "title": "Render",
+     "slug": "render",
+     "links": [
+      {
+       "title": "From GitHub to Production in Minutes with Render",
+       "url": "https://www.youtube.com/watch?v=VyxA3mlvo84",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RYCD78msIR2BPJoIP71aj",
+     "title": "Domain Keys",
+     "slug": "domain-keys",
+     "links": [
+      {
+       "title": "DomainKeys Identified Mail",
+       "url": "https://www.brainkart.com/article/DomainKeys-Identified-Mail_8493/",
+       "kind": "article"
+      },
+      {
+       "title": "What is DKIM? DomainKeys Identified Mail",
+       "url": "https://www.youtube.com/watch?v=IBhO0akhMlQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hCKODV2b_l2uPit0YeP1M",
+     "title": "Netlify",
+     "slug": "netlify",
+     "links": [
+      {
+       "title": "Introducing Netlify Functions 2.0",
+       "url": "https://www.netlify.com/blog/introducing-netlify-functions-2-0/",
+       "kind": "article"
+      },
+      {
+       "title": "How to Deploy a Website on Netlify",
+       "url": "https://www.youtube.com/watch?v=0P53S34zm44",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "YUJf-6ccHvYjL_RzufQ-G",
+     "title": "Alibaba Cloud",
+     "slug": "alibaba-cloud",
+     "links": []
+    },
+    {
+     "id": "JXsctlXUUS1ie8nNEgIk9",
+     "title": "GCP Functions",
+     "slug": "gcp-functions",
+     "links": [
+      {
+       "title": "GCP Cloud Functions Tutorial",
+       "url": "https://antonputra.com/google/google-cloud-functions-tutorial/",
+       "kind": "article"
+      },
+      {
+       "title": "Cloud Functions in a minute",
+       "url": "https://www.youtube.com/watch?v=BL4ZlPEamDo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FaPf567JGRAg1MBlFj9Tk",
+     "title": "Heroku",
+     "slug": "heroku",
+     "links": [
+      {
+       "title": "What is Heroku?",
+       "url": "https://www.youtube.com/watch?v=IB0V8wWsCsc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "cjjMZdyLgakyVkImVQTza",
+     "title": "Papertrail",
+     "slug": "papertrail",
+     "links": [
+      {
+       "title": "SolarWinds Papertrail Overview",
+       "url": "https://www.youtube.com/watch?v=lx3UyNSn8AQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "kv508kxzUj_CjZRb-TeRv",
+     "title": "Chef",
+     "slug": "chef",
+     "links": [
+      {
+       "title": "Chef Tutorial",
+       "url": "https://www.tutorialspoint.com/chef/index.htm",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "dZID_Y_uRTF8JlfDCqeqs",
+     "title": "Splunk",
+     "slug": "splunk",
+     "links": [
+      {
+       "title": "Splunk Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=3CiRs6WaWaU",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "serverless",
+   "links": [
+    {
+     "title": "What is Serverless?",
+     "url": "https://www.redhat.com/en/topics/cloud-native-apps/what-is-serverless",
+     "kind": "article"
+    },
+    {
+     "title": "What is Serverless?",
+     "url": "https://www.youtube.com/watch?v=vxJobGtqKVM",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "V9sOxlNOyRp0Mghl7zudv",
+   "title": "Configuration Management",
+   "subtopics": [
+    {
+     "id": "h9vVPOmdUSeEGVQQaSTH5",
+     "title": "Ansible",
+     "slug": "ansible",
+     "links": [
+      {
+       "title": "Ansible in 100 Seconds",
+       "url": "https://www.youtube.com/watch?v=xRMPKQweySE",
+       "kind": "video"
+      },
+      {
+       "title": "Ansible Full Course to Zero to Hero",
+       "url": "https://www.youtube.com/watch?v=GROqwFFLl3s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "yP1y8U3eblpzbaLiCGliU",
+     "title": "Puppet",
+     "slug": "puppet",
+     "links": []
+    }
+   ],
+   "slug": "configuration-management",
+   "links": [
+    {
+     "title": "What is Configuration Management?",
+     "url": "https://www.atlassian.com/microservices/microservices-architecture/configuration-management",
+     "kind": "article"
+    },
+    {
+     "title": "What is configuration management? - RedHat",
+     "url": "https://www.redhat.com/en/topics/automation/what-is-configuration-management",
+     "kind": "article"
+    },
+    {
+     "title": "Why You Need to Learn Configuration Management",
+     "url": "https://www.youtube.com/watch?v=9In7ysQJGBs",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "1oYvpFG8LKT1JD6a_9J0m",
+   "title": "Provisioning",
+   "subtopics": [
+    {
+     "id": "Kumwd6XOlEMeDohDH0q9P",
+     "title": "Salt",
+     "slug": "salt",
+     "links": []
+    },
+    {
+     "id": "w2eCgBC-ydMHSxh7LMti8",
+     "title": "Loki",
+     "slug": "loki",
+     "links": [
+      {
+       "title": "Meet Grafana LOKI, a Log Aggregation System for EVERYTHING",
+       "url": "https://www.youtube.com/watch?v=h_GGd7HfKQ8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XA__697KgofsH28coQ-ma",
+     "title": "AWS CDK",
+     "slug": "aws-cdk",
+     "links": []
+    },
+    {
+     "id": "K_qLhK2kKN_uCq7iVjqph",
+     "title": "Elastic Stack",
+     "slug": "elastic-stack",
+     "links": [
+      {
+       "title": "Logstash vs Fluentd",
+       "url": "https://logz.io/blog/fluentd-logstash/",
+       "kind": "article"
+      },
+      {
+       "title": "Master the Elastic Stack: Elastic Stack Overview",
+       "url": "https://www.youtube.com/watch?v=CfCTWVAwFbQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "e0CIteRMxc0DydKEJnMhp",
+     "title": "Railway",
+     "slug": "railway",
+     "links": [
+      {
+       "title": "Railway Docs",
+       "url": "https://docs.railway.com/",
+       "kind": "article"
+      },
+      {
+       "title": "CI/CD for Modern Deployment: From Manual Deploys to PR Environments",
+       "url": "https://blog.railway.com/p/cicd-for-modern-deployment-from-manual-deploys-to-pr-environments",
+       "kind": "article"
+      },
+      {
+       "title": "Automatic CI/CD pipeline by Railway APP. (On git merge)",
+       "url": "https://www.youtube.com/watch?v=ISnObP7-k04",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "TgBb4aL_9UkyU36CN4qvS",
+     "title": "CloudFormation",
+     "slug": "cloudformation",
+     "links": [
+      {
+       "title": "Create and Delete an AWS CloudFormation Stack",
+       "url": "https://www.youtube.com/watch?v=fmDG-W5TFp4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "L000AbzF3oLcn4B1eUIYX",
+     "title": "TeamCity",
+     "slug": "teamcity",
+     "links": [
+      {
+       "title": "CI/CD with JetBrains TeamCity",
+       "url": "https://www.youtube.com/watch?v=zqi4fDF-S60",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "O0xZ3dy2zIDbOetVrgna6",
+     "title": "Pulumi",
+     "slug": "pulumi",
+     "links": [
+      {
+       "title": "Pulumi in Three Minutes",
+       "url": "https://www.youtube.com/watch?v=Q8tw6YTD3ac",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "provisioning",
+   "links": [
+    {
+     "title": "What is provisioning? - RedHat",
+     "url": "https://www.redhat.com/en/topics/automation/what-is-provisioning",
+     "kind": "article"
+    },
+    {
+     "title": "What is provisioning? - IBM",
+     "url": "https://www.ibm.com/topics/provisioning",
+     "kind": "article"
+    },
+    {
+     "title": "Open Answers: What is provisioning?",
+     "url": "https://www.youtube.com/watch?v=hWvDlmhASpk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "aQJaouIaxIJChM-40M3HQ",
+   "title": "CI / CD Tools",
+   "subtopics": [
+    {
+     "id": "1du8Q2pRZM82ri6jBy5T7",
+     "title": "Buildkite",
+     "slug": "buildkite",
+     "links": []
+    },
+    {
+     "id": "dUapFp3f0Rum-rf_Vk_b-",
+     "title": "Jenkins",
+     "slug": "jenkins",
+     "links": [
+      {
+       "title": "Jenkins Tutorial",
+       "url": "https://octopus.com/devops/jenkins/jenkins-tutorial/?utm_source=roadmap&utm_medium=link&utm_campaign=devops-ci-cd-gitlab-ci",
+       "kind": "article"
+      },
+      {
+       "title": "Learn Jenkins! Complete Jenkins Course - Zero to Hero",
+       "url": "https://www.youtube.com/watch?v=6YZvp2GwT0A",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2KjSLLVTvl2G2KValw7S7",
+     "title": "GitLab CI",
+     "slug": "gitlab-ci",
+     "links": [
+      {
+       "title": "GitLab CI/CD Pipeline Tutorial",
+       "url": "https://octopus.com/devops/gitlab/gitlab-cicd-tutorial/?utm_source=roadmap&utm_medium=link&utm_campaign=devops-ci-cd-gitlab-ci",
+       "kind": "article"
+      },
+      {
+       "title": "GitLab CI/CD Pipeline Tutorial for Beginners (2024)",
+       "url": "https://www.youtube.com/watch?v=z7nLsJvEyMY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "1-JneOQeGhox-CKrdiquq",
+     "title": "Circle CI",
+     "slug": "circle-ci",
+     "links": [
+      {
+       "title": "CircleCI Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=_XaYv9zvHUk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "nUBGf1rp9GK_pbagWCP9g",
+     "title": "Terraform",
+     "slug": "terraform",
+     "links": [
+      {
+       "title": "Terraform Backend: How it Works and How to Configure it",
+       "url": "https://roadmap.sh/terraform/backend",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "TsXFx1wWikVBVoFUUDAMx",
+     "title": "Octopus Deploy",
+     "slug": "octopus-deploy",
+     "links": [
+      {
+       "title": "Octopus Deploy Fundamentals",
+       "url": "https://www.youtube.com/watch?v=VnX3NAtKauI&list=PLAGskdGvlaw268i2ZTPC1ZrxwFjjKIdKH",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "JnWVCS1HbAyfCJzGt-WOH",
+     "title": "GitHub Actions",
+     "slug": "github-actions",
+     "links": [
+      {
+       "title": "GitHub Actions Guide",
+       "url": "https://octopus.com/devops/github-actions/?utm_source=roadmap&utm_medium=link&utm_campaign=devops-ci-cd-github-actions",
+       "kind": "article"
+      },
+      {
+       "title": "What is GitHub Actions?",
+       "url": "https://www.youtube.com/watch?v=URmeTqglS58",
+       "kind": "video"
+      },
+      {
+       "title": "Automate your Workflow with GitHub Actions",
+       "url": "https://www.youtube.com/watch?v=nyKZTKQS_EQ",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "ci--cd-tools",
+   "links": [
+    {
+     "title": "CI vs CD",
+     "url": "https://www.atlassian.com/continuous-delivery/principles/continuous-integration-vs-delivery-vs-deployment",
+     "kind": "article"
+    },
+    {
+     "title": "What is CI/CD?",
+     "url": "https://www.redhat.com/en/topics/devops/what-is-ci-cd",
+     "kind": "article"
+    },
+    {
+     "title": "DevOps CI/CD Explained in 100 Seconds",
+     "url": "https://www.youtube.com/watch?v=scEDHsr3APg",
+     "kind": "video"
+    },
+    {
+     "title": "CI/CD In 5 Minutes",
+     "url": "https://www.youtube.com/watch?v=42UP1fxi2SY",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "gaoZjOYmU0J5aM6vtLNvN",
+   "title": "Logs Management",
+   "subtopics": [
+    {
+     "id": "s_kss4FJ2KyZRdcKNHK2v",
+     "title": "Graylog",
+     "slug": "graylog",
+     "links": []
+    },
+    {
+     "id": "lUUJAEBrGJvL8dRs2n1GD",
+     "title": "ESO",
+     "slug": "eso",
+     "links": [
+      {
+       "title": "External Secrets Operator Tutorial for Kubernetes Secret Management (2025)",
+       "url": "https://www.youtube.com/watch?v=1mjgLcQgSCo",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "logs-management",
+   "links": [
+    {
+     "title": "Introduction to Logs Management",
+     "url": "https://sematext.com/guides/log-management",
+     "kind": "article"
+    },
+    {
+     "title": "Logging for Kubernetes: What to Log and How to Log It",
+     "url": "https://thenewstack.io/logging-for-kubernetes-what-to-log-and-how-to-log-it/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "qqRLeTpuoW64H9LvY0U_w",
+   "title": "Infrastructure Monitoring",
+   "subtopics": [
+    {
+     "id": "NiVvRbCOCDpVvif48poCo",
+     "title": "Prometheus",
+     "slug": "prometheus",
+     "links": [
+      {
+       "title": "Introduction to the Prometheus Monitoring System | Key Concepts and Features",
+       "url": "https://www.youtube.com/watch?v=STVMGrYIlfg",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "infrastructure-monitoring",
+   "links": [
+    {
+     "title": "Best Practices to Optimize Infrastructure Monitoring within DevOps Teams",
+     "url": "https://thenewstack.io/best-practices-to-optimize-infrastructure-monitoring-within-devops-teams/",
+     "kind": "article"
+    },
+    {
+     "title": "Seven Steps to Effective Cloud Native Infrastructure Monitoring",
+     "url": "https://thenewstack.io/seven-steps-to-effective-cloud-native-infrastructure-monitoring/",
+     "kind": "article"
+    },
+    {
+     "title": "Infrastructure Monitoring Basics with Telegraf, Grafana and InfluxDB",
+     "url": "https://www.youtube.com/watch?v=ESub4SAKouI",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "hcrPpjFxPi_iLiMdLKJrO",
+   "title": "Secret Management",
+   "subtopics": [
+    {
+     "id": "ZWq23Q9ZNxLNti68oltxA",
+     "title": "Sealed Secrets",
+     "slug": "sealed-secrets",
+     "links": [
+      {
+       "title": "Sealed Secrets",
+       "url": "https://fluxcd.io/flux/guides/sealed-secrets/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "tZzvs80KzqT8aDvEyjack",
+     "title": "Vault",
+     "slug": "vault",
+     "links": [
+      {
+       "title": "HashiCorp Vault Explained in 180 seconds",
+       "url": "https://www.youtube.com/watch?v=nG8fCdWkLzc",
+       "kind": "video"
+      },
+      {
+       "title": "HashiCorp Vault Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=ae72pKpXe-s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "GHQWHLxsO40kJ6z_YCinJ",
+     "title": "SOPs",
+     "slug": "sops",
+     "links": []
+    },
+    {
+     "id": "yQ4d2uiROZYr950cjYnQE",
+     "title": "Cloud Specific Tools",
+     "slug": "cloud-specific-tools",
+     "links": [
+      {
+       "title": "AWS Secrets Manager - Amazon Web Services",
+       "url": "https://aws.amazon.com/secrets-manager/",
+       "kind": "article"
+      },
+      {
+       "title": "Google Cloud Secret Manager - Google Cloud",
+       "url": "https://cloud.google.com/secret-manager",
+       "kind": "article"
+      },
+      {
+       "title": "Azure Key Vault - Microsoft Azure",
+       "url": "https://azure.microsoft.com/en-us/services/key-vault/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "C_sFyIsIIpriZlovvcbSE",
+     "title": "Artifactory",
+     "slug": "artifactory",
+     "links": [
+      {
+       "title": "Key Features of JFrog Artifactory in 5 Minutes",
+       "url": "https://www.youtube.com/watch?v=LoTyOSCssvM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ootuLJfRXarVvm3J1Ir11",
+     "title": "Nexus",
+     "slug": "nexus",
+     "links": [
+      {
+       "title": "Using Nexus Repository",
+       "url": "https://help.sonatype.com/en/using-nexus-repository.html",
+       "kind": "article"
+      },
+      {
+       "title": "Nexus Best Practices",
+       "url": "https://help.sonatype.com/repomanager3/nexus-repository-best-practices",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "i-DLwNXdCUUug6lfjkPSy",
+     "title": "ArgoCD",
+     "slug": "argocd",
+     "links": [
+      {
+       "title": "ArgoCD Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=MeU5_k9ssrs",
+       "kind": "video"
+      },
+      {
+       "title": "What is ArgoCD",
+       "url": "https://www.youtube.com/watch?v=p-kAqxuJNik",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "niA_96yR7uQ0sc6S_OStf",
+     "title": "Grafana",
+     "slug": "grafana",
+     "links": [
+      {
+       "title": "Server Monitoring // Prometheus and Grafana Tutorial",
+       "url": "https://www.youtube.com/watch?v=9TJx7QTrTyo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "W9sKEoDlR8LzocQkqSv82",
+     "title": "Zabbix",
+     "slug": "zabbix",
+     "links": [
+      {
+       "title": "How to Monitor EVERYTHING in your HomeLab for free - Zabbix Overview",
+       "url": "https://www.youtube.com/watch?v=R_EQzBkz4sE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "bujq_C-ejtpmk-ICALByy",
+     "title": "Datadog",
+     "slug": "datadog",
+     "links": []
+    }
+   ],
+   "slug": "secret-management",
+   "links": [
+    {
+     "title": "How to Manage Secrets in Web Applications?",
+     "url": "https://cs.fyi/guide/secret-management-best-practices",
+     "kind": "article"
+    },
+    {
+     "title": "Why DevSecOps Teams Need Secrets Management",
+     "url": "https://www.keepersecurity.com/blog/2023/01/26/why-devsecops-teams-need-secrets-management/",
+     "kind": "article"
+    },
+    {
+     "title": "DevOps Tricks for Managing Secrets in Production",
+     "url": "https://www.youtube.com/watch?v=u_L-f7Th_7o",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Yq8kVoRf20aL_o4VZU5--",
+   "title": "Container Orchestration",
+   "subtopics": [],
+   "slug": "container-orchestration",
+   "links": [
+    {
+     "title": "What is Container Orchestration?",
+     "url": "https://www.redhat.com/en/topics/containers/what-is-container-orchestration",
+     "kind": "article"
+    },
+    {
+     "title": "What is Kubernetes?",
+     "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+     "kind": "article"
+    },
+    {
+     "title": "Docker Swarm",
+     "url": "https://docs.docker.com/engine/swarm/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "wNguM6-YEznduz3MgBCYo",
+   "title": "Observability",
+   "subtopics": [
+    {
+     "id": "8rd7T5ahK2I_zh5co-IF-",
+     "title": "Jaeger",
+     "slug": "jaeger",
+     "links": []
+    }
+   ],
+   "slug": "observability",
+   "links": [
+    {
+     "title": "Applying Basic vs. Advanced Monitoring Techniques",
+     "url": "https://thenewstack.io/applying-basic-vs-advanced-monitoring-techniques/",
+     "kind": "article"
+    },
+    {
+     "title": "Application Monitoring - 4 Golden Signals",
+     "url": "https://www.youtube.com/watch?v=PHcnmTdVPT0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "zuBAjrqQPjj-0DHGjCaqT",
+   "title": "Artifact Management",
+   "subtopics": [
+    {
+     "id": "vsmE6EpCc2DFGk1YTbkHS",
+     "title": "Cloud Smith",
+     "slug": "cloud-smith",
+     "links": [
+      {
+       "title": "Intro to Cloud Smith",
+       "url": "https://www.youtube.com/watch?v=wVtRfpjKqBM",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "artifact-management",
+   "links": [
+    {
+     "title": "What are Artifacts - Oracle",
+     "url": "https://docs.oracle.com/en-us/iaas/Content/devops/using/artifacts.htm",
+     "kind": "article"
+    },
+    {
+     "title": "What is an Artifact - Atlassian",
+     "url": "https://support.atlassian.com/bitbucket-cloud/docs/use-artifacts-in-steps/",
+     "kind": "article"
+    },
+    {
+     "title": "Learn about GitLab Artifacts and Cache",
+     "url": "https://www.youtube.com/watch?v=gEfsCU-Sj1g",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "-INN1qTMLimrZgaSPCcHj",
+   "title": "GitOps",
+   "subtopics": [
+    {
+     "id": "6gVV_JUgKgwJb4C8tHZn7",
+     "title": "FluxCD",
+     "slug": "fluxcd",
+     "links": [
+      {
+       "title": "Introduction to Flux CD on Kubernetes",
+       "url": "https://www.youtube.com/watch?v=X5W_706-jSY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XbrWlTyH4z8crSHkki2lp",
+     "title": "GKE / EKS / AKS",
+     "slug": "gke--eks--aks",
+     "links": []
+    },
+    {
+     "id": "pk76Us6z8LoX3f0mhnCyR",
+     "title": "New Relic",
+     "slug": "new-relic",
+     "links": [
+      {
+       "title": "New Relic Platform Demo",
+       "url": "https://www.youtube.com/watch?v=8kx7nRGVJRg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FE2h-uQy6qli3rKERci1j",
+     "title": "AWS ECS / Fargate",
+     "slug": "aws-ecs--fargate",
+     "links": [
+      {
+       "title": "Amazon ECS: AWS Fargate Overview",
+       "url": "https://www.youtube.com/watch?v=yi22xrvPnPk",
+       "kind": "video"
+      },
+      {
+       "title": "AWS ECS Tutorial",
+       "url": "https://www.youtube.com/watch?v=esISkPlnxL0",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "gitops",
+   "links": [
+    {
+     "title": "What is GitOps",
+     "url": "https://octopus.com/devops/gitops/?utm_source=roadmap&utm_medium=link&utm_campaign=devops-gitops",
+     "kind": "article"
+    },
+    {
+     "title": "GitOps Interactive Benefits Diagram",
+     "url": "https://octopus.com/devops/gitops/interactive-diagrams/?utm_source=roadmap&utm_medium=link&utm_campaign=devops-gitops",
+     "kind": "article"
+    },
+    {
+     "title": "GitOps Maturity Model",
+     "url": "https://octopus.com/devops/gitops/gitops-maturity-model/?utm_source=roadmap&utm_medium=link&utm_campaign=devops-gitops",
+     "kind": "article"
+    },
+    {
+     "title": "What is GitOps, How GitOps works and Why it's so useful",
+     "url": "https://www.youtube.com/watch?v=f5EpcWp0THw",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "EeWsihH9ehbFKebYoB5i9",
+   "title": "Service Mesh",
+   "subtopics": [
+    {
+     "id": "XsSnqW6k2IzvmrMmJeU6a",
+     "title": "Istio",
+     "slug": "istio",
+     "links": [
+      {
+       "title": "What is Istio?",
+       "url": "https://www.redhat.com/en/topics/microservices/what-is-istio",
+       "kind": "article"
+      },
+      {
+       "title": "Istio Service Mesh Explained",
+       "url": "https://www.youtube.com/watch?v=6zDrLvpfCK4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "OXOTm3nz6o44p50qd0brN",
+     "title": "Consul",
+     "slug": "consul",
+     "links": [
+      {
+       "title": "Consul Service Mesh Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=s3I1kKKfjtQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BHny2Emf96suhAlltiEro",
+     "title": "Datadog",
+     "slug": "datadog",
+     "links": []
+    },
+    {
+     "id": "VD24HC9qJOC42lbpJ-swC",
+     "title": "Docker Swarm",
+     "slug": "docker-swarm",
+     "links": [
+      {
+       "title": "Tutorial: Manage Docker Swarm with Portainer",
+       "url": "https://thenewstack.io/tutorial-manage-docker-swarm-with-portainer/",
+       "kind": "article"
+      },
+      {
+       "title": "Tutorial: Create a Docker Swarm with Persistent Storage Using GlusterFS",
+       "url": "https://thenewstack.io/tutorial-create-a-docker-swarm-with-persistent-storage-using-glusterfs/",
+       "kind": "article"
+      },
+      {
+       "title": "Docker Swarm | Introduction | Step By Step Examples",
+       "url": "https://www.youtube.com/watch?v=Xaea-XnJTJU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hhoSe4q1u850PgK62Ubau",
+     "title": "Linkerd",
+     "slug": "linkerd",
+     "links": [
+      {
+       "title": "What is Linkerd?",
+       "url": "https://www.techtarget.com/searchitoperations/definition/Linkerd",
+       "kind": "article"
+      },
+      {
+       "title": "What is the Linkerd service mesh?",
+       "url": "https://www.youtube.com/watch?v=up3fKwXdEgc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "eOyu4wmKOrcMlhD8pUGGh",
+     "title": "Prometheus",
+     "slug": "prometheus",
+     "links": []
+    },
+    {
+     "id": "hIBeTUiAI3zwUY6NgAO-A",
+     "title": "Kubernetes",
+     "slug": "kubernetes",
+     "links": [
+      {
+       "title": "Kubernetes: An Overview",
+       "url": "https://thenewstack.io/kubernetes-an-overview/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "epLLYArR16HlhAS4c33b4",
+     "title": "Envoy",
+     "slug": "envoy",
+     "links": [
+      {
+       "title": "What is Envoy?",
+       "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "K81bmtgnB1gfhYdi3TB5a",
+     "title": "OpenTelemetry",
+     "slug": "opentelemetry",
+     "links": [
+      {
+       "title": "What is OpenTelemetry?",
+       "url": "https://www.youtube.com/watch?v=mUA-uzk94ro",
+       "kind": "video"
+      },
+      {
+       "title": "OpenTelemetry Course - Understand Software Performance",
+       "url": "https://www.youtube.com/watch?v=r8UvWSX3KA8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "3GryoQuI67JTHg9r3xUHO",
+     "title": "OpenShift",
+     "slug": "openshift",
+     "links": [
+      {
+       "title": "Getting Started with Red Hat OpenShift in 2025!",
+       "url": "https://www.youtube.com/watch?v=hnYDrVl-Mzw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4aJVaimsuvGIPXMZ_WjaA",
+     "title": "Dynatrace",
+     "slug": "dynatrace",
+     "links": [
+      {
+       "title": "What is Dynatrace in 15 minutes",
+       "url": "https://www.youtube.com/watch?v=qo6vjyE-Ak0",
+       "kind": "video"
+      },
+      {
+       "title": "Dynatrace Fundamental Tutorials",
+       "url": "https://www.youtube.com/watch?v=F2PvOaM5Iws&list=PLDhScTEBdP8yAgvshsI_TwWvH2FCiOtd5",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "service-mesh",
+   "links": [
+    {
+     "title": "What's a Service Mesh?",
+     "url": "https://www.redhat.com/en/topics/microservices/what-is-a-service-mesh",
+     "kind": "article"
+    },
+    {
+     "title": "The Latest News About Service Mesh (TNS)",
+     "url": "https://thenewstack.io/category/service-mesh/",
+     "kind": "article"
+    },
+    {
+     "title": "Istio & Service Mesh - Simply Explained in 15 mins",
+     "url": "https://www.youtube.com/watch?v=16fgzklcF7Y",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Qc0MGR5bMG9eeM5Zb9PMk",
+   "title": "Cloud Design Patterns",
+   "subtopics": [
+    {
+     "id": "JCe3fcOf-sokTJURyX1oI",
+     "title": "Availability",
+     "slug": "availability",
+     "links": [
+      {
+       "title": "Defining Availability, Maintainability and Reliability in SRE",
+       "url": "https://devops.com/defining-availability-maintainability-and-reliability-in-sre/",
+       "kind": "article"
+      },
+      {
+       "title": "Techniques for Achieving High Availability",
+       "url": "https://www.sqlservercentral.com/articles/cloud-computing-basics-achieving-high-availability-2",
+       "kind": "article"
+      },
+      {
+       "title": "SLIs, SLOs, SLAs, oh my! (class SRE implements DevOps)",
+       "url": "https://www.youtube.com/watch?v=tEylFyxbDLE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5FN7iva4DW_lv-r1tijd8",
+     "title": "Data Management",
+     "slug": "data-management",
+     "links": [
+      {
+       "title": "Data management patterns",
+       "url": "https://docs.microsoft.com/en-us/azure/architecture/patterns/category/data-management",
+       "kind": "article"
+      },
+      {
+       "title": "What is Master Data Management",
+       "url": "https://www.youtube.com/watch?v=l83bkKJh1wM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "1_NRXjckZ0F8EtEmgixqz",
+     "title": "Design and Implementation",
+     "slug": "design-and-implementation",
+     "links": [
+      {
+       "title": "Design and Implementation Patterns",
+       "url": "https://docs.microsoft.com/en-us/azure/architecture/patterns/category/design-implementation",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "8kby89epyullS9W7uKDrs",
+     "title": "Management and Monitoring",
+     "slug": "management-and-monitoring",
+     "links": [
+      {
+       "title": "Management and Monitoring Get Started Guide",
+       "url": "https://www.atlassian.com/devops/devops-tools/devops-monitoring",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "cloud-design-patterns",
+   "links": [
+    {
+     "title": "Cloud design patterns, architectures, and implementations",
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html",
+     "kind": "article"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+// TopicExplainDrawer — RIGHT-side Supervisor AI Tutor drawer.
+// Opened whenever a user clicks ANY topic in a module's topic list:
+//   1. Playable YouTube video at the top about the topic (plays inline on desktop & mobile Chrome)
+//   2. Detailed easy-wording explanation below the video
+//   3. Properly formatted syntax-highlighted code examples (#1D2227 editor box)
+//   4. Practical examples, key takeaways & mini practice tip
+//   5. Recommended official docs formatted as clean clickable markup title links (open in new tab)
+
+import { useEffect, useState } from 'react';
+import { renderMarkdown } from '../../markdown.js';
+import { extractYouTubeId } from '../../utils/youtube.js';
+import CodeExampleBox from './CodeExampleBox.jsx';
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+export default function TopicExplainDrawer({
+  drawer,
+  onClose,
+}) {
+  const [selectedVideoKey, setSelectedVideoKey] = useState('');
+  const [playingKey, setPlayingKey] = useState('');
+
+  useEffect(() => {
+    if (!drawer) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape' && onClose) onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawer, onClose]);
+
+  if (!drawer) return null;
+
+  const { topic, moduleTitle, loading, error, data, fallbackDocs, moduleVideo } = drawer;
+  const isValidHttpUrl = (u) => /^https?:\/\//i.test(String(u || '').trim());
+
+  const studyResources = (Array.isArray(data?.study_resources) && data.study_resources.length > 0
+    ? data.study_resources
+    : (Array.isArray(fallbackDocs) ? fallbackDocs : [])
+  ).filter((r) => r && isValidHttpUrl(r.url)).slice(0, 4);
+
+  const youtubeResources = (Array.isArray(data?.youtube_resources) ? data.youtube_resources : [])
+    .filter((yt) => yt && isValidHttpUrl(yt.url))
+    .slice(0, 3);
+
+  // Build ordered candidate videos: primary researched video first, then extra researched videos, then moduleVideo
+  const videoCandidates = [];
+  const seenVidIds = new Set();
+  const pushVid = (v) => {
+    if (!v) return;
+    const vidId = v.video_id || extractYouTubeId(v.embed_url || v.url);
+    if (!vidId || seenVidIds.has(vidId)) return;
+    seenVidIds.add(vidId);
+    const startSec = Math.max(0, Number(v.start_seconds || 0));
+    videoCandidates.push({
+      video_id: vidId,
+      title: v.title || `${topic} — Tutorial`,
+      url: v.url || `https://www.youtube.com/watch?v=${vidId}`,
+      start_seconds: startSec,
+      timestamp: v.timestamp || '',
+    });
+  };
+  pushVid(data?.video);
+  for (const yt of youtubeResources) pushVid(yt);
+  pushVid(moduleVideo);
+
+  const defaultVideo = videoCandidates[0] || null;
+  const currentVideo = (
+    videoCandidates.find((v) => `${topic}:${v.video_id}` === selectedVideoKey)
+    || defaultVideo
+  );
+  const currentVidKey = currentVideo ? `${topic}:${currentVideo.video_id}` : '';
+  const isVideoPlaying = !!currentVidKey && playingKey === currentVidKey;
+
+  const embedUrl = currentVideo
+    ? `https://www.youtube.com/embed/${currentVideo.video_id}?rel=0&controls=1&fs=1&playsinline=1&modestbranding=1${
+        currentVideo.start_seconds > 0 ? `&start=${currentVideo.start_seconds}` : ''
+      }${isVideoPlaying ? '&autoplay=1' : ''}`
+    : '';
+
+  const codeExamples = Array.isArray(data?.code_examples) ? data.code_examples : [];
+  const examples = Array.isArray(data?.examples) ? data.examples : [];
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Explanation for ${topic}`}
+      onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 80,
+        background: 'rgba(2, 6, 23, 0.65)',
+        backdropFilter: 'blur(4px)',
+        display: 'flex',
+        justifyContent: 'flex-end',
+      }}
+    >
+      <aside
+        className="rm-explain-drawer"
+        style={{
+          width: 'min(580px, 94vw)',
+          height: '100%',
+          background: 'linear-gradient(180deg, #0D1524 0%, #090F1A 100%)',
+          borderLeft: '1px solid rgba(148, 163, 184, 0.22)',
+          boxShadow: '-12px 0 40px rgba(0, 0, 0, 0.55)',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Header */}
+        <div
+          style={{
+            padding: '16px 18px',
+            borderBottom: '1px solid var(--border)',
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: 12,
+            flexShrink: 0,
+          }}
+        >
+          <div style={{ minWidth: 0 }}>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
+              <span className="pill pill-g" style={{ fontSize: 11 }}>
+                ✨ Supervisor AI Tutor
+              </span>
+              {moduleTitle && (
+                <span className="pill pill-b" style={{ fontSize: 11 }}>
+                  {moduleTitle}
+                </span>
+              )}
+            </div>
+            <h2 style={{ margin: 0, fontSize: 18, lineHeight: 1.3, color: 'var(--text)', overflowWrap: 'anywhere' }}>
+              {topic}
+            </h2>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={onClose}
+            aria-label="Close topic explanation"
+            style={{ flexShrink: 0 }}
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Scrollable Body */}
+        <div
+          style={{
+            flex: 1,
+            minHeight: 0,
+            overflowY: 'auto',
+            padding: '16px 18px 32px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 16,
+          }}
+        >
+          {loading && (
+            <div style={{ padding: '16px 14px', borderRadius: 12, background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(16, 185, 129, 0.28)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span className="pulse" aria-hidden="true" style={{ width: 18, height: 18 }} />
+                <span style={{ fontSize: 13.5, fontWeight: 700, color: '#A7F3D0' }}>
+                  Supervisor Agent researching &ldquo;{topic}&rdquo;…
+                </span>
+              </div>
+              <p className="sub" style={{ margin: '8px 0 0', fontSize: 12.5 }}>
+                Searching official docs, matching a focused video tutorial, and preparing an easy-wording explanation &amp; formatted code examples.
+              </p>
+            </div>
+          )}
+
+          {error && !loading && (
+            <div className="error" style={{ margin: 0 }}>
+              {error}
+            </div>
+          )}
+
+          {/* 1. Playable YouTube Video at the TOP */}
+          {!loading && currentVideo && (
+            <div className="rm-drawer-video-wrap">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.6px', color: 'var(--emerald-light)' }}>
+                  ▶ Topic Video Walkthrough{currentVideo.timestamp ? ` (${currentVideo.timestamp})` : ''}
+                </span>
+                <a
+                  href={currentVideo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: 12 }}
+                >
+                  Open on YouTube ↗
+                </a>
+              </div>
+              <div className="rm-video-frame">
+                {!isVideoPlaying ? (
+                  <button
+                    type="button"
+                    className="rm-video-facade"
+                    onClick={() => setPlayingKey(currentVidKey)}
+                    aria-label={`Play topic video: ${currentVideo.title}`}
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${currentVideo.video_id}/hqdefault.jpg`}
+                      alt={currentVideo.title}
+                      className="rm-video-thumb"
+                      loading="lazy"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
+                    <span className="rm-video-play-btn" aria-hidden="true">
+                      <svg viewBox="0 0 68 48" width="68" height="48">
+                        <path
+                          d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+                          fill="#FF0000"
+                        />
+                        <path d="M45 24 27 14v20" fill="#FFFFFF" />
+                      </svg>
+                    </span>
+                  </button>
+                ) : (
+                  <iframe
+                    key={currentVidKey}
+                    src={embedUrl}
+                    title={currentVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                )}
+              </div>
+              <p className="sub" style={{ margin: '6px 0 0', fontSize: 12.5, color: '#E2E8F0' }}>
+                {currentVideo.title}
+              </p>
+              {videoCandidates.length > 1 && (
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+                  {videoCandidates.map((vc, vi) => {
+                    const key = `${topic}:${vc.video_id}`;
+                    const active = key === currentVidKey;
+                    return (
+                      <button
+                        key={vc.video_id}
+                        type="button"
+                        className={`btn btn-sm ${active ? '' : 'btn-ghost'}`}
+                        style={{ padding: '4px 9px', fontSize: 11.5 }}
+                        onClick={() => {
+                          setSelectedVideoKey(key);
+                          setPlayingKey(key);
+                        }}
+                      >
+                        ▶ Video {vi + 1}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* 2. Detailed Easy-Wording Explanation (below video) */}
+          {!loading && (data?.summary || data?.detailed_explanation) && (
+            <div style={{ padding: '13px 14px', borderRadius: 12, background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
+              <div style={{ fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.6px', color: 'var(--emerald-light)', marginBottom: 6 }}>
+                💡 Easy Concept Explanation
+              </div>
+              {data?.summary && (
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: '#F1F5F9', fontWeight: 500 }}>
+                  {data.summary}
+                </p>
+              )}
+              {data?.detailed_explanation && (
+                <div
+                  style={{ marginTop: data?.summary ? 10 : 0, fontSize: 13.5, lineHeight: 1.65, color: '#E2E8F0', whiteSpace: 'pre-line' }}
+                  dangerouslySetInnerHTML={{ __html: renderMarkdown(data.detailed_explanation) }}
+                />
+              )}
+            </div>
+          )}
+
+          {/* 3. Formatted Code Examples (#1D2227 box matching sample) */}
+          {!loading && codeExamples.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {codeExamples.map((ce, idx) => (
+                <CodeExampleBox
+                  key={idx}
+                  title={ce.title}
+                  language={ce.language || 'Python'}
+                  code={ce.code}
+                  explanation={ce.explanation}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* 4. Practical Scenarios / Examples */}
+          {!loading && examples.length > 0 && (
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.6px', color: '#FDBA74', marginBottom: 8 }}>
+                ✨ Real-World Examples
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {examples.map((ex, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      padding: '10px 12px',
+                      borderRadius: 10,
+                      background: 'rgba(249, 115, 22, 0.08)',
+                      border: '1px solid rgba(249, 115, 22, 0.25)',
+                      fontSize: 13,
+                      lineHeight: 1.55,
+                      color: '#FFEDD5',
+                    }}
+                    dangerouslySetInnerHTML={{ __html: renderMarkdown(ex) }}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {!loading && data?.study_tip && (
+            <div style={{ padding: '12px 14px', borderRadius: 12, background: 'rgba(59, 130, 246, 0.08)', border: '1px solid rgba(59, 130, 246, 0.25)' }}>
+              <div style={{ fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.6px', color: '#93C5FD', marginBottom: 4 }}>
+                🛠️ Mini Practice Task
+              </div>
+              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: '#DBEAFE' }}>
+                {data.study_tip}
+              </p>
+            </div>
+          )}
+
+          {/* 5. Recommended Official Docs as clean title links (open in new tab, no descriptions) */}
+          {!loading && studyResources.length > 0 && (
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.6px', color: '#94A3B8', marginBottom: 8 }}>
+                📚 Recommended Docs &amp; Reading
+              </div>
+              <ul className="rm-doc-markup-list">
+                {studyResources.map((res, idx) => {
+                  const host = hostOf(res.url);
+                  return (
+                    <li key={idx} className="rm-doc-markup-item">
+                      <a
+                        href={res.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rm-doc-markup-link"
+                      >
+                        <span>{res.title || host || res.url}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
+  );
+}

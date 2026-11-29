@@ -1,0 +1,150 @@
+{
+ "vendored_at": "2026-11-23",
+ "source_repo": "https://github.com/nilbuild/developer-roadmap",
+ "source_note": "Structure from https://roadmap.sh/<slug>.json; resource links from the content files in the public repo. No fetch happens at request time \u2014 see backend/knowledge/README.md.",
+ "roadmaps": [
+  {
+   "key": "frontend",
+   "roadmap_sh_slug": "frontend",
+   "source_url": "https://roadmap.sh/frontend",
+   "source_json_url": "https://roadmap.sh/frontend.json",
+   "file": "roadmaps/frontend.json",
+   "topics": 37,
+   "subtopics": 83,
+   "links": 230,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "backend",
+   "roadmap_sh_slug": "backend",
+   "source_url": "https://roadmap.sh/backend",
+   "source_json_url": "https://roadmap.sh/backend.json",
+   "file": "roadmaps/backend.json",
+   "topics": 23,
+   "subtopics": 128,
+   "links": 362,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "data_analyst",
+   "roadmap_sh_slug": "data-analyst",
+   "source_url": "https://roadmap.sh/data-analyst",
+   "source_json_url": "https://roadmap.sh/data-analyst.json",
+   "file": "roadmaps/data_analyst.json",
+   "topics": 14,
+   "subtopics": 85,
+   "links": 128,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "ui_ux",
+   "roadmap_sh_slug": "ux-design",
+   "source_url": "https://roadmap.sh/ux-design",
+   "source_json_url": "https://roadmap.sh/ux-design.json",
+   "file": "roadmaps/ui_ux.json",
+   "topics": 10,
+   "subtopics": 83,
+   "links": 58,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "devops",
+   "roadmap_sh_slug": "devops",
+   "source_url": "https://roadmap.sh/devops",
+   "source_json_url": "https://roadmap.sh/devops.json",
+   "file": "roadmaps/devops.json",
+   "topics": 22,
+   "subtopics": 116,
+   "links": 239,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "ai_engineer",
+   "roadmap_sh_slug": "ai-engineer",
+   "source_url": "https://roadmap.sh/ai-engineer",
+   "source_json_url": "https://roadmap.sh/ai-engineer.json",
+   "file": "roadmaps/ai_engineer.json",
+   "topics": 22,
+   "subtopics": 169,
+   "links": 359,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "ml_engineer",
+   "roadmap_sh_slug": "machine-learning",
+   "source_url": "https://roadmap.sh/machine-learning",
+   "source_json_url": "https://roadmap.sh/machine-learning.json",
+   "file": "roadmaps/ml_engineer.json",
+   "topics": 38,
+   "subtopics": 112,
+   "links": 286,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "data_science",
+   "roadmap_sh_slug": "ai-data-scientist",
+   "source_url": "https://roadmap.sh/ai-data-scientist",
+   "source_json_url": "https://roadmap.sh/ai-data-scientist.json",
+   "file": "roadmaps/data_science.json",
+   "topics": 10,
+   "subtopics": 0,
+   "links": 6,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "cyber_security",
+   "roadmap_sh_slug": "cyber-security",
+   "source_url": "https://roadmap.sh/cyber-security",
+   "source_json_url": "https://roadmap.sh/cyber-security.json",
+   "file": "roadmaps/cyber_security.json",
+   "topics": 6,
+   "subtopics": 291,
+   "links": 540,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "full_stack",
+   "roadmap_sh_slug": "full-stack",
+   "source_url": "https://roadmap.sh/full-stack",
+   "source_json_url": "https://roadmap.sh/full-stack.json",
+   "file": "roadmaps/full_stack.json",
+   "topics": 19,
+   "subtopics": 18,
+   "links": 54,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "android",
+   "roadmap_sh_slug": "android",
+   "source_url": "https://roadmap.sh/android",
+   "source_json_url": "https://roadmap.sh/android.json",
+   "file": "roadmaps/android.json",
+   "topics": 15,
+   "subtopics": 98,
+   "links": 57,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "qa",
+   "roadmap_sh_slug": "qa",
+   "source_url": "https://roadmap.sh/qa",
+   "source_json_url": "https://roadmap.sh/qa.json",
+   "file": "roadmaps/qa.json",
+   "topics": 19,
+   "subtopics": 128,
+   "links": 186,
+   "vendored_at": "2026-11-23"
+  },
+  {
+   "key": "technical_writer",
+   "roadmap_sh_slug": "technical-writer",
+   "source_url": "https://roadmap.sh/technical-writer",
+   "source_json_url": "https://roadmap.sh/technical-writer.json",
+   "file": "roadmaps/technical_writer.json",
+   "topics": 21,
+   "subtopics": 61,
+   "links": 8,
+   "vendored_at": "2026-11-23"
+  }
+ ]
+}

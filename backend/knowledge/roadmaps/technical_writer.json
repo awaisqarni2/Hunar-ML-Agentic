@@ -1,0 +1,582 @@
+{
+ "key": "technical_writer",
+ "roadmap_sh_slug": "technical-writer",
+ "title": "Technical Writer",
+ "description": "Roadmap for anyone looking for a career in technical writing in @currentYear@",
+ "source_url": "https://roadmap.sh/technical-writer",
+ "source_json_url": "https://roadmap.sh/technical-writer.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/technical-writer/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "HlUUGj3dOZ68t4gIjerXh",
+   "title": "Introduction",
+   "subtopics": [
+    {
+     "id": "ZRGsokU313Ky-anWbWK6q",
+     "title": "Who is a Technical Writer?",
+     "slug": "who-is-a-technical-writer",
+     "links": [
+      {
+       "title": "What Is a Technical Writer?",
+       "url": "https://web.archive.org/web/20250114032850/https://boffin.education/introduction-to-technical-writing/#2-what-is-a-technical-writer",
+       "kind": "article"
+      },
+      {
+       "title": "A Day in the Life of a Technical Writer",
+       "url": "https://web.archive.org/web/20250114022932/https://boffin.education/technical-writing-roles-and-responsibilities/#4-a-day-in-the-life-of-a-technical-writer",
+       "kind": "article"
+      },
+      {
+       "title": "Glossary of Technical Writing Terms: \"Technical Writer\"",
+       "url": "https://web.archive.org/web/20250214134718/https://boffin.education/glossary-of-technical-writing-terms/#technical-writer",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "jl1FsQ5-WGKeFyaILNt_p",
+     "title": "What is Technical Writing?",
+     "slug": "what-is-technical-writing",
+     "links": [
+      {
+       "title": "Indeed: What Is Technical Writing?",
+       "url": "https://www.indeed.com/career-advice/career-development/technical-writing",
+       "kind": "article"
+      },
+      {
+       "title": "TechWhirl: What Is Technical Writing?",
+       "url": "https://techwhirl.com/what-is-technical-writing/",
+       "kind": "article"
+      },
+      {
+       "title": "Amruta Ranade: What do Technical Writers do?",
+       "url": "https://www.youtube.com/watch?v=biocrCx5T_k",
+       "kind": "video"
+      },
+      {
+       "title": "Technical Writer HQ: What is Technical Writing?",
+       "url": "https://www.youtube.com/watch?v=KEI5JzBp2Io",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "j69erqfosSZMDlmKcnnn0",
+     "title": "Role of Technical Writers inOrganizations",
+     "slug": "role-of-technical-writers-inorganizations",
+     "links": []
+    },
+    {
+     "id": "cNeT1dJDfgn0ndPzSxhSL",
+     "title": "Forms of Technical Writing",
+     "slug": "forms-of-technical-writing",
+     "links": []
+    },
+    {
+     "id": "FVxNjbDBxgf6vkZWw1Awt",
+     "title": "Growth as a Technical Writer",
+     "slug": "growth-as-a-technical-writer",
+     "links": []
+    }
+   ],
+   "slug": "introduction",
+   "links": []
+  },
+  {
+   "id": "8rjUZ9NZPGwVRGmk6Dlyb",
+   "title": "Required Skills",
+   "subtopics": [
+    {
+     "id": "7-3tqRUpntoQP4nK_nul5",
+     "title": "Written Communication Proficiency",
+     "slug": "written-communication-proficiency",
+     "links": [
+      {
+       "title": "Formal, permanent, clear business communication through writing",
+       "url": "https://www.scribd.com/document/546030656/Unit-3-Written-Communication",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "sdoFe4A3y_-Zp3mlrJ5r8",
+     "title": "Blogging Platforms",
+     "slug": "blogging-platforms",
+     "links": []
+    },
+    {
+     "id": "FD-8LQ_g2_O_i2Qwp-Gpv",
+     "title": "SEO Tools",
+     "slug": "seo-tools",
+     "links": []
+    }
+   ],
+   "slug": "required-skills",
+   "links": []
+  },
+  {
+   "id": "_5xFbl2BHx0f2u9HmSVS8",
+   "title": "Tooling",
+   "subtopics": [
+    {
+     "id": "0XWiraeoicNBbaGYQnNZr",
+     "title": "Research Tools",
+     "slug": "research-tools",
+     "links": []
+    },
+    {
+     "id": "jC3ZrpskBqzxiV6SKf4Uf",
+     "title": "Publishing Tools",
+     "slug": "publishing-tools",
+     "links": []
+    },
+    {
+     "id": "cSZbTOB0FPPOlGzy-MkSi",
+     "title": "Plagiarism Checker",
+     "slug": "plagiarism-checker",
+     "links": []
+    },
+    {
+     "id": "Am_ocP3r0HM45LYfMcQxM",
+     "title": "Editing Tools",
+     "slug": "editing-tools",
+     "links": []
+    },
+    {
+     "id": "ffJyulu9GPB_TDqjeJYyV",
+     "title": "Git / Version Control",
+     "slug": "git--version-control",
+     "links": []
+    },
+    {
+     "id": "TJ1iuzQ9u_WbrllRQkgm_",
+     "title": "Markdown",
+     "slug": "markdown",
+     "links": []
+    }
+   ],
+   "slug": "tooling",
+   "links": []
+  },
+  {
+   "id": "yYLsG2LuPaNUuhXSVev_0",
+   "title": "Best Practices",
+   "subtopics": [
+    {
+     "id": "27muFD1Ld1gF6hhIh22sG",
+     "title": "Story Telling",
+     "slug": "story-telling",
+     "links": []
+    },
+    {
+     "id": "lxSSjgtqJk-PtRp4hARDw",
+     "title": "Subtle Selling",
+     "slug": "subtle-selling",
+     "links": []
+    },
+    {
+     "id": "Ezz2e4lYLD_bdNNwvsV_y",
+     "title": "Content Structure",
+     "slug": "content-structure",
+     "links": []
+    },
+    {
+     "id": "a1ChwDwztjZBi79y38AGa",
+     "title": "Call to Actions",
+     "slug": "call-to-actions",
+     "links": []
+    },
+    {
+     "id": "8qSL2esjsA3YYuB4d7B9z",
+     "title": "References",
+     "slug": "references",
+     "links": []
+    },
+    {
+     "id": "WmOvQYlnedX0QgC5Adeen",
+     "title": "Crafting Great Titles",
+     "slug": "crafting-great-titles",
+     "links": []
+    },
+    {
+     "id": "7FGMPztd6ouvqemcGhIol",
+     "title": "Content Objectives & Intent",
+     "slug": "content-objectives--intent",
+     "links": []
+    },
+    {
+     "id": "UuV51vM2JT_LFFXORSwru",
+     "title": "User Persona",
+     "slug": "user-persona",
+     "links": []
+    },
+    {
+     "id": "cnEVPsqZqs9ZdyqmOuLGA",
+     "title": "Writing Style Guides",
+     "slug": "writing-style-guides",
+     "links": []
+    }
+   ],
+   "slug": "best-practices",
+   "links": []
+  },
+  {
+   "id": "O-dZEkmU0tP3dUIUPM6YJ",
+   "title": "Content Research",
+   "subtopics": [
+    {
+     "id": "SX4vL_JEHrwqHdThyqKKO",
+     "title": "Topic Score",
+     "slug": "topic-score",
+     "links": []
+    },
+    {
+     "id": "d9mTdwqx6QWKYO5PA_rDH",
+     "title": "Product Content",
+     "slug": "product-content",
+     "links": []
+    },
+    {
+     "id": "JtFLW5WwH5Ixmnb0qikia",
+     "title": "Keyword Volume",
+     "slug": "keyword-volume",
+     "links": []
+    },
+    {
+     "id": "UFuMiHtWq1M8dS8547lOp",
+     "title": "General Product Prose",
+     "slug": "general-product-prose",
+     "links": []
+    },
+    {
+     "id": "QMehC1tmWPVWaTsiV9sFC",
+     "title": "Communities & Forums",
+     "slug": "communities--forums",
+     "links": []
+    },
+    {
+     "id": "IZqyEqkrBoEfLBwIQwJl6",
+     "title": "Search Trends",
+     "slug": "search-trends",
+     "links": []
+    },
+    {
+     "id": "O1apL6I_g9DQl8VbL3X4W",
+     "title": "ICP & Buyer Persona",
+     "slug": "icp--buyer-persona",
+     "links": []
+    }
+   ],
+   "slug": "content-research",
+   "links": []
+  },
+  {
+   "id": "xV8mox1WnSbl2jAGqQpeg",
+   "title": "Types of Technical Content",
+   "subtopics": [
+    {
+     "id": "C-eVVtF6Yabp2a6XvMeh_",
+     "title": "How-to Guides",
+     "slug": "how-to-guides",
+     "links": []
+    },
+    {
+     "id": "xFMsHYYxC0hLueY9xxART",
+     "title": "Support Request Evaluation",
+     "slug": "support-request-evaluation",
+     "links": []
+    },
+    {
+     "id": "EhhKxYPtoLztZXBXl3ZGl",
+     "title": "Buyer Journey & Content Funnel",
+     "slug": "buyer-journey--content-funnel",
+     "links": []
+    }
+   ],
+   "slug": "types-of-technical-content",
+   "links": []
+  },
+  {
+   "id": "e8oNoXw1KLY4jDzojIXyk",
+   "title": "Developer Docs",
+   "subtopics": [],
+   "slug": "developer-docs",
+   "links": []
+  },
+  {
+   "id": "z5_73Q7dWbBd4m_OrdZlH",
+   "title": "API Reference",
+   "subtopics": [],
+   "slug": "api-reference",
+   "links": []
+  },
+  {
+   "id": "e_bsYrZ0eQqduURg2ybX4",
+   "title": "Help Content",
+   "subtopics": [],
+   "slug": "help-content",
+   "links": []
+  },
+  {
+   "id": "mJ1s5-SGd_tj8y0LLZxYg",
+   "title": "Technical Content Marketing",
+   "subtopics": [
+    {
+     "id": "FgyBWRtE34VNqBt_5QhAf",
+     "title": "User Goals",
+     "slug": "user-goals",
+     "links": []
+    },
+    {
+     "id": "iBBeZopD8SNo7sWTohMim",
+     "title": "Docs Generation Tools",
+     "slug": "docs-generation-tools",
+     "links": []
+    },
+    {
+     "id": "8fJcJi96Ige6z2PBuTquC",
+     "title": "Troubleshooting",
+     "slug": "troubleshooting",
+     "links": []
+    },
+    {
+     "id": "2pNW7wDGih_m73lhGZRg6",
+     "title": "Developer Journey",
+     "slug": "developer-journey",
+     "links": []
+    },
+    {
+     "id": "co-35BsWMrD6PXohpFqba",
+     "title": "API Definitions",
+     "slug": "api-definitions",
+     "links": []
+    },
+    {
+     "id": "7w1SjK-LV9SBZJ673eAUd",
+     "title": "Developer Support",
+     "slug": "developer-support",
+     "links": []
+    },
+    {
+     "id": "eAioe6b7w8pV2Dvawl_fw",
+     "title": "Short-tail Keywords",
+     "slug": "short-tail-keywords",
+     "links": []
+    },
+    {
+     "id": "jYhfx6RETFgDulyNqdTBy",
+     "title": "Docs Structure",
+     "slug": "docs-structure",
+     "links": []
+    },
+    {
+     "id": "How-4Re1NhxPLDoshUM-G",
+     "title": "Platform Support",
+     "slug": "platform-support",
+     "links": []
+    },
+    {
+     "id": "2LAvq7W11WMIubSprlK_l",
+     "title": "Long-Tail Keywords",
+     "slug": "long-tail-keywords",
+     "links": []
+    },
+    {
+     "id": "2wjRA_pQ9cCG9Ww994FEM",
+     "title": "Comparative Posts",
+     "slug": "comparative-posts",
+     "links": []
+    },
+    {
+     "id": "K459CcDrcPMJCimIcCzM6",
+     "title": "Tutorials",
+     "slug": "tutorials",
+     "links": []
+    },
+    {
+     "id": "UphVii3y4T_PkRMqFJ4r_",
+     "title": "Backlinking",
+     "slug": "backlinking",
+     "links": []
+    },
+    {
+     "id": "IA6TuXmOZr_-Y3HLHqxp0",
+     "title": "SEO Keywords",
+     "slug": "seo-keywords",
+     "links": []
+    }
+   ],
+   "slug": "technical-content-marketing",
+   "links": []
+  },
+  {
+   "id": "-IBL9S4DelIi07w_fmrX3",
+   "title": "Content SEO",
+   "subtopics": [],
+   "slug": "content-seo",
+   "links": []
+  },
+  {
+   "id": "5dnZe0oCIzb5qGwgI6pwH",
+   "title": "Top-funnel Content",
+   "subtopics": [
+    {
+     "id": "wBDjGa2PgdmeXxHnILFjY",
+     "title": "Pillar Content",
+     "slug": "pillar-content",
+     "links": []
+    }
+   ],
+   "slug": "top-funnel-content",
+   "links": []
+  },
+  {
+   "id": "Q2KD70IKwBXAH3UQgeZpp",
+   "title": "Mid-funnel Content",
+   "subtopics": [
+    {
+     "id": "XDX2QxMUkUok2fcS3tFki",
+     "title": "Generic Gated Content",
+     "slug": "generic-gated-content",
+     "links": []
+    }
+   ],
+   "slug": "mid-funnel-content",
+   "links": []
+  },
+  {
+   "id": "vo1udIIRpxNZCpA3g32F3",
+   "title": "Bottom-funnel Content",
+   "subtopics": [
+    {
+     "id": "qpOfqbgLy5TzlNQEyt6DG",
+     "title": "Link Shorteners / Tracking",
+     "slug": "link-shorteners--tracking",
+     "links": []
+    },
+    {
+     "id": "7S2lymeBZSMBZSsmei7us",
+     "title": "Awareness Blog Posts",
+     "slug": "awareness-blog-posts",
+     "links": []
+    },
+    {
+     "id": "Xa7yBWcbP2aPs4u0C4cLJ",
+     "title": "White-papers",
+     "slug": "white-papers",
+     "links": []
+    },
+    {
+     "id": "5zQpravkqwafvwXVOuNPX",
+     "title": "eBook",
+     "slug": "ebook",
+     "links": []
+    },
+    {
+     "id": "hlhBgI3SvU3tMtNaHtu8k",
+     "title": "Platform Tracking and Metrics",
+     "slug": "platform-tracking-and-metrics",
+     "links": []
+    },
+    {
+     "id": "HoNQSWy82ybT0YmejCzRb",
+     "title": "Research Reports",
+     "slug": "research-reports",
+     "links": []
+    }
+   ],
+   "slug": "bottom-funnel-content",
+   "links": []
+  },
+  {
+   "id": "-GZXLc9RjY6eWkKC1K_Rg",
+   "title": "Release Notes / Product Announcements",
+   "subtopics": [
+    {
+     "id": "UiXn-CnPcLWAflKJzaJ2a",
+     "title": "Conversion Tracking",
+     "slug": "conversion-tracking",
+     "links": []
+    }
+   ],
+   "slug": "release-notes--product-announcements",
+   "links": []
+  },
+  {
+   "id": "W44q1iEj7RKM55-9jabMJ",
+   "title": "Customer Case-Studies",
+   "subtopics": [],
+   "slug": "customer-case-studies",
+   "links": []
+  },
+  {
+   "id": "tAFenZA0MFhMPE5cevNuD",
+   "title": "Technical Website Copy",
+   "subtopics": [],
+   "slug": "technical-website-copy",
+   "links": []
+  },
+  {
+   "id": "TbSBCITdLswhVB82fErTP",
+   "title": "Content Analysis",
+   "subtopics": [
+    {
+     "id": "JgdrXG7MX1gGuNG9uyubA",
+     "title": "Content Aging & Timelines",
+     "slug": "content-aging--timelines",
+     "links": []
+    }
+   ],
+   "slug": "content-analysis",
+   "links": []
+  },
+  {
+   "id": "XyFEYDJvJpGZ7qSdoSZeI",
+   "title": "Content Optimization",
+   "subtopics": [],
+   "slug": "content-optimization",
+   "links": []
+  },
+  {
+   "id": "pgrKfp1trcIxhDdvLk95g",
+   "title": "Frequently Asked Questions",
+   "subtopics": [
+    {
+     "id": "AarJ887P-SFRnKaOOv9yw",
+     "title": "OpenGraph Data",
+     "slug": "opengraph-data",
+     "links": []
+    }
+   ],
+   "slug": "frequently-asked-questions",
+   "links": []
+  },
+  {
+   "id": "mrqBxsNRl1CQEKtuYSy9F",
+   "title": "Content Distribution",
+   "subtopics": [
+    {
+     "id": "NIxIhMEOxrUR8nbjbF_Fp",
+     "title": "Canonical Link",
+     "slug": "canonical-link",
+     "links": []
+    },
+    {
+     "id": "m9-DqsQfeukmhjhIfCph-",
+     "title": "Content Distribution Channels",
+     "slug": "content-distribution-channels",
+     "links": []
+    },
+    {
+     "id": "_cAGbAswDhOqpoiiikPbD",
+     "title": "Content Distribution Amplification Strategies",
+     "slug": "content-distribution-amplification-strategies",
+     "links": []
+    }
+   ],
+   "slug": "content-distribution",
+   "links": []
+  }
+ ]
+}

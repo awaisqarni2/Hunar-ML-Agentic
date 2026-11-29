@@ -1,0 +1,3165 @@
+{
+ "key": "ai_engineer",
+ "roadmap_sh_slug": "ai-engineer",
+ "title": "AI Engineer",
+ "description": "Step by step guide to becoming an AI Engineer in @currentYear@",
+ "source_url": "https://roadmap.sh/ai-engineer",
+ "source_json_url": "https://roadmap.sh/ai-engineer.json",
+ "content_repo": "https://github.com/nilbuild/developer-roadmap/tree/master/roadmaps/ai-engineer/content",
+ "vendored_at": "2026-11-23",
+ "topics": [
+  {
+   "id": "_hYN0gEi9BL24nptEtXWU",
+   "title": "Introduction",
+   "subtopics": [
+    {
+     "id": "GN6SnI7RXIeW8JeD-qORW",
+     "title": "What is an AI Engineer?",
+     "slug": "what-is-an-ai-engineer",
+     "links": [
+      {
+       "title": "How to Become an AI Engineer: Duties, Skills, and Salary",
+       "url": "https://www.simplilearn.com/tutorials/artificial-intelligence-tutorial/how-to-become-an-ai-engineer",
+       "kind": "article"
+      },
+      {
+       "title": "AI Engineers: What they do and how to become one",
+       "url": "https://www.techtarget.com/whatis/feature/How-to-become-an-artificial-intelligence-engineer",
+       "kind": "article"
+      },
+      {
+       "title": "I Transitioned from Data Science to AI Engineering: Here’s Everything You Need to Know",
+       "url": "https://towardsdatascience.com/i-transitioned-from-data-science-to-ai-engineering-heres-everything-you-need-to-know/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "K9EiuFgPBFgeRxY4wxAmb",
+     "title": "Roles and Responsiblities",
+     "slug": "roles-and-responsiblities",
+     "links": [
+      {
+       "title": "AI Engineer Job Description",
+       "url": "https://resources.workable.com/ai-engineer-job-description",
+       "kind": "article"
+      },
+      {
+       "title": "How To Become an AI Engineer (Plus Job Duties and Skills)",
+       "url": "https://www.indeed.com/career-advice/finding-a-job/ai-engineer",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "qJVgKe9uBvXc-YPfvX_Y7",
+     "title": "Impact on Product Development",
+     "slug": "impact-on-product-development",
+     "links": [
+      {
+       "title": "AI in Product Development: Netflix, BMW, and PepsiCo",
+       "url": "https://www.virtasant.com/ai-today/ai-in-product-development-netflix-bmw#:~:text=AI%20can%20help%20make%20product,and%20gain%20a%20competitive%20edge.",
+       "kind": "article"
+      },
+      {
+       "title": "AI Product Development: Why Are Founders So Fascinated By The Potential?",
+       "url": "https://www.techmagic.co/blog/ai-product-development/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "jSZ1LhPdhlkW-9QJhIvFs",
+     "title": "AI Engineer vs ML Engineer",
+     "slug": "ai-engineer-vs-ml-engineer",
+     "links": [
+      {
+       "title": "What does an AI Engineer do?",
+       "url": "https://www.codecademy.com/resources/blog/what-does-an-ai-engineer-do/",
+       "kind": "article"
+      },
+      {
+       "title": "What is an ML Engineer?",
+       "url": "https://www.coursera.org/articles/what-is-machine-learning-engineer",
+       "kind": "article"
+      },
+      {
+       "title": "Machine Learning vs AI Engineer: What Are the Differences?",
+       "url": "https://towardsdatascience.com/machine-learning-vs-ai-engineer-no-confusing-jargon/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "AI vs ML",
+       "url": "https://www.youtube.com/watch?v=4RixMPF4xis",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5QdihE1lLpMc3DFrGy46M",
+     "title": "AI vs AGI",
+     "slug": "ai-vs-agi",
+     "links": [
+      {
+       "title": "What is AGI?",
+       "url": "https://aws.amazon.com/what-is/artificial-general-intelligence/",
+       "kind": "article"
+      },
+      {
+       "title": "The crucial difference between AI and AGI",
+       "url": "https://www.forbes.com/sites/bernardmarr/2024/05/20/the-crucial-difference-between-ai-and-agi/",
+       "kind": "article"
+      },
+      {
+       "title": "Stop Worrying about AGI: The Immediate Danger is Reduced General Intelligence (RGI)",
+       "url": "https://towardsdatascience.com/stop-worrying-about-agi-the-immediate-danger-is-reduced-general-intelligence-rgi/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wf2BSyUekr1S1q6l8kyq6",
+     "title": "Large Language Model (LLM)",
+     "slug": "large-language-model-llm",
+     "links": [
+      {
+       "title": "What is a large language model (LLM)?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ai/what-is-large-language-model/",
+       "kind": "article"
+      },
+      {
+       "title": "New to LLMs? Start Here",
+       "url": "https://towardsdatascience.com/new-to-llms-start-here/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "How Large Language Models Work",
+       "url": "https://www.youtube.com/watch?v=5sLYAQS9sWQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XyEp6jnBSpCxMGwALnYfT",
+     "title": "Embeddings",
+     "slug": "embeddings",
+     "links": [
+      {
+       "title": "What are Embeddings in Machine Learning?",
+       "url": "https://www.cloudflare.com/en-gb/learning/ai/what-are-embeddings/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Embedding?",
+       "url": "https://www.ibm.com/topics/embedding",
+       "kind": "article"
+      },
+      {
+       "title": "What are Word Embeddings",
+       "url": "https://www.youtube.com/watch?v=wgfSDrqYMJ4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xostGgoaYkqMO28iN2gx8",
+     "title": "Training",
+     "slug": "training",
+     "links": [
+      {
+       "title": "What is Model Training?",
+       "url": "https://oden.io/glossary/model-training/",
+       "kind": "article"
+      },
+      {
+       "title": "Machine learning model training: What it is and why it’s important",
+       "url": "https://domino.ai/blog/what-is-machine-learning-model-training",
+       "kind": "article"
+      },
+      {
+       "title": "Training ML Models - Amazon",
+       "url": "https://docs.aws.amazon.com/machine-learning/latest/dg/training-ml-models.html",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "4NtUD9V64gkp8SFudj_ai",
+     "title": "Inference",
+     "slug": "inference",
+     "links": [
+      {
+       "title": "Inference vs Training",
+       "url": "https://www.cloudflare.com/learning/ai/inference-vs-training/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Machine Learning Inference?",
+       "url": "https://hazelcast.com/glossary/machine-learning-inference/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "dzPKW_fn82lY1OOVrggk3",
+     "title": "Vector DBs",
+     "slug": "vector-dbs",
+     "links": [
+      {
+       "title": "Vector Databases",
+       "url": "https://developers.cloudflare.com/vectorize/reference/what-is-a-vector-database/",
+       "kind": "article"
+      },
+      {
+       "title": "What are Vector Databases?",
+       "url": "https://www.mongodb.com/resources/basics/databases/vector-databases",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Uffu609uQbIzDl88Ddccv",
+     "title": "AI Agents",
+     "slug": "ai-agents",
+     "links": [
+      {
+       "title": "Building an AI Agent Tutorial - LangChain",
+       "url": "https://python.langchain.com/docs/tutorials/agents/",
+       "kind": "article"
+      },
+      {
+       "title": "AI Agents and Their Types",
+       "url": "https://www.digitalocean.com/resources/articles/types-of-ai-agents",
+       "kind": "article"
+      },
+      {
+       "title": "The Complete Guide to Building AI Agents for Beginners",
+       "url": "https://youtu.be/MOyl58VF2ak?si=-QjRD_5y3iViprJX",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "IX1BJWGwGmB4L063g0Frf",
+     "title": "RAGs",
+     "slug": "rags",
+     "links": [
+      {
+       "title": "What is Retrieval-Augmented Generation? - Google",
+       "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation",
+       "kind": "article"
+      },
+      {
+       "title": "RAG Explained: Understanding Embeddings, Similarity, and Retrieval",
+       "url": "https://towardsdatascience.com/rag-explained-understanding-embeddings-similarity-and-retrieval/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "What is Retrieval-Augmented Generation? - IBM",
+       "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "2WbVpRLqwi3Oeqk1JPui4",
+     "title": "Tokens",
+     "slug": "tokens",
+     "links": [
+      {
+       "title": "Explaining Tokens — the Language and Currency of AI",
+       "url": "https://blogs.nvidia.com/blog/ai-tokens-explained/",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding Tokens and Parameters in Model Training: A Deep Dive",
+       "url": "https://www.functionize.com/blog/understanding-tokens-and-parameters-in-model-training",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "vvpYkmycH0_W030E-L12f",
+     "title": "Context",
+     "slug": "context",
+     "links": [
+      {
+       "title": "What is a Context Window in AI?",
+       "url": "https://www.ibm.com/think/topics/context-window",
+       "kind": "article"
+      },
+      {
+       "title": "What Is an AI Context Window?",
+       "url": "https://www.coursera.org/articles/context-window",
+       "kind": "article"
+      },
+      {
+       "title": "Cutting Through the Noise: Smarter Context Management for LLM-Powered Agents",
+       "url": "https://blog.jetbrains.com/research/2025/12/efficient-context-management/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Context Window? Unlocking LLM Secrets",
+       "url": "https://www.youtube.com/watch?v=-QVoIxEpFkM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "SF07y6d-JcE1-pzXeBOU7",
+     "title": "Context Window",
+     "slug": "context-window",
+     "links": [
+      {
+       "title": "What is a context window?",
+       "url": "https://www.ibm.com/think/topics/context-window",
+       "kind": "article"
+      },
+      {
+       "title": "Coding Agents Don’t Need Bigger Context Windows",
+       "url": "https://towardsdatascience.com/coding-agents-dont-need-bigger-context-windows-they-need-a-context-compiler/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Context Window? Unlocking LLM Secrets",
+       "url": "https://www.youtube.com/watch?v=-QVoIxEpFkM",
+       "kind": "video"
+      },
+      {
+       "title": "Why LLMs get dumb (Context Windows Explained)",
+       "url": "https://www.youtube.com/watch?v=TeQDr4DkLYo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LbB2PeytxRSuU07Bk0KlJ",
+     "title": "Sampling Parameters",
+     "slug": "sampling-parameters",
+     "links": []
+    }
+   ],
+   "slug": "introduction",
+   "links": [
+    {
+     "title": "What Is an AI Engineer? (And How to Become One)",
+     "url": "https://www.coursera.org/articles/ai-engineer",
+     "kind": "article"
+    },
+    {
+     "title": "AI Engineering Full Course - Build and Deploy a Real AI App",
+     "url": "https://www.youtube.com/watch?v=XzjSx7u9mGw",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "zdeuA4GbdBl2DwKgiOA4G",
+   "title": "How LLMs Work",
+   "subtopics": [
+    {
+     "id": "zTvsCNS3ucsZmvy1tHyeI",
+     "title": "Fine-tuning",
+     "slug": "fine-tuning",
+     "links": [
+      {
+       "title": "What is fine-tuning?",
+       "url": "https://www.ibm.com/think/topics/fine-tuning",
+       "kind": "article"
+      },
+      {
+       "title": "How I Fine-Tuned Granite-Vision 2B to Beat a 90B Model — Insights and Lessons Learned",
+       "url": "https://towardsdatascience.com/how-i-fine-tuned-granite-vision-2b-to-beat-a-90b-model-insights-and-lessons-learned/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "RAG vs Fine-Tuning vs Prompt Engineering: Optimizing AI Models",
+       "url": "https://www.youtube.com/watch?v=zYGDpG-pTho",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_bPTciEA1GT1JwfXim19z",
+     "title": "Temperature",
+     "slug": "temperature",
+     "links": [
+      {
+       "title": "What Temperature Means in Natural Language Processing and AI",
+       "url": "https://thenewstack.io/what-temperature-means-in-natural-language-processing-and-ai/",
+       "kind": "article"
+      },
+      {
+       "title": "What is LLM Temperature? - IBM",
+       "url": "https://www.ibm.com/think/topics/llm-temperature",
+       "kind": "article"
+      },
+      {
+       "title": "How Temperature Settings Transform Your AI Agent's Responses",
+       "url": "https://docsbot.ai/article/how-temperature-settings-transform-your-ai-agents-responses",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "VjXmSCdzi2ACv-W85Sy9D",
+     "title": "Prompt Engineering",
+     "slug": "prompt-engineering",
+     "links": [
+      {
+       "title": "What is Prompt Engineering? - AI Prompt Engineering Explained - AWS",
+       "url": "https://aws.amazon.com/what-is/prompt-engineering/",
+       "kind": "article"
+      },
+      {
+       "title": "Advanced Prompt Engineering for Data Science Projects",
+       "url": "https://towardsdatascience.com/advanced-prompt-engineering-for-data-science-projects/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "What is Prompt Engineering?",
+       "url": "https://www.youtube.com/watch?v=nf1e-55KKbg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qzvp6YxWDiGakA2mtspfh",
+     "title": "Top-K",
+     "slug": "top-k",
+     "links": [
+      {
+       "title": "Understanding Top-K and Top-P in Prompt Engineering:",
+       "url": "https://medium.com/@8926581/understanding-top-k-and-top-p-in-prompt-engineering-00a3b93dcd40",
+       "kind": "article"
+      },
+      {
+       "title": "How do Top-k and Top-p Sampling work?",
+       "url": "https://outcomeschool.com/blog/how-do-top-k-and-top-p-sampling-work",
+       "kind": "article"
+      },
+      {
+       "title": "Mastering Language Models",
+       "url": "https://towardsdatascience.com/mastering-language-models-32e1d891511a/#a476",
+       "kind": "article"
+      },
+      {
+       "title": "What are the LLM’s Top-P + Top-K ?",
+       "url": "https://www.youtube.com/watch?v=aDmp2Uim0zQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "FjV3oD7G2Ocq5HhUC17iH",
+     "title": "Top-P",
+     "slug": "top-p",
+     "links": [
+      {
+       "title": "What are the LLM’s Top-P + Top-K ?",
+       "url": "https://www.youtube.com/watch?v=aDmp2Uim0zQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "kCiHNaZ9CgnS9uksIQ_SY",
+     "title": "Context Engineering",
+     "slug": "context-engineering",
+     "links": [
+      {
+       "title": "Context Engineering Guide",
+       "url": "https://www.promptingguide.ai/guides/context-engineering-guide",
+       "kind": "article"
+      },
+      {
+       "title": "Effective context engineering for AI agents",
+       "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+       "kind": "article"
+      },
+      {
+       "title": "How to Perform Effective Agentic Context Engineering",
+       "url": "https://towardsdatascience.com/how-to-perform-effective-agentic-context-engineering/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "Context Engineering vs. Prompt Engineering: Smarter AI with RAG & Agents",
+       "url": "https://www.youtube.com/watch?v=vD0E3EUb8-8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0_pa739kMPWHfuSQV-VO7",
+     "title": "Repetition Penalties",
+     "slug": "repetition-penalties",
+     "links": [
+      {
+       "title": "Stop the LLM From Rambling: Using Penalties to Control Repetition",
+       "url": "https://dev.to/superorange0707/stop-the-llm-from-rambling-using-penalties-to-control-repetition-5h8",
+       "kind": "article"
+      },
+      {
+       "title": "What are LLM Presence and Frequency Penalties?",
+       "url": "https://www.youtube.com/watch?v=J66CRz6s734",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "hG9x7AIDnfFCkq9AnNTve",
+     "title": "Harness Engineering",
+     "slug": "harness-engineering",
+     "links": [
+      {
+       "title": "Harness engineering: what it is and how it works",
+       "url": "https://www.perplexity.ai/hub/blog/harness-engineering",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Harness Engineering? A Hands-On Introduction",
+       "url": "https://towardsdatascience.com/what-is-harness-engineering-a-hands-on-introduction/",
+       "kind": "article"
+      },
+      {
+       "title": "What is Harness Engineering?",
+       "url": "https://www.youtube.com/watch?v=q9Vaoz0hd0U",
+       "kind": "video"
+      },
+      {
+       "title": "The 3 Levels of Harness Engineering (Beginner to Pro)",
+       "url": "https://www.youtube.com/watch?v=z1EaBe9oIME",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "G-3TNnrxVEVKc3AbSukWj",
+     "title": "Inference Engineering",
+     "slug": "inference-engineering",
+     "links": [
+      {
+       "title": "What Is Inference Engineering? The 2026 GPU Cloud Guide",
+       "url": "https://www.spheron.network/blog/inference-engineering-guide-2026/",
+       "kind": "article"
+      },
+      {
+       "title": "A Guide to AI Inference Engineering",
+       "url": "https://blog.bytebytego.com/p/a-guide-to-ai-inference-engineering",
+       "kind": "article"
+      },
+      {
+       "title": "Inference Engines explained in 10min..",
+       "url": "https://www.youtube.com/watch?v=_xM8scs4_x4&t=8s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LCHse57rXf3sl8ml1ow0T",
+     "title": "Input Format",
+     "slug": "input-format",
+     "links": [
+      {
+       "title": "Elements of a Prompt",
+       "url": "https://www.promptingguide.ai/introduction/elements",
+       "kind": "article"
+      },
+      {
+       "title": "Does Prompt Formatting Have Any Impact on LLM Performance?",
+       "url": "https://arxiv.org/html/2411.10541v1",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "S46Vaq8hYq6Ee1Id_-fSQ",
+     "title": "System Prompting",
+     "slug": "system-prompting",
+     "links": [
+      {
+       "title": "User prompts vs. system prompts: What’s the difference?",
+       "url": "https://www.regie.ai/blog/user-prompts-vs-system-prompts",
+       "kind": "article"
+      },
+      {
+       "title": "System Prompt Fundamentals",
+       "url": "https://www.youtube.com/watch?v=RMR0Y8esSmE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "s2YrrjXbvNIyW5WSFj2po",
+     "title": "Context vs Prompt Eng.",
+     "slug": "context-vs-prompt-eng",
+     "links": [
+      {
+       "title": "Building a context warehouse",
+       "url": "https://www.getmodus.com/blog/?utm_source=roadmapsh&utm_medium=referral&utm_campaign=ai-engineer-roadmap&utm_content=context-vs-prompt",
+       "kind": "article"
+      },
+      {
+       "title": "Context Engineering vs. Prompt Engineering",
+       "url": "https://datahub.com/blog/context-engineering-vs-prompt-engineering/",
+       "kind": "article"
+      },
+      {
+       "title": "Context Engineering vs. Prompt Engineering: Smarter AI with RAG & Agents",
+       "url": "https://www.youtube.com/watch?v=vD0E3EUb8-8",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "how-llms-work",
+   "links": [
+    {
+     "title": "What is a large language model (LLM)?",
+     "url": "https://www.cloudflare.com/en-gb/learning/ai/what-is-large-language-model/",
+     "kind": "article"
+    },
+    {
+     "title": "New to LLMs? Start Here",
+     "url": "https://towardsdatascience.com/new-to-llms-start-here/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+     "kind": "article"
+    },
+    {
+     "title": "How Large Language Models Work",
+     "url": "https://www.youtube.com/watch?v=5sLYAQS9sWQ",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "ozrR8IvjNFbHd44kZrExX",
+   "title": "Prompt Engineering",
+   "subtopics": [
+    {
+     "id": "5b2-GXozMVOqZF1Ga-HE8",
+     "title": "What is a Context Layer?",
+     "slug": "what-is-a-context-layer",
+     "links": [
+      {
+       "title": "How to Build a Context Layer and a Company Brain",
+       "url": "https://towardsdatascience.com/how-to-build-a-context-layer-and-a-company-brain/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a context layer? AI agent infrastructure",
+       "url": "https://redis.io/blog/what-is-a-context-layer/",
+       "kind": "article"
+      },
+      {
+       "title": "The Enterprise Context Layer",
+       "url": "https://towardsdatascience.com/the-enterprise-context-layer-a-practitioners-guide-to-6-advanced-architectural-patterns/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "N3TzWYxU0jgv1l99Ts58n",
+     "title": "Role & Behavior",
+     "slug": "role--behavior",
+     "links": [
+      {
+       "title": "Beyond Basics: Contextual & Role Prompting That Actually Works",
+       "url": "https://medium.com/@the_manoj_desai/beyond-basics-contextual-role-prompting-that-actually-works-bd75a0c5086b",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "x0G0WD8MUflucdBqf2j5k",
+     "title": "Context Sources",
+     "slug": "context-sources",
+     "links": [
+      {
+       "title": "The Context Layer for AI: What Enterprises Get Wrong",
+       "url": "https://datahub.com/blog/context-layer-for-ai/",
+       "kind": "article"
+      },
+      {
+       "title": "Context Engineering for AI Agents: The Complete Guide",
+       "url": "https://medium.com/@khanzzirfan/context-engineering-for-ai-agents-the-complete-guide-5047f84595c7",
+       "kind": "article"
+      },
+      {
+       "title": "Most devs don’t understand how context windows work",
+       "url": "https://www.youtube.com/watch?v=-uW5-TaVXu4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jpSel6gPj1d0EhH73Knm7",
+     "title": "MCP",
+     "slug": "mcp",
+     "links": [
+      {
+       "title": "What is the Model Context Protocol (MCP)?",
+       "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+       "kind": "article"
+      },
+      {
+       "title": "MCP Explained: How Modern AI Agents Connect to the Real World",
+       "url": "https://towardsdatascience.com/mcp-explained-how-modern-ai-agents-connect-to-the-real-world/",
+       "kind": "article"
+      },
+      {
+       "title": "What is MCP? Integrate AI Agents with Databases & APIs",
+       "url": "https://www.youtube.com/watch?v=eur8dUO9mvE",
+       "kind": "video"
+      },
+      {
+       "title": "How Model Context Protocol (MCP) actually works",
+       "url": "https://www.youtube.com/watch?v=cGuyrANVi4A",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9oUpeEnaMWctQLTobbmY7",
+     "title": "Context",
+     "slug": "context",
+     "links": []
+    },
+    {
+     "id": "PT3uDiUjiKhO8laOkCmgP",
+     "title": "Constraints",
+     "slug": "constraints",
+     "links": [
+      {
+       "title": "Introduction: The Power of Clear Instructions",
+       "url": "https://codesignal.com/learn/courses/prompting-foundations/lessons/defining-constraints-and-requirements-for-effective-prompts",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wel7a_gpXqpuDAdmF_4Rp",
+     "title": "Context Security",
+     "slug": "context-security",
+     "links": [
+      {
+       "title": "Context Engineering Is Security Engineering. RSA 2026 Made the Case.",
+       "url": "https://zenity.io/blog/events/context-engineering-security-engineering",
+       "kind": "article"
+      },
+      {
+       "title": "When Data Becomes Instructions: AI Agents Need a Chain of Custody for Context",
+       "url": "https://blog.checkpoint.com/ai-security/ai-agent-context-chain-of-custody/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "zqhmLzHsmDlrTFVHzhq6-",
+     "title": "Structured Output",
+     "slug": "structured-output",
+     "links": [
+      {
+       "title": "Structured Output",
+       "url": "https://abdullin.com/structured-output/",
+       "kind": "article"
+      },
+      {
+       "title": "Generating Structured Outputs from LLMs",
+       "url": "https://towardsdatascience.com/generating-structured-outputs-from-llms/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "How do Structured Outputs Work?",
+       "url": "https://docs.cohere.com/docs/structured-outputs",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "SzW-BtzGsSfGGa5DbSlr4",
+     "title": "Context Evaluation",
+     "slug": "context-evaluation",
+     "links": [
+      {
+       "title": "AI Agent Evaluation",
+       "url": "https://machinelearningmastery.com/effective-context-engineering-for-ai-agents-a-developers-guide/",
+       "kind": "article"
+      },
+      {
+       "title": "The agent evaluation revolution",
+       "url": "https://www.youtube.com/watch?v=WZZLtwnZ4w0",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "prompt-vs-context-engineering",
+   "links": [
+    {
+     "title": "Context engineering vs. prompt engineering",
+     "url": "https://www.elastic.co/search-labs/blog/context-engineering-vs-prompt-engineering",
+     "kind": "article"
+    },
+    {
+     "title": "Effective context engineering for AI agents",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+     "kind": "article"
+    },
+    {
+     "title": "Beyond Prompting: The Power of Context Engineering",
+     "url": "https://towardsdatascience.com/beyond-prompting-the-power-of-context-engineering/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+     "kind": "article"
+    },
+    {
+     "title": "Context Engineering vs. Prompt Engineering: Smarter AI with RAG & Agents",
+     "url": "https://www.youtube.com/watch?v=vD0E3EUb8-8",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "ySIOjFFU4GZbP0gqyWwLL",
+   "title": "Context Engineering",
+   "subtopics": [
+    {
+     "id": "15XOFdVp0IC-kLYPXUJWh",
+     "title": "Zero-Shot",
+     "slug": "zero-shot",
+     "links": [
+      {
+       "title": "What is zero-shot prompting?",
+       "url": "https://www.ibm.com/think/topics/zero-shot-prompting",
+       "kind": "article"
+      },
+      {
+       "title": "Zero-Shot Prompting",
+       "url": "https://www.promptingguide.ai/techniques/zeroshot",
+       "kind": "article"
+      },
+      {
+       "title": "Zero-shot, One-shot and Few-shot Prompting Explained | Prompt Engineering 101",
+       "url": "https://www.youtube.com/watch?v=sW5xoicq5TY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "DZPM9zjCbYYWBPLmQImxQ",
+     "title": "Few-Shot",
+     "slug": "few-shot",
+     "links": [
+      {
+       "title": "Few-Shot Prompting",
+       "url": "https://www.promptingguide.ai/techniques/fewshot",
+       "kind": "article"
+      },
+      {
+       "title": "What is few shot prompting?",
+       "url": "https://www.ibm.com/think/topics/few-shot-prompting",
+       "kind": "article"
+      },
+      {
+       "title": "Discover Few-Shot Prompting | Google AI Essentials",
+       "url": "https://www.youtube.com/watch?v=9qdgEBVkWR4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LnQ2AatMWpExUHcZhDIPd",
+     "title": "RAG & Dynamic Filters",
+     "slug": "rag-and-dynamic-filters",
+     "links": [
+      {
+       "title": "4 context engineering strategies every AI engineer needs to know",
+       "url": "https://newsletter.owainlewis.com/p/4-context-engineering-strategies",
+       "kind": "article"
+      },
+      {
+       "title": "Context Engineering",
+       "url": "https://blog.langchain.com/context-engineering-for-agents/",
+       "kind": "article"
+      },
+      {
+       "title": "Is RAG Dead? The Rise of Context Engineering and Semantic Layers for Agentic AI",
+       "url": "https://towardsdatascience.com/beyond-rag/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Waox7xR_yUeSnOtQFzU4c",
+     "title": "ReAct",
+     "slug": "react",
+     "links": [
+      {
+       "title": "ReAct Prompting",
+       "url": "https://www.promptingguide.ai/techniques/react",
+       "kind": "article"
+      },
+      {
+       "title": "4 Methods of Prompt Engineering",
+       "url": "https://youtu.be/vD0E3EUb8-8?si=Y6MCLPzjmhMB4jSu&t=203",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "nyBgEHvUhwF-NANMwkRJW",
+     "title": "CoT",
+     "slug": "cot",
+     "links": [
+      {
+       "title": "What is chain of thought (CoT) prompting?",
+       "url": "https://www.ibm.com/think/topics/chain-of-thoughts",
+       "kind": "article"
+      },
+      {
+       "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+       "url": "https://arxiv.org/abs/2201.11903",
+       "kind": "article"
+      },
+      {
+       "title": "Evoking Chain of Thought Reasoning in LLMs - Prompting Guide",
+       "url": "https://www.promptingguide.ai/techniques/cot",
+       "kind": "article"
+      },
+      {
+       "title": "ChatGPT Prompt Engineering Principles: Chain of Thought Prompting",
+       "url": "https://www.youtube.com/watch?v=Kar2qfLDQ2c",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4HkJJigCBBO4eOef8qvhz",
+     "title": "Memory Systems",
+     "slug": "memory-systems",
+     "links": [
+      {
+       "title": "A Practical Guide to Memory for Autonomous LLM Agents",
+       "url": "https://towardsdatascience.com/a-practical-guide-to-memory-for-autonomous-llm-agents/",
+       "kind": "article"
+      },
+      {
+       "title": "The Ultimate Guide to LLM Memory: From Context Windows to Advanced Agent Memory Systems",
+       "url": "https://medium.com/@sonitanishk2003/the-ultimate-guide-to-llm-memory-from-context-windows-to-advanced-agent-memory-systems-3ec106d2a345",
+       "kind": "article"
+      },
+      {
+       "title": "CAG vs Long Context: How AI Models Use and Remember Information",
+       "url": "https://www.youtube.com/watch?v=B_RrXwDupIg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9XCxilAQ7FRet7lHQr1gE",
+     "title": "Context Compaction",
+     "slug": "context-compaction",
+     "links": [
+      {
+       "title": "Context Engineering",
+       "url": "https://blog.langchain.com/context-engineering-for-agents/",
+       "kind": "article"
+      },
+      {
+       "title": "Context Compaction",
+       "url": "https://gist.github.com/badlogic/cd2ef65b0697c4dbe2d13fbecb0a0a5f",
+       "kind": "article"
+      },
+      {
+       "title": "Context Engineering for Agents",
+       "url": "https://www.youtube.com/watch?v=4GiqzUHD5AA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "wFfjHkGLrcCyLyXV4BiFM",
+     "title": "Function Calling",
+     "slug": "function-calling",
+     "links": [
+      {
+       "title": "A Comprehensive Guide to Function Calling in LLMs",
+       "url": "https://thenewstack.io/a-comprehensive-guide-to-function-calling-in-llms/",
+       "kind": "article"
+      },
+      {
+       "title": "Function Calling with LLMs | Prompt Engineering Guide",
+       "url": "https://www.promptingguide.ai/applications/function_calling",
+       "kind": "article"
+      },
+      {
+       "title": "LLM Function Calling - AI Tools Deep Dive",
+       "url": "https://www.youtube.com/watch?v=gMeTK6zzaO4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "BfmhnGPe1UdnThdpr7m1i",
+     "title": "Long-Context Processing",
+     "slug": "long-context-processing",
+     "links": [
+      {
+       "title": "Beyond the Window: The Complete Guide to Long Context Language Models (And Why They’re Changing AI)",
+       "url": "https://towardsdev.com/beyond-the-window-the-complete-guide-to-long-context-language-models-and-why-theyre-changing-ai-ee28f6c2b428",
+       "kind": "article"
+      },
+      {
+       "title": "The Prompt: What is long context — and why does it matter for your AI?",
+       "url": "https://cloud.google.com/transform/the-prompt-what-are-long-context-windows-and-why-do-they-matter",
+       "kind": "article"
+      },
+      {
+       "title": "Long-Context LLM Infrastructure: Building Systems for Million-Token Windows",
+       "url": "https://introl.com/blog/long-context-llm-infrastructure-million-token-windows-guide",
+       "kind": "article"
+      },
+      {
+       "title": "Deep Dive into Long Context",
+       "url": "https://www.youtube.com/watch?v=NHMJ9mqKeMQ",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "bqqY0gsZkBpcHMZw1hcZ5",
+     "title": "Prompt Caching",
+     "slug": "prompt-caching",
+     "links": [
+      {
+       "title": "What is Prompt Caching?",
+       "url": "https://www.ibm.com/think/topics/prompt-caching",
+       "kind": "article"
+      },
+      {
+       "title": "What is Prompt Caching? Optimize LLM Latency with AI Transformers",
+       "url": "https://www.youtube.com/watch?v=u57EnkQaUTY",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "unoZLoE2oJbKPOCBYUnMZ",
+     "title": "State & Historical Context",
+     "slug": "state--historical-context",
+     "links": [
+      {
+       "title": "State, Memory, and Context in Agents: How AI Keeps Track of What You Asked",
+       "url": "https://medium.com/@koganti.saichandana14/state-memory-and-context-in-agents-how-ai-keeps-track-of-what-you-asked-a5f18de54dd8",
+       "kind": "article"
+      },
+      {
+       "title": "The Four Types of Memory Every AI Agent Needs",
+       "url": "https://www.youtube.com/watch?v=BacJ6sEhqMo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "MUDBYjR7uCUZQ-kQxi2K_",
+     "title": "Streaming Responses",
+     "slug": "streaming-responses",
+     "links": [
+      {
+       "title": "Streaming Responses in AI: How AI Outputs Are Generated in Real Time",
+       "url": "https://dev.to/pranshu_kabra_fe98a73547a/streaming-responses-in-ai-how-ai-outputs-are-generated-in-real-time-18kb",
+       "kind": "article"
+      },
+      {
+       "title": "Streaming vs Non-Streaming LLM Responses",
+       "url": "https://medium.com/@vasanthancomrads/streaming-vs-non-streaming-llm-responses-db297ba5467e",
+       "kind": "article"
+      },
+      {
+       "title": "AI for Web Devs: Faster Responses with HTTP Streaming",
+       "url": "https://austingil.com/ai-for-web-devs-streaming/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wQfU09yhZ5sd-UPHkq2n0",
+     "title": "Multi-agent Context Sharing",
+     "slug": "multi-agent-context-sharing",
+     "links": [
+      {
+       "title": "Decentralized Multi-Agent Systems with Shared Context",
+       "url": "https://arxiv.org/abs/2606.10662",
+       "kind": "article"
+      },
+      {
+       "title": "How to Implement Multi-Agent Context Sharing Patterns",
+       "url": "https://fast.io/resources/multi-agent-context-sharing-patterns/",
+       "kind": "article"
+      },
+      {
+       "title": "Multi Agent Systems Explained: How AI Agents & LLMs Work Together",
+       "url": "https://www.youtube.com/watch?v=sWH0T4Zez6I",
+       "kind": "video"
+      },
+      {
+       "title": "A2A vs MCP: AI Agent Communication Explained",
+       "url": "https://www.youtube.com/watch?v=BMDFPOyezH4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9JwWIK0Z2MK8-6EQQJsCO",
+     "title": "Context Isolation",
+     "slug": "context-isolation",
+     "links": [
+      {
+       "title": "4 context engineering strategies every AI engineer needs to know",
+       "url": "https://newsletter.owainlewis.com/p/4-context-engineering-strategies",
+       "kind": "article"
+      },
+      {
+       "title": "Context Engineering",
+       "url": "https://blog.langchain.com/context-engineering-for-agents/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "mfiiWDVZEeUGFa6KKUGLB",
+     "title": "Context Failure Modes",
+     "slug": "context-failure-modes",
+     "links": [
+      {
+       "title": "How Long Contexts Fail",
+       "url": "https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html",
+       "kind": "article"
+      },
+      {
+       "title": "Understanding LLM Failure Modes (And Why They Matter More Than the Model Itself)",
+       "url": "https://medium.com/@RamPrakashD/understanding-llm-failure-modes-and-why-they-matter-more-than-the-model-itself-2104edccf3cd",
+       "kind": "article"
+      },
+      {
+       "title": "Coding Agents Don’t Need Bigger Context Windows — They Need a Context Compiler",
+       "url": "https://towardsdatascience.com/coding-agents-dont-need-bigger-context-windows-they-need-a-context-compiler/",
+       "kind": "article"
+      },
+      {
+       "title": "RAG Failure Patterns, Explained",
+       "url": "https://www.youtube.com/watch?v=1nI0hX9dvD4&t=32s",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "context-engineering",
+   "links": [
+    {
+     "title": "Effective context engineering for AI agents",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+     "kind": "article"
+    },
+    {
+     "title": "Context Engineering Guide",
+     "url": "https://www.promptingguide.ai/guides/context-engineering-guide",
+     "kind": "article"
+    },
+    {
+     "title": "Context Engineering Clearly Explained",
+     "url": "https://www.youtube.com/watch?v=jLuwLJBQkIs",
+     "kind": "video"
+    },
+    {
+     "title": "Context engineering explained: What every AI developer should know",
+     "url": "https://www.youtube.com/watch?v=BBPQYtR7oUk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "2X0NDcq2ojBJ0RxY_U6bl",
+   "title": "Type of Models",
+   "subtopics": [
+    {
+     "id": "d7fzv_ft12EopsQdmEsel",
+     "title": "Pre-trained Models",
+     "slug": "pre-trained-models",
+     "links": [
+      {
+       "title": "Pre-trained Models: Past, Present and Future",
+       "url": "https://www.sciencedirect.com/science/article/pii/S2666651021000231",
+       "kind": "article"
+      },
+      {
+       "title": "Transforming Language with Generative Pre-trained Transformers (GPT)",
+       "url": "https://www.youtube.com/watch?v=bdICz_sBI34",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "RBwGsq9DngUsl8PrrCbqx",
+     "title": "Closed vs Open Source Models",
+     "slug": "closed-vs-open-source-models",
+     "links": [
+      {
+       "title": "Open-Source LLMs vs Closed: Unbiased Guide for Innovative Companies",
+       "url": "https://hatchworks.com/blog/gen-ai/open-source-vs-closed-llms-guide/",
+       "kind": "article"
+      },
+      {
+       "title": "7 Small Specialist Models That Beat Giant LLMs at One Job",
+       "url": "https://www.kdnuggets.com/7-small-specialist-models-that-beat-giant-llms-at-one-job",
+       "kind": "article"
+      },
+      {
+       "title": "Open Source vs Closed AI: LLMs, Agents & the AI Stack Explained",
+       "url": "https://www.youtube.com/watch?v=_QfxGZGITGw",
+       "kind": "video"
+      },
+      {
+       "title": "Open-Source vs Closed-Source LLMs",
+       "url": "https://www.youtube.com/watch?v=710PDpuLwOc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_qqITQ8O0Q0RWUeZsUXnY",
+     "title": "Self-Hosted Models",
+     "slug": "self-hosted-models",
+     "links": [
+      {
+       "title": "Self-Hosted LLM: A Practical Guide for DevOps",
+       "url": "https://www.plural.sh/blog/self-hosting-large-language-models/",
+       "kind": "article"
+      },
+      {
+       "title": "Serverless vs. self-hosted LLM inference",
+       "url": "https://bentoml.com/llm/llm-inference-basics/serverless-vs-self-hosted-llm-inference",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "xTqTaiKLo6EE_4JVFdjEt",
+     "title": "modus",
+     "slug": "modus",
+     "links": [
+      {
+       "title": "How to Build a Context Layer and a Company Brain",
+       "url": "https://towardsdatascience.com/how-to-build-a-context-layer-and-a-company-brain/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "sFYcBgG9I0n1iKpwlp_7B",
+     "title": "DataHub",
+     "slug": "datahub",
+     "links": [
+      {
+       "title": "DataHub Context Platform demo: AI agent with and without DataHub context",
+       "url": "https://www.youtube.com/watch?v=eCW925m_el0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "e_Mgd4pxKPdxL5DNxlxQ_",
+     "title": "Atlan",
+     "slug": "atlan",
+     "links": [
+      {
+       "title": "What Does Atlan Do? The Context Layer for Enterprise AI",
+       "url": "https://www.youtube.com/watch?v=GhtLIRsbUV8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "31UjRzoh7wQKk6uAZ7aVM",
+     "title": "PostHog",
+     "slug": "posthog",
+     "links": [
+      {
+       "title": "What is PostHog? (Official Demo & Tutorial)",
+       "url": "https://www.youtube.com/watch?v=1FZji2L-LmM",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "type-of-models",
+   "links": [
+    {
+     "title": "Recap of all types of LLM Agents",
+     "url": "http://towardsdatascience.com/recap-of-all-types-of-llm-agents/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "v99C5Bml2a6148LCJ9gy9",
+   "title": "Hugging Face",
+   "subtopics": [],
+   "slug": "hugging-face",
+   "links": [
+    {
+     "title": "What is Hugging Face? - Machine Learning Hub Explained",
+     "url": "https://www.youtube.com/watch?v=1AUjKfpRZVo",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "zeWoTtAFEpVXDQzWNsha4",
+   "title": "Choosing the Right Model",
+   "subtopics": [
+    {
+     "id": "hy6EyKiNxk1x84J63dhez",
+     "title": "Anthropic Claude",
+     "slug": "anthropic-claude",
+     "links": [
+      {
+       "title": "How To Use Claude Pro For Beginners",
+       "url": "https://www.youtube.com/watch?v=J3X_JWQkvo8",
+       "kind": "video"
+      },
+      {
+       "title": "Claude FULL COURSE 1 HOUR (Build & Automate Anything)",
+       "url": "https://www.youtube.com/watch?v=KrKhfm2Xuho",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "oe8E6ZIQWuYvHVbYJHUc1",
+     "title": "Google Gemini",
+     "slug": "google-gemini",
+     "links": [
+      {
+       "title": "Welcome to the Gemini era",
+       "url": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "YKIPOiSj_FNtg0h8uaSMq",
+     "title": "Hugging Face Tasks",
+     "slug": "hugging-face-tasks",
+     "links": []
+    },
+    {
+     "id": "3PQVZbcr4neNMRr6CuNzS",
+     "title": "OpenAI (GPT, o-series)",
+     "slug": "openai-gpt-o-series",
+     "links": [
+      {
+       "title": "Your guide to the complete OpenAI models list",
+       "url": "https://www.eesel.ai/blog/openai-models-list",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "YLOdOvLXa5Fa7_mmuvKEi",
+     "title": "Hugging Face Hub",
+     "slug": "hugging-face-hub",
+     "links": []
+    },
+    {
+     "id": "a7qsvoauFe5u953I699ps",
+     "title": "Cohere",
+     "slug": "cohere",
+     "links": [
+      {
+       "title": "What Does Cohere Do?",
+       "url": "https://medium.com/geekculture/what-does-cohere-do-cdadf6d70435",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "n-Ud2dXkqIzK37jlKItN4",
+     "title": "Mistral",
+     "slug": "mistral",
+     "links": [
+      {
+       "title": "Mistral AI: The Gen AI Start-up you did not know existed",
+       "url": "https://www.youtube.com/watch?v=vzrRGd18tAg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "bGLrbpxKgENe2xS1eQtdh",
+     "title": "Transformers.js",
+     "slug": "transformersjs",
+     "links": [
+      {
+       "title": "How Transformer.js Can Help You Create Smarter AI In Your Browser",
+       "url": "https://www.youtube.com/watch?v=MNJHu9zjpqg",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "choosing-the-right-model",
+   "links": [
+    {
+     "title": "Choosing the right model",
+     "url": "https://bentoml.com/llm/getting-started/choosing-the-right-model",
+     "kind": "article"
+    },
+    {
+     "title": "Beyond vibes: How to properly select the right LLM for the right task",
+     "url": "https://aws.amazon.com/blogs/machine-learning/beyond-vibes-how-to-properly-select-the-right-llm-for-the-right-task/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "rTT2UnvqFO3GH6ThPLEjO",
+   "title": "Ollama",
+   "subtopics": [
+    {
+     "id": "OkYO-aSPiuVYuLXHswBCn",
+     "title": "Meta Llama",
+     "slug": "meta-llama",
+     "links": []
+    }
+   ],
+   "slug": "ollama",
+   "links": [
+    {
+     "title": "Ollama: Easily run LLMs locally",
+     "url": "https://klu.ai/glossary/ollama",
+     "kind": "article"
+    },
+    {
+     "title": "What is Ollama? Running Local LLMs Made Simple",
+     "url": "https://www.youtube.com/watch?v=5RIOQuHOihY",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "a_3SabylVqzzOyw3tZN5f",
+   "title": "LM Studio",
+   "subtopics": [
+    {
+     "id": "UGYYh2W1XnnbgYNY8L8Hb",
+     "title": "DeepSeek",
+     "slug": "deepseek",
+     "links": [
+      {
+       "title": "DeepSeek explained: Everything you need to know",
+       "url": "https://www.techtarget.com/whatis/feature/DeepSeek-explained-Everything-you-need-to-know",
+       "kind": "article"
+      },
+      {
+       "title": "What is DeepSeek? AI Model Basics Explained",
+       "url": "https://www.youtube.com/watch?v=KTonvXhsxpc",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "lm-studio",
+   "links": [
+    {
+     "title": "LM Studio Tutorial: Run Large Language Models (LLM) on Your Laptop",
+     "url": "https://www.youtube.com/watch?v=ygUEbCpOOLg",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "1GlpMjmdAWor0X_BnISGg",
+   "title": "OpenRouter",
+   "subtopics": [
+    {
+     "id": "c0RPhpD00VIUgF4HJgN2T",
+     "title": "Qwen",
+     "slug": "qwen",
+     "links": [
+      {
+       "title": "What is Qwen AI?",
+       "url": "https://zapier.com/blog/qwen/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "MNtaY1_kOJHeoWuM-abb4",
+     "title": "Gemma",
+     "slug": "gemma",
+     "links": []
+    },
+    {
+     "id": "eMfcyBxnMY_l_5-8eg6sD",
+     "title": "Semantic Search",
+     "slug": "semantic-search",
+     "links": [
+      {
+       "title": "What is Semantic Search?",
+       "url": "https://www.elastic.co/what-is/semantic-search",
+       "kind": "article"
+      },
+      {
+       "title": "What is Semantic Search? - Cohere",
+       "url": "https://www.youtube.com/watch?v=fFt4kR4ntAA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ro3vY_sp6xMQ-hfzO-rc1",
+     "title": "OpenAI Response API",
+     "slug": "openai-response-api",
+     "links": [
+      {
+       "title": "OpenAI Responses API Tutorial (2025)",
+       "url": "https://www.youtube.com/playlist?list=PL4HikwTaYE0EWV3qieOYooyxb9osQLgou",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "06Xta-OqSci05nV2QMFdF",
+     "title": "Data Classification",
+     "slug": "data-classification",
+     "links": [
+      {
+       "title": "What Is Data Classification?",
+       "url": "https://www.paloaltonetworks.com/cyberpedia/data-classification",
+       "kind": "article"
+      },
+      {
+       "title": "Text Embeddings, Classification, and Semantic Search (w/ Python Code)",
+       "url": "https://www.youtube.com/watch?v=sNa_uiqSlJo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "nxwMVla0-PNG8nlocKK5v",
+     "title": "Claude Messages API",
+     "slug": "claude-messages-api",
+     "links": [
+      {
+       "title": "Claude API: How to get a key and use the API",
+       "url": "https://zapier.com/blog/claude-api/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "openrouter",
+   "links": [
+    {
+     "title": "What is OpenRouter? A Guide with Practical Examples",
+     "url": "https://www.codecademy.com/article/what-is-openrouter",
+     "kind": "article"
+    },
+    {
+     "title": "What is Open Router ?",
+     "url": "https://www.youtube.com/watch?v=pfT6l0yMsB0",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "--ig0Ume_BnXb9K2U7HJN",
+   "title": "What are Embeddings",
+   "subtopics": [
+    {
+     "id": "HQe9GKy3p0kTUPxojIfSF",
+     "title": "Recommendation Systems",
+     "slug": "recommendation-systems",
+     "links": [
+      {
+       "title": "What Role does AI Play in Recommendation Systems and Engines?",
+       "url": "https://www.algolia.com/blog/ai/what-role-does-ai-play-in-recommendation-systems-and-engines/",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Recommendation Engine?",
+       "url": "https://www.ibm.com/think/topics/recommendation-engine",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "TsG_I7FL-cOCSw8gvZH3r",
+     "title": "Google Gemini APi",
+     "slug": "google-gemini-api",
+     "links": [
+      {
+       "title": "Everything you need to know about the Gemini API as a developer in less than 5 minutes",
+       "url": "https://medium.com/around-the-prompt/everything-you-need-to-know-about-the-gemini-api-as-a-developer-in-less-than-5-minutes-5e75343ccff9",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to Gemini APIs and AI Studio",
+       "url": "https://www.youtube.com/watch?v=4oyqd7CB09c",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "AglWJ7gb9rTT2rMkstxtk",
+     "title": "Anomaly Detection",
+     "slug": "anomaly-detection",
+     "links": [
+      {
+       "title": "Anomaly in Embeddings",
+       "url": "https://ai.google.dev/gemini-api/tutorials/anomaly_detection",
+       "kind": "article"
+      },
+      {
+       "title": "Boosting Your Anomaly Detection With LLMs",
+       "url": "https://towardsdatascience.com/boosting-your-anomaly-detection-with-llms/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "3kRTzlLNBnXdTsAEXVu_M",
+     "title": "Hugging Face Inference SDK",
+     "slug": "hugging-face-inference-sdk",
+     "links": [
+      {
+       "title": "Endpoint Setup",
+       "url": "https://www.npmjs.com/package/@huggingface/inference",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "vnXtUupJUlyU_uCbZBbnk",
+     "title": "OpenAI-compatible APIs",
+     "slug": "openai-compatible-apis",
+     "links": [
+      {
+       "title": "OpenAI-compatible API",
+       "url": "https://bentoml.com/llm/llm-inference-basics/openai-compatible-api",
+       "kind": "article"
+      },
+      {
+       "title": "OpenAI compatibility - Gemini",
+       "url": "https://ai.google.dev/gemini-api/docs/openai",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "what-are-embeddings",
+   "links": [
+    {
+     "title": "What is Embedding? -IBM",
+     "url": "https://www.ibm.com/topics/embedding",
+     "kind": "article"
+    },
+    {
+     "title": "What are Embeddings in Machine Learning?",
+     "url": "https://www.cloudflare.com/en-gb/learning/ai/what-are-embeddings/",
+     "kind": "article"
+    },
+    {
+     "title": "What are Word Embeddings",
+     "url": "https://www.youtube.com/watch?v=wgfSDrqYMJ4",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "fr0UOXlVVctkk1K84Z8Of",
+   "title": "Embedding Models",
+   "subtopics": [
+    {
+     "id": "l6priWeJhbdUD5tJ7uHyG",
+     "title": "Open AI Embeddings API",
+     "slug": "open-ai-embeddings-api",
+     "links": [
+      {
+       "title": "Master OpenAI Embedding API",
+       "url": "https://www.youtube.com/watch?v=9oCS-VQupoc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "WcjX6p-V-Rdd77EL8Ega9",
+     "title": "Purpose and Functionality",
+     "slug": "purpose-and-functionality",
+     "links": [
+      {
+       "title": "What is a Vector Database? Top 12 Use Cases",
+       "url": "https://lakefs.io/blog/what-is-vector-databases/",
+       "kind": "article"
+      },
+      {
+       "title": "Vector Databases: Intro, Use Cases",
+       "url": "https://www.v7labs.com/blog/vector-databases",
+       "kind": "article"
+      },
+      {
+       "title": "When (Not) to Use Vector DB",
+       "url": "https://towardsdatascience.com/when-not-to-use-vector-db/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "4GArjDYipit4SLqKZAWDf",
+     "title": "Gemini Embedding",
+     "slug": "gemini-embedding",
+     "links": [
+      {
+       "title": "What are text embeddings?",
+       "url": "https://www.youtube.com/watch?v=vlcQV4j2kTo&t=117s",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "y0qD5Kb4Pf-ymIwW-tvhX",
+     "title": "Cohere",
+     "slug": "cohere",
+     "links": []
+    }
+   ],
+   "slug": "embedding-models",
+   "links": [
+    {
+     "title": "What are Embedding Models? An Overview",
+     "url": "https://www.couchbase.com/blog/embedding-models/",
+     "kind": "article"
+    },
+    {
+     "title": "Best Open-Source Embedding Models Benchmarked and Ranked",
+     "url": "https://supermemory.ai/blog/best-open-source-embedding-models-benchmarked-and-ranked/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "tt9u3oFlsjEMfPyojuqpc",
+   "title": "Vector Databases",
+   "subtopics": [
+    {
+     "id": "dSd2C9lNl-ymmCRT9_ZC3",
+     "title": "Chroma",
+     "slug": "chroma",
+     "links": [
+      {
+       "title": "Chroma Tutorials",
+       "url": "https://lablab.ai/tech/chroma",
+       "kind": "article"
+      },
+      {
+       "title": "Chroma - Chroma - Vector Database for LLM Applications",
+       "url": "https://youtu.be/Qs_y0lTJAp0?si=Z2-eSmhf6PKrEKCW",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "_Cf7S1DCvX7p1_3-tP3C3",
+     "title": "Pinecone",
+     "slug": "pinecone",
+     "links": [
+      {
+       "title": "Everything you need to know about Pinecone",
+       "url": "https://www.packtpub.com/article-hub/everything-you-need-to-know-about-pinecone-a-vector-database?srsltid=AfmBOorXsy9WImpULoLjd-42ERvTzj3pQb7C2EFgamWlRobyGJVZKKdz",
+       "kind": "article"
+      },
+      {
+       "title": "Introducing Pinecone Serverless",
+       "url": "https://www.youtube.com/watch?v=iCuR6ihHQgc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "VgUnrZGKVjAAO4n_llq5-",
+     "title": "Weaviate",
+     "slug": "weaviate",
+     "links": [
+      {
+       "title": "Advanced AI Agents with RAG",
+       "url": "https://www.youtube.com/watch?v=UoowC-hsaf0&list=PLTL2JUbrY6tVmVxY12e6vRDmY-maAXzR1",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "JurLbOO1Z8r6C3yUqRNwf",
+     "title": "FAISS",
+     "slug": "faiss",
+     "links": [
+      {
+       "title": "What Is Faiss (Facebook AI Similarity Search)?",
+       "url": "https://www.datacamp.com/blog/faiss-facebook-ai-similarity-search",
+       "kind": "article"
+      },
+      {
+       "title": "FAISS Vector Library with LangChain and OpenAI",
+       "url": "https://www.youtube.com/watch?v=ZCSsIkyCZk4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ZV_V6sqOnRodgaw4mzokC",
+     "title": "Sentence Transformers",
+     "slug": "sentence-transformers",
+     "links": [
+      {
+       "title": "What is BERT?",
+       "url": "https://h2o.ai/wiki/bert/",
+       "kind": "article"
+      },
+      {
+       "title": "SentenceTransformers Documentation",
+       "url": "https://sbert.net/",
+       "kind": "article"
+      },
+      {
+       "title": "Using Sentence Transformers at Hugging Face",
+       "url": "https://huggingface.co/docs/hub/sentence-transformers",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "rjaCNT3Li45kwu2gXckke",
+     "title": "LanceDB",
+     "slug": "lancedb",
+     "links": []
+    },
+    {
+     "id": "DwOAL5mOBgBiw-EQpAzQl",
+     "title": "Qdrant",
+     "slug": "qdrant",
+     "links": [
+      {
+       "title": "Getting started with Qdrant",
+       "url": "https://www.youtube.com/watch?v=LRcZ9pbGnno",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "dLEg4IA3F5jgc44Bst9if",
+     "title": "Models on Hugging Face",
+     "slug": "models-on-hugging-face",
+     "links": [
+      {
+       "title": "Hugging Face - Text embeddings & semantic search",
+       "url": "https://www.youtube.com/watch?v=OATCgQtNX2o",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "9kT7EEQsbeD2WDdN9ADx7",
+     "title": "Supabase",
+     "slug": "supabase",
+     "links": [
+      {
+       "title": "Supabase Vector: The Postgres Vector database",
+       "url": "https://www.youtube.com/watch?v=MDxEXKkxf2Q",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "apVYIV4EyejPft25oAvdI",
+     "title": "Jina",
+     "slug": "jina",
+     "links": []
+    },
+    {
+     "id": "j6bkm0VUgLkHdMDDJFiMC",
+     "title": "MongoDB Atlas",
+     "slug": "mongodb-atlas",
+     "links": []
+    },
+    {
+     "id": "GCn4LGNEtPI0NWYAZCRE-",
+     "title": "RAG Usecases",
+     "slug": "rag-usecases",
+     "links": [
+      {
+       "title": "Retrieval augmented generation use cases: Transforming data into insights",
+       "url": "https://www.glean.com/blog/retrieval-augmented-generation-use-cases",
+       "kind": "article"
+      },
+      {
+       "title": "Retrieval Augmented Generation (RAG) – 5 Use Cases",
+       "url": "https://theblue.ai/blog/rag-news/",
+       "kind": "article"
+      },
+      {
+       "title": "How to Train a Chatbot Using RAG and Custom Data",
+       "url": "https://towardsdatascience.com/how-to-train-a-chatbot-using-rag-and-custom-data/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to RAG",
+       "url": "https://www.youtube.com/watch?v=LmiFeXH-kq8&list=PL-pTHQz4RcBbz78Z5QXsZhe9rHuCs1Jw-",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "5TQnO9B4_LTHwqjI7iHB1",
+     "title": "Indexing Embeddings",
+     "slug": "indexing-embeddings",
+     "links": [
+      {
+       "title": "Indexing & Embeddings",
+       "url": "https://developers.llamaindex.ai/python/framework/understanding/rag/indexing/",
+       "kind": "article"
+      },
+      {
+       "title": "Vector Databases Simply Explained! (Embeddings & Indexes)",
+       "url": "https://www.youtube.com/watch?v=dN0lsF2cvm4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "qlBEXrbV88e_wAGRwO9hW",
+     "title": "RAG vs Fine-tuning",
+     "slug": "rag-vs-fine-tuning",
+     "links": [
+      {
+       "title": "RAG vs Fine Tuning: How to Choose the Right Method",
+       "url": "https://www.montecarlodata.com/blog-rag-vs-fine-tuning/",
+       "kind": "article"
+      },
+      {
+       "title": "RAG vs Finetuning — Which Is the Best Tool to Boost Your LLM Application?",
+       "url": "https://towardsdatascience.com/rag-vs-finetuning-which-is-the-best-tool-to-boost-your-llm-application-94654b1eaba7",
+       "kind": "article"
+      },
+      {
+       "title": "RAG vs Fine-tuning",
+       "url": "https://www.youtube.com/watch?v=00Q0G84kq3M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ZcbRPtgaptqKqWBgRrEBU",
+     "title": "Performing Similarity Search",
+     "slug": "performing-similarity-search",
+     "links": [
+      {
+       "title": "What is Similarity Search & How Does it work?",
+       "url": "https://www.truefoundry.com/blog/similarity-search",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "vector-databases",
+   "links": [
+    {
+     "title": "Vector Databases",
+     "url": "https://developers.cloudflare.com/vectorize/reference/what-is-a-vector-database/",
+     "kind": "article"
+    },
+    {
+     "title": "What are Vector Databases?",
+     "url": "https://www.mongodb.com/resources/basics/databases/vector-databases",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "lVhWhZGR558O-ljHobxIi",
+   "title": "What are RAGs?",
+   "subtopics": [
+    {
+     "id": "mX987wiZF7p3V_gExrPeX",
+     "title": "Chunking",
+     "slug": "chunking",
+     "links": [
+      {
+       "title": "Understanding LangChain's RecursiveCharacterTextSplitter",
+       "url": "https://dev.to/eteimz/understanding-langchains-recursivecharactertextsplitter-2846",
+       "kind": "article"
+      },
+      {
+       "title": "Chunking Strategies for LLM Applications",
+       "url": "https://www.pinecone.io/learn/chunking-strategies/",
+       "kind": "article"
+      },
+      {
+       "title": "A Guide to Chunking Strategies for Retrieval Augmented Generation",
+       "url": "https://zilliz.com/learn/guide-to-chunking-strategies-for-rag",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "grTcbzT7jKk_sIUwOTZTD",
+     "title": "Embedding",
+     "slug": "embedding",
+     "links": [
+      {
+       "title": "Understanding the role of embeddings in RAG LLMs",
+       "url": "https://www.aporia.com/learn/understanding-the-role-of-embeddings-in-rag-llms/",
+       "kind": "article"
+      },
+      {
+       "title": "Mastering RAG: How to Select an Embedding Model",
+       "url": "https://www.rungalileo.io/blog/mastering-rag-how-to-select-an-embedding-model",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "zZA1FBhf1y4kCoUZ-hM4H",
+     "title": "Vector Database",
+     "slug": "vector-database",
+     "links": [
+      {
+       "title": "How to Implement Graph RAG Using Knowledge Graphs and Vector Databases",
+       "url": "https://towardsdatascience.com/how-to-implement-graph-rag-using-knowledge-graphs-and-vector-databases-60bb69a22759",
+       "kind": "article"
+      },
+      {
+       "title": "Retrieval Augmented Generation (RAG) with Vector Databases: Expanding AI Capabilities",
+       "url": "https://objectbox.io/retrieval-augmented-generation-rag-with-vector-databases-expanding-ai-capabilities/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "OCGCzHQM2LQyUWmiqe6E0",
+     "title": "Retrieval Process",
+     "slug": "retrieval-process",
+     "links": [
+      {
+       "title": "What is Retrieval-Augmented Generation (RAG)?",
+       "url": "https://cloud.google.com/use-cases/retrieval-augmented-generation",
+       "kind": "article"
+      },
+      {
+       "title": "What Is Retrieval-Augmented Generation, aka RAG?",
+       "url": "https://blogs.nvidia.com/blog/what-is-retrieval-augmented-generation/",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "what-are-rags",
+   "links": [
+    {
+     "title": "What is RAG?",
+     "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+     "kind": "article"
+    },
+    {
+     "title": "RAG Explained: Understanding Embeddings, Similarity, and Retrieval",
+     "url": "https://towardsdatascience.com/rag-explained-understanding-embeddings-similarity-and-retrieval/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+     "kind": "article"
+    },
+    {
+     "title": "What is Retrieval-Augmented Generation? IBM",
+     "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "4_ap0rD9Gl6Ep_4jMfPpG",
+   "title": "AI Agents",
+   "subtopics": [
+    {
+     "id": "778HsQzTuJ_3c9OSn5DmH",
+     "title": "Agents Usecases",
+     "slug": "agents-usecases",
+     "links": [
+      {
+       "title": "Top 15 Use Cases Of AI Agents In Business",
+       "url": "https://www.ampcome.com/post/15-use-cases-of-ai-agents-in-business",
+       "kind": "article"
+      },
+      {
+       "title": "A Brief Guide on AI Agents: Benefits and Use Cases",
+       "url": "https://www.codica.com/blog/brief-guide-on-ai-agents/",
+       "kind": "article"
+      },
+      {
+       "title": "How to Build Effective AI Agents to Process Millions of Requests",
+       "url": "https://towardsdatascience.com/how-to-build-effective-ai-agents-to-process-millions-of-requests/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      },
+      {
+       "title": "The Complete Guide to Building AI Agents for Beginners",
+       "url": "https://youtu.be/MOyl58VF2ak?si=-QjRD_5y3iViprJX",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "voDKcKvXtyLzeZdx2g3Qn",
+     "title": "ReAct Prompting",
+     "slug": "react-prompting",
+     "links": [
+      {
+       "title": "ReAct Prompting",
+       "url": "https://www.promptingguide.ai/techniques/react",
+       "kind": "article"
+      },
+      {
+       "title": "ReAct Prompting: How We Prompt for High-Quality Results from LLMs",
+       "url": "https://www.width.ai/post/react-prompting",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "2jJnS9vRYhaS69d6OxrMh",
+     "title": "Generation",
+     "slug": "generation",
+     "links": [
+      {
+       "title": "What is RAG (Retrieval-Augmented Generation)?",
+       "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+       "kind": "article"
+      },
+      {
+       "title": "Retrieval Augmented Generation (RAG) Explained in 8 Minutes!",
+       "url": "https://www.youtube.com/watch?v=HREbdmOSQ18",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "eOqCBgBTKM8CmY3nsWjre",
+     "title": "Tools & Function Calling",
+     "slug": "tools--function-calling",
+     "links": [
+      {
+       "title": "Compare 50+ AI Agent Tools in 2026",
+       "url": "https://aimultiple.com/ai-agent-tools",
+       "kind": "article"
+      },
+      {
+       "title": "AI Agents Explained in Simple Terms for Beginners",
+       "url": "https://www.geeky-gadgets.com/ai-agents-explained-for-beginners/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "kG1bkF2oY21CJOm9zhdpn",
+     "title": "Multi-agents",
+     "slug": "multi-agents",
+     "links": [
+      {
+       "title": "What is a multi-agent system?",
+       "url": "https://www.ibm.com/think/topics/multiagent-system",
+       "kind": "article"
+      },
+      {
+       "title": "Multi-Agent Systems",
+       "url": "https://huggingface.co/learn/agents-course/en/unit2/smolagents/multi_agent_systems",
+       "kind": "article"
+      },
+      {
+       "title": "Guide to multi-agent systems (MAS)",
+       "url": "https://cloud.google.com/discover/what-is-a-multi-agent-system",
+       "kind": "article"
+      },
+      {
+       "title": "Agentic AI 103: Building Multi-Agent Teams",
+       "url": "https://towardsdatascience.com/agentic-ai-103-building-multi-agent-teams/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "WZVW8FQu6LyspSKm1C_sl",
+     "title": "Using SDKs Directly",
+     "slug": "using-sdks-directly",
+     "links": []
+    },
+    {
+     "id": "jM-Jbo0wUilhVY830hetJ",
+     "title": "Langchain",
+     "slug": "langchain",
+     "links": [
+      {
+       "title": "What is LangChain?",
+       "url": "https://www.youtube.com/watch?v=1bUy-1hGZpI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "JT4mBXOjvvrUnynA7yrqt",
+     "title": "Llama Index",
+     "slug": "llama-index",
+     "links": [
+      {
+       "title": "Introduction to LlamaIndex with Python (2025)",
+       "url": "https://www.youtube.com/watch?v=cCyYGYyCka4",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "6xaRB34_g0HGt-y1dGYXR",
+     "title": "Manual Implementation",
+     "slug": "manual-implementation",
+     "links": []
+    },
+    {
+     "id": "ebXXEhNRROjbbof-Gym4p",
+     "title": "Haystack",
+     "slug": "haystack",
+     "links": []
+    },
+    {
+     "id": "d0ontCII8KI8wfP-8Y45R",
+     "title": "RAGFlow",
+     "slug": "ragflow",
+     "links": [
+      {
+       "title": "RagFlow: Ultimate RAG Engine",
+       "url": "https://www.youtube.com/watch?v=ApA-7G7FGRc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Sm0Ne5Nx72hcZCdAcC0C2",
+     "title": "OpenAI AgentKit & Agent SDK",
+     "slug": "openai-agentkit--agent-sdk",
+     "links": [
+      {
+       "title": "OpenAI Agents SDK Tutorial (FULL SERIES)",
+       "url": "https://www.youtube.com/watch?v=gFcAfU3V1Zo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "xXLyuUNrKEc32XLQxMjgT",
+     "title": "Claude Agent SDK",
+     "slug": "claude-agent-sdk",
+     "links": [
+      {
+       "title": "Getting Started with the Claude Agent SDK",
+       "url": "https://www.kdnuggets.com/getting-started-with-the-claude-agent-sdk",
+       "kind": "article"
+      },
+      {
+       "title": "Building Custom AI Agents Just Got EASIER - Claude Agent SDK",
+       "url": "https://www.youtube.com/watch?v=NsROagHaKxA",
+       "kind": "video"
+      },
+      {
+       "title": "Claude Agents SDK BEATS all Agent Framework! (Beginners Guide)",
+       "url": "https://www.youtube.com/watch?v=i6N8oQQ0tUE",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "ai-agents",
+   "links": [
+    {
+     "title": "Building an AI Agent Tutorial - LangChain",
+     "url": "https://python.langchain.com/docs/tutorials/agents/",
+     "kind": "article"
+    },
+    {
+     "title": "How to Design My First AI Agent",
+     "url": "https://towardsdatascience.com/how-to-design-my-first-ai-agent/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+     "kind": "article"
+    },
+    {
+     "title": "The Complete Guide to Building AI Agents for Beginners",
+     "url": "https://youtu.be/MOyl58VF2ak?si=-QjRD_5y3iViprJX",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "AeHkNU-uJ_gBdo5-xdpEu",
+   "title": "Model Context Protocol (MCP)",
+   "subtopics": [
+    {
+     "id": "AxzTGDCC2Ftp4G66U4Uqr",
+     "title": "Vertex AI Agent Builder",
+     "slug": "vertex-ai-agent-builder",
+     "links": [
+      {
+       "title": "Vertex AI Tutorial: A Comprehensive Guide For Beginners",
+       "url": "https://www.datacamp.com/tutorial/vertex-ai-tutorial",
+       "kind": "article"
+      },
+      {
+       "title": "Introduction to Vertex AI Studio",
+       "url": "https://www.youtube.com/watch?v=KWarqNq195M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "MabZ9jOrSj539C5qZrVBd",
+     "title": "MCP Host",
+     "slug": "mcp-host",
+     "links": []
+    },
+    {
+     "id": "po0fIZYaFhRbNlza7sB37",
+     "title": "MCP Client",
+     "slug": "mcp-client",
+     "links": [
+      {
+       "title": "The Complete Guide to Building AI Agents for Beginners",
+       "url": "https://youtu.be/MOyl58VF2ak?si=-QjRD_5y3iViprJX",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "mbp2NoL-VZ5hZIIblNBXt",
+     "title": "Google ADK",
+     "slug": "google-adk",
+     "links": []
+    },
+    {
+     "id": "8Xkd88EjX3GE_9DWQhr7G",
+     "title": "MCP Server",
+     "slug": "mcp-server",
+     "links": [
+      {
+       "title": "Awesome MCP Servers",
+       "url": "https://mcpservers.org/",
+       "kind": "article"
+      },
+      {
+       "title": "The Complete Guide to Building AI Agents for Beginners",
+       "url": "https://youtu.be/MOyl58VF2ak?si=-QjRD_5y3iViprJX",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Z0920V57_ziDhXbQJMN9O",
+     "title": "Data Layer",
+     "slug": "data-layer",
+     "links": []
+    },
+    {
+     "id": "cUyLT6ctYQ1pgmodCKREq",
+     "title": "Prompt Injection Attacks",
+     "slug": "prompt-injection-attacks",
+     "links": [
+      {
+       "title": "Prompt Injection in LLMs",
+       "url": "https://www.promptingguide.ai/prompts/adversarial-prompting/prompt-injection",
+       "kind": "article"
+      },
+      {
+       "title": "What is a Prompt Injection Attack?",
+       "url": "https://www.wiz.io/academy/prompt-injection-attack",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "o4gHDZ5p9lyeHuCAPvAKz",
+     "title": "Transport Layer",
+     "slug": "transport-layer",
+     "links": []
+    },
+    {
+     "id": "sWBT-j2cRuFqRFYtV_5TK",
+     "title": "Security and Privacy Concerns",
+     "slug": "security-and-privacy-concerns",
+     "links": [
+      {
+       "title": "Examining Privacy Risks in AI Systems",
+       "url": "https://transcend.io/blog/ai-and-privacy",
+       "kind": "article"
+      },
+      {
+       "title": "AI Is Dangerous, but Not for the Reasons You Think | Sasha Luccioni | TED",
+       "url": "https://www.youtube.com/watch?v=eXdVDhOGqoE",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "model-context-protocol-mcp",
+   "links": [
+    {
+     "title": "Discover more articles on MCP",
+     "url": "https://towardsdatascience.com/tag/mcp/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "8ndKHDJgL_gYwaXC7XMer",
+   "title": "AI Safety and Ethics",
+   "subtopics": [
+    {
+     "id": "lhIU0ulpvDAn1Xc3ooYz_",
+     "title": "Bias and Fairness",
+     "slug": "bias-and-fairness",
+     "links": [
+      {
+       "title": "What Do We Do About the Biases in AI?",
+       "url": "https://hbr.org/2019/10/what-do-we-do-about-the-biases-in-ai",
+       "kind": "article"
+      },
+      {
+       "title": "AI Bias: What It Is and How to Prevent It",
+       "url": "https://builtin.com/artificial-intelligence/ai-bias",
+       "kind": "article"
+      },
+      {
+       "title": "What about fairness, bias and discrimination?",
+       "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/what-about-fairness-bias-and-discrimination/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "oLGfKjcqBzJ3vd6Cg-T1B",
+     "title": "Building an MCP Server",
+     "slug": "building-an-mcp-server",
+     "links": [
+      {
+       "title": "MCP server: A step-by-step guide to building from scratch",
+       "url": "https://composio.dev/blog/mcp-server-step-by-step-guide-to-building-from-scrtch",
+       "kind": "article"
+      },
+      {
+       "title": "Build and Ship Any MCP Server in MINUTES (Full Guide)",
+       "url": "https://www.youtube.com/watch?v=Zw3sfAIpeH8",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "0Rk0rCbmRFJT2GKwUibQS",
+     "title": "Building an MCP Client",
+     "slug": "building-an-mcp-client",
+     "links": [
+      {
+       "title": "MCP Client - Step by Step Guide to Building from Scratch",
+       "url": "https://composio.dev/blog/mcp-client-step-by-step-guide-to-building-from-scratch",
+       "kind": "article"
+      },
+      {
+       "title": "Create an MCP Client in Python - FastAPI Tutorial",
+       "url": "https://www.youtube.com/watch?v=mhdGVbJBswA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "ljZLa3yjQpegiZWwtnn_q",
+     "title": "Content Moderation APIs",
+     "slug": "content-moderation-apis",
+     "links": [
+      {
+       "title": "How to use the moderation API",
+       "url": "https://cookbook.openai.com/examples/how_to_use_moderation",
+       "kind": "article"
+      },
+      {
+       "title": "Content moderation: What it is, how it works, and the best APIs",
+       "url": "https://www.assemblyai.com/blog/content-moderation-what-it-is-how-it-works-best-apis-2",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "H-G93SsEgsA_NGL_v4hPv",
+     "title": "Connect to Local Server",
+     "slug": "connect-to-local-server",
+     "links": [
+      {
+       "title": "How to Build and Host Your Own MCP Servers in Easy Steps",
+       "url": "https://collabnix.com/how-to-build-and-host-your-own-mcp-servers-in-easy-steps/",
+       "kind": "article"
+      },
+      {
+       "title": "Local MCP Servers for Cursor (Step by step)",
+       "url": "https://www.youtube.com/watch?v=_Qr0WTgR5EM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "4Q5x2VCXedAWISBXUIyin",
+     "title": "Adding end-user IDs in prompts",
+     "slug": "adding-end-user-ids-in-prompts",
+     "links": []
+    },
+    {
+     "id": "2t4uINxmzfx8FUF-_i_2B",
+     "title": "Connect to Remote Server",
+     "slug": "connect-to-remote-server",
+     "links": [
+      {
+       "title": "Remote MCP Servers",
+       "url": "https://mcpservers.org/remote-mcp-servers",
+       "kind": "article"
+      },
+      {
+       "title": "Deploy Remote MCP Servers in Python (Step by Step)",
+       "url": "https://www.youtube.com/watch?v=wXAqv8uvY0M",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Pt-AJmSJrOxKvolb5_HEv",
+     "title": "Conducting adversarial testing",
+     "slug": "conducting-adversarial-testing",
+     "links": [
+      {
+       "title": "Adversarial Testing for Generative AI",
+       "url": "https://developers.google.com/machine-learning/resources/adv-testing",
+       "kind": "article"
+      },
+      {
+       "title": "Adversarial Testing: Definition, Examples and Resources",
+       "url": "https://www.leapwork.com/blog/adversarial-testing",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "qmx6OHqx4_0JXVIv8dASp",
+     "title": "Robust prompt engineering",
+     "slug": "robust-prompt-engineering",
+     "links": [
+      {
+       "title": "Effective Prompt Engineering: A Comprehensive Guide",
+       "url": "https://medium.com/@nmurugs/effective-prompt-engineering-a-comprehensive-guide-803160c571ed",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "cdapQf0Owxdx6olAHTrbq",
+     "title": "Tracing & logging",
+     "slug": "tracing--logging",
+     "links": [
+      {
+       "title": "A guide to LLM debugging, tracing, and monitoring",
+       "url": "https://wandb.ai/onlineinference/genai-research/reports/A-guide-to-LLM-debugging-tracing-and-monitoring--VmlldzoxMzk1MjAyOQ",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "t1SObMWkDZ1cKqNNlcd9L",
+     "title": "Know your Customers / Usecases",
+     "slug": "know-your-customers--usecases",
+     "links": [
+      {
+       "title": "Assigning Roles",
+       "url": "https://learnprompting.org/docs/basics/roles",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "CG3XTMPug98s-EP0_rn1Y",
+     "title": "Cost/latency monitoring",
+     "slug": "costlatency-monitoring",
+     "links": [
+      {
+       "title": "The LLM Inference Trilemma: Throughput, Latency, Cost",
+       "url": "https://www.digitalocean.com/blog/llm-inference-tradeoffs",
+       "kind": "article"
+      },
+      {
+       "title": "LLM Cost Optimization: 5 Levers That Cut API Spend 70-85%",
+       "url": "https://www.morphllm.com/llm-cost-optimization",
+       "kind": "article"
+      }
+     ]
+    }
+   ],
+   "slug": "ai-safety-and-ethics",
+   "links": [
+    {
+     "title": "Understanding Artificial Intelligence Ethics and Safety",
+     "url": "https://www.turing.ac.uk/news/publications/understanding-artificial-intelligence-ethics-and-safety",
+     "kind": "article"
+    },
+    {
+     "title": "The Hidden Security Risks of LLMs",
+     "url": "https://towardsdatascience.com/the-hidden-security-risks-of-llms/?utm_source=roadmap&utm_medium=Referral&utm_campaign=TDS+roadmap+integration",
+     "kind": "article"
+    },
+    {
+     "title": "What is AI Ethics?",
+     "url": "https://www.youtube.com/watch?v=aGwYtUzMQUk",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "1bBgMVISENC-XBwuZFlUk",
+   "title": "LLM Observability",
+   "subtopics": [
+    {
+     "id": "ONLDyczNacGVZGojYyJrU",
+     "title": "Constraining outputs and inputs",
+     "slug": "constraining-outputs-and-inputs",
+     "links": [
+      {
+       "title": "Preventing Prompt Injection",
+       "url": "https://learnprompting.org/docs/prompt_hacking/defensive_measures/introduction",
+       "kind": "article"
+      },
+      {
+       "title": "Introducing Structured Outputs in the API - OpenAI",
+       "url": "https://openai.com/index/introducing-structured-outputs-in-the-api/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "3gwVG4XaO83z3Yzdd84Z-",
+     "title": "Production monitoring",
+     "slug": "production-monitoring",
+     "links": [
+      {
+       "title": "LLM Observability: The Complete Guide to Monitoring LLMs in Production",
+       "url": "https://www.swept.ai/post/llm-observability-complete-guide",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "bN_ReFUQgkJmWOAFMLXMg",
+     "title": "LangSmith",
+     "slug": "langsmith",
+     "links": [
+      {
+       "title": "Why Evals Matter | LangSmith Evaluations",
+       "url": "https://www.youtube.com/watch?v=vygFgCNR7WA&list=PLfaIDFEXuae0um8Fj0V4dHG37fGFU8Q5S",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Xw6-crHimGrVC1u1xujc6",
+     "title": "Langfuse",
+     "slug": "langfuse",
+     "links": [
+      {
+       "title": "Get Started with Langfuse - Open-Source LLM Monitoring",
+       "url": "https://www.youtube.com/watch?v=epnPfe5am3I&list=PL4v4zZF1rGG5slCdloT33O7Qe_Zq1zHfo",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "llm-observability",
+   "links": [
+    {
+     "title": "What Is AI Observability? A Guide for Developers",
+     "url": "https://roadmap.sh/ai-engineer/ai-observability",
+     "kind": "article"
+    },
+    {
+     "title": "What is LLM observability?",
+     "url": "https://www.ibm.com/think/topics/llm-observability",
+     "kind": "article"
+    },
+    {
+     "title": "LLM Evaluation and AI Observability for Agent Monitoring",
+     "url": "https://blog.jetbrains.com/pycharm/2026/05/llm-evaluation-and-ai-observability-for-agent-monitoring/",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "FJ3ZwbTdiFyebrFi96tnz",
+   "title": "LLM Evaluations",
+   "subtopics": [
+    {
+     "id": "82LE-qxw1H_FYfVUdgkN9",
+     "title": "Helicone",
+     "slug": "helicone",
+     "links": [
+      {
+       "title": "ES  Skip navigation Helicone tutorial     Create   Avatar image Helicone AI — The Open-source LLM Observability for Developers",
+       "url": "https://www.youtube.com/watch?v=RNFa8bl3RdE",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "jx57heeBnacrlCyQPhlEi",
+     "title": "Arize AI",
+     "slug": "arize-ai",
+     "links": [
+      {
+       "title": "How to Evaluate Tool-Calling Agents",
+       "url": "https://www.youtube.com/watch?v=JytjrbDaI44&list=PL86ARIu_ElO5F3LCwM-k3ZDhvnuigxqbw",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "kSDTJK74Tq0KHBfIawJuT",
+     "title": "Deterministic Evals",
+     "slug": "deterministic-evals",
+     "links": [
+      {
+       "title": "How I Built Deterministic LLM Evaluation Metrics for DeepEval",
+       "url": "https://www.confident-ai.com/blog/how-i-built-deterministic-llm-evaluation-metrics-for-deepeval",
+       "kind": "article"
+      },
+      {
+       "title": "Demystifying evals for AI agents",
+       "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "LJ6_U5lOdc0uRngutj7Ro",
+     "title": "Model-Based Evals",
+     "slug": "model-based-evals",
+     "links": [
+      {
+       "title": "LLM as a Judge: What It Is, How It Works, and Best Practices",
+       "url": "https://roadmap.sh/ai-engineer/llm-as-a-judge",
+       "kind": "article"
+      },
+      {
+       "title": "LLM as a Judge: Scaling AI Evaluation Strategies",
+       "url": "https://www.youtube.com/watch?v=trfUBIDeI1Y",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "sGR9qcro68KrzM8qWxcH8",
+     "title": "Multimodal AI Usecases",
+     "slug": "multimodal-ai-usecases",
+     "links": []
+    }
+   ],
+   "slug": "llm-evaluations",
+   "links": [
+    {
+     "title": "LLM evaluation: a beginner's guide",
+     "url": "https://www.evidentlyai.com/llm-guide/llm-evaluation",
+     "kind": "article"
+    },
+    {
+     "title": "Welcome to the LLM evaluation course",
+     "url": "https://www.youtube.com/watch?v=rHs0sP7b5fM&list=PL9omX6impEuMgDFCK_NleIB0sMzKs2boI",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "Bkzi3QyzKyHxcHE7sodRZ",
+   "title": "Regression Testing",
+   "subtopics": [
+    {
+     "id": "QIx5nT75l2Cn2q75-TxfD",
+     "title": "Human Evals",
+     "slug": "human-evals",
+     "links": [
+      {
+       "title": "LLM-as-a-judge vs. human evaluation: Why together is better",
+       "url": "https://www.superannotate.com/blog/llm-as-a-judge-vs-human-evaluation",
+       "kind": "article"
+      },
+      {
+       "title": "How to run human-in-the-loop evals for LLM apps",
+       "url": "https://www.braintrust.dev/articles/human-in-the-loop-evals-for-llm-apps",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "fzVq4hGoa2gdbIzoyY1Zp",
+     "title": "Image Understanding",
+     "slug": "image-understanding",
+     "links": [
+      {
+       "title": "Low or High Fidelity Image Understanding - OpenAI",
+       "url": "https://platform.openai.com/docs/guides/images",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "Z8MBleL51wJuV9BkS1djI",
+     "title": "Evaluation Metrics",
+     "slug": "evaluation-metrics",
+     "links": [
+      {
+       "title": "LLM evaluation metrics and methods, explained simply",
+       "url": "https://www.evidentlyai.com/llm-guide/llm-evaluation-metrics",
+       "kind": "article"
+      },
+      {
+       "title": "A list of metrics for evaluating LLM-generated content",
+       "url": "https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/generative-ai/working-with-llms/evaluation/list-of-eval-metrics",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "49BWxYVFpIgZCCqsikH7l",
+     "title": "Image Generation",
+     "slug": "image-generation",
+     "links": [
+      {
+       "title": "How DALL-E 2 Actually Works",
+       "url": "https://www.assemblyai.com/blog/how-dall-e-2-actually-works/",
+       "kind": "article"
+      },
+      {
+       "title": "How AI Image Generators Work (Stable Diffusion / Dall-E)",
+       "url": "https://www.youtube.com/watch?v=1CIpzeNxIhU",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "TxaZCtTCTUfwCxAJ2pmND",
+     "title": "Video Understanding",
+     "slug": "video-understanding",
+     "links": [
+      {
+       "title": "Video Understanding",
+       "url": "https://dl.acm.org/doi/10.1145/3503161.3551600",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "hyN5v8dg1lHJLpdZZdtJE",
+     "title": "DeepEval",
+     "slug": "deepeval",
+     "links": [
+      {
+       "title": "How to Setup DeepEval for Fast, Easy, and Powerful LLM Evaluations",
+       "url": "https://www.youtube.com/watch?v=7YgpH5PauRM",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "CZ_-PSDzzSrSon5XdzLen",
+     "title": "RAGAS",
+     "slug": "ragas",
+     "links": [
+      {
+       "title": "RAGAS: How to Evaluate a RAG Application",
+       "url": "https://www.youtube.com/watch?v=5fp6e5nhJRk",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "mxQYB820447DC6kogyZIL",
+     "title": "Audio Processing",
+     "slug": "audio-processing",
+     "links": [
+      {
+       "title": "The State of Audio Processing",
+       "url": "https://appwrite.io/blog/post/state-of-audio-processing",
+       "kind": "article"
+      },
+      {
+       "title": "Audio Signal Processing for Machine Learning",
+       "url": "https://www.youtube.com/watch?v=iCwMQJnKk2c",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "regression-testing",
+   "links": [
+    {
+     "title": "Automated Regression Testing: The Complete 2026 Guide",
+     "url": "https://roadmap.sh/ai-engineer/automated-regression-testing",
+     "kind": "article"
+    },
+    {
+     "title": "Watch the language: A tutorial on regression testing for LLMs",
+     "url": "https://www.evidentlyai.com/blog/llm-regression-testing-tutorial",
+     "kind": "article"
+    },
+    {
+     "title": "Regression Testing for LLMs: Golden Datasets Explained",
+     "url": "https://www.youtube.com/watch?v=7vqU_Yj5kUc",
+     "kind": "video"
+    }
+   ]
+  },
+  {
+   "id": "W7cKPt_UxcUgwp8J6hS4p",
+   "title": "Multimodal AI",
+   "subtopics": [
+    {
+     "id": "GCERpLz5BcRtWPpv-asUz",
+     "title": "Text-to-Speech",
+     "slug": "text-to-speech",
+     "links": [
+      {
+       "title": "What is Text-to-Speech?",
+       "url": "https://aws.amazon.com/polly/what-is-text-to-speech/",
+       "kind": "article"
+      },
+      {
+       "title": "From Text to Speech: A Deep Dive into TTS Technologies",
+       "url": "https://medium.com/@zilliz_learn/from-text-to-speech-a-deep-dive-into-tts-technologies-18ea409f20e8",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "jQX10XKd_QM5wdQweEkVJ",
+     "title": "Speech-to-Text",
+     "slug": "speech-to-text",
+     "links": [
+      {
+       "title": "What is Speech to Text?",
+       "url": "https://aws.amazon.com/what-is/speech-to-text/",
+       "kind": "article"
+      },
+      {
+       "title": "Turn Speech into Text using Google AI",
+       "url": "https://cloud.google.com/speech-to-text",
+       "kind": "article"
+      },
+      {
+       "title": "How is Speech to Text Used?",
+       "url": "https://h2o.ai/wiki/speech-to-text/",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "wr5ddjutC-fX_ixysTHaT",
+     "title": "Claude Code",
+     "slug": "claude-code",
+     "links": [
+      {
+       "title": "Claude Cowork vs. Code vs. Chat: When to use each",
+       "url": "https://roadmap.sh/claude-code/vs-cowork-vs-chat",
+       "kind": "article"
+      },
+      {
+       "title": "Vibe coding tutorial: Build your first app with Claude Code",
+       "url": "https://roadmap.sh/vibe-coding/tutorial",
+       "kind": "article"
+      }
+     ]
+    },
+    {
+     "id": "hzeEo8COf2l07iu5EdlFo",
+     "title": "Gemini",
+     "slug": "gemini",
+     "links": [
+      {
+       "title": "Welcome to the Gemini era",
+       "url": "https://www.youtube.com/watch?v=_fuimO6ErKI",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "XY2l96sry3WyLzzo3KUeU",
+     "title": "Codex",
+     "slug": "codex",
+     "links": [
+      {
+       "title": "Claude Code or Codex? How to Pick the Right AI Agent",
+       "url": "https://roadmap.sh/claude-code/vs-codex",
+       "kind": "article"
+      },
+      {
+       "title": "Getting started with Codex",
+       "url": "https://www.youtube.com/watch?v=px7XlbYgk7I",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "MWhoqhNnBaoeCdN_8i15k",
+     "title": "Cursor",
+     "slug": "cursor",
+     "links": [
+      {
+       "title": "Claude Code vs Cursor: Which AI Coding Tool To Choose",
+       "url": "https://roadmap.sh/claude-code/vs-cursor",
+       "kind": "article"
+      },
+      {
+       "title": "Cursor AI Tutorial for Beginners",
+       "url": "https://www.youtube.com/watch?v=3289vhOUdKA",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "CRrqa-dBw1LlOwVbrZhjK",
+     "title": "OpenAI Vision API",
+     "slug": "openai-vision-api",
+     "links": [
+      {
+       "title": "OpenAI Vision API Crash Course",
+       "url": "https://www.youtube.com/watch?v=ZjkS11DSeEk",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "multimodal-ai",
+   "links": [
+    {
+     "title": "A Multimodal World - Hugging Face",
+     "url": "https://huggingface.co/learn/computer-vision-course/en/unit4/multimodal-models/a_multimodal_world",
+     "kind": "article"
+    },
+    {
+     "title": "Multimodal AI - Google",
+     "url": "https://cloud.google.com/use-cases/multimodal-ai?hl=en",
+     "kind": "article"
+    },
+    {
+     "title": "What Is Multimodal AI? A Complete Introduction",
+     "url": "https://www.splunk.com/en_us/blog/learn/multimodal-ai.html",
+     "kind": "article"
+    }
+   ]
+  },
+  {
+   "id": "NYge7PNtfI-y6QWefXJ4d",
+   "title": "Development Tools",
+   "subtopics": [
+    {
+     "id": "Xsl8mx6J182TxPPtNP471",
+     "title": "OpenCode",
+     "slug": "windsurf",
+     "links": [
+      {
+       "title": "Devin AI Is the Future of Coding… Full Tutorial",
+       "url": "https://www.youtube.com/watch?v=GFlFABWeqDc",
+       "kind": "video"
+      },
+      {
+       "title": "Devin AI Tutorial - 2026 | How to Use Devin AI? (Step-by-step Guide)",
+       "url": "https://www.youtube.com/watch?v=X533xEtOEDo",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "Ubk4GN0Z4XlDJ3EbRXdxg",
+     "title": "Replit",
+     "slug": "replit",
+     "links": [
+      {
+       "title": "What is Replit? An honest look at the AI app builder in 2025",
+       "url": "https://www.eesel.ai/blog/replit",
+       "kind": "article"
+      },
+      {
+       "title": "Getting Started with Replit",
+       "url": "https://www.youtube.com/watch?v=St95nPOwsa8&list=PLto9KpJAqHMTzEMDAFT4r5LlI4NByngyT",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "LKFwwjtcawJ4Z12X102Cb",
+     "title": "DALL-E API",
+     "slug": "dall-e-api",
+     "links": [
+      {
+       "title": "DALL E API - Introduction (Generative AI Pictures from OpenAI)",
+       "url": "https://www.youtube.com/watch?v=Zr6vAWwjHN0",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "6y73FLjshnqxV8BTGUeiu",
+     "title": "NanoBanana API",
+     "slug": "nanobanana-api",
+     "links": []
+    },
+    {
+     "id": "OTBd6cPUayKaAM-fLWdSt",
+     "title": "Whisper API",
+     "slug": "whisper-api",
+     "links": []
+    },
+    {
+     "id": "EIDbwbdolR_qsNKVDla6V",
+     "title": "Hugging Face Models",
+     "slug": "hugging-face-models",
+     "links": [
+      {
+       "title": "How to Use Pretrained Models from Hugging Face in a Few Lines of Code",
+       "url": "https://www.youtube.com/watch?v=ntz160EnWIc",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "j9zD3pHysB1CBhLfLjhpD",
+     "title": "LangChain for Multimodal Apps",
+     "slug": "langchain-for-multimodal-apps",
+     "links": [
+      {
+       "title": "Build a Multimodal GenAI App with LangChain and Gemini LLMs",
+       "url": "https://www.youtube.com/watch?v=bToMzuiOMhg",
+       "kind": "video"
+      }
+     ]
+    },
+    {
+     "id": "akQTCKuPRRelj2GORqvsh",
+     "title": "LlamaIndex for Multimodal Apps",
+     "slug": "llamaindex-for-multimodal-apps",
+     "links": [
+      {
+       "title": "Multi-modal Retrieval Augmented Generation with LlamaIndex",
+       "url": "https://www.youtube.com/watch?v=35RlrrgYDyU",
+       "kind": "video"
+      }
+     ]
+    }
+   ],
+   "slug": "development-tools",
+   "links": []
+  }
+ ]
+}
