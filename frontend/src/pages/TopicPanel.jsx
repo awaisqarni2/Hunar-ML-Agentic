@@ -301,15 +301,33 @@ export default function TopicPanel({ panel, goal, roadmapId, onClose, onStatusCh
             {videoChoices.length > 0 && (
               <div className="tp-video-choices">
                 <h4>Choose a video</h4>
-                {videoChoices.map((choice) => (
-                  <div key={choice.video_id} className="tp-video-choice">
-                    <b>{choice.slot}</b>: {choice.title || choice.video_id}
-                    {choice.channel ? <> • {choice.channel}</> : null}
-                    <button type="button" onClick={() => chooseVideo(choice)} disabled={chosenVideoId === choice.video_id}>
-                      {chosenVideoId === choice.video_id ? 'Chosen' : 'Choose'}
-                    </button>
-                  </div>
-                ))}
+                {videoChoices.map((choice) => {
+                  const mins = Math.round((choice.duration_seconds || 0) / 60);
+                  const breakdown = choice.score_breakdown || {};
+                  return (
+                    <div key={choice.video_id} className="tp-video-choice">
+                      {choice.thumbnail_url && <img src={choice.thumbnail_url} alt="" loading="lazy" style={{ width: 96, borderRadius: 8 }} />}
+                      <div>
+                        <span className="pill pill-b">{choice.slot}</span>
+                        {choice.language && <span className="pill pill-t">{choice.language}</span>}
+                        <b>{choice.title || choice.video_id}</b>
+                        <p className="sub">{choice.channel || 'Channel not stored'}{mins ? ` • ${mins} min` : ''}{choice.views ? ` • ${choice.views} views` : ''}{choice.year ? ` • ${choice.year}` : ''}</p>
+                        <p className="sub">{choice.planned_minutes || mins} min total if you choose this{choice.chapter_timestamp ? ` • starts ${choice.chapter_timestamp}` : ''}</p>
+                        {choice.verified_at && <p className="sub">Offline info as of {choice.verified_at}</p>}
+                        <details>
+                          <summary>Compare scores</summary>
+                          {Object.entries(breakdown).map(([name, value]) => (
+                            <div key={name}><span>{name}</span><progress max="1" value={Number(value) || 0} /></div>
+                          ))}
+                        </details>
+                        <button type="button" onClick={() => chooseVideo(choice)} disabled={chosenVideoId === choice.video_id}>
+                          {chosenVideoId === choice.video_id ? 'Chosen' : 'Choose'}
+                        </button>
+                        {choice.url && <a href={choice.url} target="_blank" rel="noreferrer">Open on YouTube ↗</a>}
+                      </div>
+                    </div>
+                  );
+                })}
                 {videoNote && <p className="sub">{videoNote}</p>}
               </div>
             )}

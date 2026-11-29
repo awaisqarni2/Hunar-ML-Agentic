@@ -423,6 +423,10 @@ export default function ModuleCard({
       {moduleMeta?.why_this && (
         <div className="rm-mod-why">
           <b>💡 Why this?</b> {moduleMeta.why_this.replace(/^why this:\s*/i, '')}
+          {moduleMeta.confidence && <span className="pill pill-b">Confidence: {moduleMeta.confidence}</span>}
+          {Array.isArray(moduleMeta.evidence) && moduleMeta.evidence.slice(0, 3).map((ev, i) => (
+            <span key={i} className="pill pill-t">{typeof ev === 'string' ? ev : (ev.claim || ev.title || 'Evidence')}</span>
+          ))}
         </div>
       )}
 

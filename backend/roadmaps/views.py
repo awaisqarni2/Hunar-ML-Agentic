@@ -1869,14 +1869,23 @@ def _video_candidates(roadmap, target_type, target_id):
             if not url:
                 continue
             video_id = url.rstrip("/").split("v=")[-1].split("/")[-1][:80] or f"video-{milestone.id}-{index}"
+            # Honest metadata only: unknown views/year/language stay
+            # empty instead of being invented for the card UI.
+            duration = int(item.get("video_duration_seconds") or (int(item.get("minutes") or 30) * 60))
             candidates.append({
                 "video_id": video_id, "url": url,
+                "thumbnail_url": f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg" if len(video_id) == 11 else "",
                 "title": item.get("video_title") or item.get("title") or "",
                 "channel": item.get("video_channel") or "",
-                "duration_seconds": int(item.get("minutes") or 30) * 60,
-                "views": int(item.get("views") or 100000), "likes": int(item.get("likes") or 1000),
+                "duration_seconds": duration,
+                "planned_minutes": max(int(duration / 60 * 1.3), 1),
+                "views": int(item.get("views") or 0), "likes": int(item.get("likes") or 0),
+                "year": item.get("video_year") or item.get("year") or None,
                 "transcript": f"{item.get('title', '')} {item.get('description', '')}",
-                "channel_trusted": True, "language": "en",
+                "channel_trusted": bool(item.get("channel_trusted", False)),
+                "language": item.get("video_language") or item.get("language") or "",
+                "verified_at": item.get("verified_at") or item.get("video_verified_at") or "",
+                "chapter_timestamp": item.get("chapter_timestamp") or "",
                 "milestone_id": milestone.id, "item_index": index,
                 "topic_title": item.get("title") or "",
             })
