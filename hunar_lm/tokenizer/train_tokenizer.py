@@ -72,3 +72,12 @@ def encode(text, tokenizer):
 
 def save_tokenizer(tokenizer, path):
     Path(path).write_text(json.dumps(tokenizer, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def fertility(texts, tokenizer):
+    """Average tokens per word; Roman Urdu should stay <= 2.2."""
+    words = tokens = 0
+    for text in texts or []:
+        words += max(1, len(_words(text)))
+        tokens += len(encode(text, tokenizer))
+    return round(tokens / words, 4) if words else 0.0

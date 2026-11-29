@@ -42,3 +42,17 @@ def split_by_topic(documents, holdout_every=20):
     for doc in documents:
         (holdout if doc.get("topic", "") in held_topics else train).append(doc)
     return train, holdout
+
+
+def kb_texts(roadmaps):
+    """Plain texts from KB roadmaps for tokenizer/smoke training."""
+    texts = []
+    for roadmap in roadmaps or []:
+        title = (roadmap.get("title") or {}).get("en", "")
+        for phase in roadmap.get("phases") or []:
+            for module in phase.get("modules") or []:
+                module_title = (module.get("title") or {}).get("en", "")
+                desc = (module.get("description") or {}).get("en", "")
+                topics = ", ".join((topic.get("title") or {}).get("en", "") for topic in module.get("topics") or [])
+                texts.append(f"{title}. {module_title}. {desc} Topics: {topics}.")
+    return [clean_text(text) for text in texts if clean_text(text)]

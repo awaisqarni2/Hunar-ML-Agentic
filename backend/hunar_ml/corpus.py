@@ -93,6 +93,22 @@ def build_corpus():
                         "category": "resource",
                         "retrieved_at": today,
                     })
+    # Add KB core roadmaps so offline answers cover every catalogue role,
+    # not only the 13 stored snapshots.
+    try:
+        from knowledge.kb_build import build_kb
+        for roadmap in build_kb()[0]:
+            title = (roadmap.get("title") or {}).get("en", roadmap.get("id", "Roadmap"))
+            for phase in roadmap.get("phases") or []:
+                for module in phase.get("modules") or []:
+                    module_title = (module.get("title") or {}).get("en", "")
+                    desc = (module.get("description") or {}).get("en", "")
+                    topics = ", ".join((topic.get("title") or {}).get("en", "") for topic in module.get("topics") or [])
+                    content = f"{title}: {module_title}. {desc} Topics: {topics}.".strip()
+                    chunks.append({"title": f"{title} — {module_title}", "url": "", "content": content,
+                                   "text": content, "category": "kb_core", "retrieved_at": today})
+    except Exception:
+        pass
     return chunks
 
 

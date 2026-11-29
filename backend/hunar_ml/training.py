@@ -27,8 +27,29 @@ def split_examples(examples):
     return train, test
 
 
+def core_examples():
+    """Intent examples from the 100+ core roadmap samples."""
+    # Import from repo root; fall back to no extras if unavailable.
+    try:
+        import sys
+        from pathlib import Path
+        repo_root = Path(__file__).resolve().parents[2]
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
+        from hunar_lm.data.core_samples import build_core_roadmap_samples
+        from knowledge.kb_build import build_kb
+        samples = build_core_roadmap_samples(build_kb()[0])
+    except Exception:
+        return []
+    examples = []
+    for sample in samples:
+        label = "ROADMAP" if "roadmap" in sample["user"].lower() else "GENERAL"
+        examples.append((label, sample["user"]))
+    return examples
+
+
 def main():
-    examples = load_examples()
+    examples = load_examples() + core_examples()
     train, test = split_examples(examples)
     model = train_naive_bayes(train)
     correct = sum(1 for label, text in test if predict_intent(text, model) == label)
@@ -43,7 +64,7 @@ def main():
         "held_out_examples": len(test),
         "held_out_accuracy": accuracy,
         "runtime_external_apis": [],
-        "notes": "Trained locally from Hunar seed examples; retrain after adding examples.",
+        "notes": "Trained locally from Hunar seed + 100+ core roadmap examples; transformer training still runs on Kaggle.",
     }
     CARD_PATH.write_text(json.dumps(card, indent=2), encoding="utf-8")
     print(json.dumps(card, indent=2))

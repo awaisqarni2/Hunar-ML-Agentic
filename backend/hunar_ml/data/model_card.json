@@ -9,9 +9,9 @@
     "SETTINGS",
     "GENERAL"
   ],
-  "training_examples": 39,
-  "held_out_examples": 8,
-  "held_out_accuracy": 0.625,
+  "training_examples": 165,
+  "held_out_examples": 38,
+  "held_out_accuracy": 0.9737,
   "runtime_external_apis": [],
-  "notes": "Trained locally from Hunar seed examples; retrain after adding examples."
+  "notes": "Trained locally from Hunar seed + 100+ core roadmap examples; transformer training still runs on Kaggle."
 }
