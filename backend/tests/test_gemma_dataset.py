@@ -1,0 +1,40 @@
+"""Tests for the sir-approved Gemma QLoRA dataset path."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from hunar_lm.data.build_gemma_dataset import build_gemma_sft_samples, build_roadmap_dataset
+from knowledge.kb_build import build_kb
+
+
+def test_gemma_dataset_has_phases_modules_topics_and_links():
+    dataset = build_roadmap_dataset(build_kb()[0])
+    assert len(dataset) == 100
+    entry = next(item for item in dataset if item["roadmap_id"] == "ai_engineer")
+    assert entry["description"]
+    phase = entry["phases"][0]
+    assert phase["description"]
+    module = phase["modules"][0]
+    assert module["description"]
+    assert module["topics"][0]["description"]
+    assert any(topic["videos"] for mod in phase["modules"] for topic in mod["topics"])
+
+
+def test_gemma_sft_samples_are_chat_messages():
+    samples = build_gemma_sft_samples(build_kb()[0])
+    assert len(samples) == 400
+    assert samples[0]["messages"][0]["role"] == "user"
+    assert samples[0]["messages"][1]["role"] == "assistant"
+    assert "roadmap" in samples[0]["messages"][1]["content"].lower()
+
+
+def test_gemma_notebook_exists():
+    notebook = json.loads((ROOT / "hunar_lm" / "kaggle" / "gemma_qlora.ipynb").read_text(encoding="utf-8"))
+    text = json.dumps(notebook)
+    assert "google/gemma-2-2b-it" in text
+    assert "BitsAndBytesConfig" in text
+    assert "SFTTrainer" in text
