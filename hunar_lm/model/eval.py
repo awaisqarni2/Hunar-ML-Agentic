@@ -85,16 +85,24 @@ def language_consistency(module_ids_en, module_ids_ur_rom):
 def kb_coverage(roadmaps):
     """Count KB roles/modules/topics and bilingual coverage honestly."""
     roles = list(roadmaps or [])
-    modules = topics = ur_rom_topics = 0
+    modules = topics = ur_rom_topics = modules_with_video = topics_with_video = videos = 0
     for roadmap in roles:
         for phase in roadmap.get("phases") or []:
             for module in phase.get("modules") or []:
                 modules += 1
+                if module.get("videos"):
+                    modules_with_video += 1
+                videos += len(module.get("videos") or [])
                 for topic in module.get("topics") or []:
                     topics += 1
+                    if topic.get("videos"):
+                        topics_with_video += 1
+                    videos += len(topic.get("videos") or [])
                     title = topic.get("title") or {}
                     if isinstance(title, dict) and title.get("ur_rom") and title.get("ur_rom") != title.get("en"):
                         ur_rom_topics += 1
-    return {"roles": len(roles), "modules": modules, "topics": topics,
+    return {"roles": len(roles), "modules": modules, "topics": topics, "videos": videos,
+            "modules_with_video_percent": round(100 * modules_with_video / modules, 2) if modules else 0.0,
+            "topics_with_video_percent": round(100 * topics_with_video / topics, 2) if topics else 0.0,
             "ur_rom_topic_percent": round(100 * ur_rom_topics / topics, 2) if topics else 0.0,
             "avg_modules_per_role": round(modules / len(roles), 2) if roles else 0.0}

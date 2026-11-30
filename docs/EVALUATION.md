@@ -12,6 +12,9 @@ T450 runs exist.
 - Average modules per role: 11.84
 - Roman Urdu topic titles different from English: 66.99%
 - Roman Urdu fallback fields awaiting review: 1284
+- Stored video links in KB: 6669
+- Modules with at least one video: 79.14%
+- Topics with at least one video: 77.79%
 - SFT roadmap samples generated locally: 8344 valid, 0 rejected
 
 ## Pending real measurements

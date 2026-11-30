@@ -5,6 +5,7 @@ KB shape. Roman Urdu fields start as flagged English fallbacks until
 teammates review the CSV export; the coverage report says so plainly.
 """
 import json
+import re
 from pathlib import Path
 
 from .kb_schema import validate_roadmap_kb
@@ -125,6 +126,88 @@ def _bi_ru(en, ur_rom):
     return {"en": str(en or ""), "ur_rom": str(ur_rom or en or ""), "ur_rom_status": "team_template"}
 
 
+def _words(text):
+    stop = {"and", "the", "for", "with", "basics", "basic", "introduction", "learn", "course", "full"}
+    return {w for w in re.findall(r"[a-z0-9+#]+", str(text or "").lower()) if len(w) > 2 and w not in stop}
+
+
+def _video_id(url):
+    match = re.search(r"(?:v=|youtu\.be/)([A-Za-z0-9_-]{6,})", str(url or ""))
+    return match.group(1) if match else ""
+
+
+def _resource(link):
+    url = str((link or {}).get("url") or "")
+    kind = str((link or {}).get("kind") or ("video" if _video_id(url) else "article"))
+    item = {"title": str((link or {}).get("title") or url), "url": url, "kind": kind}
+    if _video_id(url):
+        item["video_id"] = _video_id(url)
+    return item
+
+
+def _split_links(links):
+    resources = [_resource(link) for link in (links or []) if str((link or {}).get("url") or "").startswith("http")]
+    videos = [item for item in resources if item.get("video_id")]
+    docs = [item for item in resources if not item.get("video_id")]
+    return resources, videos, docs
+
+
+_VIDEO_INDEX = None
+
+
+def _snapshot_video_index():
+    global _VIDEO_INDEX
+    if _VIDEO_INDEX is not None:
+        return _VIDEO_INDEX
+    index = []
+    for path in sorted(ROADMAP_DIR.glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        stack = [data]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                for link in node.get("links") or []:
+                    item = _resource(link)
+                    if item.get("video_id"):
+                        index.append({**item, "words": _words(item["title"]) | _words(node.get("title"))})
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
+    _VIDEO_INDEX = index
+    return index
+
+
+def _videos_for_text(text, limit=3):
+    words = _words(text)
+    if not words:
+        return []
+    scored = []
+    for item in _snapshot_video_index():
+        score = len(words & item["words"])
+        if score:
+            scored.append((score, item))
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    out, seen = [], set()
+    for _score, item in scored:
+        if item["video_id"] in seen:
+            continue
+        seen.add(item["video_id"])
+        out.append({key: item[key] for key in ("title", "url", "kind", "video_id")})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _goal_description(title, skills=None):
+    skill_text = ", ".join(list(skills or [])[:4])
+    if skill_text:
+        return f"A step-by-step path to become job-ready as {title}, starting with {skill_text} and ending with portfolio evidence."
+    return f"A step-by-step path to become job-ready as {title}, with ordered modules, practice, projects, and review checkpoints."
+
+
 ROADMAP_SOURCES = [
     {"name": "O*NET occupation skills", "license": "CC BY 4.0", "use": "skill spine with attribution"},
     {"name": "ESCO skills taxonomy", "license": "CC BY 4.0", "use": "skill names with attribution"},
@@ -138,43 +221,63 @@ def convert_snapshot(snapshot):
     modules = []
     for index, topic in enumerate(snapshot.get("topics", []), start=1):
         topics = []
+        module_resources, module_videos, _module_docs = _split_links(topic.get("links"))
         for sub_index, sub in enumerate(topic.get("subtopics", []), start=1):
             title = sub.get("title") if isinstance(sub, dict) else str(sub)
+            links = sub.get("links") if isinstance(sub, dict) else []
+            resources, videos, docs = _split_links(links)
+            if not videos:
+                videos = _videos_for_text(title, limit=2)
+                resources = resources + videos
             topics.append({"id": f"t{index}-{sub_index}", "title": _bi(title),
+                           "description": _bi(f"Learn {title} inside {topic.get('title')}: understand the idea, follow one good resource, then practise it in a small task."),
                            "est_minutes": 30, "type": "learn", "keywords": [str(title).lower()],
                            "completion_criteria": _bi("Can explain and practise this topic."),
-                           "recommendations": [], "docs": [], "books": [], "practice": []})
+                           "recommendations": resources, "videos": videos, "docs": docs, "books": [], "practice": []})
+            module_videos.extend(videos)
+        sub_titles = ", ".join(str(sub.get("title") if isinstance(sub, dict) else sub) for sub in topic.get("subtopics", [])[:4])
         modules.append({"id": f"m{index}", "title": _bi(topic.get("title")),
-                        "description": _bi(topic.get("description") or topic.get("title")),
+                        "description": _bi(topic.get("description") or f"Cover {topic.get('title')} in order: {sub_titles}. Finish with practice so the module becomes usable skill, not only watched content."),
                         "difficulty": "beginner", "est_hours": 2, "prerequisites": [],
                         "must_have": True, "why_it_matters": _bi("This topic is part of the roadmap sequence."),
-                        "recommendations": [], "topics": topics})
+                        "recommendations": module_resources + module_videos[:3], "videos": module_videos[:3], "topics": topics})
+    title = snapshot.get("title") or "Roadmap"
     return {"id": snapshot.get("key") or snapshot.get("roadmap_sh_slug") or "roadmap",
-            "title": _bi(snapshot.get("title")), "aliases": [str(snapshot.get("title", "")).lower()],
+            "title": _bi(title), "description": _bi(snapshot.get("description") or _goal_description(title)),
+            "aliases": [str(title).lower()],
             "level_range": "beginner-advanced", "total_hours": max(1, len(modules) * 2),
             "volatility": "medium", "sources": ROADMAP_SOURCES,
             "provenance": "Stored team snapshot converted to KB shape; verify source licence before redistribution.",
-            "phases": [{"id": "p1", "title": _bi("Core sequence"), "objective": _bi("Learn in order."),
+            "phases": [{"id": "p1", "title": _bi("Core sequence"),
+                        "description": _bi("Learn the core modules in order, practise each topic, and build small proof-of-work before moving ahead."),
+                        "objective": _bi("Learn in order."),
                         "outcome": _bi("Core topics covered."), "checkpoint_project": _bi("Build a small project."),
                         "modules": modules}],
             "success_patterns": {"common_sequence": [], "typical_duration": "", "must_have_projects": [],
                                  "frequent_mistakes": [], "differentiators": [], "evidence": [], "confidence": "low"}}
 
 
-def _catalogue_topics(index, skill):
+def _catalogue_topics(index, skill, title=""):
+    videos = _videos_for_text(skill, limit=3) or _videos_for_text(f"{title} {skill}", limit=3)
     return [
         {"id": f"t{index}-1", "title": _bi_ru(f"{skill} concepts", f"{skill} ke concepts"),
+         "description": _bi_ru(f"Understand the core ideas of {skill}, the words used in jobs, and the mistakes beginners usually make.",
+                               f"{skill} ke core ideas, job words aur common beginner mistakes samjho."),
          "est_minutes": 45, "type": "learn", "keywords": [skill.lower()],
          "completion_criteria": _bi("Can explain the main ideas in simple words."),
-         "recommendations": [], "docs": [], "books": [], "practice": []},
+         "recommendations": videos, "videos": videos, "docs": [], "books": [], "practice": []},
         {"id": f"t{index}-2", "title": _bi_ru(f"{skill} practice", f"{skill} ki practice"),
+         "description": _bi_ru(f"Practise {skill} with guided tasks until the steps feel natural without copying.",
+                               f"{skill} ki guided practice karo jab tak steps copy kiye baghair natural na lagain."),
          "est_minutes": 60, "type": "practice", "keywords": [skill.lower(), "practice"],
          "completion_criteria": _bi("Can complete guided practice without copying."),
-         "recommendations": [], "docs": [], "books": [], "practice": []},
+         "recommendations": videos[:2], "videos": videos[:2], "docs": [], "books": [], "practice": []},
         {"id": f"t{index}-3", "title": _bi_ru(f"{skill} mini project", f"{skill} ka mini project"),
+         "description": _bi_ru(f"Build a small {skill} result you can show, explain, and improve after feedback.",
+                               f"{skill} ka chhota result banao jo tum show aur explain kar sako."),
          "est_minutes": 90, "type": "project", "keywords": [skill.lower(), "project"],
          "completion_criteria": _bi("Can show a small working result."),
-         "recommendations": [], "docs": [], "books": [], "practice": []},
+         "recommendations": videos[:1], "videos": videos[:1], "docs": [], "books": [], "practice": []},
     ]
 
 
@@ -185,20 +288,25 @@ def catalogue_roadmap(key, title, skills):
     modules = []
     for index, skill in enumerate(ordered_skills, start=1):
         prereqs = [f"m{index - 1}"] if index > 1 else []
+        topics = _catalogue_topics(index, skill, title)
+        videos = (topics[0].get("videos", []) if topics else []) or _videos_for_text(f"{title} {skill}", limit=3)
         modules.append({"id": f"m{index}", "title": _bi(skill),
-                        "description": _bi_ru(f"Learn {skill} with practice and a small project.",
-                                              f"{skill} seekho, practice karo aur chhota project banao."),
+                        "description": _bi_ru(f"Learn {skill} for {title}: first the concepts, then guided practice, then a mini project that proves the skill.",
+                                              f"{title} ke liye {skill} seekho: pehle concepts, phir practice, phir mini project."),
                         "difficulty": "beginner" if index <= 4 else "intermediate",
                         "est_hours": 4, "prerequisites": prereqs,
                         "must_have": True,
                         "why_it_matters": _bi_ru(f"{skill} is a core skill for {title}.",
                                                  f"{skill} {title} ke liye core skill hai."),
-                        "recommendations": [], "topics": _catalogue_topics(index, skill)})
-    return {"id": key, "title": _bi(title), "aliases": [title.lower(), key.replace("_", " ")],
+                        "recommendations": videos, "videos": videos, "topics": topics})
+    return {"id": key, "title": _bi(title), "description": _bi(_goal_description(title, skills)),
+            "aliases": [title.lower(), key.replace("_", " ")],
             "level_range": "beginner-advanced", "total_hours": len(modules) * 4,
             "volatility": "medium", "sources": ROADMAP_SOURCES,
             "provenance": "Team-written from O*NET/ESCO skill names, official curricula, and job-post skill facts.",
-            "phases": [{"id": "p1", "title": _bi("Core sequence"), "objective": _bi("Learn in order."),
+            "phases": [{"id": "p1", "title": _bi("Core sequence"),
+                        "description": _bi("Move from foundations to job skills, then portfolio proof and career launch, in this order."),
+                        "objective": _bi("Learn in order."),
                         "outcome": _bi("Core skills covered."), "checkpoint_project": _bi("Build a portfolio project."),
                         "modules": modules}],
             "success_patterns": {"common_sequence": ordered_skills, "typical_duration": "",

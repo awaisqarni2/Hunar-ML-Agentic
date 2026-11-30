@@ -53,9 +53,9 @@ def search_modules(query, roadmaps, limit=8):
     for roadmap in roadmaps or []:
         for module in _modules(roadmap):
             text = " ".join([
-                _text(roadmap.get("title")), " ".join(roadmap.get("aliases") or []),
+                _text(roadmap.get("title")), _text(roadmap.get("description")), " ".join(roadmap.get("aliases") or []),
                 _text(module.get("title")), _text(module.get("description")),
-                " ".join(_text(topic.get("title")) for topic in module.get("topics") or []),
+                " ".join(_text(topic.get("title")) + " " + _text(topic.get("description")) for topic in module.get("topics") or []),
             ])
             docs.append({"text": text, "roadmap": roadmap, "module": module})
     index = BM25Index(docs)
@@ -123,6 +123,12 @@ def plan_roadmap(query, roadmaps, known_skills=None, hours_per_week=5, language=
         current.append(module["id"]); used += hours
         planned.append({"id": module["id"], "title_en": (module.get("title") or {}).get("en", ""),
                         "title_ur_rom": (module.get("title") or {}).get("ur_rom", ""),
+                        "description_en": (module.get("description") or {}).get("en", ""),
+                        "description_ur_rom": (module.get("description") or {}).get("ur_rom", ""),
+                        "videos": list(module.get("videos") or [])[:3],
+                        "topics": [{"id": topic.get("id"), "title_en": (topic.get("title") or {}).get("en", ""),
+                                    "description_en": (topic.get("description") or {}).get("en", ""),
+                                    "videos": list(topic.get("videos") or [])[:3]} for topic in module.get("topics") or []],
                         "est_hours": hours, "week": len(weeks) + 1,
                         "resource_placeholder": f"[RES:{module['id']}]"})
     if current:
@@ -130,6 +136,8 @@ def plan_roadmap(query, roadmaps, known_skills=None, hours_per_week=5, language=
     plan = {"language": language, "roadmap_id": roadmap["id"],
             "title_en": (roadmap.get("title") or {}).get("en", ""),
             "title_ur_rom": (roadmap.get("title") or {}).get("ur_rom", ""),
+            "description_en": (roadmap.get("description") or {}).get("en", ""),
+            "description_ur_rom": (roadmap.get("description") or {}).get("ur_rom", ""),
             "modules": planned, "weeks": weeks, "confidence": confidence}
     plan["fallback_text"] = render_plan(plan, language)
     return plan

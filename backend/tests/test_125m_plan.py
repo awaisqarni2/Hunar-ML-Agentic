@@ -41,6 +41,21 @@ def test_planner_grounds_roadmap_in_python():
     assert "Python docs" in cleaned and "bad.example" not in cleaned
 
 
+def test_kb_has_descriptions_and_video_links():
+    roadmaps, _report = build_kb()
+    roadmap = next(item for item in roadmaps if item["id"] == "ai_engineer")
+    assert roadmap["description"]["en"]
+    phase = roadmap["phases"][0]
+    assert phase["description"]["en"]
+    module = phase["modules"][0]
+    assert module["description"]["en"]
+    assert module["topics"][0]["description"]["en"]
+    assert any(topic.get("videos") for mod in phase["modules"] for topic in mod["topics"])
+    plan = plan_roadmap("make a roadmap for ai engineer", roadmaps)
+    assert plan["description_en"]
+    assert any(topic.get("videos") for mod in plan["modules"] for topic in mod["topics"])
+
+
 def test_sft_samples_are_diverse_and_valid():
     samples = build_sft_roadmap_samples(build_kb()[0])
     valid, rejected = build_sft(samples)

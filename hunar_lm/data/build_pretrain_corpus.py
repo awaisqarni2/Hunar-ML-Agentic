@@ -80,12 +80,17 @@ def kb_texts(roadmaps):
     texts = []
     for roadmap in roadmaps or []:
         title = (roadmap.get("title") or {}).get("en", "")
+        goal = (roadmap.get("description") or {}).get("en", "")
         for phase in roadmap.get("phases") or []:
+            phase_desc = (phase.get("description") or {}).get("en", "")
             for module in phase.get("modules") or []:
                 module_title = (module.get("title") or {}).get("en", "")
                 desc = (module.get("description") or {}).get("en", "")
-                topics = ", ".join((topic.get("title") or {}).get("en", "") for topic in module.get("topics") or [])
-                texts.append(f"{title}. {module_title}. {desc} Topics: {topics}.")
+                topics = " ".join(
+                    f"{(topic.get('title') or {}).get('en', '')}: {(topic.get('description') or {}).get('en', '')}"
+                    for topic in module.get("topics") or [])
+                video_titles = ", ".join(str(video.get("title") or "") for video in module.get("videos") or [])
+                texts.append(f"{title}. {goal} {phase_desc} {module_title}. {desc} Topics: {topics}. Videos: {video_titles}.")
     return [clean_text(text) for text in texts if clean_text(text)]
 
 
