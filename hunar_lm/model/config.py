@@ -40,4 +40,11 @@ MINI = HunarLMConfig("hunar-mini")
 SMALL = HunarLMConfig("hunar-small", hidden_size=640, intermediate_size=1792,
                       num_hidden_layers=12, num_attention_heads=10,
                       num_key_value_heads=5)
-CONFIGS = {"toy": TOY, "mini": MINI, "small": SMALL}
+# Main one-week build from the confirmed plan: about 113M parameters
+# with grouped-query attention, inside the planned 110-135M band.
+MAIN_125M = HunarLMConfig("hunar-125m", vocab_size=16384, hidden_size=768,
+                          intermediate_size=2048, num_hidden_layers=16,
+                          num_attention_heads=12, num_key_value_heads=4,
+                          max_position_embeddings=1024)
+CONFIGS = {"toy": TOY, "mini": MINI, "small": SMALL,
+           "fallback_70m": SMALL, "main_125m": MAIN_125M}

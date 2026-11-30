@@ -1,10 +1,12 @@
 # Kaggle training
 
-1. Open Kaggle, create a notebook, select GPU T4.
-2. Upload `hunar_lm/kaggle/pretrain.ipynb` and run cells top to bottom.
-3. For a real corpus, add a Kaggle dataset with `.txt` or `.jsonl` files under `/kaggle/input`. Without it, the notebook uses KB texts only for smoke testing.
-4. Check tokenizer fertility. If Roman Urdu fertility is above 2.2, retrain tokenizer with vocab 24000.
-5. Run toy smoke first (100 steps). Then set tokenizer vocab to 16384 and run the mini pretraining line.
-6. Checkpoints save in `/kaggle/working/hunar-checkpoints` every 20 minutes and resume automatically.
-7. Run `hunar_lm/kaggle/sft.ipynb` after pretraining.
-8. Download the checkpoint, convert to GGUF with llama.cpp, and measure speed/RAM on the T450 before claiming numbers.
+Confirmed plan: build the 125M offline model in two notebooks.
+
+1. Open Kaggle, create a notebook, select GPU T4 x2 or P100, and turn Internet on.
+2. Run `hunar_lm/kaggle/pretrain.ipynb` top to bottom in smoke mode first.
+3. For the real run, add human-written corpus files under `/kaggle/input` as `.txt` or `.jsonl`. Use plain FineWeb/Wikipedia for English, CC-100 `ur_rom` plus transliterated Urdu Wikipedia for Roman Urdu, a permissive technical slice, and Hunar KB documents at most 2% of the mix. Do not use AI-generated or distilled datasets.
+4. Check tokenizer fertility: English target <= 1.35, Roman Urdu target <= 1.6.
+5. Keep `RUN_MAIN = False` for the 70M smoke run. Set it to `True` only for the long `main_125m` run.
+6. Checkpoints save under `/kaggle/working/hunar-checkpoints-125m` and resume from the latest checkpoint.
+7. Run `hunar_lm/kaggle/sft.ipynb` after pretraining. It builds 8k+ bilingual SFT samples from the 100-roadmap KB.
+8. Convert the SFT HF folder to GGUF Q8_0, then measure first-token latency, tokens/s, RAM, and roadmap build time on the T450 before claiming numbers.

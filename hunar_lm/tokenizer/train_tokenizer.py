@@ -81,3 +81,44 @@ def fertility(texts, tokenizer):
         words += max(1, len(_words(text)))
         tokens += len(encode(text, tokenizer))
     return round(tokens / words, 4) if words else 0.0
+
+
+BYTE_BPE_VOCAB = 16384
+FERTILITY_TARGETS = {"en": 1.35, "ur_rom": 1.6}
+
+
+def train_byte_bpe(texts, vocab_size=BYTE_BPE_VOCAB, path=None):
+    """Train the real byte-level BPE tokenizer on Kaggle.
+
+    Byte-level BPE can encode any byte, so misspelled Roman Urdu never
+    becomes an unknown token. The pre-tokenizer matches the GPT-2 style
+    that llama.cpp understands; no lowercase normalizer is used.
+    """
+    try:
+        from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
+    except ImportError as exc:
+        raise RuntimeError("Install tokenizers on Kaggle to train byte-BPE") from exc
+    tokenizer = Tokenizer(models.BPE())
+    tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=True)
+    tokenizer.decoder = decoders.ByteLevel()
+    trainer = trainers.BpeTrainer(
+        vocab_size=int(vocab_size), special_tokens=SPECIAL_TOKENS,
+        initial_alphabet=pre_tokenizers.ByteLevel.alphabet(), show_progress=False)
+    tokenizer.train_from_iterator((str(text) for text in texts or []), trainer=trainer)
+    if path:
+        tokenizer.save(str(path))
+    return tokenizer
+
+
+def byte_bpe_encode(tokenizer, text):
+    """Encode with a trained byte-BPE tokenizer object."""
+    return tokenizer.encode(str(text or ""), add_special_tokens=False).ids
+
+
+def byte_bpe_fertility(texts, tokenizer):
+    """Tokens per word for a byte-BPE tokenizer."""
+    words = tokens = 0
+    for text in texts or []:
+        words += max(1, len(str(text).split()))
+        tokens += len(byte_bpe_encode(tokenizer, text))
+    return round(tokens / words, 4) if words else 0.0

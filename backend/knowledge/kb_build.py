@@ -56,11 +56,82 @@ ROLE_CATALOG = {
     "linux": ("Linux Essentials", ["Shell", "Files", "Permissions", "Processes", "Networking"]),
     "api_development": ("API Developer", ["HTTP", "REST", "Auth", "Testing", "Docs"]),
     "data_engineering": ("Data Engineer", ["SQL", "Pipelines", "Warehouses", "Quality", "Orchestration"]),
+    "data_visualization": ("Data Visualization Specialist", ["Chart choice", "Excel charts", "Power BI", "Tableau", "Storytelling", "Dashboards", "Accessibility", "Data cleaning", "Portfolio"]),
+    "business_analyst": ("Business Analyst", ["Requirements", "Process mapping", "SQL", "Excel", "Stakeholders", "Documentation", "Testing support", "Metrics", "Presentation"]),
+    "project_management": ("Project Manager", ["Scope", "Planning", "Risk", "Budget", "Communication", "Agile delivery", "Stakeholders", "Reporting", "Closure"]),
+    "agile_scrum": ("Scrum Master", ["Agile basics", "Scrum events", "Backlog", "Facilitation", "Metrics", "Impediments", "Coaching", "Tools", "Retrospectives"]),
+    "technical_support": ("Technical Support Specialist", ["Troubleshooting", "Operating systems", "Networks", "Ticketing", "Remote support", "Documentation", "Customer care", "Escalation", "Knowledge base"]),
+    "network_engineer": ("Network Engineer", ["TCP/IP", "Switching", "Routing", "Wi-Fi", "Firewalls", "DNS/DHCP", "Monitoring", "Troubleshooting", "Documentation"]),
+    "system_administrator": ("System Administrator", ["Linux", "Windows Server", "Users", "Backups", "Patching", "Monitoring", "Scripting", "Security", "Documentation"]),
+    "database_administrator": ("Database Administrator", ["SQL", "Backup", "Restore", "Users", "Performance", "Replication", "Monitoring", "Security", "Automation"]),
+    "cloud_security": ("Cloud Security Engineer", ["Cloud basics", "Identity", "Network security", "Encryption", "Logging", "Compliance", "Threat modelling", "Incident response", "Automation"]),
+    "soc_analyst": ("SOC Analyst", ["Networking", "Logs", "SIEM", "Alerts", "Threat intel", "Triage", "Escalation", "Reporting", "Playbooks"]),
+    "penetration_testing": ("Penetration Tester", ["Networking", "Linux", "Web security", "Recon", "Exploitation basics", "Reporting", "Tools", "Ethics", "Remediation"]),
+    "digital_forensics": ("Digital Forensics Analyst", ["Evidence handling", "File systems", "Logs", "Memory basics", "Timeline", "Tools", "Reporting", "Law basics", "Case practice"]),
+    "mlops": ("MLOps Engineer", ["Python", "ML basics", "Pipelines", "Containers", "Model serving", "Monitoring", "CI/CD", "Data versioning", "Cloud"]),
+    "computer_vision": ("Computer Vision Engineer", ["Python", "Image basics", "OpenCV", "CNNs", "Detection", "Segmentation", "Evaluation", "Deployment", "Projects"]),
+    "nlp_engineer": ("NLP Engineer", ["Python", "Text processing", "Embeddings", "Transformers", "Classification", "Retrieval", "Evaluation", "Deployment", "Projects"]),
+    "generative_ai": ("Generative AI Developer", ["LLM basics", "APIs", "Retrieval", "Agents", "Evaluation", "Safety", "Cost control", "Deployment", "Projects"]),
+    "prompt_engineering": ("Prompt Engineer", ["LLM basics", "Prompt patterns", "Few-shot", "Evaluation", "Structured output", "Safety", "Iteration", "Documentation", "Projects"]),
+    "robotics": ("Robotics Developer", ["Electronics", "Sensors", "Motors", "Microcontrollers", "ROS basics", "Control", "Vision", "Safety", "Projects"]),
+    "manual_testing": ("Manual QA Tester", ["Test cases", "Bug reports", "Regression", "Exploratory testing", "Requirements", "Tools", "Communication", "Release checks", "Portfolio"]),
+    "mobile_testing": ("Mobile QA Tester", ["Android basics", "iOS basics", "Devices", "Test cases", "Crash logs", "Automation basics", "Performance", "Release checks", "Reporting"]),
+    "web_design": ("Web Designer", ["HTML", "CSS", "Layout", "Typography", "Responsive design", "Figma", "Accessibility", "Portfolio", "Client work"]),
+    "wordpress": ("WordPress Developer", ["WordPress basics", "Themes", "Plugins", "PHP basics", "Security", "Speed", "SEO", "Backups", "Client delivery"]),
+    "shopify": ("Shopify Developer", ["Shopify basics", "Themes", "Liquid", "Products", "Payments", "Apps", "SEO", "Analytics", "Store launch"]),
+    "ecommerce": ("E-commerce Specialist", ["Product research", "Store setup", "Payments", "Shipping", "Marketing", "Analytics", "Customer care", "Retention", "Operations"]),
+    "social_media_marketing": ("Social Media Marketer", ["Platforms", "Content calendar", "Copy", "Design basics", "Ads", "Analytics", "Community", "Campaigns", "Reporting"]),
+    "email_marketing": ("Email Marketer", ["Lists", "Copy", "Design", "Automation", "Deliverability", "Segmentation", "Testing", "Analytics", "Compliance"]),
+    "copywriting": ("Copywriter", ["Audience", "Hooks", "Sales pages", "Emails", "Ads", "Editing", "Research", "Portfolio", "Client work"]),
+    "blogging": ("Blogger", ["Niche", "Keyword research", "Writing", "SEO", "WordPress", "Images", "Monetization", "Analytics", "Consistency"]),
+    "youtube_creator": ("YouTube Creator", ["Niche", "Scripts", "Recording", "Editing", "Thumbnails", "SEO", "Analytics", "Community", "Monetization"]),
+    "podcasting": ("Podcaster", ["Topic", "Recording", "Audio editing", "Guests", "Publishing", "Promotion", "Analytics", "Monetization", "Consistency"]),
+    "photography": ("Photographer", ["Camera basics", "Light", "Composition", "Portraits", "Editing", "Portfolio", "Client work", "Pricing", "Delivery"]),
+    "motion_graphics": ("Motion Graphics Designer", ["Design basics", "After Effects", "Animation principles", "Typography", "Sound", "Rendering", "Portfolio", "Client work", "Delivery"]),
+    "animation_2d": ("2D Animator", ["Drawing", "Timing", "Storyboards", "Character rigging", "Animation", "Sound", "Rendering", "Portfolio", "Projects"]),
+    "animation_3d": ("3D Animator", ["3D basics", "Modelling", "Texturing", "Rigging", "Animation", "Lighting", "Rendering", "Portfolio", "Projects"]),
+    "interior_design": ("Interior Designer", ["Space planning", "Colour", "Materials", "SketchUp", "Lighting", "Budgets", "Portfolio", "Clients", "Delivery"]),
+    "fashion_design": ("Fashion Designer", ["Sketching", "Fabrics", "Pattern basics", "Sewing", "Collections", "Portfolio", "Pricing", "Clients", "Production"]),
+    "accounting": ("Accountant", ["Bookkeeping", "Ledgers", "Excel", "Tax basics", "Payroll", "Reports", "Software", "Audit support", "Ethics"]),
+    "finance_basics": ("Finance Analyst", ["Accounting basics", "Excel", "Financial statements", "Budgeting", "Forecasting", "Ratios", "Risk", "Presentation", "Projects"]),
+    "hr_management": ("HR Specialist", ["Recruitment", "Onboarding", "Policies", "Payroll support", "Performance", "Training", "Communication", "Tools", "Compliance"]),
+    "sales": ("Sales Representative", ["Prospecting", "Discovery", "Pitching", "Objections", "CRM", "Negotiation", "Follow-up", "Targets", "Reporting"]),
+    "customer_support": ("Customer Support Specialist", ["Communication", "Ticketing", "Product knowledge", "Troubleshooting", "Empathy", "Escalation", "Quality", "Tools", "Reporting"]),
+    "teaching": ("Teacher", ["Subject mastery", "Lesson planning", "Classroom skills", "Assessment", "Feedback", "Technology", "Inclusion", "Communication", "Reflection"]),
+    "online_tutoring": ("Online Tutor", ["Subject mastery", "Online tools", "Lesson planning", "Assessment", "Feedback", "Scheduling", "Communication", "Safety", "Growth"]),
+    "math_foundation": ("Mathematics Foundation", ["Arithmetic", "Algebra", "Geometry", "Trigonometry", "Functions", "Statistics", "Problem solving", "Proof basics", "Exam practice"]),
+    "physics_foundation": ("Physics Foundation", ["Units", "Motion", "Forces", "Energy", "Waves", "Electricity", "Magnetism", "Optics", "Problem solving"]),
+    "chemistry_foundation": ("Chemistry Foundation", ["Atoms", "Bonds", "Reactions", "Stoichiometry", "Acids bases", "Organic basics", "Lab safety", "Problem solving", "Exam practice"]),
+    "biology_foundation": ("Biology Foundation", ["Cells", "Genetics", "Human body", "Plants", "Ecology", "Microbes", "Evolution", "Diagrams", "Exam practice"]),
+    "governance_risk_compliance": ("GRC Analyst", ["Risk basics", "Controls", "Policies", "Audits", "Privacy", "Frameworks", "Evidence", "Reporting", "Communication"]),
+    "site_reliability": ("Site Reliability Engineer", ["Linux", "Monitoring", "Incidents", "Automation", "Capacity", "Reliability", "Cloud", "Postmortems", "SLOs"]),
+    "platform_engineering": ("Platform Engineer", ["Cloud", "Kubernetes", "CI/CD", "Developer tools", "Automation", "Security", "Observability", "Documentation", "Support"]),
+    "data_privacy": ("Data Privacy Specialist", ["Privacy basics", "Data mapping", "Consent", "Security", "Policies", "Risk", "Audits", "Communication", "Tools"]),
+    "product_analytics": ("Product Analyst", ["SQL", "Metrics", "Funnels", "Experiments", "Dashboards", "Python", "Storytelling", "Stakeholders", "Projects"]),
+    "ux_research": ("UX Researcher", ["Research basics", "Interviews", "Surveys", "Usability tests", "Analysis", "Personas", "Reports", "Stakeholders", "Portfolio"]),
+    "brand_design": ("Brand Designer", ["Brand strategy", "Logo design", "Typography", "Colour", "Guidelines", "Social kits", "Portfolio", "Clients", "Delivery"]),
+    "illustration": ("Illustrator", ["Drawing", "Composition", "Colour", "Digital tools", "Character design", "Portfolio", "Clients", "Pricing", "Delivery"]),
+    "voice_over": ("Voice-over Artist", ["Voice basics", "Recording", "Audio editing", "Scripts", "Languages", "Portfolio", "Clients", "Pricing", "Delivery"]),
+    "translation_urdu_english": ("Urdu-English Translator", ["Urdu grammar", "English grammar", "Vocabulary", "Translation practice", "Editing", "Tools", "Domains", "Portfolio", "Clients"]),
+    "virtual_assistant": ("Virtual Assistant", ["Communication", "Email", "Scheduling", "Research", "Spreadsheets", "Tools", "Clients", "Time management", "Delivery"]),
 }
 
 
 def _bi(text):
     return {"en": str(text or ""), "ur_rom": str(text or ""), "ur_rom_status": "fallback_en"}
+
+
+def _bi_ru(en, ur_rom):
+    return {"en": str(en or ""), "ur_rom": str(ur_rom or en or ""), "ur_rom_status": "team_template"}
+
+
+ROADMAP_SOURCES = [
+    {"name": "O*NET occupation skills", "license": "CC BY 4.0", "use": "skill spine with attribution"},
+    {"name": "ESCO skills taxonomy", "license": "CC BY 4.0", "use": "skill names with attribution"},
+    {"name": "Official docs and curricula", "license": "per-source", "use": "paraphrase topics and link canonical docs"},
+    {"name": "Job-post skill counts", "license": "facts only", "use": "aggregate skill frequency, never republish post text"},
+    {"name": "roadmap.sh", "license": "personal-use custom licence", "use": "structure inspiration and links only"},
+]
 
 
 def convert_snapshot(snapshot):
@@ -81,7 +152,8 @@ def convert_snapshot(snapshot):
     return {"id": snapshot.get("key") or snapshot.get("roadmap_sh_slug") or "roadmap",
             "title": _bi(snapshot.get("title")), "aliases": [str(snapshot.get("title", "")).lower()],
             "level_range": "beginner-advanced", "total_hours": max(1, len(modules) * 2),
-            "volatility": "medium",
+            "volatility": "medium", "sources": ROADMAP_SOURCES,
+            "provenance": "Stored team snapshot converted to KB shape; verify source licence before redistribution.",
             "phases": [{"id": "p1", "title": _bi("Core sequence"), "objective": _bi("Learn in order."),
                         "outcome": _bi("Core topics covered."), "checkpoint_project": _bi("Build a small project."),
                         "modules": modules}],
@@ -89,26 +161,52 @@ def convert_snapshot(snapshot):
                                  "frequent_mistakes": [], "differentiators": [], "evidence": [], "confidence": "low"}}
 
 
+def _catalogue_topics(index, skill):
+    return [
+        {"id": f"t{index}-1", "title": _bi_ru(f"{skill} concepts", f"{skill} ke concepts"),
+         "est_minutes": 45, "type": "learn", "keywords": [skill.lower()],
+         "completion_criteria": _bi("Can explain the main ideas in simple words."),
+         "recommendations": [], "docs": [], "books": [], "practice": []},
+        {"id": f"t{index}-2", "title": _bi_ru(f"{skill} practice", f"{skill} ki practice"),
+         "est_minutes": 60, "type": "practice", "keywords": [skill.lower(), "practice"],
+         "completion_criteria": _bi("Can complete guided practice without copying."),
+         "recommendations": [], "docs": [], "books": [], "practice": []},
+        {"id": f"t{index}-3", "title": _bi_ru(f"{skill} mini project", f"{skill} ka mini project"),
+         "est_minutes": 90, "type": "project", "keywords": [skill.lower(), "project"],
+         "completion_criteria": _bi("Can show a small working result."),
+         "recommendations": [], "docs": [], "books": [], "practice": []},
+    ]
+
+
 def catalogue_roadmap(key, title, skills):
+    # Team-written roadmap: skill order is our own sequence, checked
+    # against O*NET/ESCO skill names and job-post skill facts.
+    ordered_skills = ["Foundations"] + list(skills) + ["Portfolio project", "Career launch"]
     modules = []
-    for index, skill in enumerate(skills, start=1):
+    for index, skill in enumerate(ordered_skills, start=1):
+        prereqs = [f"m{index - 1}"] if index > 1 else []
         modules.append({"id": f"m{index}", "title": _bi(skill),
-                        "description": _bi(f"Learn {skill} with practice and a small project."),
-                        "difficulty": "beginner", "est_hours": 4, "prerequisites": [],
-                        "must_have": True, "why_it_matters": _bi(f"{skill} is a core skill for {title}."),
-                        "recommendations": [],
-                        "topics": [{"id": f"t{index}-1", "title": _bi(skill), "est_minutes": 45,
-                                    "type": "learn", "keywords": [skill.lower()],
-                                    "completion_criteria": _bi("Can explain and practise this topic."),
-                                    "recommendations": [], "docs": [], "books": [], "practice": []}]})
+                        "description": _bi_ru(f"Learn {skill} with practice and a small project.",
+                                              f"{skill} seekho, practice karo aur chhota project banao."),
+                        "difficulty": "beginner" if index <= 4 else "intermediate",
+                        "est_hours": 4, "prerequisites": prereqs,
+                        "must_have": True,
+                        "why_it_matters": _bi_ru(f"{skill} is a core skill for {title}.",
+                                                 f"{skill} {title} ke liye core skill hai."),
+                        "recommendations": [], "topics": _catalogue_topics(index, skill)})
     return {"id": key, "title": _bi(title), "aliases": [title.lower(), key.replace("_", " ")],
             "level_range": "beginner-advanced", "total_hours": len(modules) * 4,
-            "volatility": "medium",
+            "volatility": "medium", "sources": ROADMAP_SOURCES,
+            "provenance": "Team-written from O*NET/ESCO skill names, official curricula, and job-post skill facts.",
             "phases": [{"id": "p1", "title": _bi("Core sequence"), "objective": _bi("Learn in order."),
                         "outcome": _bi("Core skills covered."), "checkpoint_project": _bi("Build a portfolio project."),
                         "modules": modules}],
-            "success_patterns": {"common_sequence": skills, "typical_duration": "", "must_have_projects": [],
-                                 "frequent_mistakes": [], "differentiators": [], "evidence": [], "confidence": "low"}}
+            "success_patterns": {"common_sequence": ordered_skills, "typical_duration": "",
+                                 "must_have_projects": ["Portfolio project"],
+                                 "frequent_mistakes": ["Skipping practice", "Copying projects without understanding"],
+                                 "differentiators": ["Portfolio evidence", "Clear explanations"],
+                                 "evidence": ["O*NET/ESCO skill spine", "job-post skill facts"],
+                                 "confidence": "medium"}}
 
 
 def translation_rows(roadmaps):

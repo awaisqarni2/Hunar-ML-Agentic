@@ -45,6 +45,43 @@ def placeholder_correctness(texts):
     return sum(1 for text in texts if "[[" not in str(text)) / len(texts)
 
 
+def module_precision_recall_f1(predicted_ids, gold_ids):
+    """Roadmap module quality against a gold module set."""
+    predicted = list(predicted_ids or [])
+    gold = set(gold_ids or [])
+    if not predicted and not gold:
+        return {"precision": 1.0, "recall": 1.0, "f1": 1.0}
+    hits = sum(1 for item in predicted if item in gold)
+    precision = hits / len(predicted) if predicted else 0.0
+    recall = hits / len(gold) if gold else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {"precision": round(precision, 4), "recall": round(recall, 4), "f1": round(f1, 4)}
+
+
+def invented_resource_rate(texts, allowed_ids):
+    """Fraction of texts with a [RES:id] outside the whitelist."""
+    import re
+    texts = list(texts or [])
+    if not texts:
+        return 0.0
+    allowed = set(allowed_ids or [])
+    bad = 0
+    for text in texts:
+        ids = re.findall(r"\[RES:([^\]]+)\]", str(text))
+        if any(item not in allowed for item in ids):
+            bad += 1
+    return bad / len(texts)
+
+
+def language_consistency(module_ids_en, module_ids_ur_rom):
+    """Jaccard overlap: same profile should select same modules."""
+    en = set(module_ids_en or [])
+    ur = set(module_ids_ur_rom or [])
+    if not en and not ur:
+        return 1.0
+    return round(len(en & ur) / len(en | ur), 4)
+
+
 def kb_coverage(roadmaps):
     """Count KB roles/modules/topics and bilingual coverage honestly."""
     roles = list(roadmaps or [])

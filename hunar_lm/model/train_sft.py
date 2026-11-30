@@ -25,13 +25,25 @@ def sft_rows(samples, encode, seq_len=512):
     return rows
 
 
+def _pad_batch(rows, pad_id=0):
+    width = max(len(row["input_ids"]) for row in rows)
+    input_ids, labels = [], []
+    for row in rows:
+        ids = list(row["input_ids"]); labs = list(row["labels"])
+        pad = width - len(ids)
+        input_ids.append(ids + [pad_id] * pad)
+        labels.append(labs + [-100] * pad)
+    return input_ids, labels
+
+
 def train_sft(samples, encode, config_name="mini", vocab_size=None, checkpoint=None,
-              max_steps=100, lr=1e-4, checkpoint_dir="/kaggle/working/hunar-checkpoints"):
+              max_steps=100, lr=1e-4, checkpoint_dir="/kaggle/working/hunar-checkpoints",
+              batch_size=8, seq_len=1024, pad_id=0):
     """Fine-tune the from-scratch checkpoint on assistant tokens only."""
     import torch
     from torch.optim import AdamW
-    from .train_pretrain import build_fresh_model, load_checkpoint, save_checkpoint
-    rows = sft_rows(samples, encode)
+    from .train_pretrain import build_fresh_model, save_checkpoint
+    rows = sft_rows(samples, encode, seq_len=seq_len)
     if not rows:
         raise ValueError("No valid SFT rows")
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -39,13 +51,17 @@ def train_sft(samples, encode, config_name="mini", vocab_size=None, checkpoint=N
     optimizer = AdamW(model.parameters(), lr=lr, betas=(0.9, 0.95), weight_decay=0.1)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max_steps)
     if checkpoint and Path(checkpoint).exists():
-        load_checkpoint(checkpoint, model, optimizer, scheduler)
+        # SFT starts a fresh optimizer/schedule; loading the pretrain optimizer
+        # would restore its near-zero final learning rate and block learning.
+        state = torch.load(checkpoint, map_location=device)
+        model.load_state_dict(state["model"])
     scaler = torch.amp.GradScaler("cuda", enabled=(device == "cuda"))
     losses = []; started = time.time(); model.train()
     for step in range(max_steps):
-        row = rows[step % len(rows)]
-        x = torch.tensor([row["input_ids"]], dtype=torch.long, device=device)
-        y = torch.tensor([row["labels"]], dtype=torch.long, device=device)
+        batch_rows = [rows[(step * batch_size + i) % len(rows)] for i in range(batch_size)]
+        input_ids, labels = _pad_batch(batch_rows, pad_id=pad_id)
+        x = torch.tensor(input_ids, dtype=torch.long, device=device)
+        y = torch.tensor(labels, dtype=torch.long, device=device)
         optimizer.zero_grad(set_to_none=True)
         with torch.amp.autocast("cuda", dtype=torch.float16, enabled=(device == "cuda")):
             loss = model(input_ids=x, labels=y).loss

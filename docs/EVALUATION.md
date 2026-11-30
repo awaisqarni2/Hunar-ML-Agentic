@@ -6,17 +6,23 @@ T450 runs exist.
 
 ## KB coverage (measured)
 
-- Roles: 42
-- Modules: 401
-- Topics: 1517
-- Average modules per role: 9.55
-- Roman Urdu topic titles different from English: 0.0%
-- Roman Urdu fallback fields awaiting review: 443
+- Roles: 100
+- Modules: 1184
+- Topics: 4156
+- Average modules per role: 11.84
+- Roman Urdu topic titles different from English: 66.99%
+- Roman Urdu fallback fields awaiting review: 1284
+- SFT roadmap samples generated locally: 8344 valid, 0 rejected
 
 ## Pending real measurements
 
-- Hunar-LM held-out perplexity, schema-valid rate, groundedness,
-  refusal-when-unknown, and tool-call accuracy: pending Kaggle SFT.
+- Hunar-LM held-out perplexity by language, schema-valid rate,
+  groundedness, refusal-when-unknown, and tool-call accuracy: pending
+  Kaggle SFT.
+- Roadmap module precision/recall/F1 against gold profiles: pending
+  gold set; helpers exist in `hunar_lm/model/eval.py`.
+- Invented-resource rate with `[RES:id]` placeholders: pending model
+  outputs; planner substitution strips unknown resources by design.
 - Roman Urdu native eval set and human fluency ratings: pending team
   review.
 - Video precision@1 / any-good@3 on hand-labelled topics: pending
@@ -27,4 +33,5 @@ T450 runs exist.
 ## Local metric helpers
 
 `hunar_lm/model/eval.py` computes schema-valid rate, invented-URL
-rate, placeholder correctness, and KB coverage from real inputs.
+rate, invented-resource rate, placeholder correctness, module
+precision/recall/F1, language consistency, and KB coverage.
