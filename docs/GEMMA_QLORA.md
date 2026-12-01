@@ -10,14 +10,18 @@ Run **1 notebook**: `hunar_lm/kaggle/gemma_qlora.ipynb`.
 
 - Cell 1 builds the Hunar roadmap dataset and SFT samples.
 - Cell 2 installs training libraries.
-- Cell 3 loads Gemma 2B in 4-bit.
+- Cell 3 loads Gemma 2B in 4-bit on one visible GPU.
 - Cell 4 adds QLoRA adapters.
-- Cell 5 trains on Hunar roadmap samples.
-- Cell 6 saves the adapter and tests one roadmap answer.
+- Cell 5 checks token lengths and trains with `max_length=2048`.
+- Cell 6 saves the adapter and tests one roadmap answer with Hunar KB
+  context, invented-link count, and garbled-token check.
+- Cell 7 merges the adapter into Gemma.
+- Cell 8 exports `/kaggle/working/hunar-gemma-q8.gguf`.
+- Cell 9 optionally exports Q4_K_M for the T450.
 
 The `.py` files run automatically inside the notebook. Done state:
-`/kaggle/working/hunar-gemma-qlora` exists and Cell 6 prints a roadmap
-answer.
+Cell 6 prints a clean roadmap answer and
+`/kaggle/working/hunar-gemma-q8.gguf` exists.
 
 ## Before Cell 3
 
@@ -34,6 +38,8 @@ named `HF_TOKEN`. Without that secret, Cell 3 cannot download Gemma.
 
 ## Honest limits
 
-QLoRA training, GGUF export, and T450 speed are not proven until the
-Kaggle run and laptop benchmark are done. Hunar's Python planner,
-retrieval, and validators still own roadmap truth at runtime.
+The first Kaggle run completed but Cell 6 was garbled, so it is only
+pipeline proof. The fixed notebook still needs a clean Kaggle rerun,
+GGUF export, and T450 benchmark before it is the final viva model.
+Hunar's Python planner, retrieval, and validators still own roadmap
+truth at runtime.

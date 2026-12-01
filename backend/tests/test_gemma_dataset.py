@@ -38,3 +38,13 @@ def test_gemma_notebook_exists():
     assert "google/gemma-2-2b-it" in text
     assert "BitsAndBytesConfig" in text
     assert "SFTTrainer" in text
+    assert "CUDA_VISIBLE_DEVICES" in text
+    assert "dtype=torch.float16" in text
+    assert "fp16=False" in text
+    assert "max_length=2048" in text
+    assert "PeftModel.from_pretrained" in text
+    assert "merge_and_unload" in text
+    assert "convert_hf_to_gguf.py" in text
+    assert "hunar-gemma-q8.gguf" in text
+    assert "fp16=True" not in text
+    assert "max_length=1024" not in text
