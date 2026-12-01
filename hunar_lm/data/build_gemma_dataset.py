@@ -49,7 +49,12 @@ def roadmap_entry(roadmap):
                 "why_it_matters": _en(module.get("why_it_matters")),
                 "est_hours": module.get("est_hours"),
                 "prerequisites": module.get("prerequisites") or [],
+                "outcomes": [_en(item) for item in module.get("outcomes") or []],
+                "practice_tasks": [_en(item) for item in module.get("practice_tasks") or []],
+                "project": _en(module.get("project")),
+                "assessment": _en(module.get("assessment")),
                 "videos": _resources(module.get("videos")),
+                "docs": _resources(module.get("docs")),
                 "topics": topics,
             })
         phases.append({"id": phase.get("id"), "title": _en(phase.get("title")),
@@ -65,52 +70,75 @@ def build_roadmap_dataset(roadmaps):
     return [roadmap_entry(roadmap) for roadmap in roadmaps or []]
 
 
-def _module_context(entry, limit=5):
+def _resource_text(module):
+    resources = module.get("videos", [])[:2] + module.get("docs", [])[:2]
+    return "; ".join(f"{item['title']} ({item['url']})" for item in resources) or "none"
+
+
+def _outline_context(entry):
     lines = []
     for phase in entry["phases"]:
-        for module in phase["modules"][:limit]:
-            videos = "; ".join(f"{v['title']} ({v['url']})" for v in module["videos"][:2])
-            lines.append(f"{module['id']} {module['title']}: {module['description']} Videos: {videos or 'none'}")
+        modules = "; ".join(f"{module['id']} {module['title']}" for module in phase["modules"])
+        lines.append(f"{phase['id']} {phase['title']}: {modules}")
     return "\n".join(lines)
 
 
-def _roadmap_answer(entry, language="en"):
-    lines = []
-    if language == "ur_rom":
-        lines.append(f"{entry['goal_ur_rom']} roadmap: {entry['description']}")
-    else:
-        lines.append(f"{entry['goal']} roadmap: {entry['description']}")
+def _outline_answer(entry, language="en"):
+    lines = [f"{entry['goal_ur_rom'] if language == 'ur_rom' else entry['goal']} roadmap: {entry['description']}"]
     for phase in entry["phases"]:
-        lines.append(f"Phase: {phase['title']} — {phase['description']}")
-        for module in phase["modules"]:
-            video = module["videos"][0] if module["videos"] else None
-            link = f" Video: {video['title']} ({video['url']})" if video else ""
-            topics = ", ".join(topic["title"] for topic in module["topics"][:4])
-            lines.append(f"- {module['title']}: {module['description']} Topics: {topics}.{link}")
+        modules = ", ".join(module["title"] for module in phase["modules"])
+        lines.append(f"Phase: {phase['title']} — {modules}.")
     return "\n".join(lines)
+
+
+def _phase_context(entry, phase):
+    lines = [f"Goal: {entry['goal']}", f"Phase: {phase['id']} {phase['title']} — {phase['description']}"]
+    for module in phase["modules"]:
+        topics = ", ".join(topic["title"] for topic in module["topics"])
+        lines.append(f"{module['id']} {module['title']}: {module['description']} Topics: {topics}. Resources: {_resource_text(module)}")
+    return "\n".join(lines)
+
+
+def _phase_answer(phase):
+    lines = [f"Phase: {phase['title']} — {phase['description']}"]
+    for module in phase["modules"]:
+        topics = ", ".join(topic["title"] for topic in module["topics"])
+        lines.append(f"- {module['title']}: {module['description']} Topics: {topics}. Resources: {_resource_text(module)}")
+    return "\n".join(lines)
+
+
+def _module_context(module):
+    topics = ", ".join(topic["title"] for topic in module["topics"])
+    return f"{module['id']} {module['title']}: {module['description']} Topics: {topics}. Project: {module['project']} Resources: {_resource_text(module)}"
 
 
 def build_gemma_sft_samples(roadmaps):
     samples = []
     for roadmap in roadmaps or []:
         entry = roadmap_entry(roadmap)
-        context = _module_context(entry)
+        outline = _outline_context(entry)
         samples.append({"topic": entry["roadmap_id"], "messages": [
-            {"role": "user", "content": f"Make a roadmap for {entry['goal']}. Use only these Hunar resources:\n{context}"},
-            {"role": "assistant", "content": _roadmap_answer(entry, "en")}]})
+            {"role": "user", "content": f"Make a roadmap outline for {entry['goal']}. Use only these Hunar phases and modules:\n{outline}"},
+            {"role": "assistant", "content": _outline_answer(entry, "en")}]})
         samples.append({"topic": entry["roadmap_id"], "messages": [
-            {"role": "user", "content": f"{entry['goal_ur_rom']} ka roadmap banao. Sirf ye Hunar resources use karo:\n{context}"},
-            {"role": "assistant", "content": _roadmap_answer(entry, "ur_rom")}]})
-        module_ids = [module["id"] for phase in entry["phases"] for module in phase["modules"]]
-        samples.append({"topic": entry["roadmap_id"], "messages": [
-            {"role": "user", "content": f"Return JSON slots for a {entry['goal']} roadmap."},
-            {"role": "assistant", "content": json.dumps({"goal": entry["goal"], "roadmap_id": entry["roadmap_id"],
-                                                         "module_ids": module_ids}, ensure_ascii=False)}]})
+            {"role": "user", "content": f"{entry['goal_ur_rom']} ka roadmap outline banao. Sirf ye Hunar phases aur modules use karo:\n{outline}"},
+            {"role": "assistant", "content": _outline_answer(entry, "ur_rom")}]})
+        for phase in entry["phases"]:
+            samples.append({"topic": entry["roadmap_id"], "messages": [
+                {"role": "user", "content": f"Plan the {phase['title']} phase for {entry['goal']}. Use only this Hunar context:\n{_phase_context(entry, phase)}"},
+                {"role": "assistant", "content": _phase_answer(phase)}]})
         first = entry["phases"][0]["modules"][0] if entry["phases"] and entry["phases"][0]["modules"] else None
         if first:
             samples.append({"topic": entry["roadmap_id"], "messages": [
-                {"role": "user", "content": f"Explain {first['title']} for {entry['goal']} briefly."},
-                {"role": "assistant", "content": f"{first['title']}: {first['description']} Practise the topics in order and finish with a small project."}]})
+                {"role": "user", "content": f"Explain {first['title']} for {entry['goal']} briefly. Use only this Hunar context:\n{_module_context(first)}"},
+                {"role": "assistant", "content": f"{first['title']}: {first['description']} Practise these topics in order: {', '.join(topic['title'] for topic in first['topics'])}. Finish with: {first['project']}"}]})
+        samples.append({"topic": entry["roadmap_id"], "messages": [
+            {"role": "user", "content": f"Return JSON slots for a {entry['goal']} roadmap outline."},
+            {"role": "assistant", "content": json.dumps({"goal": entry["goal"], "roadmap_id": entry["roadmap_id"],
+                                                         "phases": [{"id": phase["id"], "module_ids": [module["id"] for module in phase["modules"]]} for phase in entry["phases"]]}, ensure_ascii=False)}]})
+        samples.append({"topic": entry["roadmap_id"], "messages": [
+            {"role": "user", "content": f"Use only this Hunar outline. What is the latest salary for {entry['goal']}?\n{outline}"},
+            {"role": "assistant", "content": "Hunar context does not include latest salary data, so I cannot answer that from the roadmap."}]})
     return samples
 
 

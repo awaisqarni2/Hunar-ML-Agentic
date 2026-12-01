@@ -30,11 +30,12 @@ named `HF_TOKEN`. Without that secret, Cell 3 cannot download Gemma.
 
 ## Data
 
-- `hunar_lm/data/gemma_roadmap_dataset.jsonl`: 100 roadmap entries with
-  goal, phase, module, and topic descriptions plus video/doc links.
-- `hunar_lm/data/gemma_sft_samples.jsonl`: 400 chat samples. Selected
-  resources are placed in context so the model learns to copy verified
-  links instead of inventing them.
+- `hunar_lm/data/gemma_roadmap_dataset.jsonl`: Dataset v2 with 100
+  roadmaps, 4–5 phases each, complete module topic lists, projects,
+  assessments, and stricter video/doc relevance.
+- `hunar_lm/data/gemma_sft_samples.jsonl`: 989 aligned chat samples.
+  Roadmap, phase, module, JSON, Roman Urdu, and abstention answers use
+  only modules and links present in their context.
 
 ## Honest limits
 

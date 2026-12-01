@@ -1,5 +1,6 @@
 """Tests for the sir-approved Gemma QLoRA dataset path."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -24,12 +25,24 @@ def test_gemma_dataset_has_phases_modules_topics_and_links():
     assert any(topic["videos"] for mod in phase["modules"] for topic in mod["topics"])
 
 
+def test_gemma_dataset_v2_structure():
+    dataset = build_roadmap_dataset(build_kb()[0])
+    assert all(len(entry["phases"]) >= 4 for entry in dataset)
+    modules = [module for entry in dataset for phase in entry["phases"] for module in phase["modules"]]
+    assert all(len(module["topics"]) >= 5 for module in modules)
+    assert all(module["project"] and module["assessment"] for module in modules)
+
+
 def test_gemma_sft_samples_are_chat_messages():
     samples = build_gemma_sft_samples(build_kb()[0])
-    assert len(samples) == 400
+    assert len(samples) >= 900
     assert samples[0]["messages"][0]["role"] == "user"
     assert samples[0]["messages"][1]["role"] == "assistant"
     assert "roadmap" in samples[0]["messages"][1]["content"].lower()
+    for sample in samples:
+        user_urls = set(re.findall(r"https?://[^)\s]+", sample["messages"][0]["content"]))
+        answer_urls = set(re.findall(r"https?://[^)\s]+", sample["messages"][1]["content"]))
+        assert answer_urls <= user_urls
 
 
 def test_gemma_notebook_exists():
