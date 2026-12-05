@@ -277,6 +277,84 @@ def retrieve_rag_evidence(
     return out
 
 
+def retrieve_with_live_web(
+    query: str,
+    *,
+    track: str | None = None,
+    top_k: int = 6,
+    allow_live_scrape: bool = True,
+) -> list[dict[str, Any]]:
+    """Retrieve local Hybrid RAG evidence and blend live-scraped web docs if helpful."""
+    import os
+
+    hits = retrieve_rag_evidence(query, track=track, top_k=top_k)
+    if not allow_live_scrape or os.environ.get("HUNAR_ML_OFFLINE") == "1":
+        return hits
+
+    try:
+        from .live_scraper import live_scrape_goal_resources
+
+        live_hits = live_scrape_goal_resources(query, max_results=max(2, top_k // 2))
+    except Exception:
+        live_hits = []
+
+    if not live_hits:
+        return hits
+
+    unique_live: list[dict[str, Any]] = []
+    seen_live_urls: set[str] = set()
+    for live in live_hits:
+        url = str(live.get("url") or "").strip()
+        if url and url in seen_live_urls:
+            continue
+        if url:
+            seen_live_urls.add(url)
+        unique_live.append(
+            {
+                "id": live.get("id", "live"),
+                "title": live.get("title", ""),
+                "url": url,
+                "snippet": live.get("snippet", ""),
+                "track": track or "",
+                "source_name": live.get("source_name", "Live Web"),
+                "score": 0.045,
+            }
+        )
+
+    live_slots = min(len(unique_live), max(1, top_k // 3))
+    local_slots = max(1, top_k - live_slots)
+
+    merged: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    for item in hits[:local_slots]:
+        url = str(item.get("url") or "").strip()
+        if url:
+            seen_urls.add(url)
+        merged.append(item)
+
+    for item in unique_live:
+        url = item["url"]
+        if url and url in seen_urls:
+            continue
+        if url:
+            seen_urls.add(url)
+        merged.append(item)
+        if len(merged) >= top_k:
+            break
+
+    for item in hits[local_slots:]:
+        if len(merged) >= top_k:
+            break
+        url = str(item.get("url") or "").strip()
+        if url and url in seen_urls:
+            continue
+        if url:
+            seen_urls.add(url)
+        merged.append(item)
+
+    return merged[:top_k]
+
+
 def extract_verified_urls(evidence_list: list[dict[str, Any]] | None) -> set[str]:
     """Return all valid http(s) URLs present in retrieved evidence."""
     urls: set[str] = set()

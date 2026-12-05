@@ -111,7 +111,7 @@ def score_prediction(sample: dict[str, Any], pred_text: str) -> dict[str, Any]:
                     known_list = json.loads(known_match.group(1))
                 except Exception:
                     known_list = []
-            if parsed and known_list:
+            if schema_ok and parsed and known_list:
                 skipped_blob = json.dumps(parsed.get("skipped_skills") or [], ensure_ascii=False).lower()
                 phases_titles = [
                     str(m.get("title") or "").lower()
@@ -192,7 +192,7 @@ def make_openai_predictor(base_url: str, model: str = "hunar-qwen-3b", timeout: 
                 "model": model,
                 "messages": prompt_messages,
                 "temperature": 0.1,
-                "max_tokens": 900,
+                "max_tokens": 1200,
             }
         ).encode("utf-8")
         req = urllib.request.Request(

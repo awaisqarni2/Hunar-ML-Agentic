@@ -152,6 +152,20 @@ def quick_search(query, *, max_results=4, time_range="year", include_domains=Non
     try:
         results = search_corpus(q, top_k=max_results, include_domains=include_domains)
         results.extend(_official_doc_sources(q))
+        try:
+            from .live_scraper import live_scrape_goal_resources
+
+            for live_item in live_scrape_goal_resources(q, max_results=min(3, max_results)):
+                results.append({
+                    "title": live_item["title"],
+                    "url": live_item["url"],
+                    "content": live_item["snippet"],
+                    "score": 3.5,
+                    "category": live_item.get("category", "live_web"),
+                    "retrieved_at": live_item.get("retrieved_at", date.today().isoformat()),
+                })
+        except Exception:
+            pass
         return _dedupe_sources(results, max_per_domain=3, limit=max_results)
     except Exception:
         return []
@@ -189,6 +203,26 @@ def research_goal(goal_text):
                 "detail": "stored roadmap.sh snapshot used as local evidence",
             })
         sources.extend(_official_doc_sources(goal))
+        try:
+            from .live_scraper import live_scrape_goal_resources
+
+            for live_item in live_scrape_goal_resources(goal, max_results=4):
+                sources.append({
+                    "title": live_item["title"],
+                    "url": live_item["url"],
+                    "content": live_item["snippet"],
+                    "score": 4.2,
+                    "category": live_item.get("category", "live_web"),
+                    "retrieved_at": live_item.get("retrieved_at", date.today().isoformat()),
+                })
+                sources_used.append({
+                    "kind": "hunar_ml:live_scraper",
+                    "url": live_item["url"],
+                    "status": "used",
+                    "detail": f"live/cached web scrape from {live_item.get('source_name', 'web')}",
+                })
+        except Exception:
+            pass
     except Exception as exc:
         sources_used.append({
             "kind": "hunar_ml",

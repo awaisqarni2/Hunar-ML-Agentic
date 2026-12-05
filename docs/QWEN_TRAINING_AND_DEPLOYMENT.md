@@ -14,7 +14,7 @@ This guide explains how to train your custom **Hunar-Qwen2.5** model on **Kaggle
 | `hunar_lm/data/qwen_sft_train.jsonl` | 4,294 bilingual multi-task ChatML + `<tool_call>` training samples |
 | `hunar_lm/data/qwen_sft_val.jsonl` | 378 stratified validation samples |
 | `hunar_lm/data/qwen_sft_test.jsonl` | 378 held-out stratified test samples |
-| `model.ipynb` (also `hunar_lm/kaggle/hunar_qwen_qlora.ipynb`) | Turnkey Kaggle QLoRA training + Base-vs-FT evaluation + GGUF export + Viva Cloudflare Tunnel |
+| `model.ipynb` (also `model.py` & `hunar_lm/kaggle/hunar_qwen_qlora.ipynb`) | Turnkey Kaggle QLoRA training + Base-vs-FT evaluation + GGUF export + HF upload + Viva Cloudflare Tunnel |
 
 ---
 
@@ -25,20 +25,18 @@ This guide explains how to train your custom **Hunar-Qwen2.5** model on **Kaggle
 2. **In Notebook Settings:**
    - **Accelerator:** `GPU T4 x2` (Cell 1 pins `CUDA_VISIBLE_DEVICES="0"` for stable QLoRA)
    - **Internet:** `ON` (needed to clone GitHub, download `unsloth/Qwen2.5-3B-Instruct-bnb-4bit`, and launch `cloudflared`; no Hugging Face token needed since Qwen2.5 is Apache-2.0!)
-3. **Click Run All** (Cells 1 to 9):
-   - Total runtime for `MODEL_SIZE = "3b"` (2 epochs, ~4,700 samples): **~30–45 minutes** (well inside Kaggle's 12-hour session & 30 hrs/week quota).
-   - **Save outputs for your FYP thesis/presentation:**
-     - `/kaggle/working/hunar_qwen_loss_curve.png`
-     - `/kaggle/working/eval_comparison.png` & `eval_comparison.json`
-     - `/kaggle/working/hunar_qwen_gguf/unsloth.Q4_K_M.gguf` (download for offline ThinkPad T450 fallback!)
+3. **Run Cells 1 to 10 (One-Time Training & Private Hugging Face Upload)**:
+   - Attach Kaggle Secret `HF_WRITE_TOKEN` (with Write permission) under Kaggle **Add-ons -> Secrets**.
+   - Total runtime for `MODEL_SIZE = "3b"` (1 epoch, ~4,744 samples): **~18–25 minutes** (well inside Kaggle's 12-hour session & 30 hrs/week quota).
+   - Cell 10 automatically uploads the trained LoRA adapter, `Q4_K_M` GGUF, `Modelfile`, and viva charts to your private Hugging Face repo (`awais22/hunar-qwen2.5-3b-career-coach`).
 
 ---
 
 ## 3. Viva Day Deployment Options
 
-### Option A (Recommended): Free Kaggle GPU + Cloudflare Quick Tunnel
-1. Open your trained Kaggle notebook (or load `/kaggle/working/hunar_qwen_lora`) and run **Cell 10**.
-2. Cell 10 launches FastAPI (`/v1/chat/completions`, `/v1/models`, `/health`) and `cloudflared` and prints:
+### Option A (Recommended): Standalone Kaggle GPU + Cloudflare Quick Tunnel (Run ONLY Cell 11!)
+1. On Viva Day, open [model.ipynb](file:///c:/Users/Software%20Engineer/Desktop/Hunar-ML-Agentic/model.ipynb) in a fresh Kaggle GPU session (`GPU T4 x2`, `Internet: ON`, Secret `HF_WRITE_TOKEN` attached).
+2. **Run ONLY Cell 11** (no retraining needed!). Cell 11 downloads your private model from Hugging Face, starts FastAPI (`/v1/chat/completions`, `/v1/models`, `/health`), opens `cloudflared`, and prints:
    ```text
    HUNAR_QWEN_BASE_URL=https://<random-words>.trycloudflare.com
    ```

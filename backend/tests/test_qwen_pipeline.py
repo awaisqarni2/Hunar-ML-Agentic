@@ -131,10 +131,15 @@ def test_kaggle_notebooks_valid_and_complete():
         "baseline_metrics.json",
         "eval_comparison.json",
         "save_pretrained_gguf",
+        "create_repo",
+        "private=True",
+        "upload_folder",
+        "HF_WRITE_TOKEN",
         "trycloudflare.com",
         "HUNAR_QWEN_BASE_URL",
     ):
         assert required in text
+    assert len([c for c in nb["cells"] if c["cell_type"] == "code"]) == 11
 
 
 def test_eval_harness_scores_predictions():

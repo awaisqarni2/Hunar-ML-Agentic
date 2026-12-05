@@ -1,6 +1,11 @@
 """URL routes for roadmaps (CONTRACT §3)."""
 from django.urls import path
 
+from .mastery_views import (
+    QuizSubmitView,
+    RoadmapMasteryView,
+    TopicActivityProgressView,
+)
 from .tier_views import (
     PersonalizedNodeProgressView,
     PersonalizedRoadmapView,
@@ -72,6 +77,12 @@ urlpatterns = [
          name="roadmap_patch"),
     path("roadmaps/<int:roadmap_id>/progress/",
          RoadmapProgressView.as_view(), name="roadmap_progress"),
+    path("roadmaps/<int:roadmap_id>/mastery/",
+         RoadmapMasteryView.as_view(), name="roadmap_mastery"),
+    path("roadmaps/<int:roadmap_id>/activities/progress/",
+         TopicActivityProgressView.as_view(), name="roadmap_activity_progress"),
+    path("roadmaps/<int:roadmap_id>/quizzes/submit/",
+         QuizSubmitView.as_view(), name="roadmap_quiz_submit"),
     path("roadmaps/<int:roadmap_id>/update/", RoadmapUpdateView.as_view(),
          name="roadmap_update"),
     path("roadmaps/<int:roadmap_id>/activate/",

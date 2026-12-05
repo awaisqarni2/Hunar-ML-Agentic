@@ -701,6 +701,37 @@ def node_respond(state):
     # unchanged stamp means no provider answered because none is
     # configured (genuinely offline) — then, and only then, the
     # canned SmartLocal reply below is used, labelled offline.
+    # When fine-tuned Hunar-Qwen is active (HUNAR_QWEN_BASE_URL), run its
+    # full RAG + <tool_call> agent loop first for rich, DB-aware answers.
+    try:
+        from hunar_ml.llama_client import qwen_base_url, qwen_model_name
+
+        if qwen_base_url():
+            from .qwen_agent_runtime import run_qwen_agent_turn
+
+            qwen_out = run_qwen_agent_turn(state["text"], user=user)
+            if qwen_out and str(qwen_out.get("reply") or "").strip():
+                q_reply = str(qwen_out["reply"]).strip()
+                state["reply"] = q_reply
+                state["answered_by"] = {
+                    "provider": "hunar_qwen",
+                    "model": qwen_model_name(),
+                    "label": "Hunar-Qwen",
+                }
+                merged_sources = list(web_sources or [])
+                seen_src = {s.get("url") for s in merged_sources if isinstance(s, dict)}
+                for ev in qwen_out.get("rag_evidence") or []:
+                    u = ev.get("url")
+                    if u and u not in seen_src:
+                        seen_src.add(u)
+                        merged_sources.append({"title": ev.get("title") or u, "url": u})
+                state["sources"] = merged_sources
+                state["llm_error"] = False
+                state["offline"] = False
+                return state
+    except Exception:
+        pass
+
     try:
         from .llm import ask_llm_with_source, llm_error_stamp
 

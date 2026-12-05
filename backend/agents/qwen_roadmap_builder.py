@@ -1,0 +1,372 @@
+"""2-Stage Hunar-Qwen Personalized Roadmap Blueprint & Topic Workspace Builder.
+
+Stage 1 (`build_qwen_custom_template`):
+  Uses Hybrid RAG + live-scraped web docs + learner profile (known skills,
+  weaknesses, level, daily minutes) to generate a compact, verified
+  Phase -> Module -> Topic blueprint via fine-tuned Hunar-Qwen, strictly
+  stripping any ungrounded URLs.
+
+Stage 2 (`build_qwen_topic_workspace`):
+  Generates or provides a grounded 4-activity Learning Workspace
+  (`read`, `practice`, `quiz` with 3 MCQs, `project`) for any clicked topic.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any, Callable
+
+from hunar_ml.llama_client import qwen_base_url, qwen_chat
+from hunar_ml.rag import extract_verified_urls, retrieve_with_live_web
+
+SYSTEM_BLUEPRINT_PROMPT = (
+    "You are Hunar, a Multi-Agent Career Coach. Build personalized roadmaps "
+    "(Phases -> Modules -> Topics) skipping already known skills and citing ONLY "
+    "verified URLs from the RAG candidates. Output valid JSON only."
+)
+
+SYSTEM_WORKSPACE_PROMPT = (
+    "You are Hunar, a Multi-Agent Career Coach. Build a focused Learning Workspace JSON "
+    "with learning_objectives, explanation, and 4 activities (read, practice, quiz with 3 MCQs, project). "
+    "Cite ONLY verified URLs from context. Output valid JSON only."
+)
+
+
+def _extract_json_dict(raw_text: str) -> dict[str, Any] | None:
+    raw = str(raw_text or "").strip()
+    if raw.startswith("```"):
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
+    try:
+        obj = json.loads(raw)
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        start, end = raw.find("{"), raw.rfind("}")
+        if start != -1 and end > start:
+            try:
+                obj = json.loads(raw[start : end + 1])
+                return obj if isinstance(obj, dict) else None
+            except Exception:
+                return None
+    return None
+
+
+def _gather_rag_and_urls(
+    query: str,
+    *,
+    research: dict[str, Any] | None = None,
+    top_k: int = 8,
+    allow_live_scrape: bool = True,
+) -> tuple[list[dict[str, Any]], set[str]]:
+    evidence = retrieve_with_live_web(
+        query,
+        top_k=top_k,
+        allow_live_scrape=allow_live_scrape,
+    )
+    allowed_urls = extract_verified_urls(evidence)
+    for src in (research or {}).get("sources") or []:
+        if isinstance(src, dict):
+            url = str(src.get("url") or "").strip()
+            if url.startswith(("http://", "https://")):
+                allowed_urls.add(url)
+                if len(evidence) < 12:
+                    evidence.append(
+                        {
+                            "id": "research",
+                            "title": str(src.get("title") or url),
+                            "url": url,
+                            "snippet": str(src.get("content") or "")[:320],
+                            "source_name": "Web Research",
+                        }
+                    )
+    return evidence, allowed_urls
+
+
+def build_qwen_custom_template(
+    goal_text: str,
+    *,
+    profile: Any,
+    total_days: int = 84,
+    daily_minutes: int = 60,
+    research: dict[str, Any] | None = None,
+    allow_live_scrape: bool = True,
+    chat_fn: Callable[..., dict[str, Any] | None] | None = None,
+) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
+    """Return (template_dict, skipped_skills) built by fine-tuned Hunar-Qwen, or None."""
+    active_chat = chat_fn or (qwen_chat if qwen_base_url() else None)
+    if active_chat is None:
+        return None
+
+    goal = str(goal_text or getattr(profile, "goal", "") or "").strip()
+    if not goal:
+        return None
+
+    known_skills = list(getattr(profile, "skills", None) or [])
+    weaknesses = list(getattr(profile, "identified_weaknesses", None) or [])
+    level = str(getattr(profile, "level", "") or "Beginner").strip()
+
+    evidence, allowed_urls = _gather_rag_and_urls(
+        f"{goal} roadmap skills modules",
+        research=research,
+        top_k=8,
+        allow_live_scrape=allow_live_scrape,
+    )
+    if not evidence:
+        return None
+
+    rag_lines = []
+    for idx, item in enumerate(evidence[:8], start=1):
+        url_part = item.get("url") or "none"
+        rag_lines.append(
+            f"- Candidate {idx} | m{idx}: {item.get('title', 'Skill')} "
+            f"(notes: {str(item.get('snippet', ''))[:160]}; url: {url_part})"
+        )
+
+    weak_note = f" | FocusWeaknesses={json.dumps(weaknesses[:4])}" if weaknesses else ""
+    user_prompt = (
+        "Generate a personalized 5-level roadmap blueprint JSON for this learner.\n"
+        f"Profile: Goal={goal} | Level={level} | DailyMinutes={int(daily_minutes)} | "
+        f"TargetDays={int(total_days)} | KnownSkills={json.dumps(known_skills)}{weak_note}\n"
+        "Skip modules the learner already knows and use ONLY URLs from the RAG candidates below:\n"
+        + "\n".join(rag_lines)
+    )
+
+    resp = active_chat(
+        [
+            {"role": "system", "content": SYSTEM_BLUEPRINT_PROMPT},
+            {"role": "user", "content": user_prompt},
+        ],
+        temperature=0.15,
+        max_tokens=1100,
+    )
+    if not resp or not resp.get("text"):
+        return None
+
+    parsed = _extract_json_dict(resp["text"])
+    phases = (parsed or {}).get("phases")
+    if not isinstance(phases, list) or not phases:
+        return None
+
+    # Convert blueprint phases -> modules -> topics into Hunar's Milestone template shape
+    known_lower = {str(s).strip().lower() for s in known_skills if str(s).strip()}
+    milestones: list[dict[str, Any]] = []
+    default_url = next(iter(sorted(allowed_urls)), "")
+
+    for phase in phases:
+        if not isinstance(phase, dict):
+            continue
+        p_title = str(phase.get("title") or "Phase").strip()
+        p_desc = str(phase.get("objective") or f"Master core skills in {p_title}.").strip()
+        items: list[dict[str, Any]] = []
+        for mod in phase.get("modules") or []:
+            if not isinstance(mod, dict):
+                continue
+            m_title = str(mod.get("title") or "").strip()
+            if not m_title or m_title.lower() in known_lower:
+                continue
+            raw_urls = [
+                str(u).strip()
+                for u in (mod.get("resource_urls") or [])
+                if str(u).strip() in allowed_urls
+            ]
+            doc_url = raw_urls[0] if raw_urls else default_url
+            topics_raw = [t for t in (mod.get("topics") or []) if isinstance(t, dict) and str(t.get("title") or "").strip()]
+            subtopics = [
+                {
+                    "title": str(t["title"]).strip(),
+                    "minutes": max(15, int(t.get("est_minutes") or 30)),
+                }
+                for t in topics_raw
+            ]
+            total_mins = sum(st["minutes"] for st in subtopics) or max(60, int(mod.get("est_hours") or 2) * 60)
+            items.append(
+                {
+                    "title": m_title,
+                    "description": f"Learn and practice {m_title} with structured concepts, drills, and a diagnostic mastery check.",
+                    "minutes": max(60, total_mins),
+                    "video_title": f"{m_title} Tutorial",
+                    "video_channel": "Verified Study Guide",
+                    "doc_title": f"{m_title} Documentation",
+                    "doc_url": doc_url,
+                    "practice": f"Complete guided exercises and a 70%+ mastery quiz on {m_title}.",
+                    "subtopics": subtopics or [{"title": f"{m_title} Core Concepts", "minutes": 45}],
+                    "activities": ["read", "practice", "quiz", "project"],
+                }
+            )
+        if items:
+            milestones.append({"title": p_title, "description": p_desc, "items": items})
+
+    if not milestones:
+        return None
+
+    skipped_raw = parsed.get("skipped_skills") if isinstance(parsed.get("skipped_skills"), list) else []
+    skipped_skills = [
+        item if isinstance(item, dict) else {"skill": str(item), "skip_reason": "Already known in profile."}
+        for item in skipped_raw
+    ]
+    if not skipped_skills and known_skills:
+        skipped_skills = [{"skill": s, "skip_reason": "Already known in learner profile."} for s in known_skills]
+
+    template = {
+        "title": str(parsed.get("roadmap_title") or f"{goal} Roadmap").strip(),
+        "keywords": (goal.lower(),),
+        "sources": {
+            "rag": "Hunar Hybrid RAG + Live Web Scraper",
+            "verified_urls": sorted(allowed_urls)[:8],
+        },
+        "milestones": milestones,
+    }
+    return template, skipped_skills
+
+
+def _fallback_workspace(
+    topic: str,
+    *,
+    milestone: str,
+    goal: str,
+    evidence: list[dict[str, Any]],
+) -> dict[str, Any]:
+    read_url = next((e["url"] for e in evidence if e.get("url")), None)
+    snippet = evidence[0]["snippet"] if evidence else f"Core concepts and practical workflow for {topic}."
+    ctx_label = milestone or goal or "your track"
+    return {
+        "topic_title": topic,
+        "module_title": milestone or topic,
+        "learning_objectives": [
+            f"Understand the core mental model and purpose of {topic}.",
+            f"Apply {topic} cleanly in a practical {ctx_label} task.",
+            f"Pass a diagnostic mastery check (>=70%) on {topic}.",
+        ],
+        "explanation": f"{topic} inside {ctx_label}: {snippet[:360]}",
+        "activities": [
+            {
+                "type": "read",
+                "title": f"Read: {topic} Guide",
+                "instructions": f"Study the definitions, intuition, and official reference for {topic}.",
+                "est_minutes": 15,
+                "effort_weight": 1.0,
+                "is_required": True,
+                "resource_url": read_url,
+            },
+            {
+                "type": "practice",
+                "title": f"Practice: {topic} Hands-On Drills",
+                "instructions": f"Write and test 2-3 small examples using {topic} without copying blindly.",
+                "est_minutes": 25,
+                "effort_weight": 1.5,
+                "is_required": True,
+                "resource_url": None,
+            },
+            {
+                "type": "quiz",
+                "title": f"Quiz: {topic} Mastery Check",
+                "instructions": "Score at least 70% to verify skill mastery before advancing.",
+                "est_minutes": 10,
+                "effort_weight": 1.5,
+                "is_required": True,
+                "resource_url": None,
+                "questions": [
+                    {
+                        "question": f"What is the primary goal of applying {topic} in {ctx_label}?",
+                        "options": [
+                            f"Solving {ctx_label} problems cleanly and reliably",
+                            "Skipping testing and validation entirely",
+                            "Replacing all documentation with guesswork",
+                        ],
+                        "correct_index": 0,
+                        "rationale": f"{topic} directly powers reliable implementation in {ctx_label}.",
+                    },
+                    {
+                        "question": f"What confirms real skill mastery in {topic}?",
+                        "options": [
+                            "Clicking Done without practicing",
+                            "Completing hands-on drills and scoring >=70% on the assessment",
+                            "Only watching a 10-hour video passively",
+                        ],
+                        "correct_index": 1,
+                        "rationale": "Hunar separates completion from skill mastery verified by practice & quiz scores.",
+                    },
+                    {
+                        "question": f"If you score below 70% on {topic}, what should you do next?",
+                        "options": [
+                            "Jump straight to an unrelated advanced phase",
+                            "Ignore weak concepts forever",
+                            "Review missed concepts and finish targeted practice first",
+                        ],
+                        "correct_index": 2,
+                        "rationale": "Needs Review remediation closes skill gaps before harder modules.",
+                    },
+                ],
+            },
+            {
+                "type": "project",
+                "title": f"Mini Project: {topic} Deliverable",
+                "instructions": f"Build a small verifiable output applying {topic} in {goal or ctx_label}.",
+                "est_minutes": 30,
+                "effort_weight": 2.0,
+                "is_required": False,
+                "resource_url": None,
+            },
+        ],
+        "verified_urls": [u for u in (e.get("url") for e in evidence) if u],
+        "llm_used": False,
+    }
+
+
+def build_qwen_topic_workspace(
+    topic: str,
+    *,
+    milestone: str = "",
+    goal: str = "",
+    level: str = "Beginner",
+    allow_live_scrape: bool = True,
+    chat_fn: Callable[..., dict[str, Any] | None] | None = None,
+) -> dict[str, Any]:
+    """Build Stage 2 Topic Learning Workspace (objectives + 4 activities + 3-MCQ quiz)."""
+    evidence, allowed_urls = _gather_rag_and_urls(
+        f"{topic} {milestone} {goal}".strip(),
+        top_k=4,
+        allow_live_scrape=allow_live_scrape,
+    )
+    active_chat = chat_fn or (qwen_chat if qwen_base_url() else None)
+    if active_chat is not None:
+        rag_note = "; ".join(f"{e['title']}: {e['snippet'][:180]}" for e in evidence[:2]) or topic
+        urls_str = ", ".join(sorted(allowed_urls)[:3]) or "none"
+        user_prompt = (
+            f"Build a focused Learning Workspace JSON for topic '{topic}' "
+            f"(Module: {milestone or topic}, Goal: {goal or 'Career Track'}, Level: {level}).\n"
+            f"Include learning_objectives, explanation, and 4 activities (read, practice, quiz with 3 MCQs, project).\n"
+            f"RAG Context: {rag_note}\n"
+            f"Verified URLs: {urls_str}"
+        )
+        resp = active_chat(
+            [
+                {"role": "system", "content": SYSTEM_WORKSPACE_PROMPT},
+                {"role": "user", "content": user_prompt},
+            ],
+            temperature=0.2,
+            max_tokens=1100,
+        )
+        parsed = _extract_json_dict((resp or {}).get("text") or "")
+        if parsed and isinstance(parsed.get("activities"), list) and len(parsed["activities"]) >= 3:
+            cleaned_activities = []
+            for act in parsed["activities"]:
+                if not isinstance(act, dict):
+                    continue
+                act_copy = dict(act)
+                r_url = str(act_copy.get("resource_url") or "").strip()
+                if r_url and r_url not in allowed_urls:
+                    act_copy["resource_url"] = None
+                cleaned_activities.append(act_copy)
+            if cleaned_activities:
+                return {
+                    "topic_title": str(parsed.get("topic_title") or topic),
+                    "module_title": str(parsed.get("module_title") or milestone or topic),
+                    "learning_objectives": list(parsed.get("learning_objectives") or []),
+                    "explanation": str(parsed.get("explanation") or ""),
+                    "activities": cleaned_activities,
+                    "verified_urls": sorted(allowed_urls),
+                    "llm_used": True,
+                }
+
+    return _fallback_workspace(topic, milestone=milestone, goal=goal, evidence=evidence)

@@ -573,3 +573,136 @@ class UserVideoChoice(models.Model):
 
     def __str__(self):
         return f"{self.user.username} {self.target_type}:{self.target_id} -> {self.video_id}"
+
+
+class TopicActivityProgress(models.Model):
+    """Per-activity progress record separating curriculum structure from learner effort."""
+
+    class ActivityType(models.TextChoices):
+        READ = "read", "Read"
+        PRACTICE = "practice", "Practice"
+        QUIZ = "quiz", "Quiz"
+        PROJECT = "project", "Project"
+
+    class Status(models.TextChoices):
+        NOT_STARTED = "not_started", "Not Started"
+        IN_PROGRESS = "in_progress", "In Progress"
+        COMPLETED = "completed", "Completed"
+        NEEDS_REVIEW = "needs_review", "Needs Review"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="activity_progress",
+    )
+    roadmap = models.ForeignKey(
+        Roadmap,
+        on_delete=models.CASCADE,
+        related_name="activity_progress",
+    )
+    milestone_index = models.IntegerField(default=0)
+    topic_key = models.CharField(max_length=160)
+    topic_title = models.CharField(max_length=200)
+    module_title = models.CharField(max_length=200, blank=True, default="")
+    activity_type = models.CharField(max_length=20, choices=ActivityType.choices)
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.NOT_STARTED,
+    )
+    is_required = models.BooleanField(default=True)
+    effort_weight = models.FloatField(default=1.0)
+    time_spent_minutes = models.IntegerField(default=0)
+    score = models.IntegerField(null=True, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["milestone_index", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "roadmap", "topic_key", "activity_type"],
+                name="uniq_topic_activity_progress",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.user.username}:{self.topic_title} [{self.activity_type}] ({self.status})"
+
+
+class AssessmentAttempt(models.Model):
+    """Diagnostic quiz or practice evaluation attempt used to estimate mastery."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="assessment_attempts",
+    )
+    roadmap = models.ForeignKey(
+        Roadmap,
+        on_delete=models.CASCADE,
+        related_name="assessment_attempts",
+    )
+    topic_key = models.CharField(max_length=160)
+    topic_title = models.CharField(max_length=200)
+    module_title = models.CharField(max_length=200, blank=True, default="")
+    score = models.IntegerField(default=0)
+    passed = models.BooleanField(default=False)
+    total_questions = models.IntegerField(default=0)
+    correct_answers = models.IntegerField(default=0)
+    answers = models.JSONField(default=list, blank=True)
+    missed_concepts = models.JSONField(default=list, blank=True)
+    feedback = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.user.username}:{self.topic_title} ({self.score}%)"
+
+
+class SkillMastery(models.Model):
+    """Separate proficiency estimate per skill/module (distinct from completion %)."""
+
+    class Status(models.TextChoices):
+        NOT_STARTED = "not_started", "Not Started"
+        LEARNING = "learning", "Learning"
+        NEEDS_REVIEW = "needs_review", "Needs Review"
+        MASTERED = "mastered", "Mastered"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="skill_masteries",
+    )
+    roadmap = models.ForeignKey(
+        Roadmap,
+        on_delete=models.CASCADE,
+        related_name="skill_masteries",
+    )
+    skill_key = models.CharField(max_length=160)
+    skill_name = models.CharField(max_length=200)
+    completion_score = models.FloatField(default=0.0)
+    mastery_score = models.FloatField(default=0.0)
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.NOT_STARTED,
+    )
+    attempts_count = models.IntegerField(default=0)
+    weak_concepts = models.JSONField(default=list, blank=True)
+    last_assessed_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["skill_name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "roadmap", "skill_key"],
+                name="uniq_skill_mastery_roadmap",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.user.username}:{self.skill_name} mastery={self.mastery_score}%"

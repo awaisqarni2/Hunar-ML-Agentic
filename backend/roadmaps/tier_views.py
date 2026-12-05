@@ -684,6 +684,25 @@ class TopicExplainView(APIView):
             f"Generated easy-wording lesson{' & formatted code example' if code_examples else ''}",
         ]
 
+        # 3) Stage 2 Learning Workspace (learning_objectives + 4 activities + 3-MCQ quiz)
+        workspace = {}
+        try:
+            from agents.qwen_roadmap_builder import build_qwen_topic_workspace
+
+            level = "Beginner"
+            try:
+                level = request.user.profile.level or "Beginner"
+            except Exception:
+                pass
+            workspace = build_qwen_topic_workspace(
+                topic,
+                milestone=milestone,
+                goal=goal,
+                level=level,
+            )
+        except Exception:
+            workspace = {}
+
         payload = {
             "topic": topic,
             "summary": summary,
@@ -692,12 +711,14 @@ class TopicExplainView(APIView):
             "examples": examples,
             "key_takeaways": key_takeaways,
             "study_tip": study_tip,
+            "learning_objectives": workspace.get("learning_objectives") or key_takeaways[:3],
+            "activities": workspace.get("activities") or [],
             "video": primary_video,
             "youtube_resources": youtube_resources[:3],
             "study_resources": study_resources[:4],
             "agent": "Supervisor Research Agent",
             "agent_steps": agent_steps,
-            "powered_by": {"llm": llm_used, "tavily": tavily_used},
+            "powered_by": {"llm": llm_used or bool(workspace.get("llm_used")), "tavily": tavily_used},
         }
         TopicLessonCache.objects.update_or_create(
             user=request.user,

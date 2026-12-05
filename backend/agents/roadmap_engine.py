@@ -3806,6 +3806,7 @@ def build_roadmap(user, days=None, goal=None, reason="",
         # researching twice.
         if research is None:
             research = research_roadmap(goal_text, user=user)
+        qwen_skipped_skills = []
         if build_mode == "standard":
             total_days = 84
             style = STYLE_DETAILED
@@ -3832,6 +3833,7 @@ def build_roadmap(user, days=None, goal=None, reason="",
         style = (style or STYLE_DETAILED).strip()
         if style not in PLAN_STYLES:
             style = STYLE_DETAILED
+        qwen_skipped_skills = []
         if build_mode == "standard":
             # Standard means the template, as-is — no LLM draft,
             # no fallback to another goal's roadmap. The template
@@ -3865,7 +3867,31 @@ def build_roadmap(user, days=None, goal=None, reason="",
                     "instead."
                 )
         else:
-            _key, template = match_template(goal_text)
+            # When fine-tuned Hunar-Qwen is active, prefer its profile-aware 2-stage
+            # blueprint (which skips known skills & grounds in Hybrid RAG + live scrape).
+            qwen_result = None
+            try:
+                from hunar_ml.llama_client import qwen_base_url
+
+                if qwen_base_url() and (goal_text or "").strip():
+                    from .qwen_roadmap_builder import build_qwen_custom_template
+
+                    qwen_result = build_qwen_custom_template(
+                        goal_text,
+                        profile=profile,
+                        total_days=total_days,
+                        daily_minutes=daily_minutes,
+                        research=research,
+                    )
+            except Exception:
+                qwen_result = None
+
+            if qwen_result is not None:
+                template, qwen_skipped_skills = qwen_result
+                _key = ""
+                llm_drafted = True
+            else:
+                _key, template = match_template(goal_text)
         if template is None:
             if not (goal_text or "").strip():
                 _key, template = "frontend", TEMPLATES["frontend"]
@@ -4042,6 +4068,8 @@ def build_roadmap(user, days=None, goal=None, reason="",
         roadmap_extras = _build_roadmap_extras(
             goal_text, research=research, brief=brief, allow_llm=llm_drafted
         )
+        if qwen_skipped_skills:
+            roadmap_extras["skipped_skills"] = qwen_skipped_skills
         plan_sources = dict(plan.get("sources") or {})
         plan_sources["research"] = research["sources_used"]
         if roadmap_extras.get("goal_video"):
@@ -4100,6 +4128,14 @@ def build_roadmap(user, days=None, goal=None, reason="",
             description=description,
             extras=roadmap_extras,
         )
+        # Seed normalized 4-activity progress & skill mastery rows for this roadmap.
+        try:
+            from roadmaps.mastery import ensure_roadmap_activity_rows
+
+            ensure_roadmap_activity_rows(user, roadmap)
+        except Exception:
+            pass
+
         # Assign the next 7 days of tasks from the new roadmap.
         from tasks.services import assign_tasks
 

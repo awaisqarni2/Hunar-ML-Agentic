@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from hunar_ml.llama_client import qwen_base_url, qwen_model_name
-from hunar_ml.rag import extract_verified_urls, format_rag_context, retrieve_rag_evidence
+from hunar_ml.rag import extract_verified_urls, format_rag_context, retrieve_with_live_web
 from tools.postprocess import clean_model_text
 from tools.tool_registry import validate_tool_call
 
@@ -39,7 +39,7 @@ def _default_tool_executor(
         query = str(arguments.get("query") or "")
         track = arguments.get("track")
         top_k = int(arguments.get("top_k") or 4)
-        hits = retrieve_rag_evidence(query, track=track, top_k=top_k)
+        hits = retrieve_with_live_web(query, track=track, top_k=top_k)
         return {"results": hits}
 
     if name == "get_user_profile":
@@ -76,7 +76,7 @@ def _default_tool_executor(
 
     if name in {"generate_roadmap_blueprint", "build_roadmap"}:
         goal = str(arguments.get("goal") or (user_profile or {}).get("goal") or "Career Goal")
-        hits = retrieve_rag_evidence(goal, top_k=5)
+        hits = retrieve_with_live_web(goal, top_k=5)
         return {
             "status": "blueprint_ready",
             "goal": goal,
@@ -86,20 +86,139 @@ def _default_tool_executor(
 
     if name == "get_topic_workspace":
         topic_id = str(arguments.get("topic_id") or "")
-        hits = retrieve_rag_evidence(topic_id, top_k=3)
+        hits = retrieve_with_live_web(topic_id, top_k=3)
         return {"topic_id": topic_id, "rag_resources": hits}
 
     return {"status": "ok", "tool": name, "arguments": arguments}
 
 
+def _django_user_context(user) -> tuple[dict[str, Any], dict[str, Any]]:
+    from . import _models
+    from roadmaps.mastery import compute_roadmap_mastery_summary
+
+    profile_dict: dict[str, Any] = {}
+    progress_dict: dict[str, Any] = {}
+    try:
+        prof = _models.get_profile(user)
+        settings_row = _models.get_settings(user)
+        profile_dict = {
+            "full_name": prof.full_name,
+            "goal": prof.goal,
+            "level": prof.level,
+            "skills": list(prof.skills or []),
+            "identified_weaknesses": list(prof.identified_weaknesses or []),
+            "daily_minutes": int(settings_row.daily_minutes or 60),
+        }
+    except Exception:
+        profile_dict = {}
+    try:
+        active = _models.active_roadmap(user)
+        if active is not None:
+            progress_dict = compute_roadmap_mastery_summary(user, active)
+            progress_dict["roadmap_title"] = active.title
+    except Exception:
+        progress_dict = {}
+    return profile_dict, progress_dict
+
+
+def make_django_tool_executor(user) -> Callable[[str, dict[str, Any]], dict[str, Any]]:
+    """Bind authenticated server-side Django DB tools for a user (never trust user_id from LLM)."""
+    from . import _models, tools as db_tools
+    from .qwen_roadmap_builder import build_qwen_topic_workspace
+    from roadmaps.mastery import compute_roadmap_mastery_summary, grade_and_record_quiz
+
+    def _execute(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+        if name == "get_user_profile":
+            data = db_tools.get_profile(user.id)
+            data["daily_minutes"] = int(_models.get_settings(user).daily_minutes or 60)
+            return data
+
+        if name == "update_user_profile":
+            return db_tools.update_user_profile_from_intake(
+                user.id,
+                goal=arguments.get("goal"),
+                level=arguments.get("level"),
+                skills=arguments.get("skills"),
+                daily_minutes=arguments.get("daily_minutes"),
+                identified_weaknesses=arguments.get("weaknesses"),
+            )
+
+        if name in {"search_hunar_kb", "kb_search", "web_search_verified", "web_search"}:
+            query = str(arguments.get("query") or "")
+            track = arguments.get("track")
+            top_k = int(arguments.get("top_k") or 4)
+            return {"results": retrieve_with_live_web(query, track=track, top_k=top_k)}
+
+        if name in {"get_user_progress", "recommend_next_activity", "tracker_forecast"}:
+            active = _models.active_roadmap(user)
+            if active is None:
+                return {"status": "no_active_roadmap", "message": "No active roadmap found yet."}
+            return compute_roadmap_mastery_summary(user, active)
+
+        if name == "evaluate_quiz_and_adapt":
+            active = _models.active_roadmap(user)
+            topic_ref = str(arguments.get("topic_id") or arguments.get("topic_title") or "Topic")
+            score = int(arguments.get("score") or 0)
+            missed = list(arguments.get("missed_concepts") or [])
+            if active is None:
+                return {
+                    "topic": topic_ref,
+                    "score": score,
+                    "needs_review": score < 70,
+                    "missed_concepts": missed,
+                }
+            return grade_and_record_quiz(
+                user,
+                active,
+                topic_title=topic_ref,
+                score=score,
+                missed_concepts=missed,
+            )
+
+        if name in {"generate_roadmap_blueprint", "build_roadmap"}:
+            from .roadmap_engine import build_roadmap
+
+            goal = str(arguments.get("goal") or "").strip() or None
+            days = arguments.get("target_days")
+            if arguments.get("known_skills") or arguments.get("daily_minutes") or arguments.get("level"):
+                db_tools.update_user_profile_from_intake(
+                    user.id,
+                    goal=goal,
+                    skills=arguments.get("known_skills"),
+                    daily_minutes=arguments.get("daily_minutes"),
+                    level=arguments.get("level"),
+                )
+            rm = build_roadmap(user, days=days, goal=goal, build_mode="customised")
+            return {
+                "status": "roadmap_built",
+                "roadmap_id": rm.id,
+                "title": rm.title,
+                "total_days": rm.total_days,
+                "skipped_skills": (rm.extras or {}).get("skipped_skills", []),
+            }
+
+        if name == "get_topic_workspace":
+            topic_id = str(arguments.get("topic_id") or arguments.get("topic_title") or "Topic")
+            active = _models.active_roadmap(user)
+            goal = active.title if active else ""
+            level = _models.get_profile(user).level or "Beginner"
+            return build_qwen_topic_workspace(topic_id, goal=goal, level=level)
+
+        return _default_tool_executor(name, arguments)
+
+    return _execute
+
+
 def run_qwen_agent_turn(
     user_message: str,
     *,
+    user: Any | None = None,
     user_profile: dict[str, Any] | None = None,
     progress_snapshot: dict[str, Any] | None = None,
     client: Any | None = None,
     tool_executor: Callable[[str, dict[str, Any]], dict[str, Any]] | None = None,
     max_tool_steps: int = 2,
+    allow_live_scrape: bool = True,
 ) -> dict[str, Any]:
     """Execute one full Hunar-Qwen RAG + tool-calling + grounded-reply turn."""
     active_client = client
@@ -109,8 +228,20 @@ def run_qwen_agent_turn(
             raise RuntimeError("HUNAR_QWEN_BASE_URL is not configured.")
         active_client = HunarQwenClient(base_url=base_url, model=qwen_model_name(), timeout=30)
 
+    if user is not None:
+        db_prof, db_prog = _django_user_context(user)
+        user_profile = user_profile or db_prof
+        progress_snapshot = progress_snapshot or db_prog
+        if tool_executor is None:
+            tool_executor = make_django_tool_executor(user)
+
     track_hint = str((user_profile or {}).get("goal") or "").lower().replace(" ", "_") or None
-    evidence = retrieve_rag_evidence(user_message, track=track_hint, top_k=4)
+    evidence = retrieve_with_live_web(
+        user_message,
+        track=track_hint,
+        top_k=4,
+        allow_live_scrape=allow_live_scrape,
+    )
     allowed_urls = extract_verified_urls(evidence)
     rag_block = format_rag_context(evidence, user_profile=user_profile)
 

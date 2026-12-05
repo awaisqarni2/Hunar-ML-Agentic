@@ -508,17 +508,17 @@ def _build_roadmap_blueprint_samples(
             for k in known_titles
         ]
 
-        for p in phases[:4]:
+        for p in phases[:3]:
             p_title = _en(p["title"])
             p_obj = _en(p.get("objective") or p.get("description") or f"Master {p_title}")
             kept_modules: list[dict[str, Any]] = []
-            for mod in (p.get("modules") or [])[:4]:
+            for mod in (p.get("modules") or [])[:3]:
                 m_title = _en(mod["title"])
                 urls = _extract_urls_from_module(mod)
-                topics_raw = (mod.get("topics") or [])[:4]
+                topics_raw = (mod.get("topics") or [])[:2]
                 topic_titles = [_en(t.get("title")) for t in topics_raw]
                 rag_lines.append(
-                    f"- {p_title} | {mod['id']}: {m_title} (topics: {', '.join(topic_titles)}; urls: {', '.join(urls[:2]) or 'none'})"
+                    f"- {p_title} | {mod['id']}: {m_title} (topics: {', '.join(topic_titles)}; url: {urls[0] if urls else 'none'})"
                 )
                 if m_title.lower() in known_lower:
                     continue
@@ -529,10 +529,7 @@ def _build_roadmap_blueprint_samples(
                         {
                             "id": str(t.get("id") or f"{mod['id']}-t"),
                             "title": t_title,
-                            "difficulty": str(mod.get("difficulty") or level.lower()),
                             "est_minutes": int(t.get("est_minutes") or 35),
-                            "activities": ["read", "practice", "quiz", "project"],
-                            "resource_urls": urls[:2],
                         }
                     )
                 if topics_out:
@@ -541,6 +538,7 @@ def _build_roadmap_blueprint_samples(
                             "id": str(mod["id"]),
                             "title": m_title,
                             "est_hours": int(mod.get("est_hours") or 3),
+                            "resource_urls": urls[:1],
                             "topics": topics_out,
                         }
                     )

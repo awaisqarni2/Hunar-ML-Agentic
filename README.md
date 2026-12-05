@@ -95,7 +95,7 @@ Career Goal (e.g., Machine Learning Engineer)
 
 | Path | What Lives Here |
 | :--- | :--- |
-| [model.ipynb](model.ipynb) | Main Kaggle training, Base-vs-FT evaluation, GGUF export, and Viva Cloudflare Tunnel notebook (synced with [hunar_lm/kaggle/hunar_qwen_qlora.ipynb](hunar_lm/kaggle/hunar_qwen_qlora.ipynb)) |
+| [model.ipynb](model.ipynb) / [model.py](model.py) | Main Kaggle notebook & CLI for training, Base-vs-FT evaluation, GGUF export, HF private upload, and standalone Viva server |
 | [hunar_lm/scraper/](hunar_lm/scraper/) | Live `robots.txt`-respecting web scraper and KB v3 cleaner |
 | [hunar_lm/data/](hunar_lm/data/) | Scraped web knowledge, `verified_kb_v3.json`, dataset builder, and `qwen_sft_{train,val,test}.jsonl` |
 | [hunar_lm/eval/](hunar_lm/eval/) | Objective 6-metric Base vs. Fine-Tuned evaluation CLI (`eval_hunar_qwen.py`) |
@@ -149,5 +149,5 @@ npm run dev
 
 ## 7. Project Progress Status
 
-- [x] **Phase 1 — Model, Data & Runtime Pipeline (Complete):** Verified web scraper (114 docs), cleaned 5-level KB v3 (100 roadmaps), Hybrid RAG, 5,050-sample bilingual agentic dataset, turnkey Kaggle `model.ipynb`, Base-vs-FT evaluation harness, backend Qwen tool-calling runtime, and 49 passing tests.
-- [ ] **Phase 2 — Normalized Mastery DB & UI/UX Upgrade (Up Next):** Normalized Django models (`Phase`, `Module`, `Topic`, `Activity`, `UserActivityProgress`, `AssessmentAttempt`, `SkillMastery`), 2-stage roadmap generation persistence, and upgraded Dashboard (*Next Recommended Activity* hero CTA), Roadmap Explorer, and focused Learning Workspace screens.
+- [x] **Phase 1 — Model, Data & Runtime Pipeline (Complete):** Verified web scraper (114 docs + live runtime scraper), cleaned 5-level KB v3 (100 roadmaps), Hybrid RAG, 5,050-sample bilingual agentic dataset, turnkey Kaggle `model.ipynb` + `model.py`, HF private repo upload & standalone Viva server, normalized `TopicActivityProgress`/`AssessmentAttempt`/`SkillMastery` APIs, 2-stage custom roadmap & topic workspace wiring, and live `<tool_call>` chat runtime.
+- [ ] **Phase 2 — Frontend UI/UX Upgrade (Up Next):** Upgraded Dashboard (*Next Recommended Activity* hero CTA), Roadmap Explorer, and focused Learning Workspace screens wired to `/mastery/`, `/activities/progress/`, and `/quizzes/submit/`.
