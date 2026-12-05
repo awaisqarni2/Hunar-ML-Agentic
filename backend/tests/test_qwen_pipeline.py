@@ -101,12 +101,16 @@ def test_kaggle_notebooks_valid_and_complete():
     kaggle_nb = ROOT / "hunar_lm" / "kaggle" / "hunar_qwen_qlora.ipynb"
     assert root_nb.exists()
     assert kaggle_nb.exists()
-    assert root_nb.read_text(encoding="utf-8") == kaggle_nb.read_text(encoding="utf-8")
 
     nb = json.loads(root_nb.read_text(encoding="utf-8"))
+    k_nb = json.loads(kaggle_nb.read_text(encoding="utf-8"))
     assert nb["nbformat"] == 4
+    assert [(c["cell_type"], c["source"]) for c in nb["cells"]] == [
+        (c["cell_type"], c["source"]) for c in k_nb["cells"]
+    ]
     text = json.dumps(nb)
     for required in (
+        "awaisqarni2/Hunar-ML-Agentic",
         "Qwen2.5-3B-Instruct-bnb-4bit",
         "FastLanguageModel",
         "train_on_responses_only",

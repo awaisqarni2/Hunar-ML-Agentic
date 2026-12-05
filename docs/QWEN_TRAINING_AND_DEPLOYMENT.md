@@ -20,18 +20,12 @@ This guide explains how to train your custom **Hunar-Qwen2.5** model on **Kaggle
 
 ## 2. Step-by-Step: Train on Kaggle Free (`GPU T4 x2`)
 
-1. **Create a Kaggle Dataset** (e.g. `hunar-qwen-dataset`):
-   - Upload these 3 files from `hunar_lm/data/`:
-     - `qwen_sft_train.jsonl`
-     - `qwen_sft_val.jsonl`
-     - `qwen_sft_test.jsonl`
-2. **Create a Kaggle Notebook**:
-   - Upload `model.ipynb`.
-   - Click **Add Input** -> attach your `hunar-qwen-dataset`.
-   - In Notebook Settings:
-     - **Accelerator:** `GPU T4 x2` (Cell 1 pins `CUDA_VISIBLE_DEVICES="0"` for stable QLoRA)
-     - **Internet:** `ON` (needed to download `unsloth/Qwen2.5-3B-Instruct-bnb-4bit` & `cloudflared`; no Hugging Face token needed since Qwen2.5 is Apache-2.0!)
-3. **Click Run All** (Cells 1 to 8):
+1. **Upload `model.ipynb` to Kaggle** (no manual dataset upload needed — Cell 3 automatically clones `https://github.com/awaisqarni2/Hunar-ML-Agentic.git` and pulls the latest `main` commit).
+   *(Optional fallback: you can also upload `qwen_sft_train.jsonl`, `qwen_sft_val.jsonl`, and `qwen_sft_test.jsonl` as a Kaggle Dataset if you want offline/pinned files.)*
+2. **In Notebook Settings:**
+   - **Accelerator:** `GPU T4 x2` (Cell 1 pins `CUDA_VISIBLE_DEVICES="0"` for stable QLoRA)
+   - **Internet:** `ON` (needed to clone GitHub, download `unsloth/Qwen2.5-3B-Instruct-bnb-4bit`, and launch `cloudflared`; no Hugging Face token needed since Qwen2.5 is Apache-2.0!)
+3. **Click Run All** (Cells 1 to 9):
    - Total runtime for `MODEL_SIZE = "3b"` (2 epochs, ~4,700 samples): **~30–45 minutes** (well inside Kaggle's 12-hour session & 30 hrs/week quota).
    - **Save outputs for your FYP thesis/presentation:**
      - `/kaggle/working/hunar_qwen_loss_curve.png`
@@ -43,8 +37,8 @@ This guide explains how to train your custom **Hunar-Qwen2.5** model on **Kaggle
 ## 3. Viva Day Deployment Options
 
 ### Option A (Recommended): Free Kaggle GPU + Cloudflare Quick Tunnel
-1. Open your trained Kaggle notebook (or load `/kaggle/working/hunar_qwen_lora`) and run **Cell 9**.
-2. Cell 9 launches FastAPI (`/v1/chat/completions`, `/v1/models`, `/health`) and `cloudflared` and prints:
+1. Open your trained Kaggle notebook (or load `/kaggle/working/hunar_qwen_lora`) and run **Cell 10**.
+2. Cell 10 launches FastAPI (`/v1/chat/completions`, `/v1/models`, `/health`) and `cloudflared` and prints:
    ```text
    HUNAR_QWEN_BASE_URL=https://<random-words>.trycloudflare.com
    ```
