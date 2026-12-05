@@ -97,6 +97,8 @@ def test_qwen_sft_dataset_splits_and_quality_gates():
 
 
 def test_kaggle_notebooks_valid_and_complete():
+    import ast
+
     root_nb = ROOT / "model.ipynb"
     kaggle_nb = ROOT / "hunar_lm" / "kaggle" / "hunar_qwen_qlora.ipynb"
     assert root_nb.exists()
@@ -108,6 +110,17 @@ def test_kaggle_notebooks_valid_and_complete():
     assert [(c["cell_type"], c["source"]) for c in nb["cells"]] == [
         (c["cell_type"], c["source"]) for c in k_nb["cells"]
     ]
+
+    # Verify every code cell is syntactically valid Python (ignoring IPython ! and % lines).
+    for idx, cell in enumerate(nb["cells"]):
+        if cell["cell_type"] != "code":
+            continue
+        code = "".join(
+            line for line in cell["source"]
+            if not line.lstrip().startswith(("!", "%"))
+        )
+        ast.parse(code, filename=f"model.ipynb#cell-{idx}")
+
     text = json.dumps(nb)
     for required in (
         "awaisqarni2/Hunar-ML-Agentic",
