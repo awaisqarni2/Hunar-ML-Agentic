@@ -257,6 +257,16 @@ def list_available_models():
             "best_for": "both",
             "description": "Local Hunar-domain ML for progress and task coaching support.",
         },
+        {
+            "id": "hunar-qwen-3b-ft",
+            "name": "Hunar-Qwen2.5-3B (Fine-Tuned)",
+            "short_name": "Hunar-Qwen",
+            "provider": "hunar_qwen",
+            "provider_name": "Hunar-Qwen",
+            "category": "Self-Hosted Fine-Tuned LLM",
+            "best_for": "both",
+            "description": "QLoRA fine-tuned Qwen2.5-3B model with Hybrid RAG, tool calling, and English/Roman Urdu coaching.",
+        },
     ]
 
 
@@ -272,15 +282,15 @@ def call_provider(config, prompt, system=None, role="general", temperature=None,
 
 
 def call_provider_with_tools(config, prompt, system, tools, role="general", http_post=None):
-    """Return local text/tool calls in the old provider-tool shape."""
-    return None, choose_tool_calls(prompt, tools)
+    """Return local/Hunar-Qwen text and tool calls in the provider-tool shape."""
+    return None, choose_tool_calls(prompt, tools, system=system)
 
 
 def ask_llm_with_tools(prompt, system=None, tools=None, role="general", http_post=None):
-    """Ask HunarML with tools. Returns (text, calls); calls stay empty."""
+    """Ask Hunar-Qwen / HunarML with tools. Returns (text, calls)."""
     if not prompt or not tools:
         return None, []
-    return None, choose_tool_calls(prompt, tools)
+    return None, choose_tool_calls(prompt, tools, system=system)
 
 
 def ask_llm_with_source(prompt, system=None, role="general", http_post=None,

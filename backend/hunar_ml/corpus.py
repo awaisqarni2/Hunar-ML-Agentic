@@ -109,6 +109,28 @@ def build_corpus():
                                    "text": content, "category": "kb_core", "retrieved_at": today})
     except Exception:
         pass
+    # Also index freshly scraped verified web knowledge if available.
+    try:
+        scraped_path = BACKEND_DIR.parent / "hunar_lm" / "data" / "scraped_web_knowledge.jsonl"
+        if scraped_path.exists():
+            for line in scraped_path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                item = json.loads(line)
+                title = str(item.get("title") or item.get("topic") or "").strip()
+                summary = str(item.get("summary") or "").strip()
+                url = str(item.get("url") or "").strip()
+                if title and summary:
+                    chunks.append({
+                        "title": title,
+                        "url": url,
+                        "content": summary,
+                        "text": f"{item.get('track', '')} {title} {summary}",
+                        "category": "verified_web",
+                        "retrieved_at": str(item.get("fetched_at") or today)[:10],
+                    })
+    except Exception:
+        pass
     return chunks
 
 

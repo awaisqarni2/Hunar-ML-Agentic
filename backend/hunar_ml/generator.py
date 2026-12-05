@@ -13,6 +13,8 @@ import re
 
 from .corpus import search_corpus
 from .intent import classify_chat_brain, classify_intent
+from .llama_client import qwen_base_url, qwen_chat, qwen_model_name, qwen_reply
+from .rag import extract_verified_urls, format_rag_context, retrieve_rag_evidence
 
 MODEL_ID = "hunar-ml-v1"
 PROVIDER_ID = "hunar_ml"
@@ -193,13 +195,42 @@ def generate_text(prompt, system=None, role="general", temperature=None):
 
 
 def generate_with_source(prompt, system=None, role="general", temperature=None):
-    """Return (text, provider, model, label) for admin logs only."""
+    """Return (text, provider, model, label) for admin logs only.
+
+    When HUNAR_QWEN_BASE_URL is configured and reachable, fine-tuned
+    Hunar-Qwen answers first (with Hybrid RAG grounding). Otherwise falls
+    back cleanly to the local HunarML v1 path.
+    """
+    if qwen_base_url() and prompt:
+        message = _extract_message(prompt)
+        evidence = retrieve_rag_evidence(message or str(prompt), top_k=4)
+        rag_block = format_rag_context(evidence)
+        verified = {"urls": sorted(extract_verified_urls(evidence))}
+        augmented_prompt = f"{rag_block}\n\n{prompt}".strip() if rag_block else prompt
+        q_text = qwen_reply(
+            augmented_prompt,
+            system=system,
+            role=role,
+            temperature=temperature,
+            verified=verified,
+        )
+        if q_text:
+            return q_text, "hunar_qwen", qwen_model_name(), "Hunar-Qwen"
+
     text = generate_text(prompt, system=system, role=role, temperature=temperature)
     if not text:
         return None, None, None, None
     return text, PROVIDER_ID, MODEL_ID, LABEL
 
 
-def choose_tool_calls(prompt, tools=None):
-    """Return no tool calls; Hunar's pattern parser handles commands."""
+def choose_tool_calls(prompt, tools=None, system=None):
+    """Use fine-tuned Hunar-Qwen tool calling when configured, else empty list."""
+    if qwen_base_url() and prompt and tools:
+        msgs = []
+        if system:
+            msgs.append({"role": "system", "content": str(system)})
+        msgs.append({"role": "user", "content": str(prompt)})
+        resp = qwen_chat(msgs, tools=tools, temperature=0.15, max_tokens=384)
+        if resp and resp.get("tool_calls"):
+            return resp["tool_calls"]
     return []

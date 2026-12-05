@@ -1,0 +1,28 @@
+{
+  "total_samples": 5050,
+  "splits": {
+    "train": 4294,
+    "val": 378,
+    "test": 378
+  },
+  "task_counts": {
+    "tool_calling": 1400,
+    "roadmap_blueprint": 1000,
+    "topic_workspace": 750,
+    "rag_abstention": 188,
+    "rag_qa": 562,
+    "progress_mastery": 600,
+    "roman_urdu_coaching": 550
+  },
+  "language_counts": {
+    "en": 4500,
+    "ur_rom": 550
+  },
+  "unique_tracks": 100,
+  "scraped_web_docs_used": 114,
+  "validation": {
+    "total": 5050,
+    "error_count": 0,
+    "sample_errors": []
+  }
+}
