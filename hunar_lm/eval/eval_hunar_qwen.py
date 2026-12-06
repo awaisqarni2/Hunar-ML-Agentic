@@ -126,8 +126,17 @@ def score_prediction(sample: dict[str, Any], pred_text: str) -> dict[str, Any]:
             else:
                 ok_personal = False
             result["personalization_ok"] = ok_personal
+            total_topics = sum(
+                len(m.get("topics") or [])
+                for p in (parsed.get("phases") or [])
+                for m in (p.get("modules") or [])
+                if isinstance(m, dict)
+            ) if (schema_ok and parsed) else 0
+            result["roadmap_complete_ok"] = bool(
+                schema_ok and parsed and len(parsed.get("phases") or []) >= 3 and total_topics >= 10
+            )
 
-    if task == "progress_mastery" and ("< 70" in user_blob or any(s in user_blob for s in ("QuizScore=35%", "QuizScore=48%", "QuizScore=58%", "QuizScore=65%"))):
+    if task == "progress_mastery" and ("< 70" in user_blob or any(s in user_blob for s in ("QuizScore=35%", "QuizScore=48%", "QuizScore=54%", "QuizScore=58%", "QuizScore=62%", "QuizScore=65%"))):
         lowered = (pred_text or "").lower()
         result["mastery_adapt_ok"] = any(
             kw in lowered for kw in ("needs review", "revisit", "revise", "retake", "below the 70%", "practice")
@@ -175,6 +184,7 @@ def evaluate_predictions(
         "json_schema_validity": _rate("json_schema_ok"),
         "zero_hallucinated_url_rate": _rate("zero_hallucinated_url"),
         "profile_personalization_rate": _rate("personalization_ok"),
+        "roadmap_completeness_rate": _rate("roadmap_complete_ok"),
         "mastery_adaptation_rate": _rate("mastery_adapt_ok"),
         "roman_urdu_match_rate": _rate("roman_urdu_ok"),
         "avg_latency_sec": round(sum(latencies) / len(latencies), 3) if latencies else 0.0,
@@ -192,7 +202,7 @@ def make_openai_predictor(base_url: str, model: str = "hunar-qwen-3b", timeout: 
                 "model": model,
                 "messages": prompt_messages,
                 "temperature": 0.1,
-                "max_tokens": 1200,
+                "max_tokens": 1800,
             }
         ).encode("utf-8")
         req = urllib.request.Request(

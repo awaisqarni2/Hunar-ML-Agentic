@@ -86,14 +86,20 @@ def test_qwen_sft_dataset_splits_and_quality_gates():
     assert STATS_JSON.exists()
 
     stats = json.loads(STATS_JSON.read_text(encoding="utf-8"))
-    assert stats["total_samples"] >= 4000
+    assert stats["total_samples"] >= 5000
     assert stats["validation"]["error_count"] == 0
-    assert stats["language_counts"]["ur_rom"] >= 500
+    assert stats["language_counts"]["ur_rom"] >= 800
 
     test_rows = [json.loads(line) for line in TEST_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
-    assert len(test_rows) >= 300
+    assert len(test_rows) >= 350
     gate = validate_dataset(test_rows)
     assert gate["error_count"] == 0
+
+    bp_rows = [json.loads(r["messages"][-1]["content"]) for r in test_rows if r["task_type"] == "roadmap_blueprint"]
+    avg_phases = sum(len(b["phases"]) for b in bp_rows) / len(bp_rows)
+    topic_counts = [len(m["topics"]) for b in bp_rows for p in b["phases"] for m in p["modules"]]
+    assert avg_phases >= 4.0
+    assert (sum(topic_counts) / len(topic_counts)) >= 4.0
 
 
 def test_kaggle_notebooks_valid_and_complete():
@@ -134,12 +140,19 @@ def test_kaggle_notebooks_valid_and_complete():
         "create_repo",
         "private=True",
         "upload_folder",
+        "HF_FULL_ACCESS",
         "HF_WRITE_TOKEN",
+        "neftune_noise_alpha=5",
+        "roadmap_completeness_rate",
         "trycloudflare.com",
         "HUNAR_QWEN_BASE_URL",
     ):
         assert required in text
     assert len([c for c in nb["cells"] if c["cell_type"] == "code"]) == 11
+
+    import re as _re
+    for artifact_path in (root_nb, kaggle_nb, ROOT / "model.py"):
+        assert not _re.search(r"hf_[A-Za-z0-9]{20,}", artifact_path.read_text(encoding="utf-8"))
 
 
 def test_eval_harness_scores_predictions():

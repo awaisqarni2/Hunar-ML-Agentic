@@ -508,38 +508,28 @@ def _build_roadmap_blueprint_samples(
             for k in known_titles
         ]
 
-        for p in phases[:3]:
+        for p in phases[:5]:
             p_title = _en(p["title"])
-            p_obj = _en(p.get("objective") or p.get("description") or f"Master {p_title}")
+            p_obj = _en(p.get("objective") or p.get("description") or f"Master {p_title}")[:100]
             kept_modules: list[dict[str, Any]] = []
-            for mod in (p.get("modules") or [])[:3]:
+            for mod in (p.get("modules") or [])[:4]:
                 m_title = _en(mod["title"])
                 urls = _extract_urls_from_module(mod)
-                topics_raw = (mod.get("topics") or [])[:2]
-                topic_titles = [_en(t.get("title")) for t in topics_raw]
+                topics_raw = (mod.get("topics") or [])[:5]
+                topic_titles = [_en(t.get("title")) for t in topics_raw if _en(t.get("title"))]
                 rag_lines.append(
                     f"- {p_title} | {mod['id']}: {m_title} (topics: {', '.join(topic_titles)}; url: {urls[0] if urls else 'none'})"
                 )
                 if m_title.lower() in known_lower:
                     continue
-                topics_out = []
-                for t in topics_raw:
-                    t_title = _en(t.get("title"))
-                    topics_out.append(
-                        {
-                            "id": str(t.get("id") or f"{mod['id']}-t"),
-                            "title": t_title,
-                            "est_minutes": int(t.get("est_minutes") or 35),
-                        }
-                    )
-                if topics_out:
+                if topic_titles:
                     kept_modules.append(
                         {
                             "id": str(mod["id"]),
                             "title": m_title,
                             "est_hours": int(mod.get("est_hours") or 3),
                             "resource_urls": urls[:1],
-                            "topics": topics_out,
+                            "topics": topic_titles,
                         }
                     )
             if kept_modules:
@@ -548,6 +538,7 @@ def _build_roadmap_blueprint_samples(
                         "id": str(p["id"]),
                         "title": p_title,
                         "objective": p_obj,
+                        "milestone": f"Pass {p_title} checks (>=70%)",
                         "modules": kept_modules,
                     }
                 )
@@ -844,43 +835,42 @@ def _build_progress_and_mastery_samples(
 
         mode = idx % 3
         if mode == 0:
-            # Low quiz mastery (<70%) -> Needs Review + block advance + Next Recommended Activity
-            score = rng.choice([35, 48, 58, 65])
-            user_prompt = (
-                f"Progress Snapshot: Goal={goal} | CurrentPhase={p_title} | Module={m_title} | Topic={t_title} | "
-                f"Completion={comp}% | QuizScore={score}% | DailyMinutes={daily}\n"
-                "The user wants to jump straight to the next advanced module. Advise them using Completion vs. Mastery rules."
-            )
-            reply = (
-                f"Your roadmap completion is **{comp}%**, but your assessment score on **{t_title}** is **{score}%** "
-                f"(below the 70% mastery threshold). Completion alone does not prove mastery, so **{t_title}** is flagged **Needs Review** before unlocking the next module. "
-                f"**Next Recommended Activity:** Review core concepts of **{t_title}** (15 min) and solve 2 guided practice problems today, then retake the quiz."
-            )
+            score = rng.choice([35, 48, 54, 62, 65])
+            prompt_variants = [
+                f"Progress Snapshot: Goal={goal} | CurrentPhase={p_title} | Module={m_title} | Topic={t_title} | Completion={comp}% | QuizScore={score}% | DailyMinutes={daily}\nThe user wants to jump straight to the next advanced module. Advise them using Completion vs. Mastery rules.",
+                f"Progress Snapshot: Goal={goal} | CurrentPhase={p_title} | Module={m_title} | Topic={t_title} | Completion={comp}% | QuizScore={score}% | DailyMinutes={daily}\nShould this learner unlock the next phase right now? Give clear career-coach guidance.",
+            ]
+            reply_variants = [
+                f"Your overall roadmap completion is **{comp}%**, but your diagnostic score on **{t_title}** is **{score}%** (below the 70% mastery threshold). Completion alone does not guarantee skill mastery, so **{t_title}** is marked **Needs Review** before unlocking the next module. **Next Recommended Activity:** Review the core guide for **{t_title}** (15 min), solve 2 targeted exercises, and retake the quiz.",
+                f"Good effort reaching **{comp}%** completion in **{goal}**, though **{score}%** on **{t_title}** shows a gap we should close first (minimum mastery bar is 70%). I have paused the next phase unlock and flagged **{t_title}** as **Needs Review**. **Next Recommended Activity:** Spend {min(daily, 30)} minutes practicing **{t_title}** concepts, then re-attempt the assessment.",
+            ]
+            user_prompt = rng.choice(prompt_variants)
+            reply = rng.choice(reply_variants)
         elif mode == 1:
-            # High mastery (>=80%) -> celebrate concisely + clear next recommended activity
-            score = rng.choice([82, 88, 95])
+            score = rng.choice([80, 86, 92, 95])
+            streak = rng.choice([4, 5, 7, 10])
             user_prompt = (
                 f"Progress Snapshot: Goal={goal} | CurrentPhase={p_title} | Module={m_title} | Topic={t_title} | "
-                f"Completion={comp}% | QuizScore={score}% | StreakDays=5 | DailyMinutes={daily}\n"
+                f"Completion={comp}% | QuizScore={score}% | StreakDays={streak} | DailyMinutes={daily}\n"
                 "Give a concise progress summary and the single most important next action."
             )
-            reply = (
-                f"Solid momentum on **{goal}**: **{comp}%** roadmap completion, **5-day** streak, and **{score}%** mastery on **{t_title}**. "
-                f"**Next Recommended Activity:** Start the mini deliverable for **{m_title}** ({min(daily, 45)} min) to lock this skill into portfolio evidence."
-            )
+            reply_variants = [
+                f"Strong momentum on **{goal}**: you are at **{comp}%** completion with a **{streak}-day** streak and **{score}%** mastery on **{t_title}**. **Next Recommended Activity:** Build the hands-on mini deliverable for **{m_title}** ({min(daily, 45)} min) to turn this concept into portfolio proof.",
+                f"Well done—**{score}%** on **{t_title}** clears our 70% mastery standard, bringing your **{goal}** completion to **{comp}%** ({streak}-day streak). **Next Recommended Activity:** Advance to the practical mini-project in **{m_title}** during your {daily}-minute study block.",
+            ]
+            reply = rng.choice(reply_variants)
         else:
-            # Overdue / skipped tasks -> realistic replanning nudge
             overdue = rng.choice([2, 3, 4])
             user_prompt = (
                 f"Progress Snapshot: Goal={goal} | CurrentPhase={p_title} | Completion={comp}% | "
                 f"OverdueActivities={overdue} | DailyMinutes={daily}\n"
                 "Coach the learner on recovering without burnout."
             )
-            reply = (
-                f"You have **{overdue}** overdue activities in **{p_title}** with **{daily} minutes/day** available. "
-                f"Do not try to cram all {overdue} today—swap one overdue task into today's slot and dismiss or reschedule the rest. "
-                f"**Next Recommended Activity:** Complete 1 focused 25-minute practice session on **{t_title}** first."
-            )
+            reply_variants = [
+                f"You currently have **{overdue}** overdue tasks in **{p_title}** with **{daily} minutes/day** available. Instead of cramming everything at once, pick one overdue task for today's study block and reschedule the remaining ones. **Next Recommended Activity:** Complete one focused 25-minute practice session on **{t_title}**.",
+                f"Falling behind by **{overdue}** tasks happens—with **{daily} min/day**, consistency matters more than catching up in one night. Swap your highest-priority overdue activity into today and carry over the rest cleanly. **Next Recommended Activity:** Start with a 25-minute hands-on drill on **{t_title}**.",
+            ]
+            reply = rng.choice(reply_variants)
         samples.append(
             {
                 "task_type": "progress_mastery",
@@ -900,7 +890,7 @@ def _build_roman_urdu_samples(
     roadmaps: list[dict[str, Any]],
     scraped_docs: list[dict[str, Any]],
     rng: random.Random,
-    target_count: int = 550,
+    target_count: int = 850,
 ) -> list[dict[str, Any]]:
     samples: list[dict[str, Any]] = []
     docs_by_track: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -921,94 +911,174 @@ def _build_roman_urdu_samples(
         t_title = _en(topics[0]["title"]) if topics else m_title
         known = _en(mod_pairs[0][1]["title"])
         mins = rng.choice([30, 45, 60, 90])
-        mode = idx % 5
+        mode = idx % 10
 
         if mode == 0:
-            # Roman Urdu roadmap coaching + tool call -> tool result -> Roman Urdu reply
-            user_msg = (
-                f"Mujhe {goal} banna hai. Mujhe {known} pehle se aata hai aur main rozana {mins} minute de sakta hoon. "
-                f"Mera customized roadmap banao."
-            )
+            user_msgs = [
+                f"Mujhe {goal} banna hai. Mujhe {known} pehle se aata hai aur main rozana {mins} minute study kar sakta hoon. Mera customized roadmap bana dein.",
+                f"Assalam o alaikum, main {goal} ki tayyari karna chahta hoon. {known} mujhe aata hai aur daily {mins} min available hain. Roadmap banayein.",
+            ]
             tc = _tc(
                 "generate_roadmap_blueprint",
                 {"goal": goal, "known_skills": [known], "level": "Beginner", "daily_minutes": mins, "target_days": 84},
             )
             tool_res = json.dumps(
-                {"roadmap_title": f"Personalized {goal} Roadmap", "skipped": [known], "first_module": m_title}
+                {"roadmap_title": f"Personalized {goal} Roadmap", "skipped": [known], "first_module": m_title, "phases_count": 4}
             )
-            reply = (
-                f"Aap ka personalized **{goal}** roadmap tayyar hai. Kyunke aap ko **{known}** pehle se aata hai, "
-                f"hum ne usay skip kar diya hai. Rozana {mins} minute ke hisab se pehle **{m_title}** se shuru karein "
-                "aur har topic ke baad practice aur quiz zaroor mukammal karein."
-            )
+            replies = [
+                f"Wa alaikum assalam! Aap ka customized **{goal}** roadmap tayyar ho gaya hai. Kyunke aap ko **{known}** pehle se aata hai, hum ne usay skip kar diya hai taake aap ka waqt bache. Rozana {mins} minute ke schedule ke mutabiq **{m_title}** se shuru karein aur har topic ke baad practice aur quiz zaroor complete karein.",
+                f"Aap ke profile ke mutabiq **{goal}** ka personalized roadmap ban gaya hai. Hum ne **{known}** ko already-known mark karke skip kar diya hai. Aaj se rozana {mins} minute **{m_title}** par lagayein aur har step par concepts ke saath hands-on practice lazmi karein.",
+            ]
             msgs = [
                 {"role": "system", "content": SYSTEM_WITH_TOOLS},
-                {"role": "user", "content": user_msg},
+                {"role": "user", "content": rng.choice(user_msgs)},
                 {"role": "assistant", "content": tc},
                 {"role": "tool", "content": tool_res},
-                {"role": "assistant", "content": reply},
+                {"role": "assistant", "content": rng.choice(replies)},
             ]
         elif mode == 1:
-            # Roman Urdu topic explanation with verified RAG context
             doc_pool = docs_by_track.get(rm_id) or scraped_docs
             doc = rng.choice(doc_pool) if doc_pool else None
             if doc:
                 url = doc["url"]
                 snippet = doc["summary"][:260]
                 ctx = f"Verified Hunar RAG Context:\n- {doc['title']} | URL: {url}\n  Summary: {snippet}"
-                cite = f" Official guide yahan parhein: {url}"
+                cite = f" Tafseeli official guide yahan parh sakte hain: {url}"
             else:
                 urls = _extract_urls_from_module(mod)
                 url = urls[0] if urls else ""
                 snippet = _en(mod.get("description"))[:220]
                 ctx = f"Verified Hunar RAG Context:\n- {m_title}: {snippet} | URL: {url or 'none'}"
-                cite = f" Resource link: {url}" if url else ""
-            user_msg = f"{ctx}\n\nSawal: {goal} mein {t_title} kya hota hai aur isko kaise seekhein?"
-            reply = (
-                f"**{t_title}** {goal} ke liye ek zaroori topic hai: {snippet} "
-                f"Isko behtar tareeqay se seekhne ke liye pehle concept parhein, phir 2 choti practice exercises karein.{cite}"
-            )
+                cite = f" Verified resource: {url}" if url else ""
+            user_msgs = [
+                f"{ctx}\n\nSawal: {goal} mein {t_title} kya hota hai aur isko sahi tareeqay se kaise seekhein?",
+                f"{ctx}\n\nBhai mujhe aasaan alfaaz mein samjha dein ke {t_title} kis kaam aata hai aur practice kaise karoon?",
+            ]
+            replies = [
+                f"**{t_title}** {goal} ki bunyadi skills mein se ek hai: {snippet} Behtar samajh ke liye pehle concept parhein, phir 2 choti practical examples khud likh kar test karein.{cite}",
+                f"Aasaan alfaaz mein **{t_title}** ka matlab yeh hai: {snippet} Sirf reading par rukne ke bajaye isay chote hands-on task mein apply karein taake concept mazboot ho jaye.{cite}",
+            ]
             msgs = [
                 {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_msg},
-                {"role": "assistant", "content": reply},
+                {"role": "user", "content": rng.choice(user_msgs)},
+                {"role": "assistant", "content": rng.choice(replies)},
             ]
         elif mode == 2:
-            # Roman Urdu low quiz score -> mastery adaptation
-            score = rng.choice([45, 55, 62])
+            score = rng.choice([45, 52, 58, 64])
             comp = rng.choice([30, 45, 60])
+            user_msgs = [
+                f"Progress Snapshot: Goal={goal} | Topic={t_title} | Completion={comp}% | QuizScore={score}%\nMera quiz score {score}% aaya hai, kya main agla module shuru kar sakta hoon?",
+                f"Assalam o alaikum, mera {goal} roadmap mein {t_title} quiz score {score}% aaya hai. Kya main agla module start kar loon ya pehle revision karoon?",
+            ]
+            replies = [
+                f"Wa alaikum assalam! Abhi aap ki roadmap completion **{comp}%** hai, lekin **{t_title}** ke quiz mein aap ka score **{score}%** raha — jo hamare 70% mastery threshold se kam hai. Is liye agla module unlock karne ke bajaye pehle **{t_title}** ko dubara revise karein aur 2 practice exercises solve karein, phir quiz retake karein.",
+                f"Aap ka score **{score}%** aaya hai jabke mastery verify karne ke liye kam az kam **70%** zaroori hota hai. Sirf lessons complete karne se skill pakki nahi hoti, is liye **{t_title}** abhi **Needs Review** par hai. Pehle weak concepts ko revise karein aur practice complete karke dubara quiz dein.",
+            ]
+            msgs = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": rng.choice(user_msgs)},
+                {"role": "assistant", "content": rng.choice(replies)},
+            ]
+        elif mode == 3:
+            score = rng.choice([82, 88, 94])
+            comp = rng.choice([40, 65, 78])
             user_msg = (
-                f"Progress Snapshot: Goal={goal} | Topic={t_title} | Completion={comp}% | QuizScore={score}%\n"
-                f"Mera quiz score {score}% aaya hai, kya main agla module shuru kar sakta hoon?"
+                f"Progress Snapshot: Goal={goal} | Module={m_title} | Topic={t_title} | Completion={comp}% | QuizScore={score}%\n"
+                f"Alhamdulillah {t_title} quiz mein {score}% marks aaye hain. Ab agla step kya hona chahiye?"
             )
             reply = (
-                f"Abhi aap ki roadmap completion **{comp}%** hai lekin **{t_title}** quiz mein score **{score}%** hai "
-                "(70% mastery rule se kam). Sirf lesson parhna kaafi nahi hota—agla module unlock karne se pehle "
-                f"**{t_title}** ko dubara revise karein aur 2 practice tasks mukammal karein."
+                f"Shabash! **{score}%** score ke saath aap ne **{t_title}** ki skill mastery prove kar di hai aur aap ki overall completion **{comp}%** ho gayi hai. "
+                f"**Agla Behtareen Step:** Ab **{m_title}** ka chota practical mini-project banayein taake yeh skill aap ke portfolio mein shamil ho sake."
             )
             msgs = [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": user_msg},
                 {"role": "assistant", "content": reply},
             ]
-        elif mode == 3:
-            # Roman Urdu progress check tool call
-            user_msg = f"Meri {goal} ki progress aur agla task batao."
-            tc = _tc("recommend_next_activity", {"roadmap_id": rm_id})
+        elif mode == 4:
+            user_msgs = [
+                f"Meri {goal} ki progress aur agla recommended task batao.",
+                f"Main ne abhi tak {goal} roadmap mein kitna kaam mukammal kiya hai aur aaj kya parhna hai?",
+            ]
+            tc = _tc("get_user_progress", {"roadmap_id": rm_id})
+            comp = rng.choice([32, 48, 64])
+            mast = rng.choice([72, 80, 85])
+            tool_r = json.dumps(
+                {"completion_percent": comp, "skill_mastery_percent": mast, "next_recommended_activity": f"Practice: {t_title}"}
+            )
+            reply = (
+                f"Aap ke **{goal}** roadmap par abhi tak **{comp}%** completion aur **{mast}%** skill mastery ho chuki hai. "
+                f"**Aaj ka Next Recommended Task:** **{t_title}** ki hands-on practice complete karein."
+            )
+            msgs = [
+                {"role": "system", "content": SYSTEM_WITH_TOOLS},
+                {"role": "user", "content": rng.choice(user_msgs)},
+                {"role": "assistant", "content": tc},
+                {"role": "tool", "content": tool_r},
+                {"role": "assistant", "content": reply},
+            ]
+        elif mode == 5:
+            overdue = rng.choice([2, 3, 4])
+            user_msg = (
+                f"Progress Snapshot: Goal={goal} | Phase={p_title} | OverdueActivities={overdue} | DailyMinutes={mins}\n"
+                f"Meri {overdue} classes/tasks miss ho gayi hain aur rozana sirf {mins} minute milte hain. Kaise cover karoon?"
+            )
+            reply = (
+                f"Pareshan bilkul na hon—agar **{overdue}** tasks overdue hain aur aap ke paas rozana **{mins} minute** hain, to sab ek hi din mein karne ki koshish na karein. "
+                f"Aaj ke slot mein sirf ek sabse zaroori task (**{t_title}**) mukammal karein aur baaki tasks ko agle working days par shift kar dein."
+            )
+            msgs = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_msg},
+                {"role": "assistant", "content": reply},
+            ]
+        elif mode == 6:
+            user_msg = f"{goal} ki job aur interview ke liye sabse behtareen portfolio aur tayyari ka tareeqa kya hai?"
+            reply = (
+                f"**{goal}** ki job aur interview crack karne ke liye sirf certificates kaafi nahi hote. "
+                f"Apne roadmap ke har phase — khaas tor par **{m_title}** — ke baad ek real-world mini-project GitHub par clean README ke saath upload karein, aur har topic ke core concepts ko simple alfaaz mein explain karne ki practice karein."
+            )
+            msgs = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_msg},
+                {"role": "assistant", "content": reply},
+            ]
+        elif mode == 7:
+            user_msg = f"Mera profile update kar dein: target role {goal}, level Intermediate, known skill {known}, aur rozana {mins} minute."
+            tc = _tc("update_user_profile", {"goal": goal, "level": "Intermediate", "skills": [known], "daily_minutes": mins})
+            tool_r = json.dumps({"status": "updated", "goal": goal, "level": "Intermediate", "daily_minutes": mins})
+            reply = (
+                f"Aap ka profile update ho gaya hai: target role **{goal}** (Intermediate), rozana **{mins} minute**, aur **{known}** aap ki existing skills mein save kar diya gaya hai."
+            )
             msgs = [
                 {"role": "system", "content": SYSTEM_WITH_TOOLS},
                 {"role": "user", "content": user_msg},
                 {"role": "assistant", "content": tc},
+                {"role": "tool", "content": tool_r},
+                {"role": "assistant", "content": reply},
+            ]
+        elif mode == 8:
+            user_msg = f"Main {t_title} ko yaad rakhne aur practical skill banane ke liye kis order mein parhoon?"
+            reply = (
+                f"**{t_title}** ko mazboot skill banane ke liye 4-step workflow follow karein: "
+                "1) Pehle 15 minute concept aur examples parhein, "
+                "2) Phir 25 minute khud code ya practice drills solve karein, "
+                "3) 10 minute ka diagnostic quiz dein (70%+ target rakhein), aur "
+                "4) Aakhir mein ek chota mini-project bana kar GitHub par save karein."
+            )
+            msgs = [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_msg},
+                {"role": "assistant", "content": reply},
             ]
         else:
-            # Roman Urdu abstention
             user_msg = (
                 f"Verified Hunar RAG Context:\n- Track: {goal} | Phase: {p_title}\n\n"
                 f"Sawal: Aaj Pakistan mein {goal} ki exact fresh salary aur private company offer letter batao."
             )
             reply = (
-                f"Diye gaye Hunar RAG context mein {goal} ki live salary ya private company offer ki maloomat maujood nahi hai, "
-                "is liye main ghalat ya andazay se number nahi bata sakta. Agar aap chahein to main aap ke roadmap ya interview ki tayyari mein madad kar sakta hoon."
+                f"Diye gaye Hunar RAG context mein **{goal}** ki live salary ya kisi private company ke offer ki maloomat maujood nahi hai, "
+                "is liye main andazay se ghalat numbers nahi bata sakta. Agar aap chahein to main aap ke learning roadmap, skills, ya interview tayyari mein zaroor madad kar sakta hoon."
             )
             msgs = [
                 {"role": "system", "content": SYSTEM_PROMPT},
@@ -1104,7 +1174,7 @@ def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
     all_records.extend(_build_topic_workspace_samples(roadmaps, scraped_docs, rng, target_count=750))
     all_records.extend(_build_rag_qa_and_abstention_samples(roadmaps, scraped_docs, rng, target_count=750))
     all_records.extend(_build_progress_and_mastery_samples(roadmaps, rng, target_count=600))
-    all_records.extend(_build_roman_urdu_samples(roadmaps, scraped_docs, rng, target_count=550))
+    all_records.extend(_build_roman_urdu_samples(roadmaps, scraped_docs, rng, target_count=850))
 
     validation = validate_dataset(all_records)
     if validation["error_count"] > 0:

@@ -13,12 +13,50 @@ Stage 2 (`build_qwen_topic_workspace`):
 
 from __future__ import annotations
 
+from functools import lru_cache
 import json
+from pathlib import Path
 import re
 from typing import Any, Callable
 
 from hunar_ml.llama_client import qwen_base_url, qwen_chat
 from hunar_ml.rag import extract_verified_urls, retrieve_with_live_web
+
+_ROOT = Path(__file__).resolve().parents[2]
+_VERIFIED_KB_JSON = _ROOT / "hunar_lm" / "data" / "verified_kb_v3.json"
+
+
+@lru_cache(maxsize=1)
+def _load_verified_kb_roadmaps() -> list[dict[str, Any]]:
+    if not _VERIFIED_KB_JSON.exists():
+        return []
+    try:
+        data = json.loads(_VERIFIED_KB_JSON.read_text(encoding="utf-8"))
+        return list(data.get("roadmaps") or [])
+    except Exception:
+        return []
+
+
+def _match_kb_roadmap(goal: str) -> dict[str, Any] | None:
+    goal_l = str(goal or "").strip().lower()
+    if not goal_l:
+        return None
+    goal_tokens = set(re.findall(r"[a-z0-9]+", goal_l))
+    best_rm = None
+    best_score = 0
+    for rm in _load_verified_kb_roadmaps():
+        rm_id = str(rm.get("id") or "").lower().replace("_", " ")
+        title_obj = rm.get("title")
+        title_en = (title_obj.get("en", "") if isinstance(title_obj, dict) else str(title_obj or "")).lower()
+        aliases = [str(a).lower() for a in (rm.get("aliases") or [])]
+        if goal_l == rm_id or goal_l == title_en or goal_l in aliases:
+            return rm
+        hay_tokens = set(re.findall(r"[a-z0-9]+", f"{rm_id} {title_en} {' '.join(aliases)}"))
+        overlap = len(goal_tokens & hay_tokens)
+        if overlap > best_score:
+            best_score = overlap
+            best_rm = rm
+    return best_rm if best_score >= 1 else None
 
 SYSTEM_BLUEPRINT_PROMPT = (
     "You are Hunar, a Multi-Agent Career Coach. Build personalized roadmaps "
@@ -108,19 +146,42 @@ def build_qwen_custom_template(
     evidence, allowed_urls = _gather_rag_and_urls(
         f"{goal} roadmap skills modules",
         research=research,
-        top_k=8,
+        top_k=10,
         allow_live_scrape=allow_live_scrape,
     )
-    if not evidence:
-        return None
 
-    rag_lines = []
-    for idx, item in enumerate(evidence[:8], start=1):
+    rag_lines: list[str] = []
+    matched_kb = _match_kb_roadmap(goal)
+    if matched_kb:
+        for p in (matched_kb.get("phases") or [])[:5]:
+            p_title = p["title"].get("en", "") if isinstance(p.get("title"), dict) else str(p.get("title") or "Phase")
+            for mod in (p.get("modules") or [])[:4]:
+                m_title = mod["title"].get("en", "") if isinstance(mod.get("title"), dict) else str(mod.get("title") or "")
+                t_titles = [
+                    t["title"].get("en", "") if isinstance(t.get("title"), dict) else str(t.get("title") or "")
+                    for t in (mod.get("topics") or [])[:5]
+                ]
+                mod_urls = [
+                    str(r.get("url") or "").strip()
+                    for r in (mod.get("docs") or []) + (mod.get("videos") or [])
+                    if isinstance(r, dict) and str(r.get("url") or "").startswith(("http://", "https://"))
+                ]
+                for u in mod_urls[:2]:
+                    allowed_urls.add(u)
+                rag_lines.append(
+                    f"- {p_title} | {mod.get('id', 'm')}: {m_title} "
+                    f"(topics: {', '.join(t for t in t_titles if t)}; url: {mod_urls[0] if mod_urls else 'none'})"
+                )
+
+    for idx, item in enumerate(evidence[:6], start=1):
         url_part = item.get("url") or "none"
         rag_lines.append(
-            f"- Candidate {idx} | m{idx}: {item.get('title', 'Skill')} "
+            f"- Live/RAG {idx} | r{idx}: {item.get('title', 'Skill')} "
             f"(notes: {str(item.get('snippet', ''))[:160]}; url: {url_part})"
         )
+
+    if not rag_lines:
+        return None
 
     weak_note = f" | FocusWeaknesses={json.dumps(weaknesses[:4])}" if weaknesses else ""
     user_prompt = (
@@ -137,7 +198,7 @@ def build_qwen_custom_template(
             {"role": "user", "content": user_prompt},
         ],
         temperature=0.15,
-        max_tokens=1100,
+        max_tokens=1600,
     )
     if not resp or not resp.get("text"):
         return None
@@ -170,14 +231,17 @@ def build_qwen_custom_template(
                 if str(u).strip() in allowed_urls
             ]
             doc_url = raw_urls[0] if raw_urls else default_url
-            topics_raw = [t for t in (mod.get("topics") or []) if isinstance(t, dict) and str(t.get("title") or "").strip()]
-            subtopics = [
-                {
-                    "title": str(t["title"]).strip(),
-                    "minutes": max(15, int(t.get("est_minutes") or 30)),
-                }
-                for t in topics_raw
-            ]
+            subtopics = []
+            for t in mod.get("topics") or []:
+                if isinstance(t, dict) and str(t.get("title") or "").strip():
+                    subtopics.append(
+                        {
+                            "title": str(t["title"]).strip(),
+                            "minutes": max(15, int(t.get("est_minutes") or 30)),
+                        }
+                    )
+                elif isinstance(t, str) and t.strip():
+                    subtopics.append({"title": t.strip(), "minutes": 30})
             total_mins = sum(st["minutes"] for st in subtopics) or max(60, int(mod.get("est_hours") or 2) * 60)
             items.append(
                 {

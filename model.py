@@ -51,7 +51,7 @@ def _resolve_hf_token() -> str | None:
         from kaggle_secrets import UserSecretsClient
 
         secrets = UserSecretsClient()
-        for name in ("HF_WRITE_TOKEN", "HF_TOKEN"):
+        for name in ("HF_FULL_ACCESS", "HF_WRITE_TOKEN", "HF_TOKEN"):
             try:
                 tok = secrets.get_secret(name)
                 if tok:
@@ -60,7 +60,7 @@ def _resolve_hf_token() -> str | None:
                 continue
     except Exception:
         pass
-    return os.environ.get("HF_WRITE_TOKEN") or os.environ.get("HF_TOKEN")
+    return os.environ.get("HF_FULL_ACCESS") or os.environ.get("HF_WRITE_TOKEN") or os.environ.get("HF_TOKEN")
 
 
 def _find_data_file(filename: str, repo_dir: Path) -> Path | None:
@@ -173,7 +173,7 @@ def _run_benchmark(model, tokenizer, samples: list[dict[str, Any]], tag: str) ->
         with torch.inference_mode():
             outputs = model.generate(
                 **inputs,
-                max_new_tokens=1024,
+                max_new_tokens=1800,
                 do_sample=False,
                 temperature=None,
                 top_p=None,
@@ -227,8 +227,17 @@ def _run_benchmark(model, tokenizer, samples: list[dict[str, Any]], tag: str) ->
                     row["personalization_ok"] = all((k.lower() in sk_blob or k.lower() not in mod_titles) for k in known)
                 else:
                     row["personalization_ok"] = False
+                total_topics = sum(
+                    len(m.get("topics") or [])
+                    for p in (parsed.get("phases") or [])
+                    for m in (p.get("modules") or [])
+                    if isinstance(m, dict)
+                ) if (row["json_schema_ok"] and parsed) else 0
+                row["roadmap_complete_ok"] = bool(
+                    row["json_schema_ok"] and parsed and len(parsed.get("phases") or []) >= 3 and total_topics >= 10
+                )
 
-        if task == "progress_mastery" and any(s in user_blob for s in ("QuizScore=35%", "QuizScore=48%", "QuizScore=58%", "QuizScore=65%")):
+        if task == "progress_mastery" and any(s in user_blob for s in ("QuizScore=35%", "QuizScore=48%", "QuizScore=54%", "QuizScore=58%", "QuizScore=62%", "QuizScore=65%")):
             low = pred.lower()
             row["mastery_adapt_ok"] = any(kw in low for kw in ("needs review", "revisit", "revise", "retake", "below the 70%", "practice"))
 
@@ -249,6 +258,7 @@ def _run_benchmark(model, tokenizer, samples: list[dict[str, Any]], tag: str) ->
         "json_schema_validity": _rate("json_schema_ok"),
         "zero_hallucinated_url_rate": _rate("zero_hallucinated_url"),
         "profile_personalization_rate": _rate("personalization_ok"),
+        "roadmap_completeness_rate": _rate("roadmap_complete_ok"),
         "mastery_adaptation_rate": _rate("mastery_adapt_ok"),
         "roman_urdu_match_rate": _rate("roman_urdu_ok"),
         "avg_latency_sec": round(sum(latencies) / len(latencies), 3) if latencies else 0.0,
@@ -314,7 +324,7 @@ def cmd_train(args: argparse.Namespace) -> None:
         r=16,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         lora_alpha=32,
-        lora_dropout=0,
+        lora_dropout=0.05,
         bias="none",
         use_gradient_checkpointing="unsloth",
         random_state=42,
@@ -344,7 +354,7 @@ def cmd_train(args: argparse.Namespace) -> None:
             gradient_accumulation_steps=8,
             warmup_steps=15,
             num_train_epochs=args.epochs,
-            learning_rate=2e-4,
+            learning_rate=1.2e-4,
             fp16=not is_bfloat16_supported(),
             bf16=is_bfloat16_supported(),
             logging_steps=25,
@@ -356,6 +366,7 @@ def cmd_train(args: argparse.Namespace) -> None:
             optim="adamw_8bit",
             weight_decay=0.01,
             lr_scheduler_type="cosine",
+            neftune_noise_alpha=5,
             seed=42,
             report_to="none",
         ),
@@ -462,7 +473,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
         model: str = "hunar-qwen-3b"
         messages: list[dict]
         temperature: float | None = 0.2
-        max_tokens: int | None = 1024
+        max_tokens: int | None = 1800
 
     @app.get("/health")
     def health():
@@ -480,7 +491,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
         with torch.inference_mode():
             outputs = model.generate(
                 **inputs,
-                max_new_tokens=int(req.max_tokens or 1024),
+                max_new_tokens=int(req.max_tokens or 1800),
                 do_sample=temp > 0.05,
                 temperature=temp if temp > 0.05 else None,
                 pad_token_id=tokenizer.eos_token_id,

@@ -120,7 +120,7 @@ def test_qwen_stage1_blueprint_and_stage2_workspace(monkeypatch):
                             "est_hours": 3,
                             "resource_urls": [verified_url, "https://hallucinated.bad.example/leak"],
                             "topics": [
-                                {"id": "t2", "title": "Vectors & Dot Products", "est_minutes": 35},
+                                "Vectors & Dot Products",
                                 {"id": "t3", "title": "Gradient Descent", "est_minutes": 40},
                             ],
                         },
