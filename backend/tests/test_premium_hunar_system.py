@@ -356,3 +356,355 @@ def test_system_model_status_endpoint(monkeypatch):
     assert "model" in res.data
     assert res.data["rag"]["dataset_samples"] >= 5000
     assert res.data["rag"]["verified_roadmaps"] >= 50
+
+
+def test_qwen_client_does_not_retry_completion_on_http_500(monkeypatch):
+    import io
+    import urllib.error
+    from hunar_lm.serve.qwen_client import HunarQwenClient, QwenUnavailable
+
+    seen_urls = []
+
+    def fake_urlopen(req, timeout=30):
+        seen_urls.append(req.full_url)
+        raise urllib.error.HTTPError(
+            req.full_url,
+            500,
+            "Internal Server Error",
+            hdrs=None,
+            fp=io.BytesIO(b'{"error":"cuda"}'),
+        )
+
+    monkeypatch.setattr("hunar_lm.serve.qwen_client.urllib.request.urlopen", fake_urlopen)
+    client = HunarQwenClient("http://127.0.0.1:59990", timeout=5)
+    with pytest.raises(QwenUnavailable):
+        client.chat([{"role": "user", "content": "hi"}])
+    assert len(seen_urls) == 1
+    assert seen_urls[0].endswith("/v1/chat/completions")
+
+
+def test_generator_runs_micro_classifiers_locally_when_qwen_configured(monkeypatch):
+    from hunar_ml.generator import PROVIDER_ID, generate_with_source
+
+    monkeypatch.setenv("HUNAR_QWEN_BASE_URL", "http://127.0.0.1:59990")
+    called = []
+    monkeypatch.setattr("hunar_ml.generator.qwen_reply", lambda *a, **kw: called.append(a) or "bad")
+
+    txt1, prov1, _, _ = generate_with_source("Message: \"hello\"", system="You are an intent classifier. Classify this chat message.")
+    assert txt1
+    assert prov1 == PROVIDER_ID
+
+    txt2, prov2, _, _ = generate_with_source('Current user message: hello\n{"profile_updates": {}}', system="Chat Brain analyzer")
+    assert "profile_updates" in txt2
+    assert prov2 == PROVIDER_ID
+    assert called == []
+
+
+def test_qwen_agent_runtime_forwards_history_turns():
+    captured_msgs = []
+
+    class HistorySpyClient:
+        def chat(self, messages, *, tools=None, temperature=0.25, max_tokens=768):
+            captured_msgs.extend(messages)
+            return {"text": "Follow-up answered cleanly.", "tool_calls": [], "raw": "", "usage": {}}
+
+    out = run_qwen_agent_turn(
+        "And how long will Phase 2 take?",
+        history=[
+            {"role": "user", "content": "Build an ML roadmap"},
+            {"role": "assistant", "content": "Sure, 4 phases prepared."},
+        ],
+        client=HistorySpyClient(),
+        allow_live_scrape=False,
+    )
+    assert out["reply"] == "Follow-up answered cleanly."
+    roles_contents = [(m["role"], m["content"]) for m in captured_msgs]
+    assert ("user", "Build an ML roadmap") in roles_contents
+    assert ("assistant", "Sure, 4 phases prepared.") in roles_contents
+
+
+def test_serving_code_has_gpu_lock_and_json_error_handler():
+    model_src = (ROOT / "model.py").read_text(encoding="utf-8")
+    ast.parse(model_src, filename="model.py")
+    assert "gpu_lock" in model_src
+    assert "JSONResponse" in model_src
+
+    nb = json.loads((ROOT / "model.ipynb").read_text(encoding="utf-8"))
+    cell11 = "".join(nb["cells"][-1]["source"])
+    ast.parse(cell11, filename="cell_11")
+    assert "_GPU_LOCK" in cell11
+    assert "JSONResponse" in cell11
+
+
+def test_clean_model_text_preserves_code_newlines_and_verified_parenthesized_urls():
+    from tools.postprocess import clean_model_text
+
+    sample = (
+        "Intro line:\n\n"
+        "See Docs (https://docs.python.org/3/) and [Scikit](https://scikit-learn.org/stable/) "
+        "and skip fake (https://evil.example.com/bad) and [FakeLink](https://bad.example.com/nope).\n\n"
+        "```python\n"
+        "def add(a, b):\n"
+        "    return a + b\n"
+        "```"
+    )
+    cleaned = clean_model_text(
+        sample,
+        {"urls": ["https://docs.python.org/3/", "https://scikit-learn.org/stable/"]},
+    )
+    assert "https://docs.python.org/3/" in cleaned
+    assert "[Scikit](https://scikit-learn.org/stable/)" in cleaned
+    assert "https://evil.example.com/bad" not in cleaned
+    assert "https://bad.example.com/nope" not in cleaned
+    assert "FakeLink" in cleaned
+    assert "()" not in cleaned
+    assert "def add(a, b):\n    return a + b" in cleaned
+
+
+def test_qwen_chat_preserves_json_urls_when_verified_is_none(monkeypatch):
+    from hunar_ml.llama_client import qwen_chat
+
+    monkeypatch.setenv("HUNAR_QWEN_BASE_URL", "http://127.0.0.1:59995")
+    json_payload = '{"phases": [{"id": "p1", "resource_urls": ["https://docs.python.org/3/"]}]}'
+
+    class DummyClient:
+        def __init__(self, *a, **kw):
+            pass
+
+        def chat(self, messages, *, tools=None, temperature=0.25, max_tokens=768):
+            return {"text": json_payload, "tool_calls": []}
+
+    monkeypatch.setattr("hunar_lm.serve.qwen_client.HunarQwenClient", DummyClient)
+    res = qwen_chat([{"role": "user", "content": "build"}], verified=None)
+    assert res is not None
+    parsed = json.loads(res["text"])
+    assert parsed["phases"][0]["resource_urls"] == ["https://docs.python.org/3/"]
+
+
+def test_needs_agent_tools_routing_accuracy():
+    from agents.qwen_agent_runtime import _is_roman_urdu, _needs_agent_tools
+
+    assert _needs_agent_tools("Write a short Python snippet to split a dataset using scikit-learn") is False
+    assert _needs_agent_tools("What is the difference between overfitting and underfitting?") is False
+    assert _needs_agent_tools("Assalam o alaikum! Mujhe backend developer banna hai, meri Python achi hai.") is False
+    assert _is_roman_urdu("Assalam o alaikum! Mujhe backend developer banna hai, meri Python achi hai.") is True
+
+    assert _needs_agent_tools("Yar mera Probability quiz 52% aaya hai, kya main aglay module pe ja sakta hun?") is True
+    assert _needs_agent_tools("Build my ML Engineer roadmap for 84 days") is True
+    assert _needs_agent_tools("Update my daily study time to 90 minutes") is True
+    assert _needs_agent_tools("Give me the official URL for NASA exam") is True
+
+
+def test_qwen_client_retries_once_on_transient_urlerror(monkeypatch):
+    import io
+    import urllib.error
+    from hunar_lm.serve.qwen_client import HunarQwenClient
+
+    attempts = {"count": 0}
+
+    class FakeResp:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps({
+                "choices": [{"message": {"role": "assistant", "content": "Tunnel recovered cleanly!"}}],
+                "usage": {},
+            }).encode("utf-8")
+
+    def fake_urlopen(req, timeout=30):
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            raise urllib.error.URLError("The handshake operation timed out")
+        return FakeResp()
+
+    monkeypatch.setattr("hunar_lm.serve.qwen_client.urllib.request.urlopen", fake_urlopen)
+    monkeypatch.setattr("hunar_lm.serve.qwen_client.time.sleep", lambda *_a: None)
+
+    client = HunarQwenClient("http://127.0.0.1:59994", timeout=10)
+    out = client.chat([{"role": "user", "content": "hello"}])
+    assert attempts["count"] == 2
+    assert out["text"] == "Tunnel recovered cleanly!"
+
+
+def test_schedule_math_deterministic_english_and_roman_urdu(monkeypatch):
+    monkeypatch.delenv("HUNAR_QWEN_BASE_URL", raising=False)
+    monkeypatch.delenv("HUNAR_LM_SERVER_URL", raising=False)
+
+    out_en = run_qwen_agent_turn(
+        "And how many hours per week would that take?",
+        history=[
+            {"role": "user", "content": "I want a Frontend Developer roadmap in 84 days."},
+            {"role": "assistant", "content": "Your 84-day roadmap at 60 minutes per day covers 4 phases."},
+        ],
+        user_profile={"goal": "Frontend Developer", "level": "Beginner", "skills": [], "daily_minutes": 60},
+        allow_live_scrape=False,
+    )
+    assert out_en["tool_calls"] == []
+    assert "7 hours per week" in out_en["reply"]
+    assert "84 hours" in out_en["reply"] or "84 total study hours" in out_en["reply"]
+
+    out_ur = run_qwen_agent_turn(
+        "Hafte mein kitne ghante lagayenge agar 90 minutes per day aur 60 days ka plan ho?",
+        user_profile={"goal": "ML Engineer", "level": "Beginner", "skills": [], "daily_minutes": 90},
+        allow_live_scrape=False,
+    )
+    assert "10.5 hours/week" in out_ur["reply"]
+    assert "90 hours" in out_ur["reply"]
+
+
+def test_direct_mentor_code_request_auto_completes_missing_code_fence():
+    class MissingFenceClient:
+        def __init__(self):
+            self.calls = 0
+
+        def chat(self, messages, *, tools=None, temperature=0.2, max_tokens=600):
+            self.calls += 1
+            if self.calls == 1:
+                return {"text": "We use train_test_split with stratify=y. Here is how you do it:", "tool_calls": []}
+            return {
+                "text": "```python\nfrom sklearn.model_selection import train_test_split\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y)\n```",
+                "tool_calls": [],
+            }
+
+    spy = MissingFenceClient()
+    out = run_qwen_agent_turn(
+        "Write a short Python snippet to split a dataset using scikit-learn",
+        client=spy,
+        allow_live_scrape=False,
+        force_direct_mentor=True,
+    )
+    assert spy.calls == 2
+    assert "```python" in out["reply"]
+    assert "stratify=y" in out["reply"]
+
+
+def test_clip_clean_and_roman_urdu_polish():
+    from agents.qwen_agent_runtime import _polish_roman_urdu
+    from agents.qwen_roadmap_builder import _clip_clean
+
+    raw_rag = "Supervised learning [ 1 ] maps inputs to labels using example input-output pairs in structured training data."
+    clipped = _clip_clean(raw_rag, max_chars=75)
+    assert "[ 1 ]" not in clipped
+    assert not clipped.endswith("outpu")
+    assert len(clipped) <= 75
+
+    polished = _polish_roman_urdu(
+        "Pareshan na ho raha hai—52% score mein mastery barabar 70% se kam nahi rakhe."
+    )
+    assert "Pareshan na hon" in polished
+    assert "kam az kam 70% score zaroori hai" in polished
+
+
+def test_intent_classifier_does_not_hijack_coding_math_or_urdu_coaching():
+    from hunar_ml.intent import classify_chat_brain, classify_intent
+
+    assert classify_intent(
+        "Write a short Python snippet to split a dataset into train and test sets using scikit-learn and explain why we stratify."
+    ) == "GENERAL"
+    brain_code = classify_chat_brain(
+        "Write a short Python snippet to split a dataset into train and test sets using scikit-learn and explain why we stratify."
+    )
+    assert brain_code["intent"] == "GENERAL"
+    assert brain_code["profile_updates"]["goal"] == ""
+
+    assert classify_intent("If I study 60 minutes per day for 84 days, how many hours per week and total hours is that?") == "GENERAL"
+    assert classify_intent("Yar mera Probability quiz 52% aaya hai, kya main aglay module pe ja sakta hun?") == "GENERAL"
+    assert classify_intent("Give me the exact 2026 official exam registration URL for NASA Deep Space Pilot License.") == "GENERAL"
+
+    assert classify_intent("Build my ML Engineer roadmap for 84 days") == "ROADMAP"
+    assert classify_intent("I want to become a Backend Developer") == "ROADMAP"
+
+
+def test_v2_dataset_has_general_mentor_slice_and_no_generic_mcq_fillers():
+    stats = json.loads((ROOT / "hunar_lm" / "data" / "dataset_stats.json").read_text(encoding="utf-8"))
+    assert stats["total_samples"] >= 6000
+    assert stats["validation"]["error_count"] == 0
+    assert stats["task_counts"]["general_mentor_coding"] >= 750
+
+    train_txt = (ROOT / "hunar_lm" / "data" / "qwen_sft_train.jsonl").read_text(encoding="utf-8")
+    assert "Replacing all version control tools" not in train_txt
+    assert "Skipping software testing completely" not in train_txt
+
+
+def test_casual_greetings_english_and_roman_urdu_never_hijack_or_attach_random_sources(monkeypatch):
+    from agents.supervisor import classify_intent as supervisor_classify_intent
+    from hunar_ml.intent import classify_intent
+
+    for greeting in ("how are you", "ap kesy ho", "kya haal hai", "aoa", "shukriya"):
+        assert classify_intent(greeting) == "GENERAL"
+        assert supervisor_classify_intent(greeting) == "GENERAL"
+    assert supervisor_classify_intent(
+        "Write a short Python snippet to split a dataset into train and test sets using scikit-learn and explain why we stratify."
+    ) == "GENERAL"
+
+    monkeypatch.delenv("HUNAR_QWEN_BASE_URL", raising=False)
+    monkeypatch.delenv("HUNAR_LM_SERVER_URL", raising=False)
+
+    out_en = run_qwen_agent_turn(
+        "how are you",
+        user_profile={"goal": "AI Engineer", "level": "Beginner", "skills": [], "daily_minutes": 60},
+        allow_live_scrape=False,
+    )
+    assert out_en["tool_calls"] == []
+    assert out_en["rag_evidence"] == []
+    assert out_en["verified_urls"] == []
+    assert "kya" not in out_en["reply"].lower()
+    assert "roman urdu" not in out_en["reply"].lower()
+    assert "how can i help" in out_en["reply"].lower()
+
+    out_ur = run_qwen_agent_turn(
+        "ap kesy ho",
+        user_profile={"goal": "AI Engineer", "level": "Beginner", "skills": [], "daily_minutes": 60},
+        allow_live_scrape=False,
+    )
+    assert out_ur["tool_calls"] == []
+    assert out_ur["rag_evidence"] == []
+    assert out_ur["verified_urls"] == []
+    assert "0.0% complete" not in out_ur["reply"]
+    assert "missed tasks" not in out_ur["reply"].lower()
+    assert "alhamdulillah" in out_ur["reply"].lower()
+
+
+def test_parallel_rag_and_relevance_filter(monkeypatch):
+    from hunar_ml.rag import filter_relevant_evidence, retrieve_with_live_web
+
+    hits = [
+        {"id": "1", "title": "CSS styling basics", "snippet": "CSS selectors and grid layout", "track": "frontend_developer", "source_name": "MDN", "url": "https://developer.mozilla.org/css"},
+        {"id": "2", "title": "Django Models & Migrations", "snippet": "ORM models and schema migrations in Django", "track": "backend_developer", "source_name": "Django Docs", "url": "https://docs.djangoproject.com/models"},
+    ]
+    assert filter_relevant_evidence("how are you", hits) == []
+    assert filter_relevant_evidence("ap kesy ho", hits) == []
+    django_hits = filter_relevant_evidence("Django models migrations", hits)
+    assert len(django_hits) == 1
+    assert django_hits[0]["title"] == "Django Models & Migrations"
+
+    # Parallel retrieve_with_live_web blends live scraper hits cleanly
+    monkeypatch.delenv("HUNAR_ML_OFFLINE", raising=False)
+    monkeypatch.setattr(
+        "hunar_ml.live_scraper.live_scrape_goal_resources",
+        lambda q, max_results=2: [
+            {
+                "id": "live_1",
+                "title": "Live Django Official Docs",
+                "url": "https://docs.djangoproject.com/en/stable/",
+                "snippet": "Fresh Django official documentation guide.",
+                "source_name": "Live Web",
+            }
+        ],
+    )
+    merged = retrieve_with_live_web("Django models", top_k=4, allow_live_scrape=True, live_timeout=3.0)
+    assert any(item.get("source_name") == "Live Web" for item in merged)
+
+
+def test_v3_dataset_scale_and_roman_urdu_coverage():
+    stats = json.loads((ROOT / "hunar_lm" / "data" / "dataset_stats.json").read_text(encoding="utf-8"))
+    assert stats["total_samples"] >= 7500
+    assert stats["language_counts"]["ur_rom"] >= 1800
+    assert stats["task_counts"]["bilingual_conversation"] >= 800
+    assert stats["validation"]["error_count"] == 0

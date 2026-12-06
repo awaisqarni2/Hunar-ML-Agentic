@@ -1,4 +1,4 @@
-// TopicExplainDrawer — RIGHT-side Supervisor AI Tutor drawer.
+// TopicExplainDrawer — LEFT-side Supervisor AI Tutor & Video Workspace sidebar.
 // Opened whenever a user clicks ANY topic in a module's topic list:
 //   1. Playable YouTube video at the top about the topic (plays inline on desktop & mobile Chrome)
 //   2. Detailed easy-wording explanation below the video
@@ -199,7 +199,7 @@ export default function TopicExplainDrawer({
         background: 'rgba(2, 6, 23, 0.65)',
         backdropFilter: 'blur(4px)',
         display: 'flex',
-        justifyContent: 'flex-end',
+        justifyContent: 'flex-start',
       }}
     >
       <aside
@@ -208,8 +208,8 @@ export default function TopicExplainDrawer({
           width: 'min(580px, 94vw)',
           height: '100%',
           background: 'linear-gradient(180deg, #0D1524 0%, #090F1A 100%)',
-          borderLeft: '1px solid rgba(148, 163, 184, 0.22)',
-          boxShadow: '-12px 0 40px rgba(0, 0, 0, 0.55)',
+          borderRight: '1px solid rgba(148, 163, 184, 0.22)',
+          boxShadow: '12px 0 40px rgba(0, 0, 0, 0.55)',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',

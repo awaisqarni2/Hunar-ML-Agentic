@@ -1,27 +1,29 @@
 {
-  "total_samples": 5400,
+  "total_samples": 8380,
   "splits": {
-    "train": 4590,
-    "val": 405,
-    "test": 405
+    "train": 7124,
+    "val": 628,
+    "test": 628
   },
   "task_counts": {
-    "tool_calling": 1400,
-    "roadmap_blueprint": 1000,
+    "tool_calling": 1600,
+    "roadmap_blueprint": 1400,
     "topic_workspace": 750,
     "rag_abstention": 188,
     "rag_qa": 562,
     "progress_mastery": 600,
-    "roman_urdu_coaching": 900
+    "roman_urdu_coaching": 1580,
+    "general_mentor_coding": 800,
+    "bilingual_conversation": 900
   },
   "language_counts": {
-    "en": 4500,
-    "ur_rom": 900
+    "en": 6148,
+    "ur_rom": 2232
   },
-  "unique_tracks": 100,
+  "unique_tracks": 105,
   "scraped_web_docs_used": 114,
   "validation": {
-    "total": 5400,
+    "total": 8380,
     "error_count": 0,
     "sample_errors": []
   }

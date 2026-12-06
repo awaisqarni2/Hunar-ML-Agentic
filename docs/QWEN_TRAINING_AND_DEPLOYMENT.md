@@ -11,10 +11,10 @@ This guide explains how our custom **Hunar-Qwen2.5-3B** model is prepared, train
 | [hunar_lm/scraper/web_scraper.py](../hunar_lm/scraper/web_scraper.py) | Polite `robots.txt`-respecting scraper (**114** verified official docs & Wikipedia pages) + HTML/ARIA noise cleaner |
 | [hunar_lm/data/scraped_web_knowledge.jsonl](../hunar_lm/data/scraped_web_knowledge.jsonl) | Cleaned scraped documents used by Hybrid RAG and training data |
 | [hunar_lm/data/verified_kb_v3.json](../hunar_lm/data/verified_kb_v3.json) | **100** cleaned career roadmaps in 5-level hierarchy (`Goal -> Phase -> Module -> Topic -> Activity`) |
-| [hunar_lm/data/qwen_sft_train.jsonl](../hunar_lm/data/qwen_sft_train.jsonl) | **4,590** bilingual multi-task ChatML + `<tool_call>` training samples |
-| [hunar_lm/data/qwen_sft_val.jsonl](../hunar_lm/data/qwen_sft_val.jsonl) | **405** stratified validation samples |
-| [hunar_lm/data/qwen_sft_test.jsonl](../hunar_lm/data/qwen_sft_test.jsonl) | **405** held-out stratified test samples |
-| [hunar_lm/data/dataset_stats.json](../hunar_lm/data/dataset_stats.json) | Verified dataset manifest (**5,400** total: **4,500 EN + 900 Roman Urdu**, **0** validation errors) |
+| [hunar_lm/data/qwen_sft_train.jsonl](../hunar_lm/data/qwen_sft_train.jsonl) | **7,124** bilingual multi-task ChatML + `<tool_call>` + NLU + general coding training samples |
+| [hunar_lm/data/qwen_sft_val.jsonl](../hunar_lm/data/qwen_sft_val.jsonl) | **628** stratified validation samples |
+| [hunar_lm/data/qwen_sft_test.jsonl](../hunar_lm/data/qwen_sft_test.jsonl) | **628** held-out stratified test samples |
+| [hunar_lm/data/dataset_stats.json](../hunar_lm/data/dataset_stats.json) | Verified dataset manifest (**8,380** total: **6,148 EN + 2,232 Roman Urdu**, **0** validation errors) |
 | [model.ipynb](../model.ipynb) *(also [model.py](../model.py) & [hunar_qwen_qlora.ipynb](../hunar_lm/kaggle/hunar_qwen_qlora.ipynb))* | 11-cell Kaggle notebook: QLoRA training, Base-vs-FT evaluation, `Q4_K_M` GGUF export, private HF upload, and standalone Viva server |
 
 ---

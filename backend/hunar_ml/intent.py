@@ -24,11 +24,41 @@ _ROLE_TOPIC_RE = re.compile(
     r"^\s*(what|how|why|explain|tell me|describe)\b.*\b(do|does|is|are|work|works|mean|means)\b",
     re.IGNORECASE,
 )
-_ROADMAP_REQUEST_RE = re.compile(
-    r"\b(build|create|make|generate|change|replace|update)\b.*\b(roadmap|plan|study plan)\b|"
-    r"\b(i want to become|i want to learn|become a|become an|learn)\b",
+_EXPLICIT_ROADMAP_BUILD_RE = re.compile(
+    r"(?<![a-z-])\b(?:build|create|make|generate|change|replace|update|rebuild|customize|customise)\b.*\b(?:roadmap|plan|study plan)\b|"
+    r"(?<![a-z-])\b(?:i want to become|become a|become an|want to be a|want to be an)\b|"
+    r"(?<![a-z-])\b(?:roadmap\s+for|make\s+my\s+plan\s+to\s+become)\b",
     re.IGNORECASE,
 )
+_CASUAL_GREETING_RE = re.compile(
+    r"^\s*(?:"
+    r"hi+|hello+|hey+|hlo+|yo+|sup+|"
+    r"how\s+(?:are|r)\s+(?:you|u)(?:\s+today|\s+doing)?|"
+    r"what(?:'s|\s+is)\s+up|"
+    r"who\s+are\s+you|what\s+can\s+you\s+do|"
+    r"good\s+(?:morning|afternoon|evening|night)|"
+    r"thanks?(?:\s+you|\s+a\s+lot)?|thank\s+you(?:\s+so\s+much)?|"
+    r"bye+|goodbye|see\s+you|"
+    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum|"
+    r"(?:ap|aap)\s+(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen|h)|"
+    r"(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen)|"
+    r"(?:kya|kia)\s+(?:haal|hal)(?:\s+(?:hai|h|hain|chaal))?|"
+    r"(?:sab\s+)?(?:theek|thik)\s+(?:ho|hai|hain)|"
+    r"shukriya|jazakallah|allah\s+hafiz|khuda\s+hafiz"
+    r")[\s?!.,]*$",
+    re.IGNORECASE,
+)
+_GENERAL_QA_OR_CODING_RE = re.compile(
+    r"\b(?:write\s+(?:a|an|me)?\s*(?:short\s+)?(?:python|js|javascript|sql|bash|code|function|script|snippet)|"
+    r"code\s+example|python\s+(?:snippet|code|script)|javascript\s+snippet|sql\s+query|scikit-learn|"
+    r"difference\s+between|compare\b.*\bvs\b|explain\s+why|"
+    r"how\s+many\s+hours\s+(?:per|a)\s+week|total\s+(?:study\s+)?hours|kitne\s+ghante|"
+    r"official\b.*\b(?:url|link|exam|registration)|registration\s+(?:url|link)|"
+    r"(?:quiz|test)\b.*\b\d{1,3}\s*%|\b\d{1,3}\s*%\s*(?:aaya|score|marks)|"
+    r"aglay\s+module|guide\s+karein|samjhao|smjhao|btao|batao|farq|kya\s+hota|kia\s+hota)\b",
+    re.IGNORECASE,
+)
+_ROADMAP_REQUEST_RE = _EXPLICIT_ROADMAP_BUILD_RE
 
 
 def load_examples():
@@ -124,13 +154,21 @@ def classify_intent(text, previous_message=""):
     lowered = raw.lower()
     if not raw or not tokenize(raw):
         return "GENERAL"
-    if _ROADMAP_REQUEST_RE.search(raw):
+    if _CASUAL_GREETING_RE.match(raw):
+        return "GENERAL"
+    has_explicit_roadmap = bool(_EXPLICIT_ROADMAP_BUILD_RE.search(raw))
+    if _GENERAL_QA_OR_CODING_RE.search(raw) and not re.search(
+        r"\b(?:build|create|make|generate|replace|update)\b.*\b(?:roadmap|study plan)\b",
+        lowered,
+    ):
+        return "GENERAL"
+    if has_explicit_roadmap:
         return "ROADMAP"
     if any(p in lowered for p in ("today", "task", "mark done", "next task", "finished today's")):
         return "TASKS"
     if any(p in lowered for p in ("progress", "streak", "how am i doing", "behind schedule", "weekly report")):
         return "PROGRESS"
-    if any(p in lowered for p in ("daily minutes", "study time", "timezone", "language to", "hours daily", "minutes daily")):
+    if any(p in lowered for p in ("daily minutes", "study time", "timezone", "language to", "hours daily", "minutes daily")) and not _GENERAL_QA_OR_CODING_RE.search(raw):
         return "SETTINGS"
     if any(p in lowered for p in ("my name is", "i know ", "i am a beginner", "my goal is", "update my skills")):
         return "PROFILE"
@@ -161,9 +199,13 @@ def extract_profile_updates(text):
     raw = str(text or "")
     lowered = raw.lower()
     updates = {"goal": "", "level": "", "skills": [], "daily_minutes": None, "about": ""}
-    goal_match = re.search(r"\b(?:become|goal is|want to be|learn)\s+(?:a|an)?\s*([a-z][a-z /-]{2,40})", lowered)
-    if goal_match:
-        updates["goal"] = goal_match.group(1).strip(" .")
+    if not (_GENERAL_QA_OR_CODING_RE.search(raw) and not re.search(r"\b(?:roadmap|become|goal is)\b", lowered)):
+        goal_match = re.search(
+            r"(?<![a-z-])\b(?:i want to become|become a|become an|goal is|want to be a|want to be an)\s+([a-z][a-z /-]{2,40})",
+            lowered,
+        )
+        if goal_match:
+            updates["goal"] = goal_match.group(1).strip(" .")
     if "beginner" in lowered:
         updates["level"] = "beginner"
     elif "intermediate" in lowered:

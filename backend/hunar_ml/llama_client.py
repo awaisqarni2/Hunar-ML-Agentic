@@ -42,7 +42,11 @@ def qwen_model_name() -> str:
     return os.environ.get("HUNAR_QWEN_MODEL", "hunar-qwen-3b").strip() or "hunar-qwen-3b"
 
 
-def qwen_health_status(timeout: float = 2.5) -> dict[str, Any]:
+_HEALTH_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
+_HEALTH_TTL_SECONDS = 20.0
+
+
+def qwen_health_status(timeout: float = 6.0, use_cache: bool = True) -> dict[str, Any]:
     """Inspect configured Hunar-Qwen endpoint and probe reachability safely."""
     base_url = qwen_base_url()
     model = qwen_model_name()
@@ -56,6 +60,12 @@ def qwen_health_status(timeout: float = 2.5) -> dict[str, Any]:
             "latency_ms": None,
             "active_engine": "Local HunarML + Hybrid RAG",
         }
+
+    now = time.monotonic()
+    if use_cache and base_url in _HEALTH_CACHE:
+        cached_at, cached_payload = _HEALTH_CACHE[base_url]
+        if (now - cached_at) < _HEALTH_TTL_SECONDS and cached_payload.get("model") == model:
+            return dict(cached_payload)
 
     parsed = urlparse(base_url)
     host = (parsed.hostname or "").lower()
@@ -76,7 +86,11 @@ def qwen_health_status(timeout: float = 2.5) -> dict[str, Any]:
         probe_url = f"{root}{suffix}"
         start = time.monotonic()
         try:
-            req = urllib.request.Request(probe_url, method="GET")
+            req = urllib.request.Request(
+                probe_url,
+                headers={"User-Agent": "HunarBackend/1.0"},
+                method="GET",
+            )
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 if 200 <= getattr(resp, "status", 200) < 400:
                     reachable = True
@@ -89,7 +103,7 @@ def qwen_health_status(timeout: float = 2.5) -> dict[str, Any]:
         except Exception:
             break
 
-    return {
+    payload = {
         "configured": True,
         "reachable": reachable,
         "mode": mode,
@@ -98,6 +112,8 @@ def qwen_health_status(timeout: float = 2.5) -> dict[str, Any]:
         "latency_ms": latency_ms,
         "active_engine": label if reachable else "Local HunarML + Hybrid RAG (Qwen offline)",
     }
+    _HEALTH_CACHE[base_url] = (time.monotonic(), dict(payload))
+    return payload
 
 
 def qwen_chat(
@@ -128,8 +144,8 @@ def qwen_chat(
         )
     except Exception:
         return None
-    if result.get("text"):
-        result["text"] = clean_model_text(result["text"], verified or {})
+    if result.get("text") and verified is not None:
+        result["text"] = clean_model_text(result["text"], verified)
     return result
 
 

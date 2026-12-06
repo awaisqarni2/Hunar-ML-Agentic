@@ -14,10 +14,18 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from hunar_ml.llama_client import qwen_base_url, qwen_model_name
-from hunar_ml.rag import extract_verified_urls, format_rag_context, retrieve_with_live_web
+from hunar_ml.llama_client import _default_qwen_timeout, qwen_base_url, qwen_model_name
+from hunar_ml.rag import (
+    extract_verified_urls,
+    filter_relevant_evidence,
+    format_rag_context,
+    retrieve_with_live_web,
+)
 from tools.postprocess import clean_model_text
 from tools.tool_registry import validate_tool_call
+
+import os
+import re
 
 _ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
@@ -25,6 +33,215 @@ if str(_ROOT) not in sys.path:
 
 from hunar_lm.data.build_qwen_dataset import HUNAR_TOOLS, SYSTEM_PROMPT  # noqa: E402
 from hunar_lm.serve.qwen_client import HunarQwenClient  # noqa: E402
+
+_ROMAN_URDU_MARKERS = {
+    "assalam", "walaikum", "salam", "aoa", "wslm", "mujhe", "mjhe", "mera", "meri", "mere",
+    "kya", "kia", "kaise", "kesy", "kaisy", "kese", "karoon", "karun", "karo", "krna",
+    "banna", "bnado", "seekhna", "seekhni", "parh", "parhna", "aata", "nahi", "nhi",
+    "haan", "yar", "yaar", "bhai", "samjhao", "smjhao", "samjha", "guide", "karein",
+    "aglay", "aaya", "gaya", "sakta", "chahiye", "kaun", "kahan", "kitna", "kitne",
+    "ghante", "hafte", "rozana", "aur", "lekin", "bilkul", "ap", "aap", "ho", "hai",
+    "hain", "hal", "haal", "theek", "thik", "shukriya", "btao", "batao", "farq",
+    "hota", "hoti",
+}
+
+_TOOL_INTENT_PATTERNS = (
+    r"\b(?:update|set|change|save)\b.*\b(?:profile|goal|skill|skills|minutes|level|time)\b",
+    r"\b(?:build|create|generate|make|rebuild|adjust)\b.*\b(?:roadmap|plan|curriculum|schedule)\b",
+    r"\b(?:my\s+progress|today'?s?\s+tasks?|what\s+should\s+i\s+(?:study|do)\s+today|streak|mastery|replan|next\s+activity)\b",
+    r"\b(?:quiz|score|scored|failed|fail|pass|passed|marks)\b|\b\d{1,3}\s*%",
+    r"\b(?:url|urls|link|links|official\s+(?:docs|documentation|website|site|exam|registration|page)|resource\s+link)\b",
+)
+
+_CODE_REQUEST_RE = re.compile(
+    r"\b(?:write\s+(?:a|an|me)?\s*(?:short\s+)?(?:python|js|javascript|sql|bash|code|function|script|snippet)|"
+    r"code\s+example|python\s+(?:snippet|code|script)|javascript\s+snippet|sql\s+query|"
+    r"implement\b.*\bin\s+(?:python|javascript|sql)|show\s+me\s+(?:the\s+)?code)\b",
+    re.IGNORECASE,
+)
+
+_SCHEDULE_MATH_RE = re.compile(
+    r"\b(?:how\s+many\s+hours\s+(?:per|a)\s+week|hours\s*(?:/|per|a)\s*week|"
+    r"total\s+(?:study\s+)?hours|how\s+many\s+total\s+hours|"
+    r"kitne\s+ghante|hafte\s+mein\s+kitne|rozana\s+kitne\s+ghante)\b",
+    re.IGNORECASE,
+)
+
+_CASUAL_GREETING_TURN_RE = re.compile(
+    r"^\s*(?:"
+    r"hi+|hello+|hey+|hlo+|yo+|sup+|"
+    r"how\s+(?:are|r)\s+(?:you|u)(?:\s+today|\s+doing)?|"
+    r"what(?:'s|\s+is)\s+up|"
+    r"who\s+are\s+you|what\s+can\s+you\s+do|"
+    r"good\s+(?:morning|afternoon|evening|night)|"
+    r"thanks?(?:\s+you|\s+a\s+lot)?|thank\s+you(?:\s+so\s+much)?|"
+    r"bye+|goodbye|see\s+you|"
+    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum|"
+    r"(?:ap|aap)\s+(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen|h)|"
+    r"(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen)|"
+    r"(?:kya|kia)\s+(?:haal|hal)(?:\s+(?:hai|h|hain|chaal))?|"
+    r"(?:sab\s+)?(?:theek|thik)\s+(?:ho|hai|hain)|"
+    r"shukriya|jazakallah|allah\s+hafiz|khuda\s+hafiz"
+    r")[\s?!.,]*$",
+    re.IGNORECASE,
+)
+
+_ROMAN_URDU_POLISH_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bPareshan na ho raha hai\b", re.IGNORECASE), "Pareshan na hon"),
+    (re.compile(r"\bse shabash hai\b", re.IGNORECASE), "ke liye shabash"),
+    (
+        re.compile(r"\bmastery barabar 70% se kam nahi rakhe\b", re.IGNORECASE),
+        "mastery ke liye kam az kam 70% score zaroori hai",
+    ),
+    (re.compile(r"\bke khudak parhein\b", re.IGNORECASE), "ka focus session parhein"),
+    (re.compile(r"\bek thayeen add karke\b", re.IGNORECASE), "saath mila kar"),
+]
+
+# Keep MENTOR_SYSTEM_PROMPT purely in English so English queries never trigger Roman Urdu phrasing.
+MENTOR_SYSTEM_PROMPT = (
+    "You are Hunar, an expert software & AI career mentor.\n"
+    "Rules:\n"
+    "1. Answer clearly and directly with concise Markdown and properly indented runnable code blocks when code is requested.\n"
+    "2. When the user asks for code or a snippet, ALWAYS include a complete runnable fenced code block (```python ... ```) with helpful comments.\n"
+    "3. Never invent, guess, or fabricate URLs. Cite ONLY verified URLs explicitly provided in RAG context.\n"
+    "4. Use the learner's profile context and conversation history accurately (including daily study time math)."
+)
+
+_ROMAN_URDU_STYLE_HINT = (
+    "Reply ONLY in natural, polite Pakistani Roman Urdu (keep technical terms in English). "
+    "Use natural phrasing like 'Wa alaikum assalam', 'Alhamdulillah main bilkul theek hoon', 'Pareshan na hon', "
+    "and 'Aap ko pehle ... seekhna chahiye'. Never repeat the user's question verbatim or invent awkward Urdu words."
+)
+
+
+def _casual_greeting_reply(text: str, user_profile: dict[str, Any] | None) -> str | None:
+    raw = str(text or "").strip()
+    if not raw or not _CASUAL_GREETING_TURN_RE.match(raw):
+        return None
+    low = raw.lower()
+    goal = str((user_profile or {}).get("goal") or "").strip()
+    goal_bit_en = f" Your current focus is **{goal}**." if goal else ""
+    goal_bit_ur = f" Aap ka current goal **{goal}** set hai." if goal else ""
+
+    if _is_roman_urdu(raw):
+        if any(w in low for w in ("shukriya", "jazakallah")):
+            return f"Koi baat nahi, khushi hui madad karke!{goal_bit_ur} Jab bhi kisi topic, code, ya roadmap mein help chahiye ho zaroor poochein."
+        if any(w in low for w in ("allah hafiz", "khuda hafiz")):
+            return "Allah Hafiz! Apni daily practice jaari rakhein, phir baat hogi."
+        return (
+            f"Wa alaikum assalam! Alhamdulillah main bilkul theek hoon, shukriya poochne ke liye.{goal_bit_ur} "
+            "Bataiye aaj main aap ki kya madad karoon — coding concept, career roadmap, ya kisi topic ki practice?"
+        )
+
+    if any(w in low for w in ("thank", "thanks")):
+        return f"You're welcome!{goal_bit_en} Let me know whenever you want help with a concept, code snippet, or your roadmap."
+    if any(w in low for w in ("bye", "goodbye", "see you")):
+        return "Goodbye! Keep up the steady daily practice, and reach out whenever you're ready for the next step."
+    if "who are you" in low or "what can you do" in low:
+        return (
+            f"I'm **Hunar**, your AI career coach.{goal_bit_en} "
+            "I can build personalized roadmaps (skipping skills you already know), teach technical concepts with code examples and verified docs, and track your topic quizzes."
+        )
+    return (
+        f"I'm doing well, thank you for asking!{goal_bit_en} "
+        "How can I help you today — a personalized roadmap, coding help, or clarifying a technical topic?"
+    )
+
+
+def _is_roman_urdu(text: str) -> bool:
+    tokens = set(re.findall(r"[a-zA-Z]+", str(text or "").lower()))
+    return len(tokens & _ROMAN_URDU_MARKERS) >= 2
+
+
+def _needs_agent_tools(text: str) -> bool:
+    msg = str(text or "").strip().lower()
+    if not msg:
+        return False
+    return any(re.search(pat, msg) for pat in _TOOL_INTENT_PATTERNS)
+
+
+def _is_code_request(text: str) -> bool:
+    return bool(_CODE_REQUEST_RE.search(str(text or "")))
+
+
+def _is_schedule_math_question(text: str) -> bool:
+    return bool(_SCHEDULE_MATH_RE.search(str(text or "")))
+
+
+def _extract_schedule_numbers(
+    text: str,
+    history: list[dict[str, str]] | None,
+    user_profile: dict[str, Any] | None,
+) -> tuple[int, int | None]:
+    texts = [str(text or "")]
+    for turn in reversed(history or []):
+        if isinstance(turn, dict) and turn.get("content"):
+            texts.append(str(turn["content"]))
+
+    daily_minutes: int | None = None
+    target_days: int | None = None
+    for blob in texts:
+        if daily_minutes is None:
+            m_min = re.search(
+                r"\b(\d{2,3})\s*(?:min|mins|minutes?)\s*(?:/|per|each|a)?\s*day\b",
+                blob,
+                re.IGNORECASE,
+            )
+            if m_min:
+                daily_minutes = max(15, min(600, int(m_min.group(1))))
+            else:
+                m_hr = re.search(
+                    r"\b(\d(?:\.\d+)?)\s*(?:hr|hrs|hour|hours)\s*(?:/|per|each|a)?\s*day\b",
+                    blob,
+                    re.IGNORECASE,
+                )
+                if m_hr:
+                    daily_minutes = max(15, min(600, round(float(m_hr.group(1)) * 60)))
+        if target_days is None:
+            m_days = re.search(r"\b(\d{1,3})\s*[- ]?days?\b", blob, re.IGNORECASE)
+            if m_days:
+                target_days = max(1, int(m_days.group(1)))
+
+    if daily_minutes is None:
+        daily_minutes = int((user_profile or {}).get("daily_minutes") or 60)
+    return daily_minutes, target_days
+
+
+def _build_schedule_math_reply(
+    daily_minutes: int,
+    target_days: int | None,
+    *,
+    roman_urdu: bool = False,
+) -> str:
+    weekly_hours = round((daily_minutes * 7) / 60.0, 1)
+    daily_hours = round(daily_minutes / 60.0, 2)
+    if roman_urdu:
+        base = (
+            f"Rozana **{daily_minutes} minutes** ({daily_hours:g} hours/day) ke hisaab se "
+            f"aap ko har week **{weekly_hours:g} hours/week** study karni hogi."
+        )
+        if target_days:
+            weeks = round(target_days / 7.0, 1)
+            total_hours = round((daily_minutes * target_days) / 60.0, 1)
+            base += f" Poore **{target_days} days** (~{weeks:g} weeks) mein kul **{total_hours:g} hours** bante hain."
+        return base
+
+    base = (
+        f"At **{daily_minutes} minutes per day** ({daily_hours:g} hours/day), "
+        f"that comes out to **{weekly_hours:g} hours per week**."
+    )
+    if target_days:
+        weeks = round(target_days / 7.0, 1)
+        total_hours = round((daily_minutes * target_days) / 60.0, 1)
+        base += f" Across **{target_days} days** (~{weeks:g} weeks), that equals **{total_hours:g} total study hours**."
+    return base
+
+
+def _polish_roman_urdu(text: str) -> str:
+    out = str(text or "")
+    for pat, repl in _ROMAN_URDU_POLISH_RULES:
+        out = pat.sub(repl, out)
+    return out
 
 
 def _default_tool_executor(
@@ -215,19 +432,14 @@ def run_qwen_agent_turn(
     user: Any | None = None,
     user_profile: dict[str, Any] | None = None,
     progress_snapshot: dict[str, Any] | None = None,
+    history: list[dict[str, str]] | None = None,
     client: Any | None = None,
     tool_executor: Callable[[str, dict[str, Any]], dict[str, Any]] | None = None,
     max_tool_steps: int = 2,
-    allow_live_scrape: bool = True,
+    allow_live_scrape: bool = False,
+    force_direct_mentor: bool = False,
 ) -> dict[str, Any]:
     """Execute one full Hunar-Qwen RAG + tool-calling + grounded-reply turn."""
-    active_client = client
-    if active_client is None:
-        base_url = qwen_base_url()
-        if not base_url:
-            raise RuntimeError("HUNAR_QWEN_BASE_URL is not configured.")
-        active_client = HunarQwenClient(base_url=base_url, model=qwen_model_name(), timeout=30)
-
     if user is not None:
         db_prof, db_prog = _django_user_context(user)
         user_profile = user_profile or db_prof
@@ -236,22 +448,151 @@ def run_qwen_agent_turn(
             tool_executor = make_django_tool_executor(user)
 
     track_hint = str((user_profile or {}).get("goal") or "").lower().replace(" ", "_") or None
+    is_urdu = _is_roman_urdu(user_message)
+
+    # Instant (<10ms) language-matched response for casual greetings/small talk with ZERO noisy source pills
+    if client is None:
+        greeting_reply = _casual_greeting_reply(user_message, user_profile)
+        if greeting_reply is not None:
+            return {
+                "reply": greeting_reply,
+                "tool_calls": [],
+                "rag_evidence": [],
+                "verified_urls": [],
+            }
+
     evidence = retrieve_with_live_web(
         user_message,
         track=track_hint,
         top_k=4,
         allow_live_scrape=allow_live_scrape,
     )
+    relevant_evidence = filter_relevant_evidence(user_message, evidence)
+
+    # When local RAG doesn't have strong matches for a real query, run parallel RAG + live web scraping
+    if (
+        client is None
+        and not allow_live_scrape
+        and len(relevant_evidence) < 2
+        and os.environ.get("HUNAR_ML_OFFLINE") != "1"
+        and not _is_schedule_math_question(user_message)
+    ):
+        live_merged = retrieve_with_live_web(
+            user_message,
+            track=track_hint,
+            top_k=4,
+            allow_live_scrape=True,
+            live_timeout=4.5,
+        )
+        relevant_evidence = filter_relevant_evidence(user_message, live_merged) or live_merged[:2]
+        evidence = live_merged
+
     allowed_urls = extract_verified_urls(evidence)
+
+    # Deterministic schedule math avoids 3B arithmetic hallucinations on weekly/total hour questions
+    if client is None and _is_schedule_math_question(user_message):
+        daily_mins, target_days = _extract_schedule_numbers(user_message, history, user_profile)
+        return {
+            "reply": _build_schedule_math_reply(daily_mins, target_days, roman_urdu=is_urdu),
+            "tool_calls": [],
+            "rag_evidence": [],
+            "verified_urls": [],
+        }
+
+    active_client = client
+    if active_client is None:
+        base_url = qwen_base_url()
+        if not base_url:
+            raise RuntimeError("HUNAR_QWEN_BASE_URL is not configured.")
+        active_client = HunarQwenClient(
+            base_url=base_url,
+            model=qwen_model_name(),
+            timeout=_default_qwen_timeout(),
+        )
+
+    use_agent_tools = (not force_direct_mentor) and ((client is not None) or _needs_agent_tools(user_message))
+
+    if not use_agent_tools:
+        # Direct Mentor Mode: clean structured explanations, runnable code,
+        # language-matched English/Roman Urdu, and grounded RAG snippets without slow tool loops.
+        prof = user_profile or {}
+        daily_mins = int(prof.get("daily_minutes") or 60)
+        weekly_hours = round((daily_mins * 7) / 60.0, 1)
+        prof_summary = (
+            f"Learner context: Goal={prof.get('goal') or 'General'}, "
+            f"Level={prof.get('level') or 'Beginner'}, "
+            f"Skills={', '.join(prof.get('skills') or []) or 'none'}, "
+            f"DailyMinutes={daily_mins} ({weekly_hours:g} hours/week)."
+        )
+        lang_hint = _ROMAN_URDU_STYLE_HINT if is_urdu else "Reply ONLY in clear, helpful English."
+        rag_note = ""
+        if relevant_evidence:
+            rag_note = "\n" + format_rag_context(relevant_evidence[:3])
+
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": f"{MENTOR_SYSTEM_PROMPT}\n{prof_summary}\n{lang_hint}{rag_note}"},
+        ]
+        for turn in (history or [])[-4:]:
+            if not isinstance(turn, dict):
+                continue
+            t_role = "user" if str(turn.get("role") or "").lower() == "user" else "assistant"
+            t_content = str(turn.get("content") or "").strip()
+            if t_content:
+                messages.append({"role": t_role, "content": t_content[:400]})
+        messages.append({"role": "user", "content": user_message})
+        is_code = _is_code_request(user_message)
+        resp = active_client.chat(
+            messages,
+            tools=None,
+            temperature=0.2,
+            max_tokens=550 if is_code else 380,
+        )
+        final_text = str(resp.get("text") or "").strip()
+        if is_code and "```" not in final_text:
+            code_followup = active_client.chat(
+                messages
+                + [
+                    {"role": "assistant", "content": final_text},
+                    {
+                        "role": "user",
+                        "content": "Provide ONLY the complete runnable fenced code block (```python ... ```) for the request above.",
+                    },
+                ],
+                tools=None,
+                temperature=0.15,
+                max_tokens=400,
+            )
+            code_snippet = str((code_followup or {}).get("text") or "").strip()
+            if code_snippet:
+                final_text = f"{final_text}\n\n{code_snippet}".strip()
+        cleaned = clean_model_text(final_text, {"urls": sorted(allowed_urls)})
+        if is_urdu:
+            cleaned = _polish_roman_urdu(cleaned)
+        return {
+            "reply": cleaned,
+            "tool_calls": [],
+            "rag_evidence": relevant_evidence,
+            "verified_urls": sorted(extract_verified_urls(relevant_evidence)),
+        }
+
     rag_block = format_rag_context(evidence, user_profile=user_profile)
 
-    messages: list[dict[str, Any]] = [
+    messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
+    ]
+    for turn in (history or [])[-4:]:
+        if not isinstance(turn, dict):
+            continue
+        t_role = "user" if str(turn.get("role") or "").lower() == "user" else "assistant"
+        t_content = str(turn.get("content") or "").strip()
+        if t_content:
+            messages.append({"role": t_role, "content": t_content[:400]})
+    messages.append(
         {
             "role": "user",
             "content": f"{rag_block}\n\nUser Message: {user_message}".strip(),
-        },
-    ]
+        }
+    )
 
     executed_tools: list[dict[str, Any]] = []
     final_text = ""
@@ -295,6 +636,8 @@ def run_qwen_agent_turn(
             messages.append({"role": "tool", "content": json.dumps(tool_out, ensure_ascii=False)})
 
     cleaned = clean_model_text(final_text, {"urls": sorted(allowed_urls)})
+    if is_urdu:
+        cleaned = _polish_roman_urdu(cleaned)
     return {
         "reply": cleaned,
         "tool_calls": executed_tools,

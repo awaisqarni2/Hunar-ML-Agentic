@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 from typing import Any
 
@@ -120,11 +122,32 @@ class HunarQwenClient:
                 "User-Agent": "HunarBackend/1.0",
             },
         )
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except Exception as exc:
-            # Fallback to llama-server /completion if /v1/chat/completions is unavailable
+        last_exc: Exception | None = None
+        data: dict[str, Any] = {}
+        t_start = time.monotonic()
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                last_exc = None
+                break
+            except Exception as exc:
+                last_exc = exc
+                # Fallback to llama-server /completion ONLY if /v1/chat/completions is missing (404/405).
+                if isinstance(exc, urllib.error.HTTPError):
+                    if exc.code in (404, 405):
+                        break
+                    raise QwenUnavailable(str(exc)) from exc
+                if (
+                    attempt == 0
+                    and isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionResetError))
+                    and (time.monotonic() - t_start) < 15.0
+                ):
+                    time.sleep(0.5)
+                    continue
+                raise QwenUnavailable(str(exc)) from exc
+
+        if last_exc is not None:
             try:
                 prompt_text = "\n".join(
                     f"<|im_start|>{m.get('role', 'user')}\n{m.get('content', '')}<|im_end|>"
@@ -149,7 +172,7 @@ class HunarQwenClient:
                     "usage": {},
                 }
             except Exception:
-                raise QwenUnavailable(str(exc)) from exc
+                raise QwenUnavailable(str(last_exc)) from last_exc
 
         choice_msg = ((data.get("choices") or [{}])[0].get("message")) or {}
         raw_content = str(choice_msg.get("content") or "")

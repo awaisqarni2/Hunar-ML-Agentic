@@ -49,7 +49,7 @@ class SystemModelStatusView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        health = qwen_health_status(timeout=2.0)
+        health = qwen_health_status(timeout=6.0)
         return Response({**health, "rag": _load_rag_stats()})
 
 

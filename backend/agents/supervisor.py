@@ -398,7 +398,7 @@ _PROFILE_WORDS = (
 _ROADMAP_WORDS = (
     "roadmap", "road map", "study plan", "learning plan",
     "career path", "make me a plan", "build me a plan",
-    "create a roadmap", "plan for", "learn ",
+    "create a roadmap", "plan for", "i want to learn ", "want to learn ",
 )
 
 
@@ -493,22 +493,36 @@ def is_role_topic_question(text):
 
 
 _OBVIOUS_GREETING_RE = re.compile(
-    r"^(hi|hello|hey|salam|assalam\s*o\s*alaikum|thanks|thank you|thx|ok|okay|"
-    r"good morning|good afternoon|good evening|bye|goodbye)[!.,?\s]*$",
+    r"^\s*(?:"
+    r"hi+|hello+|hey+|hlo+|yo+|sup+|"
+    r"how\s+(?:are|r)\s+(?:you|u)(?:\s+today|\s+doing)?|"
+    r"what(?:'s|\s+is)\s+up|"
+    r"who\s+are\s+you|what\s+can\s+you\s+do|"
+    r"good\s+(?:morning|afternoon|evening|night)|"
+    r"thanks?(?:\s+you|\s+a\s+lot)?|thank\s+you(?:\s+so\s+much)?|"
+    r"bye+|goodbye|see\s+you|"
+    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum|"
+    r"(?:ap|aap)\s+(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen|h)|"
+    r"(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen)|"
+    r"(?:kya|kia)\s+(?:haal|hal)(?:\s+(?:hai|h|hain|chaal))?|"
+    r"(?:sab\s+)?(?:theek|thik)\s+(?:ho|hai|hain)|"
+    r"shukriya|jazakallah|allah\s+hafiz|khuda\s+hafiz"
+    r")[\s?!.,]*$",
     re.IGNORECASE,
 )
 
 _PLANNING_SIGNALS = (
-    "roadmap", "plan", "schedule", "become", "transition", "switch to",
-    "curriculum", "career path", "track", "learn ", "weeks", "months", "days",
+    "roadmap", "study plan", "learning plan", "become", "transition", "switch to",
+    "curriculum", "career path", "i want to learn ", "build a plan", "make a plan",
 )
 
 _GENERAL_TECH_SIGNALS = (
-    "vs ", " versus ", "compare ", "difference between", "code", "error",
+    "vs ", " versus ", "compare ", "difference between", "code", "snippet", "error",
     "bug", "exception", "function", "class ", "syntax", "example", "news",
     "salary", "salaries", "interview", "docs", "documentation", "fix ",
-    "debug", "refactor", "algorithm", "query", "sql ", "python ", "react ",
-    "javascript", "django", "docker", "api ",
+    "debug", "refactor", "algorithm", "query", "sql ", "python ", "scikit-learn",
+    "react ", "javascript", "django", "docker", "api ", "explain why", "stratify",
+    "how many hours", "kitne ghante", "quiz ", "smjhao", "samjhao", "btao", "batao",
 )
 
 
@@ -534,6 +548,8 @@ def classify_intent(text):
     """
     lowered = (text or "").lower()
     if is_topic_tutor_question(text):
+        return INTENT_GENERAL
+    if _OBVIOUS_GREETING_RE.match(lowered.strip()) or is_obvious_general_chat(text):
         return INTENT_GENERAL
     if _contains(lowered, _SETTINGS_WORDS):
         return INTENT_SETTINGS

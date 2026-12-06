@@ -20,11 +20,9 @@ export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/ap
 
 export const api = axios.create({
   baseURL: API_URL,
-  // A dead provider must fail fast instead of hanging the chat
-  // forever: 90 seconds covers even a slow LLM roadmap draft, but
-  // a request that never answers is cut off and the catch in the
-  // chat view shows the plain "could not reach the server" reply.
-  timeout: 90000,
+  // Allow full 4–5 phase personalized roadmaps over Cloudflare Tunnel
+  // while still cutting off dead servers and showing the offline notice.
+  timeout: 120000,
 });
 
 // The one refresh running right now, or null when none is running.

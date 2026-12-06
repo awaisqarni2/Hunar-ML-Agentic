@@ -38,7 +38,24 @@ _SYNONYM_MAP = {
     "banna": "become roadmap",
     "seekhna": "learn roadmap",
     "samjhao": "explain",
+    "smjhao": "explain",
+    "btao": "explain",
+    "batao": "explain",
+    "farq": "difference compare",
+    "kesy": "how",
+    "kaisy": "how",
     "madad": "help",
+}
+
+_RELEVANCE_STOPWORDS = {
+    "a", "an", "and", "ap", "aap", "are", "as", "at", "be", "bhai", "by", "can",
+    "do", "does", "for", "from", "guide", "hai", "hain", "hal", "haal", "hello",
+    "hey", "hi", "ho", "hota", "hoti", "how", "i", "in", "is", "it", "ka", "kaise",
+    "kaisy", "kar", "karein", "karo", "karoon", "karun", "ke", "kesy", "ki", "kia",
+    "ko", "kya", "lekin", "me", "mein", "mera", "meri", "mjhe", "mujhe", "my",
+    "nahi", "nhi", "of", "on", "or", "par", "pe", "please", "plz", "r", "salam",
+    "se", "tell", "thank", "thanks", "that", "the", "theek", "this", "to", "u",
+    "what", "who", "why", "with", "write", "yaar", "yar", "you", "your",
 }
 
 
@@ -277,26 +294,75 @@ def retrieve_rag_evidence(
     return out
 
 
+def filter_relevant_evidence(
+    query: str,
+    evidence: list[dict[str, Any]] | None,
+    *,
+    min_overlap: int = 1,
+) -> list[dict[str, Any]]:
+    """Drop unrelated KB hits (e.g. on casual greetings) so Sources stay clean and relevant."""
+    items = list(evidence or [])
+    if not items:
+        return []
+    expanded = _expand_query(query)
+    q_tokens = {
+        tok
+        for tok in re.findall(r"[a-z0-9]+", expanded.lower())
+        if len(tok) >= 2 and tok not in _RELEVANCE_STOPWORDS
+    }
+    if not q_tokens:
+        return []
+
+    filtered: list[dict[str, Any]] = []
+    for item in items:
+        src_name = str(item.get("source_name") or "").lower()
+        if "live web" in src_name:
+            filtered.append(item)
+            continue
+        blob = " ".join(
+            [
+                str(item.get("title") or ""),
+                str(item.get("snippet") or ""),
+                str(item.get("track") or "").replace("_", " "),
+            ]
+        ).lower()
+        doc_tokens = set(re.findall(r"[a-z0-9]+", blob))
+        if len(q_tokens & doc_tokens) >= min_overlap:
+            filtered.append(item)
+    return filtered
+
+
 def retrieve_with_live_web(
     query: str,
     *,
     track: str | None = None,
     top_k: int = 6,
     allow_live_scrape: bool = True,
+    live_timeout: float = 4.5,
 ) -> list[dict[str, Any]]:
-    """Retrieve local Hybrid RAG evidence and blend live-scraped web docs if helpful."""
+    """Retrieve local Hybrid RAG evidence and live-scraped web docs in parallel."""
     import os
+    from concurrent.futures import ThreadPoolExecutor
 
-    hits = retrieve_rag_evidence(query, track=track, top_k=top_k)
     if not allow_live_scrape or os.environ.get("HUNAR_ML_OFFLINE") == "1":
-        return hits
+        return retrieve_rag_evidence(query, track=track, top_k=top_k)
 
-    try:
-        from .live_scraper import live_scrape_goal_resources
+    def _run_live() -> list[dict[str, Any]]:
+        try:
+            from .live_scraper import live_scrape_goal_resources
 
-        live_hits = live_scrape_goal_resources(query, max_results=max(2, top_k // 2))
-    except Exception:
-        live_hits = []
+            return live_scrape_goal_resources(query, max_results=max(2, top_k // 2))
+        except Exception:
+            return []
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        local_fut = pool.submit(retrieve_rag_evidence, query, track=track, top_k=top_k)
+        live_fut = pool.submit(_run_live)
+        hits = local_fut.result()
+        try:
+            live_hits = live_fut.result(timeout=live_timeout)
+        except Exception:
+            live_hits = []
 
     if not live_hits:
         return hits

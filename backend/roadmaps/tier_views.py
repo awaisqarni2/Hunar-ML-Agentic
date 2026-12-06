@@ -410,6 +410,56 @@ def _fallback_code_example(topic, milestone="", goal=""):
     return []
 
 
+def _search_youtube_fallback(query: str, *, timeout: float = 4.0) -> list[dict[str, Any]]:
+    """Lightweight YouTube HTML search fallback when Tavily returns no videos."""
+    import os
+    import re
+    import urllib.parse
+    import urllib.request
+
+    if os.environ.get("HUNAR_ML_OFFLINE") == "1" or not str(query or "").strip():
+        return []
+    url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote_plus(str(query).strip())
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) HunarBot/1.0",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            html = resp.read(2_500_000).decode("utf-8", errors="ignore")
+    except Exception:
+        return []
+
+    results: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for match in re.finditer(
+        r'"videoId"\s*:\s*"([A-Za-z0-9_-]{11})".{0,1200}?"title"\s*:\s*\{"runs"\s*:\s*\[\{"text"\s*:\s*"([^"]{3,160})"',
+        html,
+        re.DOTALL,
+    ):
+        vid = match.group(1)
+        if vid in seen:
+            continue
+        seen.add(vid)
+        title = match.group(2).encode("utf-8", errors="ignore").decode("unicode_escape", errors="ignore")
+        results.append(
+            {
+                "video_id": vid,
+                "title": title.strip() or f"{query} Tutorial",
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "embed_url": f"https://www.youtube.com/embed/{vid}?rel=0&playsinline=1",
+                "content": title.strip(),
+                "start_seconds": 0,
+            }
+        )
+        if len(results) >= 5:
+            break
+    return results
+
+
 class TopicExplainView(APIView):
     """POST /api/v1/roadmaps/topic/explain/ — Supervisor Agent deep topic teaching.
 
@@ -475,8 +525,10 @@ class TopicExplainView(APIView):
                     "timestamp": str(raw_mod_vid.get("timestamp") or ""),
                 }
 
-        # 1) Supervisor Research Tool (Tavily): engineer-style multi-keyword searches
-        #    (module-first queries like "HTML semantic tags tutorial" + "semantic tags in HTML")
+        # 1) Parallel Live Research: Hybrid RAG + Hunar Live Web Scraper + Tavily + YouTube Video Search
+        import os
+        from concurrent.futures import ThreadPoolExecutor
+        from hunar_ml.rag import filter_relevant_evidence, retrieve_with_live_web
         from knowledge.tavily import (
             _SEARCH_URL,
             _extract_primary_tech,
@@ -489,75 +541,144 @@ class TopicExplainView(APIView):
         )
 
         primary_tech = _extract_primary_tech(milestone, goal)
+        yt_query = (
+            f"{primary_tech} {topic} tutorial"
+            if primary_tech and primary_tech.lower() not in topic.lower()
+            else f"{topic} {goal} tutorial"
+        ).strip()
+        rag_query = f"{primary_tech} {topic} {goal}".strip()
+
         youtube_candidates = []
         study_resources = []
         research_snippets = []
         tavily_used = False
+        live_scrape_used = False
         api_key = get_tavily_api_key()
+
+        queries = []
         if api_key:
             queries = [
                 f"{primary_tech} {topic} official documentation guide examples".strip()
                 if primary_tech and primary_tech.lower() not in topic.lower()
                 else f"{topic} {goal} official documentation guide examples".strip(),
-                f"{primary_tech} {topic} youtube tutorial explained".strip()
-                if primary_tech and primary_tech.lower() not in topic.lower()
-                else f"{topic} {goal} youtube full tutorial explained".strip(),
+                f"{yt_query} youtube explained".strip(),
             ]
             if primary_tech and primary_tech.lower() not in topic.lower():
                 queries.append(f"{topic} in {primary_tech} tutorial youtube".strip())
-            seen_urls = set()
-            seen_vid_ids = set()
-            from concurrent.futures import ThreadPoolExecutor
 
-            def _fetch_topic_q(q_text):
-                return _post_json(
-                    _SEARCH_URL,
-                    {"query": q_text, "max_results": 5, "search_depth": "basic", "time_range": "year"},
-                    api_key,
-                )
+        def _fetch_topic_q(q_text):
+            return _post_json(
+                _SEARCH_URL,
+                {"query": q_text, "max_results": 5, "search_depth": "basic", "time_range": "year"},
+                api_key,
+            )
 
-            with ThreadPoolExecutor(max_workers=max(1, min(3, len(queries)))) as q_pool:
-                query_replies = list(q_pool.map(_fetch_topic_q, queries))
+        with ThreadPoolExecutor(max_workers=5) as research_pool:
+            rag_future = research_pool.submit(
+                retrieve_with_live_web,
+                rag_query,
+                track=goal.lower().replace(" ", "_") or None,
+                top_k=5,
+                allow_live_scrape=os.environ.get("HUNAR_ML_OFFLINE") != "1",
+                live_timeout=4.5,
+            )
+            tavily_futures = [research_pool.submit(_fetch_topic_q, q_text) for q_text in queries]
+            yt_fallback_future = (
+                research_pool.submit(_search_youtube_fallback, yt_query, timeout=4.0)
+                if not api_key
+                else None
+            )
 
-            for _code, data in query_replies:
-                if not data:
+            try:
+                rag_hits = rag_future.result(timeout=6.0)
+            except Exception:
+                rag_hits = []
+            query_replies = []
+            for fut in tavily_futures:
+                try:
+                    query_replies.append(fut.result(timeout=8.0))
+                except Exception:
+                    query_replies.append((0, None))
+            yt_fallback_hits = []
+            if yt_fallback_future is not None:
+                try:
+                    yt_fallback_hits = yt_fallback_future.result(timeout=5.0)
+                except Exception:
+                    yt_fallback_hits = []
+
+        seen_urls = set()
+        seen_vid_ids = set()
+
+        for _code, data in query_replies:
+            if not data:
+                continue
+            tavily_used = True
+            for res in data.get("results") or []:
+                if not isinstance(res, dict):
                     continue
-                tavily_used = True
-                for res in data.get("results") or []:
-                    if not isinstance(res, dict):
+                url = str(res.get("url") or "").strip()
+                title = str(res.get("title") or url).strip()
+                snippet = str(res.get("content") or "").strip()[:320]
+                if not url.startswith(("http://", "https://")) or url in seen_urls:
+                    continue
+                seen_urls.add(url)
+                if "youtube.com" in url.lower() or "youtu.be" in url.lower():
+                    if "/shorts/" in url.lower():
                         continue
-                    url = str(res.get("url") or "").strip()
-                    title = str(res.get("title") or url).strip()
-                    snippet = str(res.get("content") or "").strip()[:320]
-                    if not url.startswith(("http://", "https://")) or url in seen_urls:
-                        continue
-                    seen_urls.add(url)
-                    if "youtube.com" in url.lower() or "youtu.be" in url.lower():
-                        if "/shorts/" in url.lower():
-                            continue
-                        vid = extract_youtube_id(url)
-                        if vid and vid not in seen_vid_ids:
-                            seen_vid_ids.add(vid)
-                            cand = {
-                                "video_id": vid,
-                                "title": title,
-                                "url": f"https://www.youtube.com/watch?v={vid}",
-                                "embed_url": f"https://www.youtube.com/embed/{vid}?rel=0&playsinline=1",
-                                "content": snippet,
-                                "start_seconds": 0,
-                            }
-                            cand["focus_score"] = score_focused_topic_video(
-                                cand, topic, module_title=milestone or primary_tech
-                            )
-                            youtube_candidates.append(cand)
-                    else:
-                        study_resources.append({
+                    vid = extract_youtube_id(url)
+                    if vid and vid not in seen_vid_ids:
+                        seen_vid_ids.add(vid)
+                        cand = {
+                            "video_id": vid,
                             "title": title,
-                            "url": url,
-                            "snippet": snippet[:220],
-                        })
-                        if snippet:
-                            research_snippets.append(f"- {title}: {snippet}")
+                            "url": f"https://www.youtube.com/watch?v={vid}",
+                            "embed_url": f"https://www.youtube.com/embed/{vid}?rel=0&playsinline=1",
+                            "content": snippet,
+                            "start_seconds": 0,
+                        }
+                        cand["focus_score"] = score_focused_topic_video(
+                            cand, topic, module_title=milestone or primary_tech
+                        )
+                        youtube_candidates.append(cand)
+                else:
+                    study_resources.append({
+                        "title": title,
+                        "url": url,
+                        "snippet": snippet[:220],
+                    })
+                    if snippet:
+                        research_snippets.append(f"- {title}: {snippet}")
+
+        # Merge Hybrid RAG & Hunar Live Web Scraper docs (official docs + fresh web scrapes)
+        filtered_rag = filter_relevant_evidence(rag_query, rag_hits) or rag_hits[:3]
+        for item in filtered_rag:
+            url = str(item.get("url") or "").strip()
+            title = str(item.get("title") or url).strip()
+            snippet = str(item.get("snippet") or "").strip()
+            if "live web" in str(item.get("source_name") or "").lower():
+                live_scrape_used = True
+            if url.startswith(("http://", "https://")) and url not in seen_urls:
+                seen_urls.add(url)
+                study_resources.append({
+                    "title": title,
+                    "url": url,
+                    "snippet": snippet[:220],
+                })
+            if snippet:
+                research_snippets.append(f"- {title}: {snippet[:260]}")
+
+        # If Tavily found no YouTube videos, populate via live YouTube search fallback
+        if not youtube_candidates:
+            if not yt_fallback_hits and api_key:
+                yt_fallback_hits = _search_youtube_fallback(yt_query, timeout=4.0)
+            for cand in yt_fallback_hits:
+                vid = cand.get("video_id")
+                if vid and vid not in seen_vid_ids:
+                    seen_vid_ids.add(vid)
+                    cand["focus_score"] = score_focused_topic_video(
+                        cand, topic, module_title=milestone or primary_tech
+                    )
+                    youtube_candidates.append(cand)
 
         # Rank topic videos so focused tutorials beat generic 10-hour full courses
         if len(youtube_candidates) > 1:
@@ -679,7 +800,9 @@ class TopicExplainView(APIView):
             study_tip = f"After watching the video and reading the example, rebuild a tiny version of {topic} from scratch without looking at notes."
 
         agent_steps = [
-            f"Searched official documentation and study guides ({len(study_resources)} found)" if tavily_used else "Used built-in curriculum references",
+            f"Searched live web docs & Hybrid RAG ({len(study_resources)} sources found)"
+            if (tavily_used or live_scrape_used or study_resources)
+            else "Used built-in curriculum references",
             f"Matched playable YouTube tutorial{' at ' + primary_video['timestamp'] if primary_video and primary_video.get('timestamp') else ''}" if primary_video else "Prepared concept walkthrough",
             f"Generated easy-wording lesson{' & formatted code example' if code_examples else ''}",
         ]

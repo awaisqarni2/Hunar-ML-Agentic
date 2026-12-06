@@ -6,7 +6,7 @@
 ![Django](https://img.shields.io/badge/Django-5.2%20%2B%20DRF-092E20)
 ![React](https://img.shields.io/badge/React-19%20%2B%20Vite-61DAFB)
 ![Model](https://img.shields.io/badge/Model-Qwen2.5--3B%20QLoRA-8A2BE2)
-![Dataset](https://img.shields.io/badge/Dataset-5%2C400%20Bilingual%20Samples-10B981)
+![Dataset](https://img.shields.io/badge/Dataset-8%2C380%20Bilingual%20Samples-10B981)
 ![Benchmark](https://img.shields.io/badge/Eval-1.000%20Across%207%20Metrics-success)
 
 **Hunar** is a full-stack, self-hosted **Multi-Agent Career Coach & Personalized Learning Platform** built with **Django 5**, **React 19**, **LangGraph**, **Hybrid RAG**, and our own fine-tuned **`Hunar-Qwen2.5-3B`** model. It coaches learners in both **English and Roman Urdu**, personalizes 4-phase career roadmaps by skipping already-known skills, cites only verified scraped URLs, executes backend tools via native `<tool_call>` JSON, and measures true **Skill Mastery (≥70% quiz gate)** separately from simple checklist completion.
@@ -73,11 +73,12 @@ flowchart TB
 ## 4. Dataset, Training & Verified Kaggle Benchmark Results
 
 ### Bilingual Multi-Task Dataset (`hunar_lm/data/dataset_stats.json`)
-- **Total Validated Samples:** `5,400` (`4,590` train / `405` validation / `405` held-out test — **0 schema/URL errors**)
-- **Languages:** `4,500` English + `900` Roman Urdu
+- **Total Validated Samples:** `8,380` (`7,124` train / `628` validation / `628` held-out test — **0 schema/URL errors**)
+- **Languages:** `6,148` English + `2,232` Roman Urdu across `105` career & technical tracks
 - **Task Distribution:**
-  - `tool_calling`: `1,400` | `roadmap_blueprint`: `1,000` | `roman_urdu_coaching`: `900`
-  - `topic_workspace`: `750` | `progress_mastery`: `600` | `rag_qa`: `562` | `rag_abstention`: `188`
+  - `tool_calling`: `1,600` | `roman_urdu_coaching`: `1,580` | `roadmap_blueprint`: `1,400`
+  - `bilingual_conversation`: `900` | `general_mentor_coding`: `800` | `topic_workspace`: `750`
+  - `progress_mastery`: `600` | `rag_qa`: `562` | `rag_abstention`: `188`
 
 ### Tesla T4 QLoRA Training & Benchmark (`model_kaggle_output.ipynb`)
 - **Hardware & Cost:** Kaggle Free Tier Tesla T4 (`15.64 GB` VRAM, `$0` API cost)

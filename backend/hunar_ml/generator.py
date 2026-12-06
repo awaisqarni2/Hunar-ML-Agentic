@@ -197,10 +197,17 @@ def generate_text(prompt, system=None, role="general", temperature=None):
 def generate_with_source(prompt, system=None, role="general", temperature=None):
     """Return (text, provider, model, label) for admin logs only.
 
+    Micro-classification / Chat Brain routing always runs instantaneously
+    in local Python so every chat turn doesn't burn 2 remote GPU calls.
     When HUNAR_QWEN_BASE_URL is configured and reachable, fine-tuned
     Hunar-Qwen answers first (with Hybrid RAG grounding). Otherwise falls
     back cleanly to the local HunarML v1 path.
     """
+    if prompt and (_is_classifier_prompt(prompt, system) or _is_chat_brain_prompt(prompt, system)):
+        fast_text = generate_text(prompt, system=system, role=role, temperature=temperature)
+        if fast_text:
+            return fast_text, PROVIDER_ID, MODEL_ID, LABEL
+
     if qwen_base_url() and prompt:
         message = _extract_message(prompt)
         evidence = retrieve_rag_evidence(message or str(prompt), top_k=4)

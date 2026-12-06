@@ -313,7 +313,7 @@ def cmd_train(args: argparse.Namespace) -> None:
                 if len(msgs) >= 2 and msgs[-1]["role"] == "assistant":
                     train_rows.append({"task_type": "hf_tool_calling", "language": "en", "track": "general", "messages": msgs})
                     added += 1
-                if added >= 450:
+                if added >= 350:
                     break
             print(f"Blended {added} Hermes function-calling samples.")
         except Exception as exc:
@@ -342,7 +342,7 @@ def cmd_train(args: argparse.Namespace) -> None:
         r=16,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         lora_alpha=32,
-        lora_dropout=0.05,
+        lora_dropout=0.08,
         bias="none",
         use_gradient_checkpointing="unsloth",
         random_state=42,
@@ -372,7 +372,7 @@ def cmd_train(args: argparse.Namespace) -> None:
             gradient_accumulation_steps=8,
             warmup_steps=15,
             num_train_epochs=args.epochs,
-            learning_rate=1.2e-4,
+            learning_rate=8e-5,
             fp16=not is_bfloat16_supported(),
             bf16=is_bfloat16_supported(),
             logging_steps=25,
@@ -382,7 +382,7 @@ def cmd_train(args: argparse.Namespace) -> None:
             save_steps=200,
             save_total_limit=2,
             optim="adamw_8bit",
-            weight_decay=0.01,
+            weight_decay=0.02,
             lr_scheduler_type="cosine",
             neftune_noise_alpha=5,
             seed=42,
@@ -468,9 +468,12 @@ def cmd_upload(args: argparse.Namespace) -> None:
 
 
 def cmd_serve(args: argparse.Namespace) -> None:
+    import traceback
+
     import torch
     import uvicorn
     from fastapi import FastAPI
+    from fastapi.responses import JSONResponse
     from pydantic import BaseModel
     from unsloth import FastLanguageModel
 
@@ -482,8 +485,27 @@ def cmd_serve(args: argparse.Namespace) -> None:
         load_in_4bit=True,
         token=token,
     )
-    model.generation_config.max_length = None
+    for _attr in ("max_length", "temperature", "top_p", "top_k"):
+        try:
+            if hasattr(model.generation_config, _attr):
+                setattr(model.generation_config, _attr, None)
+        except Exception:
+            pass
     FastLanguageModel.for_inference(model)
+
+    gpu_lock = threading.Lock()
+    with gpu_lock:
+        warm_in = tokenizer(
+            ["<|im_start|>user\nHi<|im_end|>\n<|im_start|>assistant\n"],
+            return_tensors="pt",
+        ).to("cuda")
+        with torch.inference_mode():
+            _ = model.generate(
+                **warm_in,
+                max_new_tokens=8,
+                do_sample=False,
+                pad_token_id=tokenizer.eos_token_id,
+            )
 
     app = FastAPI(title="Hunar-Qwen Viva Server")
 
@@ -501,33 +523,66 @@ def cmd_serve(args: argparse.Namespace) -> None:
     def models():
         return {"object": "list", "data": [{"id": "hunar-qwen-3b", "object": "model"}]}
 
+    def _sanitize_messages(raw_messages: list[dict]) -> list[dict]:
+        cleaned = []
+        for item in raw_messages or []:
+            if not isinstance(item, dict):
+                continue
+            role = str(item.get("role") or "user").strip().lower()
+            if role not in {"system", "user", "assistant", "tool"}:
+                role = "user"
+            cleaned.append({"role": role, "content": str(item.get("content") or "")})
+        return cleaned or [{"role": "user", "content": "Hello"}]
+
     @app.post("/v1/chat/completions")
     def chat_completions(req: ChatReq):
-        prompt_str = tokenizer.apply_chat_template(req.messages, tokenize=False, add_generation_prompt=True)
-        inputs = tokenizer([prompt_str], return_tensors="pt").to("cuda")
-        temp = float(req.temperature or 0.0)
-        with torch.inference_mode():
-            outputs = model.generate(
-                **inputs,
-                max_new_tokens=int(req.max_tokens or 1800),
-                do_sample=temp > 0.05,
-                temperature=temp if temp > 0.05 else None,
-                repetition_penalty=1.08,
-                pad_token_id=tokenizer.eos_token_id,
+        try:
+            msgs = _sanitize_messages(req.messages)
+            prompt_str = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            max_in_len = max(512, int(args.max_seq_length) - 256)
+            inputs = tokenizer(
+                [prompt_str],
+                return_tensors="pt",
+                truncation=True,
+                max_length=max_in_len,
+            ).to("cuda")
+            temp = float(req.temperature if req.temperature is not None else 0.0)
+            gen_kwargs: dict[str, Any] = {
+                "max_new_tokens": min(int(req.max_tokens or 1024), 1800),
+                "repetition_penalty": 1.08,
+                "pad_token_id": tokenizer.eos_token_id,
+            }
+            if temp > 0.05:
+                gen_kwargs.update({"do_sample": True, "temperature": temp, "top_p": 0.9})
+            else:
+                gen_kwargs["do_sample"] = False
+
+            with gpu_lock:
+                with torch.inference_mode():
+                    outputs = model.generate(**inputs, **gen_kwargs)
+            gen_ids = outputs[0][inputs["input_ids"].shape[1] :]
+            content = tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
+            return {
+                "id": "hunar-viva-1",
+                "object": "chat.completion",
+                "model": req.model,
+                "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
+                "usage": {
+                    "prompt_tokens": int(inputs["input_ids"].shape[1]),
+                    "completion_tokens": int(len(gen_ids)),
+                    "total_tokens": int(inputs["input_ids"].shape[1] + len(gen_ids)),
+                },
+            }
+        except Exception as exc:
+            traceback.print_exc()
+            try:
+                torch.cuda.empty_cache()
+            except Exception:
+                pass
+            return JSONResponse(
+                status_code=500,
+                content={"error": str(exc), "type": type(exc).__name__},
             )
-        gen_ids = outputs[0][inputs["input_ids"].shape[1] :]
-        content = tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
-        return {
-            "id": "hunar-viva-1",
-            "object": "chat.completion",
-            "model": req.model,
-            "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
-            "usage": {
-                "prompt_tokens": int(inputs["input_ids"].shape[1]),
-                "completion_tokens": int(len(gen_ids)),
-                "total_tokens": int(inputs["input_ids"].shape[1] + len(gen_ids)),
-            },
-        }
 
     if not args.tunnel:
         uvicorn.run(app, host="0.0.0.0", port=args.port)

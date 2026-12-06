@@ -641,15 +641,59 @@ def node_respond(state):
             roadmap_bits += f", {percent}% done"
         except Exception:
             pass  # progress is a bonus, not needed for the reply
+    recent_msgs = list(_recent_messages(user, limit=10, session=_session_from_state(state)))
     history_lines = []
-    for message in _recent_messages(user, limit=10,
-                                   session=_session_from_state(state)):
+    qwen_history = []
+    for message in recent_msgs:
         who = "User" if message.role == "user" else "Hunar"
         snippet = (message.text or "")[:_HISTORY_LINE_CHARS]
         history_lines.append(f"{who}: {snippet}")
+    for message in recent_msgs[-4:]:
+        if (message.text or "").strip():
+            qwen_history.append({
+                "role": "user" if message.role == "user" else "assistant",
+                "content": (message.text or "").strip()[:350],
+            })
     history = "\n".join(history_lines) or "(no earlier messages)"
     lang_note = ("Reply in Urdu (Urdu script)." if language == "ur"
                  else "Reply in English.")
+
+    # When fine-tuned Hunar-Qwen is active (HUNAR_QWEN_BASE_URL), run its
+    # full RAG + <tool_call> agent loop directly without blocking 8s on Tavily first.
+    qwen_attempted = False
+    try:
+        from hunar_ml.llama_client import qwen_base_url, qwen_model_name
+
+        if qwen_base_url():
+            qwen_attempted = True
+            from .qwen_agent_runtime import run_qwen_agent_turn
+
+            qwen_out = run_qwen_agent_turn(state["text"], user=user, history=qwen_history)
+            if qwen_out and str(qwen_out.get("reply") or "").strip():
+                if web_future is not None:
+                    web_future.cancel()
+                if web_pool is not None:
+                    web_pool.shutdown(wait=False)
+                q_reply = str(qwen_out["reply"]).strip()
+                state["reply"] = q_reply
+                state["answered_by"] = {
+                    "provider": "hunar_qwen",
+                    "model": qwen_model_name(),
+                    "label": "Hunar-Qwen",
+                }
+                merged_sources = list(web_sources or [])
+                seen_src = {s.get("url") for s in merged_sources if isinstance(s, dict)}
+                for ev in qwen_out.get("rag_evidence") or []:
+                    u = ev.get("url")
+                    if u and u not in seen_src:
+                        seen_src.add(u)
+                        merged_sources.append({"title": ev.get("title") or u, "url": u})
+                state["sources"] = merged_sources
+                state["llm_error"] = False
+                state["offline"] = False
+                return state
+    except Exception:
+        pass
 
     if web_future is not None:
         try:
@@ -693,64 +737,41 @@ def node_respond(state):
         "follow-up questions, e.g. what the user already told you):\n"
         f"{history}"
     )
-    # The failure stamp BEFORE this call: it tells a real provider
-    # failure apart from "no provider configured". A changed stamp
-    # after the call means THIS call failed with a provider
-    # configured (bad key, wrong model, rate limit, network) — the
-    # user gets the honest error, never a fake normal reply. An
-    # unchanged stamp means no provider answered because none is
-    # configured (genuinely offline) — then, and only then, the
-    # canned SmartLocal reply below is used, labelled offline.
-    # When fine-tuned Hunar-Qwen is active (HUNAR_QWEN_BASE_URL), run its
-    # full RAG + <tool_call> agent loop first for rich, DB-aware answers.
-    try:
-        from hunar_ml.llama_client import qwen_base_url, qwen_model_name
-
-        if qwen_base_url():
-            from .qwen_agent_runtime import run_qwen_agent_turn
-
-            qwen_out = run_qwen_agent_turn(state["text"], user=user)
-            if qwen_out and str(qwen_out.get("reply") or "").strip():
-                q_reply = str(qwen_out["reply"]).strip()
-                state["reply"] = q_reply
-                state["answered_by"] = {
-                    "provider": "hunar_qwen",
-                    "model": qwen_model_name(),
-                    "label": "Hunar-Qwen",
-                }
-                merged_sources = list(web_sources or [])
-                seen_src = {s.get("url") for s in merged_sources if isinstance(s, dict)}
-                for ev in qwen_out.get("rag_evidence") or []:
-                    u = ev.get("url")
-                    if u and u not in seen_src:
-                        seen_src.add(u)
-                        merged_sources.append({"title": ev.get("title") or u, "url": u})
-                state["sources"] = merged_sources
-                state["llm_error"] = False
-                state["offline"] = False
-                return state
-    except Exception:
-        pass
-
-    try:
-        from .llm import ask_llm_with_source, llm_error_stamp
-
-        stamp_before = llm_error_stamp()
-        llm_kwargs = {"system": system, "role": llm_role}
-        if requested_model:
-            llm_kwargs["model_override"] = requested_model
-        if thinking_level != "medium":
-            llm_kwargs["thinking_level"] = thinking_level
+    # If Qwen already ran and failed/returned empty, go straight to local HunarML
+    # instead of re-calling Qwen a second time and burning another full HTTP timeout.
+    if qwen_attempted:
         try:
-            text, provider, model, label = ask_llm_with_source(
-                state["text"], **llm_kwargs)
-        except TypeError:
-            text, provider, model, label = ask_llm_with_source(
-                state["text"], system=system, role=llm_role)
-        stamp_after = llm_error_stamp()
-    except Exception:
-        text, provider, model, label = None, None, None, None
-        stamp_before = stamp_after = None
+            from hunar_ml.generator import LABEL, MODEL_ID, PROVIDER_ID, generate_text
+
+            text = generate_text(state["text"], system=system, role=llm_role)
+            if text:
+                provider, model, label = PROVIDER_ID, MODEL_ID, LABEL
+            else:
+                provider = model = label = None
+            stamp_before = stamp_after = None
+        except Exception:
+            text, provider, model, label = None, None, None, None
+            stamp_before = stamp_after = None
+    else:
+        try:
+            from .llm import ask_llm_with_source, llm_error_stamp
+
+            stamp_before = llm_error_stamp()
+            llm_kwargs = {"system": system, "role": llm_role}
+            if requested_model:
+                llm_kwargs["model_override"] = requested_model
+            if thinking_level != "medium":
+                llm_kwargs["thinking_level"] = thinking_level
+            try:
+                text, provider, model, label = ask_llm_with_source(
+                    state["text"], **llm_kwargs)
+            except TypeError:
+                text, provider, model, label = ask_llm_with_source(
+                    state["text"], system=system, role=llm_role)
+            stamp_after = llm_error_stamp()
+        except Exception:
+            text, provider, model, label = None, None, None, None
+            stamp_before = stamp_after = None
     if text:
         state["reply"] = text
         state["answered_by"] = {"provider": provider, "model": model,

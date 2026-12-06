@@ -67,8 +67,27 @@ SYSTEM_BLUEPRINT_PROMPT = (
 SYSTEM_WORKSPACE_PROMPT = (
     "You are Hunar, a Multi-Agent Career Coach. Build a focused Learning Workspace JSON "
     "with learning_objectives, explanation, and 4 activities (read, practice, quiz with 3 MCQs, project). "
+    "Write a crisp, original 2-3 sentence technical explanation (never copy-paste broken fragments). "
+    "For the 3 quiz MCQs, write topic-specific technical questions and plausible technical distractors "
+    "(never generic filler options like 'Replacing all version control tools'). "
     "Cite ONLY verified URLs from context. Output valid JSON only."
 )
+
+
+def _clip_clean(text: str, max_chars: int = 220) -> str:
+    """Strip citation brackets like `[ 1 ]` and trim cleanly on sentence/word boundaries."""
+    cleaned = re.sub(r"\[\s*\d+\s*\]", "", str(text or ""))
+    cleaned = " ".join(cleaned.split()).strip()
+    if len(cleaned) <= max_chars:
+        return cleaned
+    window = cleaned[:max_chars]
+    min_cut = int(max_chars * 0.55)
+    for sep in (". ", "! ", "? "):
+        idx = window.rfind(sep)
+        if idx >= min_cut:
+            return window[: idx + 1].strip()
+    cut = window.rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return cut or window
 
 
 def _extract_json_dict(raw_text: str) -> dict[str, Any] | None:
@@ -113,7 +132,7 @@ def _gather_rag_and_urls(
                             "id": "research",
                             "title": str(src.get("title") or url),
                             "url": url,
-                            "snippet": str(src.get("content") or "")[:320],
+                            "snippet": _clip_clean(str(src.get("content") or ""), 320),
                             "source_name": "Web Research",
                         }
                     )
@@ -175,9 +194,10 @@ def build_qwen_custom_template(
 
     for idx, item in enumerate(evidence[:6], start=1):
         url_part = item.get("url") or "none"
+        notes = _clip_clean(str(item.get("snippet", "")), 160)
         rag_lines.append(
             f"- Live/RAG {idx} | r{idx}: {item.get('title', 'Skill')} "
-            f"(notes: {str(item.get('snippet', ''))[:160]}; url: {url_part})"
+            f"(notes: {notes}; url: {url_part})"
         )
 
     if not rag_lines:
@@ -201,7 +221,7 @@ def build_qwen_custom_template(
             chat_messages,
             temperature=0.15,
             max_tokens=1600,
-            timeout=75,
+            timeout=90,
         )
     else:
         resp = active_chat(
@@ -312,7 +332,7 @@ def _fallback_workspace(
             f"Apply {topic} cleanly in a practical {ctx_label} task.",
             f"Pass a diagnostic mastery check (>=70%) on {topic}.",
         ],
-        "explanation": f"{topic} inside {ctx_label}: {snippet[:360]}",
+        "explanation": f"{topic} inside {ctx_label}: {_clip_clean(snippet, 360)}",
         "activities": [
             {
                 "type": "read",
@@ -405,23 +425,34 @@ def build_qwen_topic_workspace(
     )
     active_chat = chat_fn or (qwen_chat if qwen_base_url() else None)
     if active_chat is not None:
-        rag_note = "; ".join(f"{e['title']}: {e['snippet'][:180]}" for e in evidence[:2]) or topic
+        rag_note = "; ".join(f"{e['title']}: {_clip_clean(e.get('snippet', ''), 180)}" for e in evidence[:2]) or topic
         urls_str = ", ".join(sorted(allowed_urls)[:3]) or "none"
         user_prompt = (
             f"Build a focused Learning Workspace JSON for topic '{topic}' "
             f"(Module: {milestone or topic}, Goal: {goal or 'Career Track'}, Level: {level}).\n"
-            f"Include learning_objectives, explanation, and 4 activities (read, practice, quiz with 3 MCQs, project).\n"
+            f"Include learning_objectives, a clean original 2-3 sentence technical explanation, and 4 activities "
+            f"(read, practice, quiz with 3 topic-specific technical MCQs, project).\n"
+            f"Do NOT include generic filler MCQ options.\n"
             f"RAG Context: {rag_note}\n"
             f"Verified URLs: {urls_str}"
         )
-        resp = active_chat(
-            [
-                {"role": "system", "content": SYSTEM_WORKSPACE_PROMPT},
-                {"role": "user", "content": user_prompt},
-            ],
-            temperature=0.2,
-            max_tokens=1100,
-        )
+        ws_messages = [
+            {"role": "system", "content": SYSTEM_WORKSPACE_PROMPT},
+            {"role": "user", "content": user_prompt},
+        ]
+        if chat_fn is None:
+            resp = active_chat(
+                ws_messages,
+                temperature=0.2,
+                max_tokens=1100,
+                timeout=60,
+            )
+        else:
+            resp = active_chat(
+                ws_messages,
+                temperature=0.2,
+                max_tokens=1100,
+            )
         parsed = _extract_json_dict((resp or {}).get("text") or "")
         if parsed and isinstance(parsed.get("activities"), list) and len(parsed["activities"]) >= 3:
             cleaned_activities = []
@@ -438,7 +469,7 @@ def build_qwen_topic_workspace(
                     "topic_title": str(parsed.get("topic_title") or topic),
                     "module_title": str(parsed.get("module_title") or milestone or topic),
                     "learning_objectives": list(parsed.get("learning_objectives") or []),
-                    "explanation": str(parsed.get("explanation") or ""),
+                    "explanation": _clip_clean(str(parsed.get("explanation") or ""), 650),
                     "activities": cleaned_activities,
                     "verified_urls": sorted(allowed_urls),
                     "llm_used": True,
