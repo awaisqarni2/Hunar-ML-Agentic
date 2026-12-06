@@ -35,6 +35,8 @@ export default function DashboardView({
   const [progress, setProgress] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [roadmap, setRoadmap] = useState(null);
+  const [mastery, setMastery] = useState(null);
+  const [modelStatus, setModelStatus] = useState(null);
   const [latestReport, setLatestReport] = useState(null);
   const [forecast, setForecast] = useState(null);
   const [simMinutes, setSimMinutes] = useState(60);
@@ -54,16 +56,25 @@ export default function DashboardView({
   useEffect(() => {
     async function load() {
       try {
-        const [p, t, r, reps, fc] = await Promise.all([
+        const [p, t, r, reps, fc, ms] = await Promise.all([
           api.get('/progress/').catch(() => null),
           api.get(`/tasks/?from=${todayStr()}&to=${todayStr()}`).catch(() => null),
           api.get('/roadmaps/active/').catch(() => null),
           api.get('/reports/').catch(() => null),
           api.get('/tracker/forecast/').catch(() => null),
+          api.get('/system/model-status/').catch(() => null),
         ]);
         if (p?.data) setProgress(p.data);
         if (t?.data) setTasks(asList(t.data));
-        if (r?.data) setRoadmap(r.data);
+        if (r?.data) {
+          setRoadmap(r.data);
+          if (r.data.id) {
+            api.get(`/roadmaps/${r.data.id}/mastery/`)
+              .then((mr) => mr?.data && setMastery(mr.data))
+              .catch(() => null);
+          }
+        }
+        if (ms?.data) setModelStatus(ms.data);
         if (fc?.data) {
           setForecast(fc.data);
           setSimMinutes(Math.round(fc.data.planned_daily_minutes || fc.data.current_pace || 60));
@@ -197,12 +208,38 @@ export default function DashboardView({
       id="view-dashboard"
       className="tab-view flex-1 max-w-6xl w-full mx-auto px-4 md:px-8 py-8 space-y-6"
     >
-      <div>
-        <h2 className="text-2xl font-bold text-white">{greeting}{name ? `, ${name}` : ''}</h2>
-        <p className="text-sm text-slate-400 mt-1">
-          {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
-          {dayLabel ? ` • ${dayLabel} of your ${roadmap?.title || 'roadmap'}` : ''}
-        </p>
+      <div className="flex items-start justify-between gap-3 flex-wrap">
+        <div>
+          <h2 className="text-2xl font-bold text-white">{greeting}{name ? `, ${name}` : ''}</h2>
+          <p className="text-sm text-slate-400 mt-1">
+            {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
+            {dayLabel ? ` • ${dayLabel} of your ${roadmap?.title || 'roadmap'}` : ''}
+          </p>
+        </div>
+        {modelStatus && (
+          <div
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border ${
+              modelStatus.reachable
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+            }`}
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${modelStatus.reachable ? 'bg-emerald-400' : 'bg-amber-400'}`}
+              aria-hidden="true"
+            />
+            <span>
+              {modelStatus.reachable
+                ? (modelStatus.mode === 'kaggle_tunnel'
+                  ? 'Hunar-Qwen2.5-3B (Kaggle GPU)'
+                  : modelStatus.mode === 'local_ollama'
+                    ? 'Hunar-Qwen2.5-3B (Offline Ollama)'
+                    : modelStatus.active_engine)
+                : 'Local HunarML + Hybrid RAG'}
+              {modelStatus.reachable && modelStatus.latency_ms != null ? ` • ${modelStatus.latency_ms}ms` : ''}
+            </span>
+          </div>
+        )}
       </div>
 
       {loading && <p className="text-sm text-slate-400">Loading your dashboard…</p>}
@@ -557,6 +594,72 @@ export default function DashboardView({
           Ask Hunar for today&apos;s report
         </button>
       </div>
+
+      {/* Skill Mastery & Weak Concepts (Completion % != Skill Mastery) */}
+      {mastery && (
+        <div className="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
+          <div className="flex items-start justify-between gap-4 flex-wrap">
+            <div>
+              <h3 className="text-base font-bold text-white">Skill Mastery &amp; Diagnostic Verification</h3>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Effort Completion tracks finished activities, while Skill Mastery comes from graded topic quizzes (≥70% pass bar).
+              </p>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="text-right">
+                <div className="text-[11px] uppercase tracking-wider text-slate-400">Completion</div>
+                <div className="text-lg font-bold text-slate-100">{mastery.completion_percent ?? 0}%</div>
+              </div>
+              <div className="text-right">
+                <div className="text-[11px] uppercase tracking-wider text-slate-400">Skill Mastery</div>
+                <div className="text-lg font-bold text-emerald-400">{mastery.skill_mastery_percent ?? 0}%</div>
+              </div>
+            </div>
+          </div>
+
+          {Array.isArray(mastery.skills) && mastery.skills.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {mastery.skills.map((sk) => {
+                const st = sk.status || 'not_started';
+                const badgeCls =
+                  st === 'mastered'
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : st === 'needs_review'
+                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                      : st === 'learning'
+                        ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
+                        : 'bg-slate-800 text-slate-400 border-slate-700';
+                return (
+                  <div key={sk.skill_key} className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <b className="text-sm text-white truncate">{sk.skill_name}</b>
+                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${badgeCls}`}>
+                        {st.replace('_', ' ')}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-slate-400">
+                      <span>Mastery: <b className="text-slate-200">{sk.mastery_score ?? 0}%</b></span>
+                      <span>Effort: <b className="text-slate-200">{sk.completion_score ?? 0}%</b></span>
+                    </div>
+                    {Array.isArray(sk.weak_concepts) && sk.weak_concepts.length > 0 && (
+                      <div className="flex flex-wrap gap-1 pt-1">
+                        {sk.weak_concepts.map((wc, wi) => (
+                          <span
+                            key={wi}
+                            className="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-300"
+                          >
+                            ⚠ {wc}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Your Progress — the old Skills & Progress page, moved here
           (Nov 2026 cleanup). Same data, same div bar charts, same

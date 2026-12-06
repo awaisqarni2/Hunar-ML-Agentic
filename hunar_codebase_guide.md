@@ -1,5 +1,14 @@
 # How to Understand the Hunar Multi-Agent Codebase (Beginner → Pro Guide)
 
+> **2026 Quick Orientation & Reading Order (New Team Members / Viva Prep):**
+> 1. Start with **[README.md](README.md)** for the big picture, Tesla T4 QLoRA benchmark results, and setup commands.
+> 2. Read **[docs/VIVA_AND_BEGINNER_GUIDE.md](docs/VIVA_AND_BEGINNER_GUIDE.md)** for plain-English explanations of the 5 folders, end-to-end Mermaid diagrams, AI glossary, and Top 15 FYP Viva Questions & Answers.
+> 3. For the **new Qwen2.5 + Hybrid RAG + Mastery Engine** additions, inspect:
+>    - [backend/hunar_ml/rag.py](backend/hunar_ml/rag.py) & [backend/hunar_ml/llama_client.py](backend/hunar_ml/llama_client.py) (Hybrid RAG + Qwen HTTP & health check)
+>    - [backend/agents/qwen_agent_runtime.py](backend/agents/qwen_agent_runtime.py) & [backend/agents/qwen_roadmap_builder.py](backend/agents/qwen_roadmap_builder.py) (`<tool_call>` loop + 2-Stage Roadmap/Workspace builder)
+>    - [backend/roadmaps/mastery.py](backend/roadmaps/mastery.py) & [backend/roadmaps/mastery_views.py](backend/roadmaps/mastery_views.py) (Completion % vs. >=70% Skill Mastery + Quiz grading)
+>    - [frontend/src/components/roadmap/TopicExplainDrawer.jsx](frontend/src/components/roadmap/TopicExplainDrawer.jsx) (Interactive 4-activity workspace & MCQ quiz UI)
+
 ## Part 1: The Professional Way to Understand Any Codebase
 
 Beginners usually make one mistake: **they open `folder 1 → file 1 → line 1` and try to memorize everything.** Senior engineers never do that—even on small projects, it causes overwhelm.

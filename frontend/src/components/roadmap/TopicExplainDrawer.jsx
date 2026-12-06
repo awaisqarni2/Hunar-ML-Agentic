@@ -7,6 +7,7 @@
 //   5. Recommended official docs formatted as clean clickable markup title links (open in new tab)
 
 import { useEffect, useState } from 'react';
+import { api, apiError } from '../../api.js';
 import { renderMarkdown } from '../../markdown.js';
 import { extractYouTubeId } from '../../utils/youtube.js';
 import CodeExampleBox from './CodeExampleBox.jsx';
@@ -22,9 +23,27 @@ function hostOf(url) {
 export default function TopicExplainDrawer({
   drawer,
   onClose,
+  roadmapId,
+  milestoneIndex = 0,
+  onMasteryUpdated,
 }) {
   const [selectedVideoKey, setSelectedVideoKey] = useState('');
   const [playingKey, setPlayingKey] = useState('');
+  const [completedActs, setCompletedActs] = useState({});
+  const [activityBusy, setActivityBusy] = useState('');
+  const [activityError, setActivityError] = useState('');
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [quizBusy, setQuizBusy] = useState(false);
+  const [quizResult, setQuizResult] = useState(null);
+
+  useEffect(() => {
+    setCompletedActs({});
+    setActivityBusy('');
+    setActivityError('');
+    setQuizAnswers({});
+    setQuizBusy(false);
+    setQuizResult(null);
+  }, [drawer?.topic]);
 
   useEffect(() => {
     if (!drawer) return undefined;
@@ -86,6 +105,86 @@ export default function TopicExplainDrawer({
 
   const codeExamples = Array.isArray(data?.code_examples) ? data.code_examples : [];
   const examples = Array.isArray(data?.examples) ? data.examples : [];
+  const learningObjectives = Array.isArray(data?.learning_objectives) ? data.learning_objectives : [];
+  const activities = Array.isArray(data?.activities) ? data.activities : [];
+  const nonQuizActivities = activities.filter((a) => a && a.type !== 'quiz');
+  const quizActivity = activities.find((a) => a && a.type === 'quiz' && Array.isArray(a.questions) && a.questions.length > 0) || null;
+  const quizQuestions = quizActivity?.questions || [];
+  const allQuizAnswered = quizQuestions.length > 0 && quizQuestions.every((_, qi) => quizAnswers[qi] !== undefined);
+
+  async function handleCompleteActivity(act) {
+    if (!act?.type || activityBusy) return;
+    setActivityError('');
+    if (!roadmapId) {
+      setCompletedActs((prev) => ({ ...prev, [act.type]: true }));
+      return;
+    }
+    setActivityBusy(act.type);
+    try {
+      const { data: summary } = await api.post(`/roadmaps/${roadmapId}/activities/progress/`, {
+        topic_title: topic,
+        module_title: moduleTitle || topic,
+        milestone_index: milestoneIndex,
+        activity_type: act.type,
+        status: 'completed',
+        time_spent_minutes: Number(act.est_minutes || 10),
+      });
+      setCompletedActs((prev) => ({ ...prev, [act.type]: true }));
+      if (onMasteryUpdated && summary) onMasteryUpdated(summary);
+    } catch (err) {
+      setActivityError(apiError(err));
+    } finally {
+      setActivityBusy('');
+    }
+  }
+
+  async function handleSubmitQuiz() {
+    if (!quizQuestions.length || !allQuizAnswered || quizBusy) return;
+    setQuizBusy(true);
+    setActivityError('');
+    const answersList = quizQuestions.map((_, qi) => Number(quizAnswers[qi]));
+    try {
+      if (roadmapId) {
+        const { data: res } = await api.post(`/roadmaps/${roadmapId}/quizzes/submit/`, {
+          topic_title: topic,
+          module_title: moduleTitle || topic,
+          milestone_index: milestoneIndex,
+          answers: answersList,
+          questions: quizQuestions,
+        });
+        setQuizResult(res);
+        if (res?.passed) {
+          setCompletedActs((prev) => ({ ...prev, quiz: true }));
+        }
+        if (onMasteryUpdated && res?.summary) onMasteryUpdated(res.summary);
+      } else {
+        let correct = 0;
+        const missed = [];
+        quizQuestions.forEach((q, qi) => {
+          if (Number(answersList[qi]) === Number(q.correct_index ?? 0)) {
+            correct += 1;
+          } else if (q.question) {
+            missed.push(q.question);
+          }
+        });
+        const localScore = Math.round((correct / quizQuestions.length) * 100);
+        const passed = localScore >= 70;
+        setQuizResult({
+          score: localScore,
+          passed,
+          needs_review: !passed,
+          missed_concepts: missed,
+          feedback: passed
+            ? `Scored ${localScore}% on ${topic}. Ready to advance.`
+            : `Scored ${localScore}% on ${topic} (below 70% mastery bar). Review and retry.`,
+        });
+      }
+    } catch (err) {
+      setActivityError(apiError(err));
+    } finally {
+      setQuizBusy(false);
+    }
+  }
 
   return (
     <div
@@ -335,6 +434,206 @@ export default function TopicExplainDrawer({
               <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: '#DBEAFE' }}>
                 {data.study_tip}
               </p>
+            </div>
+          )}
+
+          {/* 4.5 Learning Objectives, 4-Activity Workspace & Mastery Quiz */}
+          {!loading && (learningObjectives.length > 0 || activities.length > 0) && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {learningObjectives.length > 0 && (
+                <div style={{ padding: '12px 14px', borderRadius: 12, background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(148, 163, 184, 0.22)' }}>
+                  <div style={{ fontSize: 11.5, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.6px', color: '#A7F3D0', marginBottom: 6 }}>
+                    🎯 Learning Objectives
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.55, color: '#E2E8F0' }}>
+                    {learningObjectives.map((obj, idx) => (
+                      <li key={idx}>{obj}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {activityError && (
+                <div className="error" style={{ margin: 0 }}>
+                  {activityError}
+                </div>
+              )}
+
+              {nonQuizActivities.length > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.6px', color: '#93C5FD' }}>
+                    🧩 Guided Learning Activities
+                  </div>
+                  {nonQuizActivities.map((act, idx) => {
+                    const done = !!completedActs[act.type];
+                    const busy = activityBusy === act.type;
+                    return (
+                      <div
+                        key={act.type || idx}
+                        style={{
+                          padding: '11px 13px',
+                          borderRadius: 11,
+                          background: done ? 'rgba(16, 185, 129, 0.09)' : 'rgba(15, 23, 42, 0.72)',
+                          border: `1px solid ${done ? 'rgba(16, 185, 129, 0.35)' : 'rgba(148, 163, 184, 0.2)'}`,
+                        }}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                            <span className="pill pill-b" style={{ fontSize: 10.5, textTransform: 'uppercase' }}>
+                              {act.type}
+                            </span>
+                            <b style={{ fontSize: 13.5, color: '#F8FAFC' }}>{act.title || act.type}</b>
+                            {act.est_minutes ? (
+                              <span style={{ fontSize: 11.5, color: '#94A3B8' }}>• {act.est_minutes} min</span>
+                            ) : null}
+                          </div>
+                          <button
+                            type="button"
+                            className={`btn btn-sm ${done ? '' : 'btn-ghost'}`}
+                            disabled={busy || done}
+                            onClick={() => handleCompleteActivity(act)}
+                            style={{ fontSize: 11.5, padding: '4px 10px' }}
+                          >
+                            {busy ? 'Saving…' : done ? 'Completed ✓' : 'Mark Done'}
+                          </button>
+                        </div>
+                        {act.instructions && (
+                          <p style={{ margin: '6px 0 0', fontSize: 12.5, lineHeight: 1.5, color: '#CBD5E1' }}>
+                            {act.instructions}
+                          </p>
+                        )}
+                        {act.resource_url && isValidHttpUrl(act.resource_url) && (
+                          <div style={{ marginTop: 6 }}>
+                            <a
+                              href={act.resource_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ fontSize: 12 }}
+                            >
+                              Open verified resource ↗
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {quizActivity && (
+                <div
+                  style={{
+                    padding: '13px 14px',
+                    borderRadius: 12,
+                    background: 'rgba(15, 23, 42, 0.88)',
+                    border: `1px solid ${
+                      quizResult
+                        ? quizResult.passed
+                          ? 'rgba(16, 185, 129, 0.45)'
+                          : 'rgba(245, 158, 11, 0.5)'
+                        : 'rgba(99, 102, 241, 0.32)'
+                    }`,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.6px', color: '#C7D2FE' }}>
+                      📝 Diagnostic Mastery Quiz (≥70% to Master)
+                    </span>
+                    {quizResult && (
+                      <span className={`pill ${quizResult.passed ? 'pill-g' : 'pill-a'}`} style={{ fontSize: 11.5 }}>
+                        {quizResult.passed ? `Score: ${quizResult.score}% — Mastered ✓` : `Score: ${quizResult.score}% — Needs Review ⚠`}
+                      </span>
+                    )}
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {quizQuestions.map((q, qi) => (
+                      <div key={qi} style={{ fontSize: 13 }}>
+                        <div style={{ fontWeight: 600, color: '#F1F5F9', marginBottom: 6 }}>
+                          {qi + 1}. {q.question}
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                          {(q.options || []).map((opt, oi) => {
+                            const selected = quizAnswers[qi] === oi;
+                            return (
+                              <label
+                                key={oi}
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: 8,
+                                  padding: '6px 9px',
+                                  borderRadius: 8,
+                                  cursor: 'pointer',
+                                  background: selected ? 'rgba(99, 102, 241, 0.18)' : 'rgba(2, 6, 23, 0.45)',
+                                  border: `1px solid ${selected ? 'rgba(129, 140, 248, 0.5)' : 'rgba(148, 163, 184, 0.15)'}`,
+                                  color: '#E2E8F0',
+                                  fontSize: 12.5,
+                                }}
+                              >
+                                <input
+                                  type="radio"
+                                  name={`hunar-quiz-${topic}-${qi}`}
+                                  checked={selected}
+                                  onChange={() => {
+                                    setQuizAnswers((prev) => ({ ...prev, [qi]: oi }));
+                                    if (quizResult) setQuizResult(null);
+                                  }}
+                                />
+                                <span>{opt}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      disabled={!allQuizAnswered || quizBusy}
+                      onClick={handleSubmitQuiz}
+                    >
+                      {quizBusy ? 'Grading Quiz…' : 'Submit Quiz (≥70% to Master)'}
+                    </button>
+                    {quizResult && (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => {
+                          setQuizAnswers({});
+                          setQuizResult(null);
+                        }}
+                      >
+                        Retake Quiz
+                      </button>
+                    )}
+                  </div>
+
+                  {quizResult && (
+                    <div
+                      style={{
+                        marginTop: 10,
+                        padding: '10px 12px',
+                        borderRadius: 9,
+                        background: quizResult.passed ? 'rgba(16, 185, 129, 0.1)' : 'rgba(245, 158, 11, 0.1)',
+                        border: `1px solid ${quizResult.passed ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.35)'}`,
+                        fontSize: 12.5,
+                        color: '#E2E8F0',
+                      }}
+                    >
+                      <div>{quizResult.feedback}</div>
+                      {Array.isArray(quizResult.missed_concepts) && quizResult.missed_concepts.length > 0 && (
+                        <div style={{ marginTop: 6, color: '#FDE68A' }}>
+                          Focus areas to review: {quizResult.missed_concepts.join(' · ')}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           )}
 

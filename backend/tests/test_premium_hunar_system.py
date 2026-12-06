@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -320,3 +321,38 @@ def test_final_model_py_syntax_and_cli_help():
     assert proc.returncode == 0
     for cmd in ("train", "upload", "serve", "all"):
         assert cmd in proc.stdout
+
+
+def test_settings_load_dotenv_respects_existing_env(tmp_path, monkeypatch):
+    from config.settings import _load_dotenv
+
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "# Comment line\n"
+        "HUNAR_TEST_DOTENV_NEW='hello_world'\n"
+        'HUNAR_TEST_DOTENV_EXISTING="from_file"\n',
+        encoding="utf-8",
+    )
+    monkeypatch.delenv("HUNAR_TEST_DOTENV_NEW", raising=False)
+    monkeypatch.setenv("HUNAR_TEST_DOTENV_EXISTING", "from_shell")
+
+    _load_dotenv(env_file)
+
+    assert os.environ["HUNAR_TEST_DOTENV_NEW"] == "hello_world"
+    assert os.environ["HUNAR_TEST_DOTENV_EXISTING"] == "from_shell"
+
+
+def test_system_model_status_endpoint(monkeypatch):
+    _, client = _make_auth_user("status_user")
+    monkeypatch.delenv("HUNAR_QWEN_BASE_URL", raising=False)
+    monkeypatch.delenv("HUNAR_LM_SERVER_URL", raising=False)
+
+    res = client.get("/api/v1/system/model-status/")
+    assert res.status_code == 200
+    assert res.data["configured"] is False
+    assert res.data["reachable"] is False
+    assert res.data["mode"] == "fallback"
+    assert "active_engine" in res.data
+    assert "model" in res.data
+    assert res.data["rag"]["dataset_samples"] >= 5000
+    assert res.data["rag"]["verified_roadmaps"] >= 50

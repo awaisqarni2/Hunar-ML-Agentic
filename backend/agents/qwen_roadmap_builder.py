@@ -192,14 +192,23 @@ def build_qwen_custom_template(
         + "\n".join(rag_lines)
     )
 
-    resp = active_chat(
-        [
-            {"role": "system", "content": SYSTEM_BLUEPRINT_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
-        temperature=0.15,
-        max_tokens=1600,
-    )
+    chat_messages = [
+        {"role": "system", "content": SYSTEM_BLUEPRINT_PROMPT},
+        {"role": "user", "content": user_prompt},
+    ]
+    if chat_fn is None:
+        resp = active_chat(
+            chat_messages,
+            temperature=0.15,
+            max_tokens=1600,
+            timeout=75,
+        )
+    else:
+        resp = active_chat(
+            chat_messages,
+            temperature=0.15,
+            max_tokens=1600,
+        )
     if not resp or not resp.get("text"):
         return None
 

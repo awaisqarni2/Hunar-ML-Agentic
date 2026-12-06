@@ -14,7 +14,17 @@ class RoadmapsConfig(AppConfig):
 
     def ready(self):
         """Recover stuck processing builds when running the web server."""
-        skip_cmds = {"migrate", "makemigrations", "collectstatic", "check", "test"}
+        skip_cmds = {
+            "migrate",
+            "makemigrations",
+            "collectstatic",
+            "check",
+            "test",
+            "showmigrations",
+            "shell",
+            "dbshell",
+            "flush",
+        }
         if "pytest" in sys.modules or any(cmd in sys.argv for cmd in skip_cmds):
             return
         try:

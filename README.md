@@ -1,153 +1,172 @@
-# Hunar — Multi-Agent Career Coach (`Hunar-ML-Agentic`)
+# Hunar — Bilingual Multi-Agent AI Career Coach (`Hunar-ML-Agentic`)
 
-**BSIT 7th Semester Final Year Project**
+**BSIT Final Year Project (FYP) — Self-Hosted QLoRA Model, Hybrid RAG & Diagnostic Mastery Engine**
 
-Hunar is an AI-powered **Multi-Agent Career Coach** that understands a learner's profile (current skills, experience level, daily study time, and target role), grounds answers in verified technical documentation using **Hybrid RAG**, calls Hunar backend tools natively (`<tool_call>`), generates personalized learning roadmaps that skip already-known skills, and tracks progress with a clear separation between **Completion %** and **Skill Mastery**.
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![Django](https://img.shields.io/badge/Django-5.2%20%2B%20DRF-092E20)
+![React](https://img.shields.io/badge/React-19%20%2B%20Vite-61DAFB)
+![Model](https://img.shields.io/badge/Model-Qwen2.5--3B%20QLoRA-8A2BE2)
+![Dataset](https://img.shields.io/badge/Dataset-5%2C400%20Bilingual%20Samples-10B981)
+![Benchmark](https://img.shields.io/badge/Eval-1.000%20Across%207%20Metrics-success)
 
----
-
-## 1. What We Are Building (and Why We Moved Beyond External APIs)
-
-Earlier prototypes of Hunar relied on external LLM/search APIs (Gemini, Groq, Tavily). For our Final Year Project evaluation, our evaluator asked us to **build, fine-tune, evaluate, and self-host our own model** rather than calling commercial APIs.
-
-Instead of wrapping an external API, **Hunar-ML-Agentic** combines:
-1. **Our Own Fine-Tuned Open-Source Model (`Hunar-Qwen2.5`)**: Fine-tuned via 4-bit QLoRA (Unsloth) on Kaggle Free Tier (`GPU T4 x2`) across 5,050 bilingual (**English + Roman Urdu**) agentic examples.
-2. **Local Hybrid RAG Intelligence**: Combines BM25 + Word/Char 3-gram TF-IDF Cosine + Reciprocal Rank Fusion (RRF) over **114 freshly scraped, verified web documents** and **100 cleaned career roadmaps**.
-3. **Deterministic Python Tools & Progress Engine**: The LLM handles coaching, tool selection, and structured planning; Python owns URL verification, progress math, mastery thresholds, scheduling, and database truth.
-
-> **Core Engineering Principle:** *The model owns intelligence and coaching; Python owns URL verification, math, scheduling, and database truth.*
+**Hunar** is a full-stack, self-hosted **Multi-Agent Career Coach & Personalized Learning Platform** built with **Django 5**, **React 19**, **LangGraph**, **Hybrid RAG**, and our own fine-tuned **`Hunar-Qwen2.5-3B`** model. It coaches learners in both **English and Roman Urdu**, personalizes 4-phase career roadmaps by skipping already-known skills, cites only verified scraped URLs, executes backend tools via native `<tool_call>` JSON, and measures true **Skill Mastery (≥70% quiz gate)** separately from simple checklist completion.
 
 ---
 
-## 2. System Architecture
+## 1. What Problem Does Hunar Solve?
+
+Generic AI chatbots (and basic LMS checklists) fail technical learners—especially in Pakistan—in four concrete ways:
+
+| Common Problem | How Hunar Solves It |
+| :--- | :--- |
+| **1. Hallucinated URLs & Paid API Dependency** | Hunar scrapes official documentation respectfully (`robots.txt`) and uses **Hybrid RAG** (`BM25 + TF-IDF + RRF`) plus a deterministic Python URL guard ([backend/tools/postprocess.py](backend/tools/postprocess.py)). Every suggested link comes from verified sources—never invented—and runs on our own fine-tuned **Qwen2.5-3B** model instead of paid external LLM APIs. |
+| **2. One-Size-Fits-All Roadmaps** | Beginners and intermediates waste weeks repeating basics they already know. Hunar reads the learner's profile (`skills`, `level`, `daily_minutes`, `identified_weaknesses`) and builds a **2-Stage Personalized Roadmap** (`Goal → Phases → Modules → Topics → 4 Activities`) that explicitly records `skipped_skills` with reasons. |
+| **3. Language Barrier (English-Only Tools)** | Millions of students think and ask questions in **Roman Urdu** (*"Mujhe ML Engineer banna hai, meri Python strong hai lekin Probability mein 54% aaye hain"*). Hunar was fine-tuned on **900 authentic Roman Urdu** + **4,500 English** multi-task coaching examples. |
+| **4. "Fake Progress" Checkboxes** | Clicking "Done" on a checklist doesn't mean you learned the skill. Hunar separates **Effort Completion %** from **Verified Skill Mastery %**: every topic opens a **4-Activity Workspace** (`Read`, `Practice`, `3-MCQ Quiz`, `Mini-Project`). Scoring **below 70%** marks the skill **`Needs Review`** and updates `Profile.identified_weaknesses`. |
+
+---
+
+## 2. Core Engineering Principle & Key Capabilities
+
+> **Core Architecture Rule:** *The fine-tuned model owns coaching, tool selection, and structured curriculum design; deterministic Python owns URL verification, quiz grading, weighted mastery math, scheduling, and database truth.*
+
+- **Self-Hosted Fine-Tuned `Hunar-Qwen2.5-3B`:** Trained with Unsloth 4-bit QLoRA + `train_on_responses_only` + NEFTune (`alpha=5`) on Kaggle Tesla T4 GPU. Deployed via free **Cloudflare Quick Tunnel** (`model.ipynb` Cell 11), **Offline `Q4_K_M` GGUF / Ollama** on CPU, or automatic local `hunar-ml-v1` fallback.
+- **Native `<tool_call>` Agent Runtime:** Multi-turn tool calling (`update_user_profile`, `search_verified_docs`, `build_custom_roadmap`, `open_topic_workspace`, `submit_quiz_grade`, `get_mastery_report`, `update_task_status`, `replan_schedule`, `get_today_plan`).
+- **Polite Web Scraper + Hybrid RAG:** Scrapes **114** official docs & Wikipedia pages (`hunar_lm/scraper/web_scraper.py`) alongside **100** cleaned career tracks (`verified_kb_v3.json`) with SQLite caching and live web research hooks.
+- **Interactive 4-Activity Workspace & Mastery UI:** Right-side Topic Drawer (`TopicExplainDrawer.jsx`) integrates YouTube walkthroughs, syntax-highlighted code boxes, verified docs, activity completion buttons, and live graded 3-MCQ quizzes synced to `DashboardView.jsx` and `RoadmapView.jsx`.
+- **Live AI Engine Status Indicator:** Backend endpoint `GET /api/v1/system/model-status/` + Dashboard badge shows whether **Kaggle GPU**, **Offline Ollama**, or **Local HunarML + Hybrid RAG** is currently serving requests.
+
+---
+
+## 3. System Architecture
 
 ```mermaid
 flowchart TB
-    UI["React + Vite UI (frontend/)"] -->|"REST JSON + JWT"| API["Django + DRF Backend (backend/)"]
-    API --> ORCH["LangGraph Multi-Agent Orchestrator (backend/agents/)"]
+    UI["React 19 + Vite UI (frontend/)<br/>ChatView · RoadmapView · DashboardView · TopicExplainDrawer"] -->|"REST JSON + JWT + PIN Lock"| API["Django 5.2 + DRF API (backend/)"]
+    API -->|"Agentic Orchestration"| ORCH["LangGraph + Qwen Agent Runtime (backend/agents/)"]
 
-    subgraph MODEL["Self-Hosted AI Model (Zero External Paid APIs)"]
-        QWEN["Fine-Tuned Hunar-Qwen2.5-3B<br/>1) Free Kaggle T4 + Cloudflare Tunnel (HUNAR_QWEN_BASE_URL)<br/>2) Offline ThinkPad T450 GGUF Q4_K_M / Ollama<br/>3) Automatic local hunar-ml-v1 fallback"]
+    subgraph MODEL["Self-Hosted AI Model (Zero Commercial APIs Required)"]
+        QWEN["Fine-Tuned Hunar-Qwen2.5-3B<br/>1) Kaggle T4 GPU + Cloudflare Tunnel (HUNAR_QWEN_BASE_URL)<br/>2) Offline Q4_K_M GGUF / Ollama (http://localhost:11434)<br/>3) Automatic local hunar-ml-v1 fallback"]
     end
 
     subgraph RAG["Local Hybrid RAG (backend/hunar_ml/rag.py)"]
-        KB["114 Verified Scraped Web Docs<br/>+ 100 Cleaned KB Roadmaps"]
-        RET["BM25 + Char/Word TF-IDF + RRF"]
+        KB["114 Verified Scraped Docs + 100 KB Roadmaps + Live Scraper"]
+        RET["BM25 + Char/Word TF-IDF + Reciprocal Rank Fusion (RRF)"]
         KB --> RET
     end
 
-    subgraph TOOLS["Deterministic Python Tools & State"]
-        T1["9 Hunar-Qwen Tools + Legacy Tools (tool_registry.py)"]
-        T2["URL Grounding & Placeholder Cleanup (postprocess.py)"]
-        DB[("SQLite / Postgres Database")]
+    subgraph TOOLS["Deterministic Python Engines & Storage"]
+        T1["Tool Registry & Validator (backend/tools/tool_registry.py)"]
+        T2["URL Verification & Guard (backend/tools/postprocess.py)"]
+        T3["Mastery & Quiz Engine (backend/roadmaps/mastery.py)"]
+        DB[("SQLite (default) or PostgreSQL")]
     end
 
     ORCH <-->|"ChatML + <tool_call>"| QWEN
-    ORCH <-->|"Verified Snippets & URLs"| RET
+    ORCH <-->|"Verified Context & URLs"| RET
     ORCH <--> TOOLS
     TOOLS <--> DB
 ```
 
 ---
 
-## 3. Learning Hierarchy & Completion vs. Skill Mastery
+## 4. Dataset, Training & Verified Kaggle Benchmark Results
 
-To avoid generating vague topic lists that cannot prove real learning, Hunar structures learning into **5 levels** and generates content in **2 stages** so small self-hosted models (1.5B–7B) stay fast and 100% schema-valid:
+### Bilingual Multi-Task Dataset (`hunar_lm/data/dataset_stats.json`)
+- **Total Validated Samples:** `5,400` (`4,590` train / `405` validation / `405` held-out test — **0 schema/URL errors**)
+- **Languages:** `4,500` English + `900` Roman Urdu
+- **Task Distribution:**
+  - `tool_calling`: `1,400` | `roadmap_blueprint`: `1,000` | `roman_urdu_coaching`: `900`
+  - `topic_workspace`: `750` | `progress_mastery`: `600` | `rag_qa`: `562` | `rag_abstention`: `188`
 
-```text
-Career Goal (e.g., Machine Learning Engineer)
- └─ Roadmap (Stage 1 Blueprint — skips skills the user already knows)
-     └─ Phases (Major milestones)
-         └─ Modules (Competency areas)
-             └─ Topics / Lessons (Stage 2 Just-in-Time Workspace)
-                 └─ Learning Activities: Read · Practice · Quiz · Mini-Project
-```
+### Tesla T4 QLoRA Training & Benchmark (`model_kaggle_output.ipynb`)
+- **Hardware & Cost:** Kaggle Free Tier Tesla T4 (`15.64 GB` VRAM, `$0` API cost)
+- **Training Run:** `287` steps (`1` epoch, effective batch size `16`), **48m 38s** total
+  - Training Loss: `0.017658` (step 100) → `0.006823` (step 200) → **`0.006182`** (step 287)
+  - Validation Loss: `0.027171` (step 100) → `0.017783` (step 200) → **`0.016545`** (step 287)
+- **Model Artifacts:** Private Hugging Face Hub repository (`awais22/hunar-qwen2.5-3b-career-coach`) containing LoRA adapter, `Qwen2.5-3B-Instruct.Q4_K_M.gguf`, and Ollama `Modelfile`.
 
-### Why Completion % ≠ Skill Mastery
-- **Completion %** measures effort across required activities completed.
-- **Skill Mastery** comes from diagnostic **quizzes, practice drills, and mini-projects**.
-- If a learner scores **below 70%** on a topic quiz, Hunar marks the topic **`Needs Review`**, blocks advancing blindly, and recommends targeted revision + practice first.
-
----
-
-## 4. How We Are Building the AI Model (5-Step ML Pipeline)
-
-| Step | Module | What It Does |
-| :--- | :--- | :--- |
-| **1. Verified Web Scraper & KB Cleaner** | [hunar_lm/scraper/web_scraper.py](hunar_lm/scraper/web_scraper.py)<br>[hunar_lm/scraper/cleaner.py](hunar_lm/scraper/cleaner.py) | Respects `robots.txt` with SQLite caching (`scrape_cache.sqlite3`), scrapes **114 / 114** verified Wikipedia & official documentation pages (`Python`, `MDN`, `Django`, `FastAPI`, `React`, `PostgreSQL`, `Docker`, `Kubernetes`, `PyTorch`, `scikit-learn`, `OWASP`, etc.), cleans HTML/ARIA noise and `@currentYear@` template leaks, and builds [verified_kb_v3.json](hunar_lm/data/verified_kb_v3.json) (**100 roadmaps**) + [sources_manifest.json](hunar_lm/data/sources_manifest.json). |
-| **2. Hybrid RAG Intelligence** | [backend/hunar_ml/rag.py](backend/hunar_ml/rag.py)<br>[backend/hunar_ml/corpus.py](backend/hunar_ml/corpus.py) | Runs pure-Python `BM25Index` + word/char-3gram TF-IDF cosine similarity fused via Reciprocal Rank Fusion (`RRF`), with query expansion for tech abbreviations (`ml`, `k8s`, `oop`, `dsa`) and Roman Urdu terms (`banna`, `seekhna`, `samjhao`). |
-| **3. Multi-Task Bilingual Dataset** | [hunar_lm/data/build_qwen_dataset.py](hunar_lm/data/build_qwen_dataset.py) | Generates **5,050** validated ChatML + Hermes `<tool_call>` examples across **100 tracks** (**4,294 train / 378 val / 378 test**; **4,500 English + 550 Roman Urdu**). Enforces **0 hallucinated URLs**, **100% valid JSON/tool calls**, and **0 dirty text markers**. |
-| **4. Kaggle QLoRA Training & Benchmark** | [model.ipynb](model.ipynb)<br>[hunar_lm/eval/eval_hunar_qwen.py](hunar_lm/eval/eval_hunar_qwen.py) | Trains `Qwen2.5-3B-Instruct` (with a 1-line `MODEL_SIZE` toggle for `1.5b` / `3b` / `7b`) on Kaggle Free `GPU T4 x2` using Unsloth 4-bit QLoRA + `train_on_responses_only`. Benchmarks **Base vs. Fine-Tuned** on 6 viva metrics, exports `Q4_K_M` GGUF + Ollama `Modelfile`, and includes **Cell 9** to host a free `trycloudflare.com` API tunnel during our viva. |
-| **5. Backend Qwen Runtime & Fallback** | [hunar_lm/serve/qwen_client.py](hunar_lm/serve/qwen_client.py)<br>[backend/agents/qwen_agent_runtime.py](backend/agents/qwen_agent_runtime.py)<br>[backend/hunar_ml/generator.py](backend/hunar_ml/generator.py) | Connects Django to `HUNAR_QWEN_BASE_URL` (supporting OpenAI `/v1/chat/completions`, `llama-server` `/completion`, and `<tool_call>` loops) with strict URL post-processing. When `HUNAR_QWEN_BASE_URL` is unset or unreachable, it falls back seamlessly to local `hunar-ml-v1`. |
-
-### Dataset Breakdown (`hunar_lm/data/dataset_stats.json`)
-- **Total Samples:** `5,050` (`0` validation errors)
-- `tool_calling`: `1,400` (single-turn & multi-turn tool execution across 9 Hunar tools)
-- `roadmap_blueprint`: `1,000` (profile-aware JSON blueprints skipping known skills)
-- `topic_workspace`: `750` (explanation, objectives, read/practice/3-MCQ quiz/project)
-- `rag_qa`: `562` & `rag_abstention`: `188` (grounded citations + honest refusal when data isn't in context)
-- `progress_mastery`: `600` (completion vs. `<70%` mastery adaptation + overdue recovery)
-- `roman_urdu_coaching`: `550` (authentic Roman Urdu & code-mixed coaching)
+| Benchmark Metric (56 Stratified Test Samples) | Base `Qwen2.5-3B` (Zero-Shot) | `Hunar-Qwen2.5-3B` (Fine-Tuned) | Improvement |
+| :--- | :---: | :---: | :---: |
+| `tool_call_accuracy` | 0.000 | **1.000** | **+1.000** |
+| `json_schema_validity` | 0.000 | **1.000** | **+1.000** |
+| `zero_hallucinated_url_rate` | 0.821 | **1.000** | **+0.179** |
+| `profile_personalization_rate` | 0.000 | **1.000** | **+1.000** |
+| `roadmap_completeness_rate` | 0.000 | **1.000** | **+1.000** |
+| `mastery_adaptation_rate` | 1.000 | **1.000** | `+0.000` |
+| `roman_urdu_match_rate` | 0.000 | **1.000** | **+1.000** |
 
 ---
 
-## 5. Repository Map (For Teammates)
+## 5. How to Run the Project (Step-by-Step)
 
-| Path | What Lives Here |
-| :--- | :--- |
-| [model.ipynb](model.ipynb) / [model.py](model.py) | Main Kaggle notebook & CLI for training, Base-vs-FT evaluation, GGUF export, HF private upload, and standalone Viva server |
-| [hunar_lm/scraper/](hunar_lm/scraper/) | Live `robots.txt`-respecting web scraper and KB v3 cleaner |
-| [hunar_lm/data/](hunar_lm/data/) | Scraped web knowledge, `verified_kb_v3.json`, dataset builder, and `qwen_sft_{train,val,test}.jsonl` |
-| [hunar_lm/eval/](hunar_lm/eval/) | Objective 6-metric Base vs. Fine-Tuned evaluation CLI (`eval_hunar_qwen.py`) |
-| [hunar_lm/serve/](hunar_lm/serve/) | `HunarQwenClient` (`qwen_client.py`) and legacy `LlamaServerClient` (`client.py`) |
-| [backend/hunar_ml/](backend/hunar_ml/) | Hybrid RAG (`rag.py`), corpus (`corpus.py`), Qwen client hook (`llama_client.py`), and generator (`generator.py`) |
-| [backend/agents/](backend/agents/) | LangGraph multi-agent orchestration + `qwen_agent_runtime.py` tool loop |
-| [backend/tools/](backend/tools/) | Tool schemas & validator (`tool_registry.py`) and URL grounding guard (`postprocess.py`) |
-| [backend/tests/](backend/tests/) | Automated pytest suites (`test_qwen_pipeline.py`, `test_hunar_ml.py`, `test_rag_actions.py`, `test_three_agent_upgrade.py`, etc.) |
-| [frontend/](frontend/) | React 19 + Vite workspace UI |
-| [docs/QWEN_TRAINING_AND_DEPLOYMENT.md](docs/QWEN_TRAINING_AND_DEPLOYMENT.md) | Step-by-step Kaggle training, Viva Tunnel, and ThinkPad T450 offline setup guide |
-| [hunar_codebase_guide.md](hunar_codebase_guide.md) | Beginner-to-pro walkthrough of the Django + React codebase |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Core Django/LangGraph architecture & engineering decisions |
+### Prerequisites
+- Python **3.12+** (workspace uses `backend\.venv` Python 3.14 managed via `uv`)
+- Node.js **18+** & npm (on Windows PowerShell, use `npm.cmd` if `.ps1` script execution is restricted)
+- *(Optional)* Kaggle account for Cell 11 GPU inference, or Ollama for offline CPU inference
 
----
-
-## 6. Quick Start Commands (Windows PowerShell)
-
-> Note: The backend Python 3.14 environment is managed under `backend\.venv`.
-
-### A. Refresh Verified Web Knowledge & Rebuild Dataset
+### Step 1 — Configure Backend Environment
 ```powershell
-.\backend\.venv\Scripts\python.exe -m hunar_lm.scraper.web_scraper
-.\backend\.venv\Scripts\python.exe -m hunar_lm.data.build_qwen_dataset
+Copy-Item backend\.env.example backend\.env -Force
 ```
+Edit `backend/.env` if connecting to Kaggle GPU or local Ollama (Django loads `backend/.env` automatically at startup):
+```env
+HUNAR_QWEN_BASE_URL=https://your-tunnel-url.trycloudflare.com
+HUNAR_QWEN_MODEL=hunar-qwen-3b
+HUNAR_QWEN_TIMEOUT=60
+```
+*(Leave `HUNAR_QWEN_BASE_URL=` blank to run 100% locally using the built-in `HunarML + Hybrid RAG` fallback.)*
 
-### B. Run Automated Verification Tests
+### Step 2 — Run Django Migrations, Demo Seed & Backend Server
 ```powershell
 Set-Location backend
-.\.venv\Scripts\python.exe -m pytest tests/test_qwen_pipeline.py tests/test_hunar_ml.py tests/test_gemma_dataset.py tests/test_rag_actions.py tests/test_three_agent_upgrade.py -v
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
-### C. Run Backend & Frontend Locally
+### Step 3 — Run React Frontend (New Terminal)
 ```powershell
-# Terminal 1 — Django Backend (set HUNAR_QWEN_BASE_URL in backend/.env when using Kaggle Tunnel or local Ollama/llama-server)
-Set-Location backend
-.\.venv\Scripts\python.exe manage.py runserver
-
-# Terminal 2 — React + Vite Frontend
 Set-Location frontend
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
 ```
+Open **`http://localhost:5173`** and sign in with demo account **`ayesha` / `demo1234`** (PIN **`123456`**) or admin **`admin` / `admin123`** (PIN **`123456`**).
 
-### D. Train & Serve Model on Kaggle Free Tier (`GPU T4 x2`)
-1. Upload `hunar_lm/data/qwen_sft_train.jsonl`, `qwen_sft_val.jsonl`, and `qwen_sft_test.jsonl` as a Kaggle Dataset.
-2. Open [model.ipynb](model.ipynb) on Kaggle, attach the dataset, enable **Accelerator: `GPU T4 x2`** and **Internet: `ON`**, and run Cells 1–8 (~30–45 min).
-3. On Viva Day, run **Cell 9** to start the live API and copy the printed `HUNAR_QWEN_BASE_URL=https://....trycloudflare.com` into `backend/.env`.
-4. **Offline Backup (ThinkPad T450):** Download `unsloth.Q4_K_M.gguf` + `Modelfile` from Kaggle Cell 8 and serve locally via Ollama or `llama-server` (see [docs/QWEN_TRAINING_AND_DEPLOYMENT.md](docs/QWEN_TRAINING_AND_DEPLOYMENT.md)).
+### Step 4 — Viva Day 2-Minute GPU Startup (No Retraining Needed!)
+1. Open [model.ipynb](model.ipynb) on Kaggle (`GPU T4 x2`, `Internet: ON`), set your HF token in **Cell 11** (`hf_token`), and **run ONLY Cell 11**.
+2. Copy the printed `HUNAR_QWEN_BASE_URL=https://....trycloudflare.com` into `backend/.env` and restart Django (`runserver`).
+3. Confirm the green **Hunar-Qwen2.5-3B (Kaggle GPU)** badge appears on the Hunar Dashboard!
+
+### Step 5 — Offline Backup (If Internet Drops During Viva)
+```powershell
+ollama create hunar-qwen -f path\to\Modelfile
+ollama serve
+```
+Set `HUNAR_QWEN_BASE_URL=http://localhost:11434` in `backend/.env`.
+
+### Step 6 — Verify Tests & Production Build
+```powershell
+# Backend automated verification
+Set-Location backend
+.\.venv\Scripts\python.exe -m pytest tests/test_premium_hunar_system.py tests/test_qwen_pipeline.py tests/test_hunar_ml.py -v
+
+# Frontend production bundle check
+Set-Location ..\frontend
+npm.cmd run build
+```
 
 ---
 
-## 7. Project Progress Status
+## 6. Documentation & Beginner Learning Map (Start Here for Viva Prep!)
 
-- [x] **Phase 1 — Model, Data & Runtime Pipeline (Complete):** Verified web scraper (114 docs + live runtime scraper), cleaned 5-level KB v3 (100 roadmaps), Hybrid RAG, 5,050-sample bilingual agentic dataset, turnkey Kaggle `model.ipynb` + `model.py`, HF private repo upload & standalone Viva server, normalized `TopicActivityProgress`/`AssessmentAttempt`/`SkillMastery` APIs, 2-stage custom roadmap & topic workspace wiring, and live `<tool_call>` chat runtime.
-- [ ] **Phase 2 — Frontend UI/UX Upgrade (Up Next):** Upgraded Dashboard (*Next Recommended Activity* hero CTA), Roadmap Explorer, and focused Learning Workspace screens wired to `/mastery/`, `/activities/progress/`, and `/quizzes/submit/`.
+If you or a teammate are new to parts of this codebase, read the docs in this order:
+
+| Document | Who It Is For & What You Will Learn |
+| :--- | :--- |
+| **[docs/VIVA_AND_BEGINNER_GUIDE.md](docs/VIVA_AND_BEGINNER_GUIDE.md)** | **START HERE (Beginners & FYP Viva Prep):** Zero-jargon folder map, 3 visual end-to-end request flows, plain-English AI/ML glossary (QLoRA, RRF, `<tool_call>`, GGUF), **Top 15 Viva Questions & Answers**, and a 5-minute live demo script. |
+| **[hunar_codebase_guide.md](hunar_codebase_guide.md)** | **Vertical-Slice Code Walkthrough:** Step-by-step guide showing how `React → Django URLs → Views → Agents → Models` fit together without feeling overwhelmed. |
+| **[docs/QWEN_TRAINING_AND_DEPLOYMENT.md](docs/QWEN_TRAINING_AND_DEPLOYMENT.md)** | **ML & Kaggle Guide:** How the 5,400-sample dataset is built, how Cells 1–10 train & upload to HF, and how Cell 11 / ThinkPad GGUF run inference. |
+| **[docs/RUN_AND_TEST.md](docs/RUN_AND_TEST.md)** | **Developer Cheat Sheet:** Environment variables, demo accounts, `manage.py` helper commands, and `pytest` commands. |
+| **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** & **[docs/FILE_MAP.md](docs/FILE_MAP.md)** | **System Design Reference:** Module boundaries, LangGraph orchestration, two-tier caching, and per-file index. |
+| **[docs/SCRAPER.md](docs/SCRAPER.md)** & **[docs/EVALUATION.md](docs/EVALUATION.md)** | **RAG & Eval Specs:** How polite web scraping cleans noise and how the 7 evaluation metrics grade Base vs. Fine-Tuned models. |

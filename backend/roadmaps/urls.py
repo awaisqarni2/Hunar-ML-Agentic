@@ -4,6 +4,7 @@ from django.urls import path
 from .mastery_views import (
     QuizSubmitView,
     RoadmapMasteryView,
+    SystemModelStatusView,
     TopicActivityProgressView,
 )
 from .tier_views import (
@@ -41,6 +42,7 @@ from .views import (
 )
 
 urlpatterns = [
+    path("system/model-status/", SystemModelStatusView.as_view(), name="system_model_status"),
     path("roadmaps/", RoadmapListView.as_view(), name="roadmap_list"),
     path("roadmaps/active/", RoadmapActiveView.as_view(), name="roadmap_active"),
     path("roadmaps/pending/", RoadmapPendingView.as_view(),

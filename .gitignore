@@ -9,3 +9,5 @@ frontend/dist/
 frontend/node_modules/
 .DS_Store
 .vscode/*
+model_kaggle_output.ipynb
+*_kaggle_output.ipynb

@@ -364,6 +364,8 @@ export default function RoadmapView({
   const [personalizedBusy, setPersonalizedBusy] = useState(false);
   // Right-side popup drawer for explaining topics not mentioned in the video
   const [explainDrawer, setExplainDrawer] = useState(null);
+  // Normalized effort completion vs. diagnostic skill mastery summary
+  const [mastery, setMastery] = useState(null);
   // Selected phase index in the left phase sidebar ({ roadmapId, idx }), defaults to current working phase
   const [selectedPhase, setSelectedPhase] = useState(null);
 
@@ -587,6 +589,22 @@ export default function RoadmapView({
     || (selectedId
       ? (history.find((r) => r.id === selectedId) || roadmap)
       : roadmap);
+  const shownId = shown?.id;
+  useEffect(() => {
+    if (!shownId) {
+      setMastery(null);
+      return;
+    }
+    let cancelled = false;
+    api.get(`/roadmaps/${shownId}/mastery/`)
+      .then((r) => {
+        if (!cancelled && r?.data) setMastery(r.data);
+      })
+      .catch(() => {
+        if (!cancelled) setMastery(null);
+      });
+    return () => { cancelled = true; };
+  }, [shownId, refreshKey]);
 
   // Milestones may arrive as roadmap.milestones or roadmap.milestone_set.
   const rawMilestones = Array.isArray(shown?.milestones)
@@ -706,11 +724,12 @@ export default function RoadmapView({
   }
 
   // Open the right-side Supervisor AI Tutor drawer to research & explain any module topic
-  async function openExplainTopic({ topic, moduleTitle, notInVideo, fallbackDocs, moduleVideo }) {
+  async function openExplainTopic({ topic, moduleTitle, milestoneIndex = 0, notInVideo, fallbackDocs, moduleVideo }) {
     if (!topic) return;
     setExplainDrawer({
       topic,
       moduleTitle: moduleTitle || '',
+      milestoneIndex: Number(milestoneIndex || 0),
       notInVideo: !!notInVideo,
       loading: true,
       error: '',
@@ -1655,6 +1674,54 @@ export default function RoadmapView({
             </div>
           )}
 
+          {/* Effort Completion vs. Diagnostic Skill Mastery Bar */}
+          {mastery && (
+            <div className="card" style={{ marginBottom: 16, padding: '14px 16px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <div>
+                    <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.6px', color: '#94A3B8' }}>
+                      Effort Completion
+                    </div>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: '#E2E8F0' }}>
+                      {mastery.completion_percent ?? 0}%{' '}
+                      <span style={{ fontSize: 12, fontWeight: 400, color: '#94A3B8' }}>
+                        ({mastery.activities_completed ?? 0}/{mastery.activities_total_required ?? 0} activities)
+                      </span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '.6px', color: '#94A3B8' }}>
+                      Verified Skill Mastery
+                    </div>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: '#34D399' }}>
+                      {mastery.skill_mastery_percent ?? 0}%
+                    </div>
+                  </div>
+                  {mastery.needs_review_count > 0 && (
+                    <span className="pill pill-a" style={{ fontSize: 11.5 }}>
+                      ⚠ {mastery.needs_review_count} Needs Review
+                    </span>
+                  )}
+                </div>
+
+                {mastery.next_recommended_activity && (
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => openExplainTopic({
+                      topic: mastery.next_recommended_activity.topic_title,
+                      moduleTitle: mastery.next_recommended_activity.module_title,
+                      milestoneIndex: mastery.next_recommended_activity.milestone_index || 0,
+                    })}
+                  >
+                    Recommended Next: {mastery.next_recommended_activity.topic_title} ({mastery.next_recommended_activity.activity_type}) →
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Deep-reasoning summary + Proven Path card (how real people reached this goal) */}
           {(shown.reasoning_summary || (shown.proven_path && Object.keys(shown.proven_path).length > 0)) && (
             <div className="card" style={{ marginBottom: 16 }}>
@@ -1930,6 +1997,9 @@ export default function RoadmapView({
       {explainDrawer && (
         <TopicExplainDrawer
           drawer={explainDrawer}
+          roadmapId={shown?.id}
+          milestoneIndex={explainDrawer.milestoneIndex || 0}
+          onMasteryUpdated={(summary) => summary && setMastery(summary)}
           onClose={() => setExplainDrawer(null)}
         />
       )}
