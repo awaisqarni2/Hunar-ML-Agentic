@@ -213,7 +213,7 @@ def build_qwen_custom_template(
     milestones: list[dict[str, Any]] = []
     default_url = next(iter(sorted(allowed_urls)), "")
 
-    for phase in phases:
+    for p_idx, phase in enumerate(phases):
         if not isinstance(phase, dict):
             continue
         p_title = str(phase.get("title") or "Phase").strip()
@@ -242,7 +242,9 @@ def build_qwen_custom_template(
                     )
                 elif isinstance(t, str) and t.strip():
                     subtopics.append({"title": t.strip(), "minutes": 30})
-            total_mins = sum(st["minutes"] for st in subtopics) or max(60, int(mod.get("est_hours") or 2) * 60)
+            raw_hours = int(mod.get("est_hours") or 0)
+            est_hours = raw_hours if raw_hours >= 4 else max(4, min(12, len(subtopics) + 3 + p_idx))
+            total_mins = max(sum(st["minutes"] for st in subtopics), est_hours * 45)
             items.append(
                 {
                     "title": m_title,

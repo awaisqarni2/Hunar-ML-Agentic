@@ -174,6 +174,10 @@ HUNAR_TOOLS: list[dict[str, Any]] = [
 ]
 
 TOOL_NAMES = {t["function"]["name"] for t in HUNAR_TOOLS}
+TOOL_ALLOWED_ARGS = {
+    t["function"]["name"]: set((t["function"]["parameters"].get("properties") or {}).keys())
+    for t in HUNAR_TOOLS
+}
 
 SYSTEM_PROMPT = (
     "You are Hunar, a Multi-Agent Career Coach. You understand the learner's profile, "
@@ -186,8 +190,11 @@ SYSTEM_PROMPT = (
 
 SYSTEM_WITH_TOOLS = (
     SYSTEM_PROMPT
-    + "\nAvailable tools: "
-    + ", ".join(t["function"]["name"] for t in HUNAR_TOOLS)
+    + "\nAvailable tools (use ONLY listed argument keys): "
+    + "; ".join(
+        f"{t['function']['name']}({', '.join((t['function']['parameters'].get('properties') or {}).keys())})"
+        for t in HUNAR_TOOLS
+    )
 )
 
 
@@ -508,9 +515,13 @@ def _build_roadmap_blueprint_samples(
             for k in known_titles
         ]
 
-        for p in phases[:5]:
+        for p_idx, p in enumerate(phases[:5]):
             p_title = _en(p["title"])
-            p_obj = _en(p.get("objective") or p.get("description") or f"Master {p_title}")[:100]
+            raw_obj = _en(p.get("objective") or p.get("description") or "")
+            if not raw_obj or any(g in raw_obj.lower() for g in ("explain the basics", "use the core skills", "complete a realistic", "explain projects")):
+                p_obj = f"Master {p_title} concepts and applied workflows for {goal}."[:120]
+            else:
+                p_obj = raw_obj[:120]
             kept_modules: list[dict[str, Any]] = []
             for mod in (p.get("modules") or [])[:4]:
                 m_title = _en(mod["title"])
@@ -523,11 +534,13 @@ def _build_roadmap_blueprint_samples(
                 if m_title.lower() in known_lower:
                     continue
                 if topic_titles:
+                    raw_hours = int(mod.get("est_hours") or 0)
+                    est_hours = raw_hours if raw_hours >= 4 else max(4, min(12, len(topic_titles) + 2 + p_idx))
                     kept_modules.append(
                         {
                             "id": str(mod["id"]),
                             "title": m_title,
-                            "est_hours": int(mod.get("est_hours") or 3),
+                            "est_hours": est_hours,
                             "resource_urls": urls[:1],
                             "topics": topic_titles,
                         }
@@ -964,15 +977,16 @@ def _build_roman_urdu_samples(
                 {"role": "assistant", "content": rng.choice(replies)},
             ]
         elif mode == 2:
-            score = rng.choice([45, 52, 58, 64])
+            score = rng.choice([45, 52, 54, 58, 64])
             comp = rng.choice([30, 45, 60])
             user_msgs = [
-                f"Progress Snapshot: Goal={goal} | Topic={t_title} | Completion={comp}% | QuizScore={score}%\nMera quiz score {score}% aaya hai, kya main agla module shuru kar sakta hoon?",
                 f"Assalam o alaikum, mera {goal} roadmap mein {t_title} quiz score {score}% aaya hai. Kya main agla module start kar loon ya pehle revision karoon?",
+                f"Mera {t_title} ka quiz score {score}% raha hai ({goal}). Kya mujhe aglay module par jana chahiye?",
+                f"Progress Snapshot: Goal={goal} | Topic={t_title} | Completion={comp}% | QuizScore={score}%\nMera quiz score {score}% aaya hai, kya main agla module shuru kar sakta hoon?",
             ]
             replies = [
-                f"Wa alaikum assalam! Abhi aap ki roadmap completion **{comp}%** hai, lekin **{t_title}** ke quiz mein aap ka score **{score}%** raha — jo hamare 70% mastery threshold se kam hai. Is liye agla module unlock karne ke bajaye pehle **{t_title}** ko dubara revise karein aur 2 practice exercises solve karein, phir quiz retake karein.",
-                f"Aap ka score **{score}%** aaya hai jabke mastery verify karne ke liye kam az kam **70%** zaroori hota hai. Sirf lessons complete karne se skill pakki nahi hoti, is liye **{t_title}** abhi **Needs Review** par hai. Pehle weak concepts ko revise karein aur practice complete karke dubara quiz dein.",
+                f"Wa alaikum assalam! Aap ka **{t_title}** quiz score **{score}%** hai, jo hamare 70% mastery threshold se kam hai. Agla module shuru karne se pehle **{t_title}** ko dubara revise karein aur 2 practice exercises solve karke quiz retake karein.",
+                f"Abhi agla module unlock na karein—**{score}%** score dikhata hai ke **{t_title}** mein mazeed practice ki zaroorat hai (mastery ke liye 70%+ lazmi hai). Pehle **{t_title}** ke basic concepts revise karein aur practice drills mukammal karke dubara quiz dein.",
             ]
             msgs = [
                 {"role": "system", "content": SYSTEM_PROMPT},
@@ -981,18 +995,17 @@ def _build_roman_urdu_samples(
             ]
         elif mode == 3:
             score = rng.choice([82, 88, 94])
-            comp = rng.choice([40, 65, 78])
-            user_msg = (
-                f"Progress Snapshot: Goal={goal} | Module={m_title} | Topic={t_title} | Completion={comp}% | QuizScore={score}%\n"
-                f"Alhamdulillah {t_title} quiz mein {score}% marks aaye hain. Ab agla step kya hona chahiye?"
-            )
+            user_msgs = [
+                f"Alhamdulillah {t_title} quiz mein mere {score}% marks aaye hain ({goal}). Ab agla step kya hona chahiye?",
+                f"Mera {t_title} quiz score {score}% pass ho gaya hai. Agla behtareen step kya hai?",
+            ]
             reply = (
-                f"Shabash! **{score}%** score ke saath aap ne **{t_title}** ki skill mastery prove kar di hai aur aap ki overall completion **{comp}%** ho gayi hai. "
-                f"**Agla Behtareen Step:** Ab **{m_title}** ka chota practical mini-project banayein taake yeh skill aap ke portfolio mein shamil ho sake."
+                f"Shabash! **{score}%** score ke saath aap ne **{t_title}** ki mastery sabit kar di hai. "
+                f"**Agla Step:** Ab **{m_title}** ka chota mini-project banayein taake yeh skill aap ke portfolio mein add ho sake."
             )
             msgs = [
                 {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_msg},
+                {"role": "user", "content": rng.choice(user_msgs)},
                 {"role": "assistant", "content": reply},
             ]
         elif mode == 4:
@@ -1020,12 +1033,11 @@ def _build_roman_urdu_samples(
         elif mode == 5:
             overdue = rng.choice([2, 3, 4])
             user_msg = (
-                f"Progress Snapshot: Goal={goal} | Phase={p_title} | OverdueActivities={overdue} | DailyMinutes={mins}\n"
-                f"Meri {overdue} classes/tasks miss ho gayi hain aur rozana sirf {mins} minute milte hain. Kaise cover karoon?"
+                f"Meri {overdue} tasks miss ho gayi hain aur rozana sirf {mins} minute milte hain {goal} ke liye. Kaise cover karoon?"
             )
             reply = (
-                f"Pareshan bilkul na hon—agar **{overdue}** tasks overdue hain aur aap ke paas rozana **{mins} minute** hain, to sab ek hi din mein karne ki koshish na karein. "
-                f"Aaj ke slot mein sirf ek sabse zaroori task (**{t_title}**) mukammal karein aur baaki tasks ko agle working days par shift kar dein."
+                f"Pareshan na hon—agar **{overdue}** tasks overdue hain aur rozana **{mins} minute** milte hain, to sab ek din mein cover karne ki koshish na karein. "
+                f"Aaj sirf ek zaroori task (**{t_title}**) mukammal karein aur baaki tasks ko agle working days par shift kar dein."
             )
             msgs = [
                 {"role": "system", "content": SYSTEM_PROMPT},
@@ -1127,8 +1139,12 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
                 for raw_tc in tcs:
                     try:
                         parsed_tc = json.loads(raw_tc)
-                        if parsed_tc.get("name") not in TOOL_NAMES or not isinstance(parsed_tc.get("arguments"), dict):
+                        t_name = parsed_tc.get("name")
+                        t_args = parsed_tc.get("arguments")
+                        if t_name not in TOOL_NAMES or not isinstance(t_args, dict):
                             errors.append(f"Sample {idx}: invalid tool_call schema {raw_tc[:80]}")
+                        elif not set(t_args.keys()).issubset(TOOL_ALLOWED_ARGS[t_name]):
+                            errors.append(f"Sample {idx}: unexpected tool args {set(t_args.keys()) - TOOL_ALLOWED_ARGS[t_name]}")
                     except Exception as exc:
                         errors.append(f"Sample {idx}: broken tool_call JSON ({exc})")
 
@@ -1174,7 +1190,7 @@ def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
     all_records.extend(_build_topic_workspace_samples(roadmaps, scraped_docs, rng, target_count=750))
     all_records.extend(_build_rag_qa_and_abstention_samples(roadmaps, scraped_docs, rng, target_count=750))
     all_records.extend(_build_progress_and_mastery_samples(roadmaps, rng, target_count=600))
-    all_records.extend(_build_roman_urdu_samples(roadmaps, scraped_docs, rng, target_count=850))
+    all_records.extend(_build_roman_urdu_samples(roadmaps, scraped_docs, rng, target_count=900))
 
     validation = validate_dataset(all_records)
     if validation["error_count"] > 0:

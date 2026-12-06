@@ -31,6 +31,17 @@ ROMAN_URDU_MARKERS = {
     "kyunke", "madad", "samjhein", "samjho", "zaroori", "behtar", "taraf",
     "abhi", "waqt", "rozana", "hisab", "nahi", "masla", "mukammal", "tayyar",
 }
+TOOL_ALLOWED_ARGS = {
+    "get_user_profile": set(),
+    "update_user_profile": {"goal", "level", "skills", "daily_minutes", "weaknesses"},
+    "search_hunar_kb": {"query", "track", "top_k"},
+    "generate_roadmap_blueprint": {"goal", "known_skills", "level", "daily_minutes", "target_days"},
+    "get_topic_workspace": {"roadmap_id", "topic_id"},
+    "get_user_progress": {"roadmap_id"},
+    "recommend_next_activity": {"roadmap_id"},
+    "evaluate_quiz_and_adapt": {"topic_id", "score", "missed_concepts"},
+    "web_search_verified": {"query"},
+}
 
 
 def _extract_json_object(text: str) -> dict[str, Any] | None:
@@ -89,7 +100,11 @@ def score_prediction(sample: dict[str, Any], pred_text: str) -> dict[str, Any]:
         if pred_tcs:
             try:
                 pred_obj = json.loads(pred_tcs[0])
-                tc_ok = pred_obj.get("name") == ref_name and isinstance(pred_obj.get("arguments"), dict)
+                p_name = pred_obj.get("name")
+                p_args = pred_obj.get("arguments")
+                allowed = TOOL_ALLOWED_ARGS.get(p_name)
+                args_ok = isinstance(p_args, dict) and (allowed is None or set(p_args.keys()).issubset(allowed))
+                tc_ok = p_name == ref_name and args_ok
             except Exception:
                 tc_ok = False
         result["tool_call_ok"] = tc_ok

@@ -44,6 +44,17 @@ ROMAN_URDU_MARKERS = {
     "kyunke", "madad", "samjhein", "samjho", "zaroori", "behtar", "taraf",
     "abhi", "waqt", "rozana", "hisab", "nahi", "masla", "mukammal", "tayyar",
 }
+TOOL_ALLOWED_ARGS = {
+    "get_user_profile": set(),
+    "update_user_profile": {"goal", "level", "skills", "daily_minutes", "weaknesses"},
+    "search_hunar_kb": {"query", "track", "top_k"},
+    "generate_roadmap_blueprint": {"goal", "known_skills", "level", "daily_minutes", "target_days"},
+    "get_topic_workspace": {"roadmap_id", "topic_id"},
+    "get_user_progress": {"roadmap_id"},
+    "recommend_next_activity": {"roadmap_id"},
+    "evaluate_quiz_and_adapt": {"topic_id", "score", "missed_concepts"},
+    "web_search_verified": {"query"},
+}
 
 
 def _resolve_hf_token() -> str | None:
@@ -177,6 +188,7 @@ def _run_benchmark(model, tokenizer, samples: list[dict[str, Any]], tag: str) ->
                 do_sample=False,
                 temperature=None,
                 top_p=None,
+                repetition_penalty=1.08,
                 pad_token_id=tokenizer.eos_token_id,
             )
         dt = time.perf_counter() - t0
@@ -199,7 +211,11 @@ def _run_benchmark(model, tokenizer, samples: list[dict[str, Any]], tag: str) ->
             if pred_tcs:
                 try:
                     pobj = json.loads(pred_tcs[0])
-                    tc_ok = pobj.get("name") == ref_name and isinstance(pobj.get("arguments"), dict)
+                    p_name = pobj.get("name")
+                    p_args = pobj.get("arguments")
+                    allowed = TOOL_ALLOWED_ARGS.get(p_name)
+                    args_ok = isinstance(p_args, dict) and (allowed is None or set(p_args.keys()).issubset(allowed))
+                    tc_ok = p_name == ref_name and args_ok
                 except Exception:
                     tc_ok = False
             row["tool_call_ok"] = tc_ok
@@ -213,6 +229,8 @@ def _run_benchmark(model, tokenizer, samples: list[dict[str, Any]], tag: str) ->
                 else ("topic_title", "learning_objectives", "explanation", "activities")
             )
             row["json_schema_ok"] = bool(parsed and all(k in parsed for k in req))
+            if not row["json_schema_ok"] and "Base" not in tag:
+                print(f"[JSON eval miss] task={task} len={len(pred)} tail={pred[-120:]!r}")
             if task == "roadmap_blueprint":
                 km = re.search(r"KnownSkills=(\[[^\]]*\])", user_blob)
                 known = json.loads(km.group(1)) if km else []
@@ -282,7 +300,7 @@ def cmd_train(args: argparse.Namespace) -> None:
     val_rows = _load_jsonl(val_path)
     test_rows = _load_jsonl(test_path)
 
-    if not args.no_hf_blend:
+    if args.hf_blend:
         try:
             hf_ds = load_dataset("NousResearch/hermes-function-calling-v1", "func_calling_singleturn", split="train[:800]")
             added = 0
@@ -494,6 +512,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
                 max_new_tokens=int(req.max_tokens or 1800),
                 do_sample=temp > 0.05,
                 temperature=temp if temp > 0.05 else None,
+                repetition_penalty=1.08,
                 pad_token_id=tokenizer.eos_token_id,
             )
         gen_ids = outputs[0][inputs["input_ids"].shape[1] :]
@@ -540,7 +559,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_train.add_argument("--epochs", type=int, default=1)
     p_train.add_argument("--max-seq-length", type=int, default=3072)
     p_train.add_argument("--work-dir", default="/kaggle/working")
-    p_train.add_argument("--no-hf-blend", action="store_true")
+    p_train.add_argument("--hf-blend", action="store_true", help="Optionally blend external Hermes tool samples")
 
     p_up = sub.add_parser("upload", help="Upload trained LoRA, GGUF & viva reports to Hugging Face")
     p_up.add_argument("--repo-id", default=DEFAULT_REPO_ID)
@@ -559,7 +578,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_all.add_argument("--max-seq-length", type=int, default=3072)
     p_all.add_argument("--work-dir", default="/kaggle/working")
     p_all.add_argument("--repo-id", default=DEFAULT_REPO_ID)
-    p_all.add_argument("--no-hf-blend", action="store_true")
+    p_all.add_argument("--hf-blend", action="store_true", help="Optionally blend external Hermes tool samples")
     p_all.add_argument("--private", action=argparse.BooleanOptionalAction, default=True)
     return parser
 

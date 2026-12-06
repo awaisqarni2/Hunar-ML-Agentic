@@ -1,9 +1,9 @@
 {
-  "total_samples": 5350,
+  "total_samples": 5400,
   "splits": {
-    "train": 4548,
-    "val": 401,
-    "test": 401
+    "train": 4590,
+    "val": 405,
+    "test": 405
   },
   "task_counts": {
     "tool_calling": 1400,
@@ -12,16 +12,16 @@
     "rag_abstention": 188,
     "rag_qa": 562,
     "progress_mastery": 600,
-    "roman_urdu_coaching": 850
+    "roman_urdu_coaching": 900
   },
   "language_counts": {
     "en": 4500,
-    "ur_rom": 850
+    "ur_rom": 900
   },
   "unique_tracks": 100,
   "scraped_web_docs_used": 114,
   "validation": {
-    "total": 5350,
+    "total": 5400,
     "error_count": 0,
     "sample_errors": []
   }
