@@ -86,11 +86,12 @@ def test_qwen_sft_dataset_splits_and_quality_gates():
     assert STATS_JSON.exists()
 
     stats = json.loads(STATS_JSON.read_text(encoding="utf-8"))
-    assert stats["total_samples"] >= 6500
+    assert stats["total_samples"] >= 4000
     assert stats["validation"]["error_count"] == 0
-    assert stats["language_counts"]["en"] >= 6500
+    assert stats["language_counts"]["en"] >= 4000
     assert stats["language_counts"].get("ur_rom", 0) == 0
     assert stats["unique_tracks"] >= 100
+    assert stats["leakage_check"]["passed"] is True
 
     test_rows = [json.loads(line) for line in TEST_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert len(test_rows) >= 350

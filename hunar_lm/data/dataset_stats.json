@@ -1,27 +1,157 @@
 {
-  "total_samples": 7050,
+  "total_samples": 13868,
   "splits": {
-    "train": 5992,
-    "val": 529,
-    "test": 529
+    "train": 11589,
+    "val": 1059,
+    "test": 1220
   },
   "task_counts": {
-    "tool_calling": 1500,
-    "roadmap_blueprint": 1800,
-    "topic_workspace": 850,
-    "rag_abstention": 213,
-    "rag_qa": 637,
-    "progress_mastery": 600,
-    "general_mentor_coding": 900,
-    "english_conversation": 550
+    "rag_qa": 439,
+    "tool_calling": 1068,
+    "tool_sequence": 1398,
+    "coaching_chat": 868,
+    "topic_workspace": 512,
+    "topic_mcq": 1075,
+    "topic_reexplain": 660,
+    "module_topics": 1432,
+    "outline_brief": 1538,
+    "topic_teach": 1440,
+    "module_overview": 1434,
+    "general_mentor_coding": 439,
+    "roadmap_blueprint": 457,
+    "progress_mastery": 644,
+    "english_conversation": 296,
+    "rag_abstention": 168
+  },
+  "per_split_task_counts": {
+    "train": {
+      "rag_qa": 371,
+      "tool_calling": 920,
+      "tool_sequence": 1187,
+      "coaching_chat": 750,
+      "topic_workspace": 405,
+      "topic_mcq": 900,
+      "topic_reexplain": 550,
+      "module_topics": 1200,
+      "outline_brief": 1299,
+      "topic_teach": 1200,
+      "module_overview": 1200,
+      "general_mentor_coding": 327,
+      "roadmap_blueprint": 364,
+      "progress_mastery": 534,
+      "english_conversation": 241,
+      "rag_abstention": 141
+    },
+    "val": {
+      "rag_qa": 36,
+      "topic_mcq": 80,
+      "tool_calling": 55,
+      "tool_sequence": 110,
+      "progress_mastery": 50,
+      "topic_workspace": 45,
+      "general_mentor_coding": 74,
+      "topic_reexplain": 50,
+      "topic_teach": 110,
+      "outline_brief": 110,
+      "module_topics": 102,
+      "module_overview": 104,
+      "english_conversation": 10,
+      "coaching_chat": 65,
+      "roadmap_blueprint": 43,
+      "rag_abstention": 15
+    },
+    "test": {
+      "progress_mastery": 60,
+      "outline_brief": 129,
+      "general_mentor_coding": 38,
+      "topic_teach": 130,
+      "topic_mcq": 95,
+      "tool_calling": 93,
+      "module_overview": 130,
+      "roadmap_blueprint": 50,
+      "module_topics": 130,
+      "topic_workspace": 62,
+      "coaching_chat": 53,
+      "rag_qa": 32,
+      "tool_sequence": 101,
+      "english_conversation": 45,
+      "topic_reexplain": 60,
+      "rag_abstention": 12
+    }
   },
   "language_counts": {
-    "en": 7050
+    "en": 13868
   },
-  "unique_tracks": 131,
+  "unique_tracks": 132,
+  "split_track_counts": {
+    "train": 102,
+    "val": 15,
+    "test": 15
+  },
+  "held_out_test_tracks": [
+    "cyber_security",
+    "penetration_tester",
+    "soc_analyst",
+    "cloud_security_engineer",
+    "rust_programmer",
+    "mlops_engineer",
+    "product_manager",
+    "supply_chain_management",
+    "seo_specialist",
+    "b2b_enterprise_sales",
+    "public_speaking",
+    "ux_design_research"
+  ],
+  "held_out_val_tracks": [
+    "flutter_developer",
+    "golang_developer",
+    "computer_vision_engineer",
+    "scrum_master",
+    "financial_modeling",
+    "copywriting",
+    "cold_outreach_sdr",
+    "technical_writing",
+    "ui_figma_systems",
+    "nocode_automation"
+  ],
+  "held_out_categories": [
+    "AI & Machine Learning",
+    "Communication & Soft Skills",
+    "Cybersecurity",
+    "Design & Creative",
+    "Management & Business",
+    "Marketing & Sales",
+    "Tech & Programming"
+  ],
   "scraped_web_docs_used": 144,
+  "gate5_summary": {
+    "gate5_samples_total": 9845,
+    "rag_abstention_pct": 27.68,
+    "tools_count": 19
+  },
+  "dedupe_report": {
+    "threshold": 0.85,
+    "train_exact_dropped": 1579,
+    "train_minhash_dropped": 832,
+    "val_exact_dropped": 103,
+    "val_minhash_dropped": 63,
+    "test_exact_dropped": 173,
+    "test_minhash_dropped": 72
+  },
+  "leakage_check": {
+    "passed": true,
+    "held_out_test_track_count": 12,
+    "track_overlap_train_test": 0,
+    "track_overlap_val_test": 0,
+    "exact_prompt_overlap_train_test": 0,
+    "exact_prompt_overlap_train_val": 0,
+    "near_dup_prompt_overlap_train_test": 0,
+    "held_out_kb_in_train_pool": 0,
+    "sample_track_overlaps": [],
+    "sample_kb_leaks": []
+  },
   "validation": {
-    "total": 7050,
+    "total": 13868,
     "error_count": 0,
     "sample_errors": []
   }

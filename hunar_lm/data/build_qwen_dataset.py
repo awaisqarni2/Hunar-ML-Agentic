@@ -8,12 +8,40 @@ stratified train/val/test splits.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+from hunar_lm.data.gate5_builders import (
+    build_coaching_chat_samples,
+    build_module_overview_samples,
+    build_module_topics_samples,
+    build_outline_brief_samples,
+    build_tool_sequence_samples,
+    build_topic_mcq_samples,
+    build_topic_reexplain_samples,
+    build_topic_teach_samples,
+)
+from hunar_lm.data.gate5_validators import (
+    THINK_TAG_RE,
+    extract_chunk_ids,
+    extract_placeholders,
+    validate_module_overview,
+    validate_module_topics,
+    validate_outline_brief,
+    validate_placeholder_integrity,
+    validate_topic_mcq,
+    validate_topic_teach,
+)
+from hunar_lm.data.split_guard import (
+    assert_no_leakage,
+    dedupe_splits_exact_and_minhash,
+    split_roadmaps_and_docs,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "hunar_lm" / "data"
@@ -187,6 +215,157 @@ HUNAR_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "generate_outline",
+            "description": "Generate fast outline_brief phases and module cards (no topics yet).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "goal": {"type": "string"},
+                    "known_skills": {"type": "array", "items": {"type": "string"}},
+                    "level": {"type": "string"},
+                    "daily_minutes": {"type": "integer"},
+                    "target_days": {"type": "integer"},
+                },
+                "required": ["goal"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "generate_module_detail",
+            "description": "Research and populate a single module's overview, ordered topics, project, and placeholders.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "roadmap_id": {"type": "string"},
+                    "module_id": {"type": "string"},
+                },
+                "required": ["roadmap_id", "module_id"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_module_details",
+            "description": "Fetch or trigger on-demand ModuleDetail enrichment (Get details) for a roadmap module.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "roadmap_id": {"type": "string"},
+                    "module_id": {"type": "string"},
+                    "refresh": {"type": "boolean"},
+                },
+                "required": ["roadmap_id", "module_id"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "refresh_module",
+            "description": "Refresh stale cached module research and video rankings when online.",
+            "parameters": {
+                "type": "object",
+                "properties": {"module_id": {"type": "string"}},
+                "required": ["module_id"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_topic_lesson",
+            "description": "Open the cached or newly researched topic lesson, 3 videos, doc placeholders, and 3 MCQs.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "topic_id": {"type": "string"},
+                    "module_id": {"type": "string"},
+                },
+                "required": ["topic_id"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "youtube_search_rank",
+            "description": "Search and rank candidate educational videos into best_overall, quick_overview, and deep_dive slots.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "topic": {"type": "string"},
+                    "goal": {"type": "string"},
+                    "max_results": {"type": "integer"},
+                },
+                "required": ["topic"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "fetch_page",
+            "description": "Fetch and extract clean text chunks from a verified documentation URL or query when online.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string"},
+                    "url": {"type": "string"},
+                },
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "news_search",
+            "description": "Search recent technical/career release updates when online.",
+            "parameters": {
+                "type": "object",
+                "properties": {"query": {"type": "string"}},
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "show_videos",
+            "description": "Display verified video placeholders in the learner's module card or topic sidebar.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "target_type": {"type": "string", "enum": ["module", "topic"]},
+                    "target_id": {"type": "string"},
+                    "video_ids": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["target_type", "target_id", "video_ids"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "choose_video",
+            "description": "Record the user's selected video and deterministically re-pack remaining Day 1..N schedule.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "target_type": {"type": "string", "enum": ["module", "topic"]},
+                    "target_id": {"type": "string"},
+                    "video_id": {"type": "string"},
+                },
+                "required": ["target_type", "target_id", "video_id"],
+            },
+        },
+    },
 ]
 
 TOOL_NAMES = {t["function"]["name"] for t in HUNAR_TOOLS}
@@ -196,12 +375,13 @@ TOOL_ALLOWED_ARGS = {
 }
 
 SYSTEM_PROMPT = (
-    "You are Hunar, a Multi-Agent Career Coach. You understand the learner's profile "
+    "You are Hunar, an offline-capable Multi-Agent Career Coach running on Qwen3-1.7B. You understand the learner's profile "
     "(skill level, known skills, learner bio/description, custom prompt goals, and daily study minutes), "
     "retrieve grounded facts from Hunar's Hybrid RAG knowledge base, invoke Hunar tools using "
-    "<tool_call>{\"name\": ..., \"arguments\": ...}</tool_call>, build detailed personalized roadmaps "
-    "(Phases -> Modules with how_to_learn -> Detailed Main Topics), and separate completion progress "
-    "from skill mastery. Never invent URLs; cite only URLs present in context or tool output. Respond in clear English."
+    "<tool_call>{\"name\": ..., \"arguments\": ...}</tool_call>, build outline-first roadmaps with on-demand module details "
+    "and 3-MCQ topic lessons, and separate completion progress from skill mastery. "
+    "Never output chain-of-thought reasoning tags or ungrounded URLs; prefer placeholders ([[video:<id>]], [[doc:<id>]]) when supplied, "
+    "abstain plainly when evidence is missing, use Day 1..N pacing (never calendar dates), and respond in clear English."
 )
 
 SYSTEM_WITH_TOOLS = (
@@ -274,7 +454,7 @@ def _build_tool_calling_samples(
         "Search Hunar KB for {topic} in {goal}.",
         "Verify latest documentation on {topic} for my {goal} track.",
         "Open the learning workspace and activities for {topic} in {goal}.",
-        "What is my current profile and daily study goal?",
+        "Show my saved profile, known skills, and daily study minutes for {goal}.",
     ]
 
     docs_by_track: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -475,7 +655,7 @@ def _build_tool_calling_samples(
             ]
         else:
             # Single-turn get_user_profile
-            user_msg = goal_templates[9]
+            user_msg = goal_templates[9].format(goal=goal)
             tc1 = _tc("get_user_profile", {})
             msgs = [
                 {"role": "system", "content": SYSTEM_WITH_TOOLS},
@@ -1926,6 +2106,8 @@ def _build_general_mentor_and_coding_samples(
     roadmaps: list[dict[str, Any]],
     rng: random.Random,
     target_count: int = 900,
+    *,
+    split_role: str = "train",
 ) -> list[dict[str, Any]]:
     """Build diverse English general coding, concept comparison, business/soft-skill, and exact-math samples."""
     samples: list[dict[str, Any]] = []
@@ -1934,80 +2116,121 @@ def _build_general_mentor_and_coding_samples(
         "Provide clear structured explanations, complete runnable fenced code blocks when code is asked, "
         "accurate schedule arithmetic, and zero invented URLs. Respond in crisp English."
     )
+    valid_track_ids = {str(r["id"]) for r in roadmaps}
 
-    domain_cases = list(_CONCEPT_COMPARISON_CASES) + [
-        (
-            "product_manager",
-            "How do Product Managers prioritize features when Engineering says velocity is already at capacity?",
-            (
-                "Use an explicit cost-of-delay and RICE score paired with a single North Star metric:\n"
-                "1. **Cut low-impact requests cleanly:** Separate customer pain frequency/severity from loudest-stakeholder requests.\n"
-                "2. **Show trade-offs explicitly:** Present 'To build X this quarter, we pause Y' so leadership chooses priorities rather than burning out delivery.\n"
-                "3. **Slice thin MVPs:** Test core risk via small discovery prototypes before committing full multi-month builds."
-            ),
-        ),
-        (
-            "digital_marketing",
-            "Compare Organic SEO vs Performance Paid Ads when launching a brand with limited budget.",
-            (
-                "- **Performance Ads (Search/Social):** Immediate feedback and measurable conversions within days, ideal for validating offer messaging and capturing urgent demand — stops the moment ad spend pauses.\n"
-                "- **Organic SEO & Content:** Takes 3-6+ months to compound, yet builds high-trust evergreen acquisition at falling marginal CAC.\n"
-                "- **Strategy:** Run tight high-intent search ads to validate landing conversion early while building BOFU comparison SEO assets concurrently."
-            ),
-        ),
-        (
-            "public_speaking",
-            "How do I structure an executive presentation or FYP viva defense so busy reviewers immediately stay engaged?",
-            (
-                "1. **Lead with BLUF (Bottom Line Up Front):** State the core problem solved, architecture, and headline results in the first 30 seconds.\n"
-                "2. **Rule of Three:** Group technical depth into 3 crisp pillars (Data & Training -> Guardrails & Tools -> Live Verified Demo).\n"
-                "3. **Honest Q&A:** Pause 1 second before replying, answer directly in sentence one, and state clearly how you measure/verify trade-offs."
-            ),
-        ),
-    ]
+    if split_role == "train":
+        # Only include static cases whose track is NOT held out in val/test
+        safe_code_cases = [
+            ("python_developer" if trk == "software_engineer" else trk, q, a)
+            for trk, q, a in _CODE_SNIPPET_CASES
+            if ("python_developer" if trk == "software_engineer" else trk) in valid_track_ids
+            or trk in {"ml_engineer", "data_analyst", "backend_developer", "frontend_developer", "devops_engineer", "software_engineer"}
+        ]
+        safe_domain_cases = [
+            (trk, q, a)
+            for trk, q, a in list(_CONCEPT_COMPARISON_CASES)
+            + [
+                (
+                    "digital_marketing",
+                    "Compare Organic SEO vs Performance Paid Ads when launching a brand with limited budget.",
+                    (
+                        "- **Performance Ads (Search/Social):** Immediate feedback and measurable conversions within days, ideal for validating offer messaging and capturing urgent demand — stops the moment ad spend pauses.\n"
+                        "- **Organic SEO & Content:** Takes 3-6+ months to compound, yet builds high-trust evergreen acquisition at falling marginal CAC.\n"
+                        "- **Strategy:** Run tight high-intent search ads to validate landing conversion early while building BOFU comparison SEO assets concurrently."
+                    ),
+                ),
+            ]
+        ]
 
-    # 1. Code snippets (~30%)
-    code_target = int(target_count * 0.30)
-    code_variants = [
-        "{prompt}",
-        "As a learner preparing for my interviews, {prompt_lower}",
-        "{prompt} Keep the code clean and practical.",
-    ]
-    for idx in range(code_target):
-        trk, prompt, answer = _CODE_SNIPPET_CASES[idx % len(_CODE_SNIPPET_CASES)]
-        p_lower = prompt[0].lower() + prompt[1:]
-        user_msg = rng.choice(code_variants).format(prompt=prompt, prompt_lower=p_lower)
-        samples.append(
-            {
-                "task_type": "general_mentor_coding",
-                "language": "en",
-                "track": trk,
-                "messages": [
-                    {"role": "system", "content": mentor_sys},
-                    {"role": "user", "content": user_msg},
-                    {"role": "assistant", "content": answer},
-                ],
-            }
-        )
+        code_target = int(target_count * 0.30)
+        code_variants = [
+            "{prompt}",
+            "As a learner preparing for technical interviews, {prompt_lower}",
+            "{prompt} Keep the code clean and practical.",
+            "Can you write this cleanly? {prompt}",
+        ]
+        for idx in range(code_target):
+            trk, prompt, answer = safe_code_cases[idx % len(safe_code_cases)]
+            p_lower = prompt[0].lower() + prompt[1:]
+            user_msg = code_variants[idx % len(code_variants)].format(prompt=prompt, prompt_lower=p_lower)
+            samples.append(
+                {
+                    "task_type": "general_mentor_coding",
+                    "language": "en",
+                    "track": trk,
+                    "messages": [
+                        {"role": "system", "content": mentor_sys},
+                        {"role": "user", "content": user_msg},
+                        {"role": "assistant", "content": answer},
+                    ],
+                }
+            )
 
-    # 2. Concept, engineering & business comparisons (~45%)
-    comp_target = int(target_count * 0.45)
-    for idx in range(comp_target):
-        trk, prompt, answer = domain_cases[idx % len(domain_cases)]
-        samples.append(
-            {
-                "task_type": "general_mentor_coding",
-                "language": "en",
-                "track": trk,
-                "messages": [
-                    {"role": "system", "content": mentor_sys},
-                    {"role": "user", "content": prompt},
-                    {"role": "assistant", "content": answer},
-                ],
-            }
-        )
+        comp_target = int(target_count * 0.40)
+        comp_prefixes = [
+            "",
+            "In simple words for a beginner: ",
+            "Quick career-mentor question: ",
+            "Before my interview, clarify cleanly: ",
+        ]
+        for idx in range(comp_target):
+            trk, prompt, answer = safe_domain_cases[idx % len(safe_domain_cases)]
+            pref = comp_prefixes[idx % len(comp_prefixes)]
+            samples.append(
+                {
+                    "task_type": "general_mentor_coding",
+                    "language": "en",
+                    "track": trk,
+                    "messages": [
+                        {"role": "system", "content": mentor_sys},
+                        {"role": "user", "content": f"{pref}{prompt}"},
+                        {"role": "assistant", "content": answer},
+                    ],
+                }
+            )
+    else:
+        # Held-out val/test dynamic concept & strategy mentor Q&A strictly from this split's roadmaps
+        qa_target = int(target_count * 0.70)
+        for idx in range(qa_target):
+            rm = roadmaps[idx % len(roadmaps)]
+            goal = _en(rm["title"])
+            mod_pairs = _collect_roadmap_modules(rm)
+            if not mod_pairs:
+                continue
+            p_idx = idx % len(mod_pairs)
+            phase, mod = mod_pairs[p_idx]
+            m_title = _en(mod["title"])
+            topics = mod.get("topics") or []
+            top = topics[idx % len(topics)] if topics else {"title": m_title, "details": ""}
+            t_title = _en(top.get("title") or m_title)
+            t_det = _clip_text(str(top.get("details") or f"core fundamentals of {t_title}"), 150)
+            how_to = _clip_text(str(mod.get("how_to_learn") or f"Practice {m_title} with isolated drills."), 160)
 
-    # 3. Multi-turn schedule math & follow-ups (~25%, English-only exact Python arithmetic)
+            prompt_shapes = [
+                f"Why is {t_title} considered essential when becoming a {goal}?",
+                f"How should a beginner actually practice {m_title} (especially {t_title}) without falling into tutorial hell?",
+                f"What common beginner mistake slows learners down on {t_title} in {goal}?",
+            ]
+            u_q = prompt_shapes[idx % len(prompt_shapes)]
+            ans = (
+                f"**{t_title}** inside **{m_title}** is foundational for **{goal}** because it focuses on {t_det}.\n"
+                f"- **How to learn it effectively:** {how_to}\n"
+                f"- **Avoid this trap:** Do not stop at passive reading—verify your understanding with a focused 25-minute hands-on drill and a 70%+ mastery check."
+            )
+            samples.append(
+                {
+                    "task_type": "general_mentor_coding",
+                    "language": "en",
+                    "track": rm["id"],
+                    "messages": [
+                        {"role": "system", "content": mentor_sys},
+                        {"role": "user", "content": u_q},
+                        {"role": "assistant", "content": ans},
+                    ],
+                }
+            )
+
+    # Remaining slice (~30%): multi-turn schedule math & follow-ups from this split's roadmaps
     rem = target_count - len(samples)
     for idx in range(rem):
         rm = roadmaps[idx % len(roadmaps)]
@@ -2020,7 +2243,7 @@ def _build_general_mentor_and_coding_samples(
 
         turn1_u = f"I want to master {goal} in {days} days studying {mins} minutes per day."
         turn1_a = f"For your {days}-day {goal} roadmap at {mins} minutes per day, we pace core concepts, hands-on drills, and mastery quizzes across structured phases."
-        turn2_u = "And how many hours per week and total study hours is that?"
+        turn2_u = f"And for that {days}-day {goal} schedule at {mins} min/day, how many hours per week and total study hours is that?"
         turn2_a = (
             f"At **{mins} minutes per day**, that equals **{weekly_hrs:g} hours per week**. "
             f"Across **{days} days** (~{weeks:g} weeks), your total focused study time is **{total_hrs:g} hours**."
@@ -2047,6 +2270,8 @@ def _build_english_conversation_and_nlu_samples(
     roadmaps: list[dict[str, Any]],
     rng: random.Random,
     target_count: int = 550,
+    *,
+    split_role: str = "train",
 ) -> list[dict[str, Any]]:
     """Teach natural English greetings, clarifications, and negative tool-calling (never misfire on casual chat)."""
     samples: list[dict[str, Any]] = []
@@ -2059,21 +2284,28 @@ def _build_english_conversation_and_nlu_samples(
         ("thank you so much!", "You're very welcome! Keep up the consistent daily study pace, and reach out whenever you want to tackle the next topic."),
         ("good morning", "Good morning! Ready to make progress on your roadmap or dive into a new skill today?"),
     ]
+    goal_openers = [
+        "Hi Hunar, can you help me get started with {goal}?",
+        "Hello! I'm interested in {goal} — not sure where to begin.",
+        "Hey, I am stuck deciding what to learn first for {goal}.",
+        "Good morning, can you guide my next step on {goal}?",
+        "Thanks Hunar, what should I focus on next for {goal}?",
+    ]
 
     for idx in range(target_count):
-        if idx % 5 < 3:
+        if split_role == "train" and idx % 5 < 2:
             q_txt, a_txt = en_greetings[idx % len(en_greetings)]
             sys_prompt = SYSTEM_WITH_TOOLS if idx % 2 == 0 else SYSTEM_PROMPT
             trk = "general"
         else:
             rm = roadmaps[idx % len(roadmaps)]
             goal = _en(rm["title"])
-            q_txt = rng.choice(["help me please", "i am stuck on where to start", "not sure what to learn next"])
+            q_txt = goal_openers[idx % len(goal_openers)].format(goal=goal)
             a_txt = (
                 f"Happy to help! Would you like to build a detailed personalized **{goal}** roadmap tailored to your current skills and daily minutes, "
-                "or walk through a specific topic step by step?"
+                f"or walk through a specific **{goal}** topic step by step?"
             )
-            sys_prompt = SYSTEM_WITH_TOOLS
+            sys_prompt = SYSTEM_WITH_TOOLS if idx % 2 == 0 else SYSTEM_PROMPT
             trk = rm["id"]
 
         samples.append(
@@ -2092,29 +2324,37 @@ def _build_english_conversation_and_nlu_samples(
 
 
 def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Enforce hygiene, JSON/tool-call syntax, URL grounding, and Roman Urdu checks."""
+    """Enforce hygiene, JSON/tool-call syntax, URL grounding, <think> absence, and Gate 5 rules."""
     errors: list[str] = []
+    gate5_json_tasks = {"outline_brief", "module_overview", "module_topics", "topic_mcq"}
+    gate5_placeholder_tasks = gate5_json_tasks | {"topic_teach", "topic_reexplain", "tool_sequence", "coaching_chat"}
+
     for idx, rec in enumerate(records):
         msgs = rec.get("messages") or []
+        task_type = str(rec.get("task_type") or "")
         if len(msgs) < 2:
             errors.append(f"Sample {idx}: fewer than 2 messages")
             continue
 
         context_urls: set[str] = set()
+        prompt_and_tool_blob_parts: list[str] = []
         for m in msgs:
             role = m.get("role")
             content = str(m.get("content") or "")
             for dirty in DIRTY_MARKERS:
                 if dirty in content:
-                    errors.append(f"Sample {idx} ({rec.get('task_type')}): dirty marker '{dirty}'")
+                    errors.append(f"Sample {idx} ({task_type}): dirty marker '{dirty}'")
+            if THINK_TAG_RE.search(content):
+                errors.append(f"Sample {idx} ({task_type}): disallowed <think> tag in role '{role}'")
             if role in {"system", "user", "tool"}:
                 context_urls.update(u.rstrip(".,;:") for u in URL_RE.findall(content))
+                prompt_and_tool_blob_parts.append(content)
             elif role == "assistant":
                 # Check URL grounding
                 ans_urls = {u.rstrip(".,;:") for u in URL_RE.findall(content)}
                 ungrounded = ans_urls - context_urls
                 if ungrounded:
-                    errors.append(f"Sample {idx} ({rec.get('task_type')}): ungrounded URLs {ungrounded}")
+                    errors.append(f"Sample {idx} ({task_type}): ungrounded URLs {ungrounded}")
 
                 # Check <tool_call> validity if present
                 tcs = TOOL_CALL_RE.findall(content)
@@ -2130,8 +2370,13 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
                     except Exception as exc:
                         errors.append(f"Sample {idx}: broken tool_call JSON ({exc})")
 
-                # Check structured JSON tasks
-                if rec.get("task_type") == "roadmap_blueprint":
+                ctx_blob = "\n".join(prompt_and_tool_blob_parts)
+                if task_type in gate5_placeholder_tasks and not tcs:
+                    for err in validate_placeholder_integrity(content, ctx_blob, forbid_raw_urls=True):
+                        errors.append(f"Sample {idx} ({task_type}): {err}")
+
+                # Check structured JSON & Gate 5 tasks
+                if task_type == "roadmap_blueprint":
                     try:
                         obj = json.loads(content)
                         for key in ("career_goal", "roadmap_title", "skipped_skills", "phases"):
@@ -2146,7 +2391,7 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
                                         errors.append(f"Sample {idx}: topic missing title/details dict")
                     except Exception as exc:
                         errors.append(f"Sample {idx}: invalid roadmap JSON ({exc})")
-                elif rec.get("task_type") == "topic_workspace":
+                elif task_type == "topic_workspace":
                     try:
                         obj = json.loads(content)
                         for key in ("topic_title", "learning_objectives", "explanation", "activities"):
@@ -2154,9 +2399,53 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
                                 errors.append(f"Sample {idx}: missing workspace key '{key}'")
                     except Exception as exc:
                         errors.append(f"Sample {idx}: invalid workspace JSON ({exc})")
+                elif task_type == "outline_brief":
+                    try:
+                        obj = json.loads(content)
+                        for err in validate_outline_brief(obj, ctx_blob):
+                            errors.append(f"Sample {idx} (outline_brief): {err}")
+                    except Exception as exc:
+                        errors.append(f"Sample {idx}: invalid outline_brief JSON ({exc})")
+                elif task_type == "module_overview":
+                    try:
+                        obj = json.loads(content)
+                        for err in validate_module_overview(obj, extract_chunk_ids(ctx_blob), ctx_blob):
+                            errors.append(f"Sample {idx} (module_overview): {err}")
+                    except Exception as exc:
+                        errors.append(f"Sample {idx}: invalid module_overview JSON ({exc})")
+                elif task_type == "module_topics":
+                    try:
+                        obj = json.loads(content)
+                        exp_h = (rec.get("meta") or {}).get("expected_est_hours")
+                        for err in validate_module_topics(
+                            obj,
+                            extract_chunk_ids(ctx_blob),
+                            extract_placeholders(ctx_blob),
+                            expected_est_hours=exp_h,
+                            context_text=ctx_blob,
+                        ):
+                            errors.append(f"Sample {idx} (module_topics): {err}")
+                    except Exception as exc:
+                        errors.append(f"Sample {idx}: invalid module_topics JSON ({exc})")
+                elif task_type == "topic_teach":
+                    is_off = bool((rec.get("meta") or {}).get("is_offline"))
+                    for err in validate_topic_teach(
+                        content,
+                        extract_placeholders(ctx_blob),
+                        is_offline=is_off,
+                        context_text=ctx_blob,
+                    ):
+                        errors.append(f"Sample {idx} (topic_teach): {err}")
+                elif task_type == "topic_mcq":
+                    try:
+                        obj = json.loads(content)
+                        for err in validate_topic_mcq(obj, ctx_blob, extract_chunk_ids(ctx_blob)):
+                            errors.append(f"Sample {idx} (topic_mcq): {err}")
+                    except Exception as exc:
+                        errors.append(f"Sample {idx}: invalid topic_mcq JSON ({exc})")
 
-                if rec.get("language") != "en":
-                    errors.append(f"Sample {idx}: unexpected non-English sample language '{rec.get('language')}'")
+        if rec.get("language") != "en":
+            errors.append(f"Sample {idx}: unexpected non-English sample language '{rec.get('language')}'")
 
     return {
         "total": len(records),
@@ -2165,41 +2454,126 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _build_split_records(
+    split_rms: list[dict[str, Any]],
+    split_docs: list[dict[str, Any]],
+    rng: random.Random,
+    *,
+    split_role: str,
+    counts: dict[str, int],
+) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    # Core Hunar tasks
+    records.extend(_build_tool_calling_samples(split_rms, split_docs, rng, target_count=counts["tool_calling"]))
+    records.extend(_build_roadmap_blueprint_samples(split_rms, rng, target_count=counts["roadmap_blueprint"]))
+    records.extend(_build_topic_workspace_samples(split_rms, split_docs, rng, target_count=counts["topic_workspace"]))
+    records.extend(_build_rag_qa_and_abstention_samples(split_rms, split_docs, rng, target_count=counts["rag"]))
+    records.extend(_build_progress_and_mastery_samples(split_rms, rng, target_count=counts["progress_mastery"]))
+    records.extend(
+        _build_general_mentor_and_coding_samples(
+            split_rms, rng, target_count=counts["general_mentor_coding"], split_role=split_role
+        )
+    )
+    records.extend(
+        _build_english_conversation_and_nlu_samples(
+            split_rms, rng, target_count=counts["english_conversation"], split_role=split_role
+        )
+    )
+    # Gate 5 / Addendum 3 outline-first, on-demand module/topic, placeholders, and offline chains
+    records.extend(build_outline_brief_samples(split_rms, split_docs, rng, target_count=counts["outline_brief"], split_role=split_role))
+    records.extend(build_module_overview_samples(split_rms, split_docs, rng, target_count=counts["module_overview"], split_role=split_role))
+    records.extend(build_module_topics_samples(split_rms, split_docs, rng, target_count=counts["module_topics"], split_role=split_role))
+    records.extend(build_topic_teach_samples(split_rms, split_docs, rng, target_count=counts["topic_teach"], split_role=split_role))
+    records.extend(build_topic_mcq_samples(split_rms, split_docs, rng, target_count=counts["topic_mcq"], split_role=split_role))
+    records.extend(build_topic_reexplain_samples(split_rms, split_docs, rng, target_count=counts["topic_reexplain"], split_role=split_role))
+    records.extend(build_tool_sequence_samples(split_rms, split_docs, rng, target_count=counts["tool_sequence"], split_role=split_role))
+    records.extend(build_coaching_chat_samples(split_rms, split_docs, rng, target_count=counts["coaching_chat"], split_role=split_role))
+    return records
+
+
 def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
-    """Generate, validate, stratify-split, and save the English-only Hunar-Qwen3 SFT dataset."""
+    """Generate, validate, dedup, verify zero-leakage by-roadmap splits, and save Hunar-Qwen3 SFT files."""
     rng = random.Random(seed)
     roadmaps, scraped_docs = _load_inputs()
 
-    all_records: list[dict[str, Any]] = []
-    all_records.extend(_build_tool_calling_samples(roadmaps, scraped_docs, rng, target_count=1500))
-    all_records.extend(_build_roadmap_blueprint_samples(roadmaps, rng, target_count=1800))
-    all_records.extend(_build_topic_workspace_samples(roadmaps, scraped_docs, rng, target_count=850))
-    all_records.extend(_build_rag_qa_and_abstention_samples(roadmaps, scraped_docs, rng, target_count=850))
-    all_records.extend(_build_progress_and_mastery_samples(roadmaps, rng, target_count=600))
-    all_records.extend(_build_general_mentor_and_coding_samples(roadmaps, rng, target_count=900))
-    all_records.extend(_build_english_conversation_and_nlu_samples(roadmaps, rng, target_count=550))
+    split_meta = split_roadmaps_and_docs(roadmaps, scraped_docs)
+    train_rms = split_meta["train_roadmaps"]
+    val_rms = split_meta["val_roadmaps"]
+    test_rms = split_meta["test_roadmaps"]
 
-    validation = validate_dataset(all_records)
-    if validation["error_count"] > 0:
-        raise ValueError(f"Dataset quality gate failed: {validation['sample_errors']}")
+    train_counts = {
+        "tool_calling": 1200,
+        "roadmap_blueprint": 1100,
+        "topic_workspace": 600,
+        "rag": 900,
+        "progress_mastery": 550,
+        "general_mentor_coding": 950,
+        "english_conversation": 400,
+        "outline_brief": 1300,
+        "module_overview": 1200,
+        "module_topics": 1200,
+        "topic_teach": 1200,
+        "topic_mcq": 900,
+        "topic_reexplain": 550,
+        "tool_sequence": 1200,
+        "coaching_chat": 750,
+    }
+    val_counts = {
+        "tool_calling": 90,
+        "roadmap_blueprint": 90,
+        "topic_workspace": 60,
+        "rag": 80,
+        "progress_mastery": 50,
+        "general_mentor_coding": 75,
+        "english_conversation": 35,
+        "outline_brief": 110,
+        "module_overview": 110,
+        "module_topics": 110,
+        "topic_teach": 110,
+        "topic_mcq": 80,
+        "topic_reexplain": 50,
+        "tool_sequence": 110,
+        "coaching_chat": 65,
+    }
+    test_counts = {
+        "tool_calling": 110,
+        "roadmap_blueprint": 110,
+        "topic_workspace": 70,
+        "rag": 100,
+        "progress_mastery": 60,
+        "general_mentor_coding": 90,
+        "english_conversation": 45,
+        "outline_brief": 130,
+        "module_overview": 130,
+        "module_topics": 130,
+        "topic_teach": 130,
+        "topic_mcq": 95,
+        "topic_reexplain": 60,
+        "tool_sequence": 130,
+        "coaching_chat": 75,
+    }
 
-    # Stratified split by task_type: 85% train, 7.5% val, 7.5% test
-    by_task: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for rec in all_records:
-        by_task[rec["task_type"]].append(rec)
+    raw_train = _build_split_records(train_rms, split_meta["train_docs"], rng, split_role="train", counts=train_counts)
+    raw_val = _build_split_records(val_rms, split_meta["val_docs"], rng, split_role="val", counts=val_counts)
+    raw_test = _build_split_records(test_rms, split_meta["test_docs"], rng, split_role="test", counts=test_counts)
 
-    train_set: list[dict[str, Any]] = []
-    val_set: list[dict[str, Any]] = []
-    test_set: list[dict[str, Any]] = []
+    for label, subset in (("train", raw_train), ("val", raw_val), ("test", raw_test)):
+        validation = validate_dataset(subset)
+        if validation["error_count"] > 0:
+            raise ValueError(f"Dataset quality gate failed on {label}: {validation['sample_errors']}")
 
-    for task_type, bucket in sorted(by_task.items()):
-        rng.shuffle(bucket)
-        n = len(bucket)
-        n_val = max(1, int(round(n * 0.075)))
-        n_test = max(1, int(round(n * 0.075)))
-        val_set.extend(bucket[:n_val])
-        test_set.extend(bucket[n_val : n_val + n_test])
-        train_set.extend(bucket[n_val + n_test :])
+    train_set, val_set, test_set, dedupe_report = dedupe_splits_exact_and_minhash(
+        raw_train, raw_val, raw_test, threshold=0.85
+    )
+
+    leakage_check = assert_no_leakage(
+        train_set,
+        val_set,
+        test_set,
+        held_out_test_tracks=split_meta["held_out_test_tracks"],
+        held_out_kb_fingerprints=split_meta["held_out_kb_fingerprints"],
+        minhash_threshold=0.85,
+    )
 
     rng.shuffle(train_set)
     rng.shuffle(val_set)
@@ -2211,14 +2585,45 @@ def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
             for item in subset:
                 fh.write(json.dumps(item, ensure_ascii=False) + "\n")
 
+    all_records = train_set + val_set + test_set
+    overall_validation = validate_dataset(all_records)
+    per_split_task_counts = {
+        "train": dict(Counter(r["task_type"] for r in train_set)),
+        "val": dict(Counter(r["task_type"] for r in val_set)),
+        "test": dict(Counter(r["task_type"] for r in test_set)),
+    }
+    task_counts = dict(Counter(r["task_type"] for r in all_records))
+    rag_total = task_counts.get("rag_qa", 0) + task_counts.get("rag_abstention", 0)
+    rag_abstain_pct = round(100.0 * task_counts.get("rag_abstention", 0) / rag_total, 2) if rag_total else 0.0
+    gate5_tasks = (
+        "outline_brief", "module_overview", "module_topics",
+        "topic_teach", "topic_mcq", "topic_reexplain",
+        "tool_sequence", "coaching_chat",
+    )
     stats = {
         "total_samples": len(all_records),
         "splits": {"train": len(train_set), "val": len(val_set), "test": len(test_set)},
-        "task_counts": dict(Counter(r["task_type"] for r in all_records)),
+        "task_counts": task_counts,
+        "per_split_task_counts": per_split_task_counts,
         "language_counts": dict(Counter(r["language"] for r in all_records)),
         "unique_tracks": len({r["track"] for r in all_records}),
+        "split_track_counts": {
+            "train": len({r["track"] for r in train_set}),
+            "val": len({r["track"] for r in val_set}),
+            "test": len({r["track"] for r in test_set}),
+        },
+        "held_out_test_tracks": split_meta["held_out_test_tracks"],
+        "held_out_val_tracks": split_meta["held_out_val_tracks"],
+        "held_out_categories": sorted({str(r.get("category") or "") for r in test_rms}),
         "scraped_web_docs_used": len(scraped_docs),
-        "validation": validation,
+        "gate5_summary": {
+            "gate5_samples_total": sum(task_counts.get(t, 0) for t in gate5_tasks),
+            "rag_abstention_pct": rag_abstain_pct,
+            "tools_count": len(HUNAR_TOOLS),
+        },
+        "dedupe_report": dedupe_report,
+        "leakage_check": leakage_check,
+        "validation": overall_validation,
     }
     STATS_JSON.write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
     return stats

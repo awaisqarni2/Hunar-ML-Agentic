@@ -14,11 +14,27 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import time
 import urllib.request
 from pathlib import Path
 from typing import Any, Callable
+
+from hunar_lm.data.build_qwen_dataset import TOOL_ALLOWED_ARGS
+from hunar_lm.data.gate5_validators import (
+    THINK_TAG_RE,
+    extract_chunk_ids,
+    extract_placeholders,
+    validate_module_overview,
+    validate_module_topics,
+    validate_outline_brief,
+    validate_placeholder_integrity,
+    validate_topic_mcq,
+    validate_topic_teach,
+)
+
+LANG_ROMAN_URDU = os.environ.get("LANG_ROMAN_URDU", "false").strip().lower() in {"1", "true", "yes"}
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_TEST_FILE = ROOT / "hunar_lm" / "data" / "qwen_sft_test.jsonl"
@@ -30,17 +46,6 @@ ROMAN_URDU_MARKERS = {
     "hain", "karein", "karo", "seekhein", "seekho", "pehle", "phir", "agla",
     "kyunke", "madad", "samjhein", "samjho", "zaroori", "behtar", "taraf",
     "abhi", "waqt", "rozana", "hisab", "nahi", "masla", "mukammal", "tayyar",
-}
-TOOL_ALLOWED_ARGS = {
-    "get_user_profile": set(),
-    "update_user_profile": {"goal", "level", "skills", "daily_minutes", "weaknesses"},
-    "search_hunar_kb": {"query", "track", "top_k"},
-    "generate_roadmap_blueprint": {"goal", "known_skills", "level", "daily_minutes", "target_days"},
-    "get_topic_workspace": {"roadmap_id", "topic_id"},
-    "get_user_progress": {"roadmap_id"},
-    "recommend_next_activity": {"roadmap_id"},
-    "evaluate_quiz_and_adapt": {"topic_id", "score", "missed_concepts"},
-    "web_search_verified": {"query"},
 }
 
 
@@ -83,10 +88,12 @@ def score_prediction(sample: dict[str, Any], pred_text: str) -> dict[str, Any]:
 
     pred_urls = {u.rstrip(".,;:") for u in URL_RE.findall(pred_text or "")}
     zero_hallucinated_url = len(pred_urls - context_urls) == 0
+    think_tag_free = not bool(THINK_TAG_RE.search(pred_text or ""))
 
     result: dict[str, Any] = {
         "task_type": task,
         "zero_hallucinated_url": zero_hallucinated_url,
+        "think_tag_free": think_tag_free,
     }
 
     ref_tcs = TOOL_CALL_RE.findall(ref_assistant)
@@ -177,6 +184,43 @@ def score_prediction(sample: dict[str, Any], pred_text: str) -> dict[str, Any]:
             kw in lowered for kw in ("needs review", "revisit", "revise", "retake", "below the 70%", "practice")
         )
 
+    # Gate 5 / Addendum 3 task scorers
+    prompt_chunk_ids = extract_chunk_ids(user_blob)
+    prompt_placeholders = extract_placeholders(user_blob)
+    if task == "outline_brief":
+        parsed = _extract_json_object(pred_text)
+        g5_errs = validate_outline_brief(parsed, user_blob)
+        result["json_schema_ok"] = bool(parsed) and not g5_errs
+        result["placeholder_ok"] = not validate_placeholder_integrity(pred_text, user_blob, forbid_raw_urls=True)
+    elif task == "module_overview":
+        parsed = _extract_json_object(pred_text)
+        g5_errs = validate_module_overview(parsed, prompt_chunk_ids, user_blob)
+        result["json_schema_ok"] = bool(parsed) and not g5_errs
+        result["placeholder_ok"] = not validate_placeholder_integrity(pred_text, user_blob, forbid_raw_urls=True)
+    elif task == "module_topics":
+        parsed = _extract_json_object(pred_text)
+        exp_h = (sample.get("meta") or {}).get("expected_est_hours")
+        g5_errs = validate_module_topics(
+            parsed, prompt_chunk_ids, prompt_placeholders, expected_est_hours=exp_h, context_text=user_blob
+        )
+        result["json_schema_ok"] = bool(parsed) and not g5_errs
+        result["placeholder_ok"] = not validate_placeholder_integrity(pred_text, user_blob, forbid_raw_urls=True)
+    elif task == "topic_teach":
+        is_off = bool((sample.get("meta") or {}).get("is_offline"))
+        g5_errs = validate_topic_teach(pred_text, prompt_placeholders, is_offline=is_off, context_text=user_blob)
+        result["teach_ok"] = len(g5_errs) == 0
+        result["placeholder_ok"] = not validate_placeholder_integrity(pred_text, user_blob, forbid_raw_urls=True)
+    elif task == "topic_mcq":
+        parsed = _extract_json_object(pred_text)
+        g5_errs = validate_topic_mcq(parsed, user_blob, prompt_chunk_ids)
+        result["json_schema_ok"] = bool(parsed) and not g5_errs
+        result["mcq_ok"] = len(g5_errs) == 0
+    elif task in {"topic_reexplain", "tool_sequence", "coaching_chat"}:
+        tool_blob = "\n".join(str(m.get("content") or "") for m in msgs if m.get("role") == "tool")
+        result["placeholder_ok"] = not validate_placeholder_integrity(
+            pred_text, user_blob + "\n" + tool_blob, forbid_raw_urls=True
+        )
+
     if sample.get("language") == "ur_rom" and not ref_tcs:
         words = set(re.findall(r"[a-zA-Z]+", (pred_text or "").lower()))
         result["roman_urdu_ok"] = len(words & ROMAN_URDU_MARKERS) >= 2
@@ -187,8 +231,11 @@ def score_prediction(sample: dict[str, Any], pred_text: str) -> dict[str, Any]:
 def evaluate_predictions(
     samples: list[dict[str, Any]],
     predict_fn: Callable[[list[dict[str, Any]]], tuple[str, float, int]],
+    *,
+    include_roman_urdu: bool | None = None,
 ) -> dict[str, Any]:
     """Run predict_fn(prompt_messages) -> (text, latency_sec, approx_tokens) and aggregate."""
+    enable_ur = LANG_ROMAN_URDU if include_roman_urdu is None else bool(include_roman_urdu)
     rows: list[dict[str, Any]] = []
     latencies: list[float] = []
     total_tokens = 0
@@ -213,19 +260,25 @@ def evaluate_predictions(
         vals = [r[key] for r in rows if key in r]
         return round(sum(1 for v in vals if v) / len(vals), 4) if vals else None
 
-    return {
+    report: dict[str, Any] = {
         "evaluated_samples": len(rows),
         "tool_call_accuracy": _rate("tool_call_ok"),
         "json_schema_validity": _rate("json_schema_ok"),
         "zero_hallucinated_url_rate": _rate("zero_hallucinated_url"),
+        "think_tag_free_rate": _rate("think_tag_free"),
+        "placeholder_integrity_rate": _rate("placeholder_ok"),
+        "teach_lesson_rate": _rate("teach_ok"),
+        "mcq_validity_rate": _rate("mcq_ok"),
         "profile_personalization_rate": _rate("personalization_ok"),
         "roadmap_completeness_rate": _rate("roadmap_complete_ok"),
         "roadmap_detail_rate": _rate("roadmap_detail_ok"),
         "mastery_adaptation_rate": _rate("mastery_adapt_ok"),
-        "roman_urdu_match_rate": _rate("roman_urdu_ok"),
         "avg_latency_sec": round(sum(latencies) / len(latencies), 3) if latencies else 0.0,
         "tokens_per_sec": round(total_tokens / total_time, 2) if total_time > 0 else 0.0,
     }
+    if enable_ur:
+        report["roman_urdu_match_rate"] = _rate("roman_urdu_ok")
+    return report
 
 
 def make_openai_predictor(base_url: str, model: str = "hunar-qwen3-4b", timeout: int = 45):
