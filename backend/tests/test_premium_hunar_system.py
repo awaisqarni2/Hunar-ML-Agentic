@@ -429,12 +429,16 @@ def test_serving_code_has_gpu_lock_and_json_error_handler():
     assert "gpu_lock" in model_src
     assert "JSONResponse" in model_src
 
-    for nb_file in ("model.ipynb", "mode-collab.ipynb"):
-        nb = json.loads((ROOT / nb_file).read_text(encoding="utf-8"))
-        cell11 = "".join(nb["cells"][-1]["source"])
-        ast.parse(cell11, filename=f"{nb_file}_cell_11")
-        assert "_GPU_LOCK" in cell11
-        assert "JSONResponse" in cell11
+    colab_nb = json.loads((ROOT / "mode-collab.ipynb").read_text(encoding="utf-8"))
+    colab_cell11 = "".join(colab_nb["cells"][-1]["source"])
+    ast.parse(colab_cell11, filename="mode-collab.ipynb_cell_11")
+    assert "_GPU_LOCK" in colab_cell11
+    assert "JSONResponse" in colab_cell11
+
+    kaggle_nb = json.loads((ROOT / "model.ipynb").read_text(encoding="utf-8"))
+    kaggle_cell11 = "".join(kaggle_nb["cells"][-1]["source"])
+    ast.parse(kaggle_cell11, filename="model.ipynb_cell_11")
+    assert "run_standalone_hf_demo" in kaggle_cell11
 
 
 def test_clean_model_text_preserves_code_newlines_and_verified_parenthesized_urls():
