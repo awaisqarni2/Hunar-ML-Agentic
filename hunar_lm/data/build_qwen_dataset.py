@@ -196,12 +196,12 @@ TOOL_ALLOWED_ARGS = {
 }
 
 SYSTEM_PROMPT = (
-    "You are Hunar, a Multi-Agent Career Coach. You understand the learner's profile, "
+    "You are Hunar, a Multi-Agent Career Coach. You understand the learner's profile "
+    "(skill level, known skills, learner bio/description, custom prompt goals, and daily study minutes), "
     "retrieve grounded facts from Hunar's Hybrid RAG knowledge base, invoke Hunar tools using "
-    "<tool_call>{\"name\": ..., \"arguments\": ...}</tool_call>, build personalized roadmaps "
-    "(Phases -> Modules -> Topics -> Activities), and separate completion progress from skill mastery. "
-    "Never invent URLs; cite only URLs present in context or tool output. Respond in English or Roman Urdu "
-    "to match the user."
+    "<tool_call>{\"name\": ..., \"arguments\": ...}</tool_call>, build detailed personalized roadmaps "
+    "(Phases -> Modules with how_to_learn -> Detailed Main Topics), and separate completion progress "
+    "from skill mastery. Never invent URLs; cite only URLs present in context or tool output. Respond in clear English."
 )
 
 SYSTEM_WITH_TOOLS = (
@@ -497,12 +497,19 @@ def _build_tool_calling_samples(
 def _build_roadmap_blueprint_samples(
     roadmaps: list[dict[str, Any]],
     rng: random.Random,
-    target_count: int = 1000,
+    target_count: int = 1800,
 ) -> list[dict[str, Any]]:
     samples: list[dict[str, Any]] = []
     levels = ["Beginner", "Intermediate", "Advanced"]
     daily_opts = [30, 45, 60, 90, 120]
-    days_opts = [42, 60, 84, 90]
+    days_opts = [42, 60, 84, 90, 120]
+    bio_prompts = [
+        ("Final-year CS student preparing for technical interviews and portfolio projects.", "Give me a deep topic-by-topic study plan with hands-on projects."),
+        ("Working professional transitioning careers in limited evening hours.", "Prioritize practical workflows, how to learn each module, and core subtopics cleanly."),
+        ("Self-taught learner aiming for production-ready industry competence.", "Include exact main topics, key mechanics, and verified references for each module."),
+        ("Team lead upskilling rapidly ahead of an upcoming cross-functional initiative.", "Focus on real decision frameworks, execution depth, and measurable milestones."),
+        ("Freelancer expanding into higher-paying client deliverables.", "Emphasize end-to-end portfolio proof, testing/QA habits, and core fundamentals."),
+    ]
 
     for idx in range(target_count):
         rm = roadmaps[idx % len(roadmaps)]
@@ -513,52 +520,75 @@ def _build_roadmap_blueprint_samples(
         if len(all_mods) < 2:
             continue
 
-        # Choose 1-3 known skills from early modules so personalization skips them!
-        num_known = min(len(all_mods) - 1, rng.choice([1, 2]))
-        known_mods = all_mods[:num_known]
-        known_titles = [_en(m["title"]) for _, m in known_mods]
-        known_lower = {k.lower() for k in known_titles}
-
         level = rng.choice(levels)
         mins = rng.choice(daily_opts)
         days = rng.choice(days_opts)
+        user_bio, user_custom_prompt = rng.choice(bio_prompts)
 
-        # Build RAG candidate summary with verified URLs
+        # Skip known modules (when track has >=5 modules) or known Phase-1 sub-topics (preserving 3-5 full phases)
+        known_topic_lower: set[str] = set()
+        if len(all_mods) >= 5:
+            num_known = 2 if level in {"Intermediate", "Advanced"} else 1
+            known_titles = [_en(m["title"]) for _, m in all_mods[:num_known]]
+            known_lower = {k.lower() for k in known_titles}
+        elif idx % 3 != 0 and (all_mods[0][1].get("topics") or []) and len(all_mods[0][1].get("topics") or []) >= 2:
+            t0 = _en(all_mods[0][1]["topics"][0].get("title"))
+            known_titles = [t0]
+            known_lower = set()
+            known_topic_lower = {t0.lower()}
+        else:
+            known_titles = [_en(all_mods[0][1]["title"])]
+            known_lower = {known_titles[0].lower()}
+
+        remaining_mods = [m for _, m in all_mods if _en(m["title"]).lower() not in known_lower]
+        focus_weak = _en(remaining_mods[0]["title"]) if remaining_mods and idx % 3 == 0 else ""
+
         rag_lines: list[str] = []
         blueprint_phases: list[dict[str, Any]] = []
         skipped_skills = [
-            {"skill": k, "skip_reason": "Already marked as known in learner profile."}
+            {"skill": k, "skip_reason": f"Already mastered per learner profile ({level})."}
             for k in known_titles
         ]
 
         for p_idx, p in enumerate(phases[:5]):
             p_title = _en(p["title"])
-            raw_obj = _en(p.get("objective") or p.get("description") or "")
-            if not raw_obj or any(g in raw_obj.lower() for g in ("explain the basics", "use the core skills", "complete a realistic", "explain projects")):
-                p_obj = f"Master {p_title} concepts and applied workflows for {goal}."[:120]
-            else:
-                p_obj = raw_obj[:120]
+            p_obj = _clip_text(_en(p.get("objective") or p.get("description") or f"Master {p_title} for {goal}."), 160)
             kept_modules: list[dict[str, Any]] = []
             for mod in (p.get("modules") or [])[:4]:
                 m_title = _en(mod["title"])
+                how_to = _clip_text(str(mod.get("how_to_learn") or _en(mod.get("description") or "")), 180)
+                if not how_to:
+                    how_to = f"Study core principles of {m_title}, complete isolated drills, and ship a small verifiable artifact."
                 urls = _extract_urls_from_module(mod)
                 topics_raw = (mod.get("topics") or [])[:5]
-                topic_titles = [_en(t.get("title")) for t in topics_raw if _en(t.get("title"))]
+                topic_objs: list[dict[str, Any]] = []
+                rag_topic_bits: list[str] = []
+                for t in topics_raw:
+                    t_title = _en(t.get("title"))
+                    t_det = _clip_text(str(t.get("details") or _en(t.get("description") or f"Core mechanics and practical use of {t_title}")), 140)
+                    t_min = int(t.get("est_minutes") or 40)
+                    if t_title:
+                        rag_topic_bits.append(f"{t_title} ({t_det})")
+                        if t_title.lower() not in known_topic_lower:
+                            topic_objs.append({"title": t_title, "details": t_det, "est_minutes": t_min})
+
                 rag_lines.append(
-                    f"- {p_title} | {mod['id']}: {m_title} (topics: {', '.join(topic_titles)}; url: {urls[0] if urls else 'none'})"
+                    f"- {p_title} | {mod['id']}: {m_title} | how_to_learn: {how_to} | "
+                    f"topics: {'; '.join(rag_topic_bits)} | urls: {', '.join(urls[:2]) if urls else 'none'}"
                 )
                 if m_title.lower() in known_lower:
                     continue
-                if topic_titles:
+                if topic_objs:
                     raw_hours = int(mod.get("est_hours") or 0)
-                    est_hours = raw_hours if raw_hours >= 4 else max(4, min(12, len(topic_titles) + 2 + p_idx))
+                    est_hours = raw_hours if raw_hours >= 4 else max(5, min(14, len(topic_objs) * 2 + p_idx))
                     kept_modules.append(
                         {
                             "id": str(mod["id"]),
                             "title": m_title,
                             "est_hours": est_hours,
-                            "resource_urls": urls[:1],
-                            "topics": topic_titles,
+                            "how_to_learn": how_to,
+                            "resource_urls": urls[:2],
+                            "topics": topic_objs,
                         }
                     )
             if kept_modules:
@@ -567,7 +597,7 @@ def _build_roadmap_blueprint_samples(
                         "id": str(p["id"]),
                         "title": p_title,
                         "objective": p_obj,
-                        "milestone": f"Pass {p_title} checks (>=70%)",
+                        "milestone": str(p.get("milestone") or f"Pass {p_title} practical checks (>=70%)."),
                         "modules": kept_modules,
                     }
                 )
@@ -575,17 +605,28 @@ def _build_roadmap_blueprint_samples(
         if not blueprint_phases:
             continue
 
+        weak_line = f" | FocusWeaknesses={json.dumps([focus_weak])}" if focus_weak else ""
         user_prompt = (
-            f"Generate a personalized 5-level roadmap blueprint JSON for this learner.\n"
-            f"Profile: Goal={goal} | Level={level} | DailyMinutes={mins} | TargetDays={days} | KnownSkills={json.dumps(known_titles)}\n"
-            f"Skip modules the learner already knows and use ONLY URLs from the RAG candidates below:\n"
+            f"Generate a detailed, personalized roadmap blueprint JSON for this learner.\n"
+            f"Profile: Goal={goal} | Level={level} | DailyMinutes={mins} | TargetDays={days} | "
+            f"KnownSkills={json.dumps(known_titles)}{weak_line}\n"
+            f"UserDescription: {user_bio}\n"
+            f"UserPrompt: {user_custom_prompt}\n"
+            f"Skip modules the learner already knows, include concrete how_to_learn guidance and detailed topics per module, "
+            f"and use ONLY URLs from the RAG candidates below:\n"
             + "\n".join(rag_lines)
+        )
+        pers_summary = (
+            f"Tailored a {days}-day {goal} roadmap at {mins} min/day for a {level} learner ({user_bio}). "
+            f"Skipped {', '.join(known_titles)} as already known"
+            + (f" and prioritized deeper practice on {focus_weak}." if focus_weak else " to accelerate time to mastery.")
         )
         assistant_json = {
             "career_goal": goal,
             "roadmap_title": f"Personalized {goal} Roadmap",
             "target_days": days,
             "daily_minutes": mins,
+            "personalization_summary": pers_summary,
             "skipped_skills": skipped_skills,
             "phases": blueprint_phases,
         }
@@ -857,26 +898,138 @@ _DOMAIN_MCQ_BANKS: dict[str, list[dict[str, Any]]] = {
             "why": "Primary documentation reflects supported APIs and security defaults.",
         },
     ],
+    "management_business": [
+        {
+            "q": "What is the main advantage of enforcing Work-In-Progress (WIP) limits on a Kanban board?",
+            "good": "It surfaces bottlenecks immediately and cuts cycle time by reducing constant context switching",
+            "bad": ["It bans developers from reviewing pull requests", "It eliminates the need for customer feedback completely"],
+            "why": "By Little's Law, limiting concurrent work directly lowers average completion cycle time.",
+        },
+        {
+            "q": "Why separate 'Problem Discovery' from 'Solution Building' in Product Management?",
+            "good": "To confirm buyers actually suffer painful frequent problems before spending months coding the wrong thing",
+            "bad": ["To forbid engineers from talking to customers", "So PRDs never need measurable success metrics"],
+            "why": "Fast customer validation prevents costly engineering waste on low-demand features.",
+        },
+        {
+            "q": "In project scheduling, what defines tasks sitting on the Critical Path?",
+            "good": "Tasks with zero schedule slack (float), where any 1-day delay directly delays the project finish date",
+            "bad": ["The cheapest optional backlog items", "Tasks assigned only after project sign-off"],
+            "why": "Managing float lets project managers prioritize bottlenecks that actually threaten deadlines.",
+        },
+        {
+            "q": "What makes a company strategy real according to Rumelt's Strategy Kernel (Diagnosis, Guiding Policy, Coherent Actions)?",
+            "good": "Clear diagnosis of the core obstacle paired with a focused policy and coordinated trade-offs choosing what NOT to do",
+            "bad": ["A generic slogan promising +20% growth on every product simultaneously", "Copying every competitor feature list blindly"],
+            "why": "Strategy requires concentrating scarce resources around concrete trade-offs rather than wish-lists.",
+        },
+    ],
+    "marketing_sales": [
+        {
+            "q": "Why prioritize Search Intent and problem clarity over keyword stuffing in modern SEO?",
+            "good": "Search engines reward pages that satisfy the exact underlying user query with high engagement and clarity",
+            "bad": ["Repeating the keyword 40 times in white text boosts Domain Rating", "Google ignores page load speed and readability completely"],
+            "why": "Matching commercial, informational, or transactional intent cleanly drives rankings and conversions.",
+        },
+        {
+            "q": "In B2B enterprise sales, why test a Champion's willingness to sell internally before forecasting Commit?",
+            "good": "Friendly contacts who lack access or influence with the Economic Buyer regularly stall in procurement",
+            "bad": ["Champions are responsible for writing supplier invoices", "Economic Buyers never ask about security or ROI"],
+            "why": "MEDDPICC distinguishes passive fans from true Champions holding internal credibility and vested power.",
+        },
+        {
+            "q": "Why configure SPF, DKIM, and DMARC plus unengaged-list sunsetting for email marketing?",
+            "good": "To authenticate sender identity and preserve high inbox placement instead of landing in spam folders",
+            "bad": ["To bypass HTTPS SSL encryption on landing pages", "To automatically rewrite ad creatives on Meta"],
+            "why": "Mailbox providers throttle or spam-folder unauthenticated domains and stale engagement lists.",
+        },
+        {
+            "q": "Why should sales reps avoid cutting price immediately when a buyer says 'It is too expensive'?",
+            "good": "Immediate discounts signal inflated pricing and forfeit margin before uncovering whether value or timing is the real gap",
+            "bad": ["Discounts violate GAAP revenue recognition rules automatically", "Procurement teams never approve annual contracts"],
+            "why": "Clarifying perceived ROI first and trading concessions (Give-Gets) protects deal profitability.",
+        },
+    ],
+    "communication_soft_skills": [
+        {
+            "q": "What does BLUF (Bottom Line Up Front) achieve in executive emails and Slack updates?",
+            "good": "Readers immediately grasp the core decision, risk, or request in line 1 before optional supporting detail",
+            "bad": ["It hides bad news inside paragraph four to soften reactions", "It forces every message to be at least 800 words"],
+            "why": "Decision-first structure respects busy readers and speeds up async alignment.",
+        },
+        {
+            "q": "How does the Diataxis documentation model keep technical guides clear?",
+            "good": "By separating learning Tutorials, goal-oriented How-To Guides, factual Reference, and conceptual Explanation",
+            "bad": ["By merging API parameter tables into beginner getting-started tutorials", "By deleting runnable code snippets"],
+            "why": "Users looking up a quick flag need different structure than beginners learning step-by-step.",
+        },
+        {
+            "q": "What makes constructive SBI (Situation-Behavior-Impact) feedback actionable instead of defensive?",
+            "good": "Citing the exact observable behavior and its concrete impact rather than attacking personal intentions",
+            "bad": ["Waiting six months until the annual review to mention multiple vague frustrations", "Giving feedback in public Slack channels to set an example"],
+            "why": "Specific observable examples point clearly to what to repeat or adjust next time.",
+        },
+        {
+            "q": "Why build a strong BATNA before entering high-stakes compensation or vendor negotiations?",
+            "good": "A credible alternative prevents fear-driven bad concessions and anchors fair mutual terms",
+            "bad": ["To interrupt the counterpart continuously before they state priorities", "To avoid documenting final terms in writing"],
+            "why": "Options away from the table create calm leverage and principled fairness.",
+        },
+    ],
+    "design_product": [
+        {
+            "q": "Why watch 5 users attempt tasks silently in a usability test instead of showing them a guided slide deck?",
+            "good": "Real unscripted struggles expose navigation and copy confusion designers become blind to internally",
+            "bad": ["Users always design cleaner database schemas during interviews", "Usability tests replace automated backend security checks"],
+            "why": "Observing actual task friction beats asking speculative preference questions.",
+        },
+        {
+            "q": "Why organize Figma systems around semantic design tokens (`surface-primary`, `text-muted`) rather than raw hex codes?",
+            "good": "Themes (light/dark) and brand refreshes update consistently without manually editing hundreds of screens",
+            "bad": ["Semantic tokens forbid responsive Flexbox Auto Layout", "Raw hex codes cannot render on mobile displays"],
+            "why": "Token abstraction connects design intent cleanly with maintainable frontend CSS variables.",
+        },
+        {
+            "q": "What minimum color contrast ratio does WCAG 2.1 AA require for normal body text?",
+            "good": "4.5:1 contrast ratio alongside clear keyboard focus indicators and non-color state cues",
+            "bad": ["1.2:1 subtle gray contrast for minimalist aesthetics", "Color-only error borders with no descriptive text"],
+            "why": "Accessible typography and keyboard parity make products usable across vision impairments and bright sunlight.",
+        },
+        {
+            "q": "In video editing, what does cutting J-cuts and L-cuts accomplish?",
+            "good": "Allowing audio to lead or bridge across picture edits creates smoother narrative continuity and natural pacing",
+            "bad": ["Silencing all dialogue below -60 LUFS", "Exporting 300 DPI CMYK print bleeds for YouTube"],
+            "why": "Overlapping spoken rhythm across visual cuts keeps viewer retention high.",
+        },
+    ],
 }
 
 
 def _track_family(rm_id: str, goal: str) -> str:
     blob = f"{rm_id} {goal}".lower()
-    if any(k in blob for k in ("ml", "machine", "ai_", "ai ", "deep", "nlp", "llm", "vision", "mlops", "data_scient")):
+    if any(k in blob for k in ("ml", "machine", "ai_", "ai ", "deep", "nlp", "llm", "vision", "mlops", "data_scient", "prompt")):
         return "ml_ai"
-    if any(k in blob for k in ("data_", "analyst", "analytics", "sql", "bi_", "database", "postgres")):
+    if any(k in blob for k in ("data_", "analyst", "analytics", "sql", "bi_", "database", "postgres", "power bi", "tableau")):
         return "data_sql"
-    if any(k in blob for k in ("backend", "django", "fastapi", "flask", "api", "node", "spring", "golang", "rust", "laravel")):
+    if any(k in blob for k in ("backend", "django", "fastapi", "flask", "api", "node", "spring", "golang", "rust", "java")):
         return "python_backend"
-    if any(k in blob for k in ("frontend", "react", "vue", "angular", "next", "web_", "ui", "ux", "javascript", "typescript")):
+    if any(k in blob for k in ("ux_", "ui_", "product_designer", "graphic", "video_editor", "motion_graphics", "figma", "visual")):
+        return "design_product"
+    if any(k in blob for k in ("frontend", "react", "vue", "angular", "next", "web_", "javascript", "typescript", "full_stack")):
         return "frontend_web"
-    if any(k in blob for k in ("devops", "cloud", "aws", "azure", "gcp", "docker", "kubernetes", "sre", "linux", "terraform")):
+    if any(k in blob for k in ("devops", "cloud", "aws", "azure", "gcp", "docker", "kubernetes", "sre", "linux", "terraform", "network")):
         return "devops_cloud"
-    if any(k in blob for k in ("cyber", "security", "pentest", "soc", "ethical_hack", "appsec")):
+    if any(k in blob for k in ("cyber", "security", "pentest", "soc", "ethical_hack", "appsec", "grc")):
         return "cybersecurity"
     if any(k in blob for k in ("flutter", "android", "ios", "mobile", "kotlin", "swift", "react_native")):
         return "mobile_flutter"
-    if any(k in blob for k in ("dsa", "algorithm", "system_design", "cpp", "java", "software_arch")):
+    if any(k in blob for k in ("marketing", "seo", "copywriting", "social_media", "email", "brand", "growth", "ecommerce", "sales", "b2b", "cold_outreach", "customer_success", "crm", "revops")):
+        return "marketing_sales"
+    if any(k in blob for k in ("management", "product_manager", "project_manager", "scrum", "engineering_manager", "strategic", "operations", "people_management", "business_analyst", "consulting", "change", "supply_chain", "financial", "accounting", "investment", "hr_", "entrepreneurship")):
+        return "management_business"
+    if any(k in blob for k in ("public_speaking", "business_communication", "technical_writing", "negotiation", "persuasion", "critical_thinking", "emotional_intelligence", "time_management", "active_listening", "stakeholder", "interview", "freelancing", "research_decision", "coaching", "nocode")):
+        return "communication_soft_skills"
+    if any(k in blob for k in ("dsa", "algorithm", "system_design", "cpp", "software_arch", "blockchain", "game", "embedded")):
         return "cs_dsa"
     return "general_swe"
 
@@ -1772,18 +1925,49 @@ _CONCEPT_COMPARISON_CASES: list[tuple[str, str, str]] = [
 def _build_general_mentor_and_coding_samples(
     roadmaps: list[dict[str, Any]],
     rng: random.Random,
-    target_count: int = 800,
+    target_count: int = 900,
 ) -> list[dict[str, Any]]:
-    """Build diverse general coding, concept comparison, career, and exact-math samples."""
+    """Build diverse English general coding, concept comparison, business/soft-skill, and exact-math samples."""
     samples: list[dict[str, Any]] = []
     mentor_sys = (
-        "You are Hunar, an expert bilingual (English & Roman Urdu) software & AI career mentor. "
+        "You are Hunar, an expert software, AI, management, marketing, and career mentor. "
         "Provide clear structured explanations, complete runnable fenced code blocks when code is asked, "
-        "accurate schedule arithmetic, and zero invented URLs."
+        "accurate schedule arithmetic, and zero invented URLs. Respond in crisp English."
     )
 
-    # 1. Code snippets (~32%)
-    code_target = int(target_count * 0.32)
+    domain_cases = list(_CONCEPT_COMPARISON_CASES) + [
+        (
+            "product_manager",
+            "How do Product Managers prioritize features when Engineering says velocity is already at capacity?",
+            (
+                "Use an explicit cost-of-delay and RICE score paired with a single North Star metric:\n"
+                "1. **Cut low-impact requests cleanly:** Separate customer pain frequency/severity from loudest-stakeholder requests.\n"
+                "2. **Show trade-offs explicitly:** Present 'To build X this quarter, we pause Y' so leadership chooses priorities rather than burning out delivery.\n"
+                "3. **Slice thin MVPs:** Test core risk via small discovery prototypes before committing full multi-month builds."
+            ),
+        ),
+        (
+            "digital_marketing",
+            "Compare Organic SEO vs Performance Paid Ads when launching a brand with limited budget.",
+            (
+                "- **Performance Ads (Search/Social):** Immediate feedback and measurable conversions within days, ideal for validating offer messaging and capturing urgent demand — stops the moment ad spend pauses.\n"
+                "- **Organic SEO & Content:** Takes 3-6+ months to compound, yet builds high-trust evergreen acquisition at falling marginal CAC.\n"
+                "- **Strategy:** Run tight high-intent search ads to validate landing conversion early while building BOFU comparison SEO assets concurrently."
+            ),
+        ),
+        (
+            "public_speaking",
+            "How do I structure an executive presentation or FYP viva defense so busy reviewers immediately stay engaged?",
+            (
+                "1. **Lead with BLUF (Bottom Line Up Front):** State the core problem solved, architecture, and headline results in the first 30 seconds.\n"
+                "2. **Rule of Three:** Group technical depth into 3 crisp pillars (Data & Training -> Guardrails & Tools -> Live Verified Demo).\n"
+                "3. **Honest Q&A:** Pause 1 second before replying, answer directly in sentence one, and state clearly how you measure/verify trade-offs."
+            ),
+        ),
+    ]
+
+    # 1. Code snippets (~30%)
+    code_target = int(target_count * 0.30)
     code_variants = [
         "{prompt}",
         "As a learner preparing for my interviews, {prompt_lower}",
@@ -1806,10 +1990,10 @@ def _build_general_mentor_and_coding_samples(
             }
         )
 
-    # 2. Concept & career comparisons (~43%)
-    comp_target = int(target_count * 0.43)
+    # 2. Concept, engineering & business comparisons (~45%)
+    comp_target = int(target_count * 0.45)
     for idx in range(comp_target):
-        trk, prompt, answer = _CONCEPT_COMPARISON_CASES[idx % len(_CONCEPT_COMPARISON_CASES)]
+        trk, prompt, answer = domain_cases[idx % len(domain_cases)]
         samples.append(
             {
                 "task_type": "general_mentor_coding",
@@ -1823,7 +2007,7 @@ def _build_general_mentor_and_coding_samples(
             }
         )
 
-    # 3. Multi-turn schedule math & follow-ups (~25%, exact Python arithmetic)
+    # 3. Multi-turn schedule math & follow-ups (~25%, English-only exact Python arithmetic)
     rem = target_count - len(samples)
     for idx in range(rem):
         rm = roadmaps[idx % len(roadmaps)]
@@ -1833,31 +2017,18 @@ def _build_general_mentor_and_coding_samples(
         weekly_hrs = round((mins * 7) / 60.0, 1)
         total_hrs = round((mins * days) / 60.0, 1)
         weeks = round(days / 7.0, 1)
-        is_ur = (idx % 3 == 0)
 
-        if is_ur:
-            turn1_u = f"Main {days} days mein {goal} seekhna chahta hoon aur rozana {mins} minutes parh sakta hoon."
-            turn1_a = f"Behtareen! {days} days ke {goal} roadmap par rozana {mins} minutes ke hisaab se aap structured practice kar sakte hain."
-            turn2_u = "Hafte mein aur poore plan mein kitne ghante lagayenge?"
-            turn2_a = (
-                f"Rozana **{mins} minutes** ke hisaab se hafte mein **{weekly_hrs:g} hours/week** bante hain. "
-                f"Poore **{days} days** (~{weeks:g} weeks) mein aap kul **{total_hrs:g} hours** study kareinge."
-            )
-            lang = "ur_rom"
-        else:
-            turn1_u = f"I want to prepare for {goal} in {days} days studying {mins} minutes per day."
-            turn1_a = f"For your {days}-day {goal} roadmap at {mins} minutes per day, we pace concepts, coding drills, and quizzes across 4–5 phases."
-            turn2_u = "And how many hours per week and total study hours is that?"
-            turn2_a = (
-                f"At **{mins} minutes per day**, that equals **{weekly_hrs:g} hours per week**. "
-                f"Across **{days} days** (~{weeks:g} weeks), your total study investment is **{total_hrs:g} hours**."
-            )
-            lang = "en"
-
+        turn1_u = f"I want to master {goal} in {days} days studying {mins} minutes per day."
+        turn1_a = f"For your {days}-day {goal} roadmap at {mins} minutes per day, we pace core concepts, hands-on drills, and mastery quizzes across structured phases."
+        turn2_u = "And how many hours per week and total study hours is that?"
+        turn2_a = (
+            f"At **{mins} minutes per day**, that equals **{weekly_hrs:g} hours per week**. "
+            f"Across **{days} days** (~{weeks:g} weeks), your total focused study time is **{total_hrs:g} hours**."
+        )
         samples.append(
             {
                 "task_type": "general_mentor_coding",
-                "language": lang,
+                "language": "en",
                 "track": rm["id"],
                 "messages": [
                     {"role": "system", "content": mentor_sys},
@@ -1872,139 +2043,51 @@ def _build_general_mentor_and_coding_samples(
     return samples
 
 
-def _build_bilingual_conversation_and_nlu_samples(
+def _build_english_conversation_and_nlu_samples(
     roadmaps: list[dict[str, Any]],
     rng: random.Random,
-    target_count: int = 900,
+    target_count: int = 550,
 ) -> list[dict[str, Any]]:
-    """Teach exact EN/Roman-Urdu language matching, Pakistani texting NLU, and when NOT to call tools."""
+    """Teach natural English greetings, clarifications, and negative tool-calling (never misfire on casual chat)."""
     samples: list[dict[str, Any]] = []
-    # (language, track, use_tools_system, user_prompt, assistant_reply)
     en_greetings = [
-        ("how are you", "I'm doing great, thank you for asking! How can I help you today — a personalized career roadmap, coding practice, or a concept explanation?"),
-        ("how r u today?", "I'm doing well and ready to help! What are we working on today — your roadmap, a coding question, or preparing for an interview?"),
-        ("hello!", "Hello! Welcome back to Hunar. Tell me what skill or career goal you'd like to tackle today."),
-        ("hi there", "Hi! Glad you're here. Ask me anything about coding, career tracks, or your learning plan."),
-        ("who are you and what can you do?", "I'm Hunar, your bilingual AI career coach. I build personalized skill-skipping roadmaps, explain topics with code examples and verified docs, and grade diagnostic topic quizzes."),
-        ("thank you so much!", "You're very welcome! Keep up the consistent daily progress, and reach out whenever you get stuck."),
-        ("thanks for the help", "Happy to help! Let me know when you're ready for the next topic or quiz."),
-    ]
-    ur_greetings = [
-        ("ap kesy ho", "Alhamdulillah main bilkul theek hoon, shukriya poochne ke liye! Aap batayein aaj main aap ki kya madad karoon — coding concept samjhna hai ya apna roadmap plan karna hai?"),
-        ("aap kaise hain?", "Alhamdulillah main theek hoon! Aaj aap kis topic par kaam karna chahte hain — koi programming concept, project advice, ya roadmap?"),
-        ("assalam o alaikum", "Wa alaikum assalam! Khush aamdeed. Batayein aaj aap kis skill ya career goal par focus karna chahte hain?"),
-        ("aoa bhai kya haal hai", "Wa alaikum assalam! Main bilkul theek hoon, shukriya. Batayein aaj kis topic ya coding masle mein madad chahiye?"),
-        ("kia hal h", "Alhamdulillah bilkul theek! Aaj study ya roadmap ke baray mein kya poochhna chahte hain?"),
-        ("shukriya madad ke liye", "Koi baat nahi, khushi hui madad karke! Jab bhi kisi topic, code, ya quiz mein help chahiye ho zaroor poochein."),
-        ("salam, ap kya kar sakte ho?", "Wa alaikum assalam! Main Hunar hoon, aap ka AI career coach. Main aap ki skills ke mutabiq personalized roadmap bana sakta hoon, English ya Roman Urdu mein coding samjha sakta hoon, aur topic quizzes ke zariye aap ki mastery track kar sakta hoon."),
-    ]
-    texting_ur_qna = [
-        (
-            "ml_engineer",
-            "mjhe python aata hai ab ml seekhne k liye kia krna chahiye?",
-            "Agar aap ko Python basics aate hain to next 3 steps par focus karein: 1) **NumPy & Pandas** se data cleaning aur arrays parhein, 2) **Probability & Linear Algebra** ki intuition clear karein, aur 3) **Scikit-Learn** par regression/classification models train karke evaluation metrics (`F1`, `ROC-AUC`) test karein.",
-        ),
-        (
-            "backend_developer",
-            "api aur rest api m kia farq hota h aasan lafzo m btao",
-            "**API** ek general interface hota hai jo do software systems ko baat karne deta hai, jabke **REST API** web par HTTP methods (`GET`, `POST`, `PUT`, `DELETE`) aur clean resource URLs (`/users`, `/tasks`) ke rules follow karta hai taake frontend aur backend asaani se communicate karein.",
-        ),
-        (
-            "frontend_developer",
-            "react m useEffect kis lye use hota h smjhao?",
-            "React mein `useEffect` side effects chalane ke liye use hota hai—jaise component load hone par API se data fetch karna, timers set karna, ya keyboard event listeners lagana. Cleanup function return karne se memory leaks nahi hotay.",
-        ),
-        (
-            "data_analyst",
-            "sql m where aur having m kia farq h?",
-            "SQL mein `WHERE` grouping se **pehle** individual rows filter karta hai, jabke `HAVING` `GROUP BY` ke **baad** aggregated groups (jaise `COUNT(*) > 5`) par condition lagata hai.",
-        ),
-        (
-            "devops_engineer",
-            "docker aur virtual machine m farq kesy yad rkhu?",
-            "Aasaan farq yeh hai: **Virtual Machine** poora naya operating system boot karti hai is liye heavy aur slow hoti hai, jabke **Docker Container** host ka Linux kernel share karta hai aur sirf app + dependencies pack karta hai—is liye tez aur lightweight hota hai.",
-        ),
-        (
-            "backend_developer",
-            "django orm m select_related kab lagaty hn?",
-            "Jab aap ForeignKey ya OneToOne relation par loop chala rahe hon aur har item par extra SQL query na chalani ho (**N+1 problem** se bachne ke liye), tab `.select_related()` use karein taake data ek hi `JOIN` query mein aa jaye.",
-        ),
+        ("hi how are you", "I'm doing great, thank you for asking! How can I help you today — building a detailed career roadmap, explaining a topic, or coding practice?"),
+        ("how are you", "I'm doing well and ready to help! What goal or topic are we focusing on today?"),
+        ("hello!", "Hello! Welcome to Hunar. Tell me what skill or career goal you would like to build a roadmap for today."),
+        ("hi there", "Hi! Glad you're here. Ask me anything about tech, management, marketing, communication, or your personalized learning plan."),
+        ("who are you and what can you do?", "I'm Hunar, your AI Career Coach. I build detailed personalized roadmaps across 100 top skills (skipping skills you already know), explain topics with hands-on drills and verified references, and track mastery quizzes."),
+        ("thank you so much!", "You're very welcome! Keep up the consistent daily study pace, and reach out whenever you want to tackle the next topic."),
+        ("good morning", "Good morning! Ready to make progress on your roadmap or dive into a new skill today?"),
     ]
 
     for idx in range(target_count):
-        bucket = idx % 10
-        if bucket in {0, 1, 2}:
-            # Casual English greetings + negative tool-calling (teach model NOT to call tools on greetings)
+        if idx % 5 < 3:
             q_txt, a_txt = en_greetings[idx % len(en_greetings)]
             sys_prompt = SYSTEM_WITH_TOOLS if idx % 2 == 0 else SYSTEM_PROMPT
-            samples.append(
-                {
-                    "task_type": "bilingual_conversation",
-                    "language": "en",
-                    "track": "general",
-                    "messages": [
-                        {"role": "system", "content": sys_prompt},
-                        {"role": "user", "content": q_txt},
-                        {"role": "assistant", "content": a_txt},
-                    ],
-                }
-            )
-        elif bucket in {3, 4, 5}:
-            # Casual Pakistani texting Roman Urdu greetings + negative tool-calling
-            q_txt, a_txt = ur_greetings[idx % len(ur_greetings)]
-            sys_prompt = SYSTEM_WITH_TOOLS if idx % 2 == 0 else SYSTEM_PROMPT
-            samples.append(
-                {
-                    "task_type": "bilingual_conversation",
-                    "language": "ur_rom",
-                    "track": "general",
-                    "messages": [
-                        {"role": "system", "content": sys_prompt},
-                        {"role": "user", "content": q_txt},
-                        {"role": "assistant", "content": a_txt},
-                    ],
-                }
-            )
-        elif bucket in {6, 7, 8}:
-            # Messy texting Roman Urdu technical Q&A
-            trk, q_txt, a_txt = texting_ur_qna[idx % len(texting_ur_qna)]
-            samples.append(
-                {
-                    "task_type": "bilingual_conversation",
-                    "language": "ur_rom",
-                    "track": trk,
-                    "messages": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": q_txt},
-                        {"role": "assistant", "content": a_txt},
-                    ],
-                }
-            )
+            trk = "general"
         else:
-            # Ambiguous short prompt -> ask clarifying question rather than guessing tools
             rm = roadmaps[idx % len(roadmaps)]
             goal = _en(rm["title"])
-            if idx % 20 == 9:
-                u_q = "help me please"
-                u_a = f"Of course! Are you looking for help with your **{goal}** roadmap, today's study tasks, or a specific coding question?"
-                lang = "en"
-            else:
-                u_q = "mjhe madad chahiye"
-                u_a = f"Zaroor! Batayein aap ko **{goal}** roadmap banana hai, aaj ka study task dekhna hai, ya koi topic samajhna hai?"
-                lang = "ur_rom"
-            samples.append(
-                {
-                    "task_type": "bilingual_conversation",
-                    "language": lang,
-                    "track": rm["id"],
-                    "messages": [
-                        {"role": "system", "content": SYSTEM_WITH_TOOLS},
-                        {"role": "user", "content": u_q},
-                        {"role": "assistant", "content": u_a},
-                    ],
-                }
+            q_txt = rng.choice(["help me please", "i am stuck on where to start", "not sure what to learn next"])
+            a_txt = (
+                f"Happy to help! Would you like to build a detailed personalized **{goal}** roadmap tailored to your current skills and daily minutes, "
+                "or walk through a specific topic step by step?"
             )
+            sys_prompt = SYSTEM_WITH_TOOLS
+            trk = rm["id"]
 
+        samples.append(
+            {
+                "task_type": "english_conversation",
+                "language": "en",
+                "track": trk,
+                "messages": [
+                    {"role": "system", "content": sys_prompt},
+                    {"role": "user", "content": q_txt},
+                    {"role": "assistant", "content": a_txt},
+                ],
+            }
+        )
     return samples
 
 
@@ -2054,6 +2137,13 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
                         for key in ("career_goal", "roadmap_title", "skipped_skills", "phases"):
                             if key not in obj:
                                 errors.append(f"Sample {idx}: missing roadmap key '{key}'")
+                        for p in obj.get("phases") or []:
+                            for mod in p.get("modules") or []:
+                                if not str(mod.get("how_to_learn") or "").strip():
+                                    errors.append(f"Sample {idx}: missing module how_to_learn")
+                                for top in mod.get("topics") or []:
+                                    if not isinstance(top, dict) or not str(top.get("title") or "").strip() or not str(top.get("details") or "").strip():
+                                        errors.append(f"Sample {idx}: topic missing title/details dict")
                     except Exception as exc:
                         errors.append(f"Sample {idx}: invalid roadmap JSON ({exc})")
                 elif rec.get("task_type") == "topic_workspace":
@@ -2065,11 +2155,8 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
                     except Exception as exc:
                         errors.append(f"Sample {idx}: invalid workspace JSON ({exc})")
 
-                # Check Roman Urdu authenticity on non-tool-call text turns
-                if rec.get("language") == "ur_rom" and not tcs:
-                    words = set(re.findall(r"[a-zA-Z]+", content.lower()))
-                    if not (words & ROMAN_URDU_MARKERS):
-                        errors.append(f"Sample {idx}: Roman Urdu reply lacks Roman Urdu markers")
+                if rec.get("language") != "en":
+                    errors.append(f"Sample {idx}: unexpected non-English sample language '{rec.get('language')}'")
 
     return {
         "total": len(records),
@@ -2079,19 +2166,18 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
-    """Generate, validate, stratify-split, and save the Hunar-Qwen SFT dataset."""
+    """Generate, validate, stratify-split, and save the English-only Hunar-Qwen3 SFT dataset."""
     rng = random.Random(seed)
     roadmaps, scraped_docs = _load_inputs()
 
     all_records: list[dict[str, Any]] = []
-    all_records.extend(_build_tool_calling_samples(roadmaps, scraped_docs, rng, target_count=1600))
-    all_records.extend(_build_roadmap_blueprint_samples(roadmaps, rng, target_count=1400))
-    all_records.extend(_build_topic_workspace_samples(roadmaps, scraped_docs, rng, target_count=750))
-    all_records.extend(_build_rag_qa_and_abstention_samples(roadmaps, scraped_docs, rng, target_count=750))
+    all_records.extend(_build_tool_calling_samples(roadmaps, scraped_docs, rng, target_count=1500))
+    all_records.extend(_build_roadmap_blueprint_samples(roadmaps, rng, target_count=1800))
+    all_records.extend(_build_topic_workspace_samples(roadmaps, scraped_docs, rng, target_count=850))
+    all_records.extend(_build_rag_qa_and_abstention_samples(roadmaps, scraped_docs, rng, target_count=850))
     all_records.extend(_build_progress_and_mastery_samples(roadmaps, rng, target_count=600))
-    all_records.extend(_build_roman_urdu_samples(roadmaps, scraped_docs, rng, target_count=1400))
-    all_records.extend(_build_general_mentor_and_coding_samples(roadmaps, rng, target_count=800))
-    all_records.extend(_build_bilingual_conversation_and_nlu_samples(roadmaps, rng, target_count=900))
+    all_records.extend(_build_general_mentor_and_coding_samples(roadmaps, rng, target_count=900))
+    all_records.extend(_build_english_conversation_and_nlu_samples(roadmaps, rng, target_count=550))
 
     validation = validate_dataset(all_records)
     if validation["error_count"] > 0:

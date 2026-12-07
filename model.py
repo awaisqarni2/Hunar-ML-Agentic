@@ -27,14 +27,16 @@ os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_REPO_ID = "awais22/hunar-qwen2.5-3b-career-coach"
+DEFAULT_REPO_ID = "awais22/hunar-qwen3-4b-career-coach-kaggle"
 DEFAULT_GITHUB_REPO = "https://github.com/awaisqarni2/Hunar-ML-Agentic.git"
 
 MODEL_MAP = {
+    "4b": "unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit",
     "1.5b": "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit",
     "3b": "unsloth/Qwen2.5-3B-Instruct-bnb-4bit",
     "7b": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
 }
+_THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
 URL_RE = re.compile(r'https?://[^\s)\]}\x22\x27>,;]+')
 TOOL_CALL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
@@ -178,13 +180,16 @@ def _run_benchmark(model, tokenizer, samples: list[dict[str, Any]], tag: str) ->
             if m["role"] == "user":
                 user_blob += "\n" + m["content"]
 
-        prompt_str = tokenizer.apply_chat_template(prompt_msgs, tokenize=False, add_generation_prompt=True)
+        try:
+            prompt_str = tokenizer.apply_chat_template(prompt_msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        except TypeError:
+            prompt_str = tokenizer.apply_chat_template(prompt_msgs, tokenize=False, add_generation_prompt=True)
         inputs = tokenizer([prompt_str], return_tensors="pt").to("cuda")
         t0 = time.perf_counter()
         with torch.inference_mode():
             outputs = model.generate(
                 **inputs,
-                max_new_tokens=1800,
+                max_new_tokens=2400,
                 do_sample=False,
                 temperature=None,
                 top_p=None,
@@ -193,7 +198,7 @@ def _run_benchmark(model, tokenizer, samples: list[dict[str, Any]], tag: str) ->
             )
         dt = time.perf_counter() - t0
         gen_ids = outputs[0][inputs["input_ids"].shape[1] :]
-        pred = tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
+        pred = _THINK_RE.sub("", tokenizer.decode(gen_ids, skip_special_tokens=True)).strip()
         latencies.append(dt)
         tok_total += len(gen_ids)
         time_total += max(1e-6, dt)
@@ -339,10 +344,10 @@ def cmd_train(args: argparse.Namespace) -> None:
 
     model = FastLanguageModel.get_peft_model(
         model,
-        r=16,
+        r=32,
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         lora_alpha=32,
-        lora_dropout=0.08,
+        lora_dropout=0.05,
         bias="none",
         use_gradient_checkpointing="unsloth",
         random_state=42,
@@ -352,7 +357,13 @@ def cmd_train(args: argparse.Namespace) -> None:
     val_ds = Dataset.from_list([{"messages": r["messages"]} for r in val_rows])
 
     def _fmt(batch):
-        return {"text": [tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=False) for m in batch["messages"]]}
+        texts = []
+        for m in batch["messages"]:
+            try:
+                texts.append(tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=False, enable_thinking=False))
+            except TypeError:
+                texts.append(tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=False))
+        return {"text": texts}
 
     train_fmt = train_ds.map(_fmt, batched=True, remove_columns=train_ds.column_names)
     val_fmt = val_ds.map(_fmt, batched=True, remove_columns=val_ds.column_names)
@@ -372,7 +383,7 @@ def cmd_train(args: argparse.Namespace) -> None:
             gradient_accumulation_steps=8,
             warmup_steps=15,
             num_train_epochs=args.epochs,
-            learning_rate=8e-5,
+            learning_rate=1e-4,
             fp16=not is_bfloat16_supported(),
             bf16=is_bfloat16_supported(),
             logging_steps=25,
@@ -418,19 +429,28 @@ def cmd_train(args: argparse.Namespace) -> None:
     (work_dir / "eval_comparison.json").write_text(json.dumps({"baseline": baseline, "finetuned": finetuned}, indent=2), encoding="utf-8")
     print("Fine-Tuned:", json.dumps(finetuned, indent=2))
 
-    lora_dir = work_dir / "hunar_qwen_lora"
+    import shutil
+
+    lora_dir = work_dir / "hunar_qwen3_4b_lora"
     model.save_pretrained(str(lora_dir))
     tokenizer.save_pretrained(str(lora_dir))
 
-    gguf_base = work_dir / "hunar_qwen_gguf"
-    model.save_pretrained_gguf(str(gguf_base), tokenizer, quantization_method="q4_k_m")
-    gguf_files = sorted(work_dir.rglob("*.Q4_K_M.gguf"))
+    gguf_out_dir = work_dir / "hunar_qwen3_4b_gguf"
+    gguf_out_dir.mkdir(parents=True, exist_ok=True)
+    gguf_tmp = Path("/tmp/hunar_qwen3_4b_gguf")
+    shutil.rmtree(gguf_tmp, ignore_errors=True)
+    gguf_tmp.mkdir(parents=True, exist_ok=True)
+    model.save_pretrained_gguf(str(gguf_tmp), tokenizer, quantization_method="q4_k_m")
+    for gf in sorted(gguf_tmp.rglob("*.Q4_K_M.gguf")):
+        shutil.copy2(gf, gguf_out_dir / gf.name)
+    shutil.rmtree(gguf_tmp, ignore_errors=True)
+    gguf_files = sorted(gguf_out_dir.glob("*.Q4_K_M.gguf"))
     if gguf_files:
-        mf_path = gguf_files[0].parent / "Modelfile"
+        mf_path = gguf_out_dir / "Modelfile"
         if not mf_path.exists():
             mf_path.write_text(
-                f'FROM ./{gguf_files[0].name}\nPARAMETER temperature 0.25\nPARAMETER num_ctx 3072\n'
-                'SYSTEM "You are Hunar, a Multi-Agent Career Coach."\n',
+                f'FROM ./{gguf_files[0].name}\nPARAMETER temperature 0.2\nPARAMETER num_ctx 4096\n'
+                'SYSTEM "You are Hunar, a Multi-Agent Career Coach. Use <tool_call> for tools, cite only verified RAG URLs, and respond in clear English."\n',
                 encoding="utf-8",
             )
     print("Saved LoRA + GGUF inside:", work_dir)
@@ -448,9 +468,11 @@ def cmd_upload(args: argparse.Namespace) -> None:
     api = HfApi()
     api.create_repo(repo_id=args.repo_id, repo_type="model", private=args.private, exist_ok=True)
 
-    lora_dir = work_dir / "hunar_qwen_lora"
+    lora_dir = work_dir / "hunar_qwen3_4b_lora"
+    if not lora_dir.exists():
+        lora_dir = work_dir / "hunar_qwen_lora"
     if lora_dir.exists():
-        api.upload_folder(folder_path=str(lora_dir), repo_id=args.repo_id, repo_type="model", commit_message="Upload Hunar-Qwen LoRA")
+        api.upload_folder(folder_path=str(lora_dir), repo_id=args.repo_id, repo_type="model", commit_message="Upload Hunar-Qwen3-4B LoRA")
 
     gguf_files = sorted(work_dir.rglob("*.Q4_K_M.gguf"))
     if gguf_files:
@@ -510,10 +532,10 @@ def cmd_serve(args: argparse.Namespace) -> None:
     app = FastAPI(title="Hunar-Qwen Viva Server")
 
     class ChatReq(BaseModel):
-        model: str = "hunar-qwen-3b"
+        model: str = "hunar-qwen3-4b"
         messages: list[dict]
         temperature: float | None = 0.2
-        max_tokens: int | None = 1800
+        max_tokens: int | None = 2400
 
     @app.get("/health")
     def health():
@@ -521,7 +543,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
 
     @app.get("/v1/models")
     def models():
-        return {"object": "list", "data": [{"id": "hunar-qwen-3b", "object": "model"}]}
+        return {"object": "list", "data": [{"id": "hunar-qwen3-4b", "object": "model"}]}
 
     def _sanitize_messages(raw_messages: list[dict]) -> list[dict]:
         cleaned = []
@@ -538,7 +560,10 @@ def cmd_serve(args: argparse.Namespace) -> None:
     def chat_completions(req: ChatReq):
         try:
             msgs = _sanitize_messages(req.messages)
-            prompt_str = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            try:
+                prompt_str = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+            except TypeError:
+                prompt_str = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
             max_in_len = max(512, int(args.max_seq_length) - 256)
             inputs = tokenizer(
                 [prompt_str],
@@ -548,7 +573,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
             ).to("cuda")
             temp = float(req.temperature if req.temperature is not None else 0.0)
             gen_kwargs: dict[str, Any] = {
-                "max_new_tokens": min(int(req.max_tokens or 1024), 1800),
+                "max_new_tokens": min(int(req.max_tokens or 1024), 3072),
                 "repetition_penalty": 1.08,
                 "pad_token_id": tokenizer.eos_token_id,
             }
@@ -561,7 +586,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
                 with torch.inference_mode():
                     outputs = model.generate(**inputs, **gen_kwargs)
             gen_ids = outputs[0][inputs["input_ids"].shape[1] :]
-            content = tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
+            content = _THINK_RE.sub("", tokenizer.decode(gen_ids, skip_special_tokens=True)).strip()
             return {
                 "id": "hunar-viva-1",
                 "object": "chat.completion",
@@ -609,10 +634,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Hunar-Qwen2.5 Training, HF Upload & Viva Server CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_train = sub.add_parser("train", help="Fine-tune Qwen2.5 via QLoRA, benchmark, and export GGUF")
-    p_train.add_argument("--model-size", choices=tuple(MODEL_MAP), default="3b")
+    p_train = sub.add_parser("train", help="Fine-tune Qwen3-4B via QLoRA, benchmark, and export Q4_K_M GGUF")
+    p_train.add_argument("--model-size", choices=tuple(MODEL_MAP), default="4b")
     p_train.add_argument("--epochs", type=int, default=1)
-    p_train.add_argument("--max-seq-length", type=int, default=3072)
+    p_train.add_argument("--max-seq-length", type=int, default=4096)
     p_train.add_argument("--work-dir", default="/kaggle/working")
     p_train.add_argument("--hf-blend", action="store_true", help="Optionally blend external Hermes tool samples")
 
@@ -623,14 +648,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_srv = sub.add_parser("serve", help="Load fine-tuned model from HF and serve OpenAI-compatible API")
     p_srv.add_argument("--repo-id", default=DEFAULT_REPO_ID)
-    p_srv.add_argument("--max-seq-length", type=int, default=3072)
+    p_srv.add_argument("--max-seq-length", type=int, default=4096)
     p_srv.add_argument("--port", type=int, default=8000)
     p_srv.add_argument("--tunnel", action="store_true", help="Expose via free trycloudflare.com tunnel")
 
     p_all = sub.add_parser("all", help="Run train followed by upload")
-    p_all.add_argument("--model-size", choices=tuple(MODEL_MAP), default="3b")
+    p_all.add_argument("--model-size", choices=tuple(MODEL_MAP), default="4b")
     p_all.add_argument("--epochs", type=int, default=1)
-    p_all.add_argument("--max-seq-length", type=int, default=3072)
+    p_all.add_argument("--max-seq-length", type=int, default=4096)
     p_all.add_argument("--work-dir", default="/kaggle/working")
     p_all.add_argument("--repo-id", default=DEFAULT_REPO_ID)
     p_all.add_argument("--hf-blend", action="store_true", help="Optionally blend external Hermes tool samples")

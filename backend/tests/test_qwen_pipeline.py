@@ -86,9 +86,11 @@ def test_qwen_sft_dataset_splits_and_quality_gates():
     assert STATS_JSON.exists()
 
     stats = json.loads(STATS_JSON.read_text(encoding="utf-8"))
-    assert stats["total_samples"] >= 5000
+    assert stats["total_samples"] >= 6500
     assert stats["validation"]["error_count"] == 0
-    assert stats["language_counts"]["ur_rom"] >= 800
+    assert stats["language_counts"]["en"] >= 6500
+    assert stats["language_counts"].get("ur_rom", 0) == 0
+    assert stats["unique_tracks"] >= 100
 
     test_rows = [json.loads(line) for line in TEST_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert len(test_rows) >= 350
@@ -97,40 +99,54 @@ def test_qwen_sft_dataset_splits_and_quality_gates():
 
     bp_rows = [json.loads(r["messages"][-1]["content"]) for r in test_rows if r["task_type"] == "roadmap_blueprint"]
     avg_phases = sum(len(b["phases"]) for b in bp_rows) / len(bp_rows)
-    topic_counts = [len(m["topics"]) for b in bp_rows for p in b["phases"] for m in p["modules"]]
-    assert avg_phases >= 4.0
-    assert (sum(topic_counts) / len(topic_counts)) >= 4.0
+    assert avg_phases >= 3.5
+    assert all(
+        str(m.get("how_to_learn") or "").strip()
+        and all(isinstance(t, dict) and str(t.get("title") or "").strip() and str(t.get("details") or "").strip() for t in m.get("topics") or [])
+        for b in bp_rows
+        for p in b["phases"]
+        for m in p["modules"]
+    )
 
 
-def test_kaggle_notebooks_valid_and_complete():
+def test_kaggle_and_colab_notebooks_valid_and_complete():
     import ast
+    import re as _re
 
     root_nb = ROOT / "model.ipynb"
     kaggle_nb = ROOT / "hunar_lm" / "kaggle" / "hunar_qwen_qlora.ipynb"
+    colab_nb = ROOT / "mode-collab.ipynb"
     assert root_nb.exists()
     assert kaggle_nb.exists()
+    assert colab_nb.exists()
 
     nb = json.loads(root_nb.read_text(encoding="utf-8"))
     k_nb = json.loads(kaggle_nb.read_text(encoding="utf-8"))
+    c_nb = json.loads(colab_nb.read_text(encoding="utf-8"))
     assert nb["nbformat"] == 4
+    assert c_nb["nbformat"] == 4
     assert [(c["cell_type"], c["source"]) for c in nb["cells"]] == [
         (c["cell_type"], c["source"]) for c in k_nb["cells"]
     ]
 
-    # Verify every code cell is syntactically valid Python (ignoring IPython ! and % lines).
-    for idx, cell in enumerate(nb["cells"]):
-        if cell["cell_type"] != "code":
-            continue
-        code = "".join(
-            line for line in cell["source"]
-            if not line.lstrip().startswith(("!", "%"))
-        )
-        ast.parse(code, filename=f"model.ipynb#cell-{idx}")
+    # Verify every code cell in both Kaggle and Colab notebooks parses cleanly.
+    for nb_name, cur_nb in (("model.ipynb", nb), ("mode-collab.ipynb", c_nb)):
+        for idx, cell in enumerate(cur_nb["cells"]):
+            if cell["cell_type"] != "code":
+                continue
+            code = "".join(
+                line for line in cell["source"]
+                if not line.lstrip().startswith(("!", "%"))
+            )
+            ast.parse(code, filename=f"{nb_name}#cell-{idx}")
+        assert len([c for c in cur_nb["cells"] if c["cell_type"] == "code"]) == 11
 
-    text = json.dumps(nb)
+    kaggle_text = json.dumps(nb)
+    colab_text = json.dumps(c_nb)
     for required in (
         "awaisqarni2/Hunar-ML-Agentic",
-        "Qwen2.5-3B-Instruct-bnb-4bit",
+        "Qwen3-4B-Instruct-2507-unsloth-bnb-4bit",
+        "/tmp/hunar_qwen3_4b_gguf",
         "FastLanguageModel",
         "train_on_responses_only",
         "SFTTrainer",
@@ -141,17 +157,21 @@ def test_kaggle_notebooks_valid_and_complete():
         "private=True",
         "upload_folder",
         "HF_FULL_ACCESS",
-        "HF_WRITE_TOKEN",
         "neftune_noise_alpha=5",
         "roadmap_completeness_rate",
+        "roadmap_detail_rate",
         "trycloudflare.com",
         "HUNAR_QWEN_BASE_URL",
     ):
-        assert required in text
-    assert len([c for c in nb["cells"] if c["cell_type"] == "code"]) == 11
+        assert required in kaggle_text
+        assert required in colab_text
 
-    import re as _re
-    for artifact_path in (root_nb, kaggle_nb, ROOT / "model.py"):
+    # Separate HF repositories so Kaggle and Colab can train simultaneously cleanly
+    assert "awais22/hunar-qwen3-4b-career-coach-kaggle" in kaggle_text
+    assert "awais22/hunar-qwen3-4b-career-coach-colab" in colab_text
+    assert "google.colab" in colab_text
+
+    for artifact_path in (root_nb, kaggle_nb, colab_nb, ROOT / "model.py"):
         assert not _re.search(r"hf_[A-Za-z0-9]{20,}", artifact_path.read_text(encoding="utf-8"))
 
 

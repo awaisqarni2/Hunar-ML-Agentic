@@ -177,6 +177,8 @@ def spec_intent(text):
         return INTENT_UNCLEAR
     if is_topic_tutor_question(text):
         return INTENT_GENERAL_CHAT
+    if is_obvious_greeting(text):
+        return INTENT_GENERAL_CHAT
     # "mark the first task done" is a MARK_DONE even though the
     # words are not adjacent — the verb + "done" together say it.
     if "mark" in lowered and "done" in lowered:
@@ -399,6 +401,7 @@ _ROADMAP_WORDS = (
     "roadmap", "road map", "study plan", "learning plan",
     "career path", "make me a plan", "build me a plan",
     "create a roadmap", "plan for", "i want to learn ", "want to learn ",
+    "help me learn ",
 )
 
 
@@ -492,28 +495,39 @@ def is_role_topic_question(text):
                for pattern in _ROLE_QUESTION_RES)
 
 
-_OBVIOUS_GREETING_RE = re.compile(
-    r"^\s*(?:"
-    r"hi+|hello+|hey+|hlo+|yo+|sup+|"
+_GREETING_PHRASE = (
+    r"(?:"
+    r"hi+|hello+|hey+|hlo+|yo+|sup+|greetings|"
     r"how\s+(?:are|r)\s+(?:you|u)(?:\s+today|\s+doing)?|"
+    r"how(?:'s|\s+is)\s+it\s+going|"
     r"what(?:'s|\s+is)\s+up|"
     r"who\s+are\s+you|what\s+can\s+you\s+do|"
     r"good\s+(?:morning|afternoon|evening|night)|"
     r"thanks?(?:\s+you|\s+a\s+lot)?|thank\s+you(?:\s+so\s+much)?|"
     r"bye+|goodbye|see\s+you|"
-    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum|"
+    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum(?:\s+assalam)?|"
     r"(?:ap|aap)\s+(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen|h)|"
     r"(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen)|"
     r"(?:kya|kia)\s+(?:haal|hal)(?:\s+(?:hai|h|hain|chaal))?|"
     r"(?:sab\s+)?(?:theek|thik)\s+(?:ho|hai|hain)|"
     r"shukriya|jazakallah|allah\s+hafiz|khuda\s+hafiz"
-    r")[\s?!.,]*$",
+    r")"
+)
+_GREETING_ADDRESS = r"(?:\s+(?:hunar|there|bhai|yaar|yar|sir|bro|friend))?"
+_OBVIOUS_GREETING_RE = re.compile(
+    rf"^\s*{_GREETING_PHRASE}{_GREETING_ADDRESS}(?:[\s,!?.-]+{_GREETING_PHRASE}{_GREETING_ADDRESS}){{0,3}}[\s?!.,]*$",
     re.IGNORECASE,
 )
 
+
+def is_obvious_greeting(text):
+    """True for single or compound casual greetings in English or Roman Urdu."""
+    return bool(_OBVIOUS_GREETING_RE.match((text or "").strip()))
+
 _PLANNING_SIGNALS = (
     "roadmap", "study plan", "learning plan", "become", "transition", "switch to",
-    "curriculum", "career path", "i want to learn ", "build a plan", "make a plan",
+    "curriculum", "career path", "i want to learn ", "help me learn ",
+    "build a plan", "make a plan",
 )
 
 _GENERAL_TECH_SIGNALS = (

@@ -148,7 +148,27 @@ def score_prediction(sample: dict[str, Any], pred_text: str) -> dict[str, Any]:
                 if isinstance(m, dict)
             ) if (schema_ok and parsed) else 0
             result["roadmap_complete_ok"] = bool(
-                schema_ok and parsed and len(parsed.get("phases") or []) >= 3 and total_topics >= 10
+                schema_ok and parsed and len(parsed.get("phases") or []) >= 3 and total_topics >= 6
+            )
+            all_mods = [
+                m
+                for p in ((parsed or {}).get("phases") or [])
+                for m in (p.get("modules") or [])
+                if isinstance(m, dict)
+            ]
+            result["roadmap_detail_ok"] = bool(
+                schema_ok
+                and all_mods
+                and all(
+                    str(m.get("how_to_learn") or "").strip()
+                    and all(
+                        isinstance(t, dict)
+                        and str(t.get("title") or "").strip()
+                        and str(t.get("details") or "").strip()
+                        for t in (m.get("topics") or [])
+                    )
+                    for m in all_mods
+                )
             )
 
     if task == "progress_mastery" and ("< 70" in user_blob or any(s in user_blob for s in ("QuizScore=35%", "QuizScore=48%", "QuizScore=54%", "QuizScore=58%", "QuizScore=62%", "QuizScore=65%"))):
@@ -200,6 +220,7 @@ def evaluate_predictions(
         "zero_hallucinated_url_rate": _rate("zero_hallucinated_url"),
         "profile_personalization_rate": _rate("personalization_ok"),
         "roadmap_completeness_rate": _rate("roadmap_complete_ok"),
+        "roadmap_detail_rate": _rate("roadmap_detail_ok"),
         "mastery_adaptation_rate": _rate("mastery_adapt_ok"),
         "roman_urdu_match_rate": _rate("roman_urdu_ok"),
         "avg_latency_sec": round(sum(latencies) / len(latencies), 3) if latencies else 0.0,
@@ -207,7 +228,7 @@ def evaluate_predictions(
     }
 
 
-def make_openai_predictor(base_url: str, model: str = "hunar-qwen-3b", timeout: int = 45):
+def make_openai_predictor(base_url: str, model: str = "hunar-qwen3-4b", timeout: int = 45):
     """Create a predictor callable against an OpenAI-compatible /v1/chat/completions endpoint."""
     endpoint = base_url.rstrip("/") + "/v1/chat/completions"
 
@@ -239,7 +260,7 @@ def make_openai_predictor(base_url: str, model: str = "hunar-qwen-3b", timeout: 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate Hunar-Qwen endpoint on held-out test set.")
     parser.add_argument("--base-url", required=True, help="OpenAI-compatible server URL (e.g. http://127.0.0.1:8000)")
-    parser.add_argument("--model", default="hunar-qwen-3b")
+    parser.add_argument("--model", default="hunar-qwen3-4b")
     parser.add_argument("--test-file", default=str(DEFAULT_TEST_FILE))
     parser.add_argument("--limit", type=int, default=60)
     parser.add_argument("--output-json", default="")

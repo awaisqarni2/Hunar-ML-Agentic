@@ -84,6 +84,7 @@ from .supervisor import (
     decide_route,
     detect_language,
     is_obvious_general_chat,
+    is_obvious_greeting,
     is_role_topic_question,
     is_topic_tutor_question,
     spec_intent,
@@ -91,6 +92,8 @@ from .supervisor import (
 from .tracker import handle_tasks_progress
 
 _SUPERVISOR = Supervisor()
+
+_HUNAR_OFFLINE_REPLY = "Hunar is offline... Try Later"
 
 _GENERAL_EN = (
     "I can help with your learning plan. Ask me for a roadmap, "
@@ -370,6 +373,15 @@ def node_supervisor(state):
         state["language"] = detect_language(text)
         _models.log_agent(user, "supervisor", "route", INTENT_ROADMAP)
         return state
+    if (
+        is_obvious_greeting(text)
+        or is_topic_tutor_question(text)
+        or is_role_topic_question(text)
+    ):
+        state["intent"] = INTENT_GENERAL
+        state["language"] = detect_language(text)
+        _models.log_agent(user, "supervisor", "route", INTENT_GENERAL)
+        return state
     # Spec routing first: sticky agent, onboarding gate, intent map.
     # The conversation state lives in the database (see
     # agents/conversation.py), so a refresh never loses it; a
@@ -385,6 +397,11 @@ def node_supervisor(state):
     lowered = (text or "").lower()
     conv_state = get_conversation_state(user, session=session)
     spec = spec_intent(text)
+    if is_obvious_general_chat(text) and spec == "GENERAL_CHAT":
+        state["intent"] = INTENT_GENERAL
+        state["language"] = detect_language(text)
+        _models.log_agent(user, "supervisor", "route", INTENT_GENERAL)
+        return state
     become_ask = spec == "UPDATE_PROFILE" and any(
         word in lowered for word in ("become", "learn", "want to be",
                                      "want to become"))
@@ -572,14 +589,55 @@ def node_respond(state):
                               "a roadmap, today's tasks, or your "
                               "progress?")
         return state
+
+    # Fast live Hunar-Qwen path: skip extra chat_brain / Tavily / progress calls
+    # before calling run_qwen_agent_turn. If Hunar-Qwen is unreachable or returns
+    # empty, return the strict offline notice with zero canned corpus fallback.
+    from hunar_ml.llama_client import qwen_base_url, qwen_model_name
+
+    if qwen_base_url():
+        recent_msgs = list(_recent_messages(user, limit=4, session=_session_from_state(state)))
+        qwen_history = [
+            {
+                "role": "user" if message.role == "user" else "assistant",
+                "content": (message.text or "").strip()[:300],
+            }
+            for message in recent_msgs
+            if (message.text or "").strip()
+        ]
+        try:
+            from .qwen_agent_runtime import run_qwen_agent_turn
+
+            qwen_out = run_qwen_agent_turn(state["text"], user=user, history=qwen_history)
+            q_reply = str((qwen_out or {}).get("reply") or "").strip()
+            if q_reply:
+                state["reply"] = q_reply
+                state["answered_by"] = {
+                    "provider": "hunar_qwen",
+                    "model": qwen_model_name(),
+                    "label": "Hunar-Qwen",
+                }
+                merged_sources = []
+                seen_src = set()
+                for ev in (qwen_out or {}).get("rag_evidence") or []:
+                    u = ev.get("url")
+                    if u and u not in seen_src:
+                        seen_src.add(u)
+                        merged_sources.append({"title": ev.get("title") or u, "url": u})
+                state["sources"] = merged_sources
+                state["llm_error"] = False
+                state["offline"] = False
+                return state
+        except Exception:
+            pass
+        state["reply"] = _HUNAR_OFFLINE_REPLY
+        state["answered_by"] = None
+        state["sources"] = []
+        state["llm_error"] = True
+        state["offline"] = True
+        return state
+
     # Context for the model: who the user is and what they are learning.
-    # (get_profile creates the row with defaults when there is none.)
-    # This is the chat memory: the profile (goal, level, skills), a
-    # one-line summary of the active roadmap, AND the last ~10 chat
-    # messages, so a follow-up ("what was my goal?", "and after
-    # that?") is answered from what the user already said instead of
-    # from a blank slate. Without a provider the canned reply below
-    # is used, exactly as before.
     profile = _models.get_profile(user)
     roadmap = _models.active_roadmap(user)
     thinking_level = (state.get("thinking_level") or "medium").lower()
@@ -594,40 +652,41 @@ def node_respond(state):
     web_future = None
     web_pool = None
     extract_markdown_sources = None
-    try:
-        from concurrent.futures import ThreadPoolExecutor
-        from .chat_brain import analyze_message, extract_markdown_sources, live_web_context
+    if not is_obvious_greeting(state["text"]):
+        try:
+            from concurrent.futures import ThreadPoolExecutor
+            from .chat_brain import analyze_message, extract_markdown_sources, live_web_context
 
-        brain = analyze_message(
-            user, state["text"], profile=profile, has_roadmap=(roadmap is not None),
-        )
-        mood = brain.get("sentiment") or "neutral"
-        need = brain.get("underlying_need") or ""
-        if mood != "neutral" or need:
-            sentiment_note = (
-                f"\nUser sentiment: {mood}. "
-                + (f"Underlying need: {need}. " if need else "")
-                + "Adapt your formal coaching tone to match their state."
+            brain = analyze_message(
+                user, state["text"], profile=profile, has_roadmap=(roadmap is not None),
             )
-        p_upd = brain.get("profile_updates") or {}
-        if any(p_upd.get(k) for k in ("goal", "skills", "daily_minutes", "level", "about")):
-            tools.update_user_profile_from_intake(
-                user.id,
-                goal=p_upd.get("goal") or None,
-                skills=p_upd.get("skills") or None,
-                daily_minutes=p_upd.get("daily_minutes"),
-                level=p_upd.get("level") or None,
-                about=p_upd.get("about") or None,
-            )
-        if brain.get("needs_live_info"):
-            web_pool = ThreadPoolExecutor(max_workers=1)
-            web_future = web_pool.submit(
-                live_web_context,
-                brain.get("search_query") or state["text"],
-                2 if thinking_level == "lite" else 4,
-            )
-    except Exception:
-        extract_markdown_sources = None
+            mood = brain.get("sentiment") or "neutral"
+            need = brain.get("underlying_need") or ""
+            if mood != "neutral" or need:
+                sentiment_note = (
+                    f"\nUser sentiment: {mood}. "
+                    + (f"Underlying need: {need}. " if need else "")
+                    + "Adapt your formal coaching tone to match their state."
+                )
+            p_upd = brain.get("profile_updates") or {}
+            if any(p_upd.get(k) for k in ("goal", "skills", "daily_minutes", "level", "about")):
+                tools.update_user_profile_from_intake(
+                    user.id,
+                    goal=p_upd.get("goal") or None,
+                    skills=p_upd.get("skills") or None,
+                    daily_minutes=p_upd.get("daily_minutes"),
+                    level=p_upd.get("level") or None,
+                    about=p_upd.get("about") or None,
+                )
+            if brain.get("needs_live_info"):
+                web_pool = ThreadPoolExecutor(max_workers=1)
+                web_future = web_pool.submit(
+                    live_web_context,
+                    brain.get("search_query") or state["text"],
+                    2 if thinking_level == "lite" else 4,
+                )
+        except Exception:
+            extract_markdown_sources = None
 
     goal = profile.goal or "not set yet"
     level = profile.level or "not set yet"
@@ -643,57 +702,13 @@ def node_respond(state):
             pass  # progress is a bonus, not needed for the reply
     recent_msgs = list(_recent_messages(user, limit=10, session=_session_from_state(state)))
     history_lines = []
-    qwen_history = []
     for message in recent_msgs:
         who = "User" if message.role == "user" else "Hunar"
         snippet = (message.text or "")[:_HISTORY_LINE_CHARS]
         history_lines.append(f"{who}: {snippet}")
-    for message in recent_msgs[-4:]:
-        if (message.text or "").strip():
-            qwen_history.append({
-                "role": "user" if message.role == "user" else "assistant",
-                "content": (message.text or "").strip()[:350],
-            })
     history = "\n".join(history_lines) or "(no earlier messages)"
     lang_note = ("Reply in Urdu (Urdu script)." if language == "ur"
                  else "Reply in English.")
-
-    # When fine-tuned Hunar-Qwen is active (HUNAR_QWEN_BASE_URL), run its
-    # full RAG + <tool_call> agent loop directly without blocking 8s on Tavily first.
-    qwen_attempted = False
-    try:
-        from hunar_ml.llama_client import qwen_base_url, qwen_model_name
-
-        if qwen_base_url():
-            qwen_attempted = True
-            from .qwen_agent_runtime import run_qwen_agent_turn
-
-            qwen_out = run_qwen_agent_turn(state["text"], user=user, history=qwen_history)
-            if qwen_out and str(qwen_out.get("reply") or "").strip():
-                if web_future is not None:
-                    web_future.cancel()
-                if web_pool is not None:
-                    web_pool.shutdown(wait=False)
-                q_reply = str(qwen_out["reply"]).strip()
-                state["reply"] = q_reply
-                state["answered_by"] = {
-                    "provider": "hunar_qwen",
-                    "model": qwen_model_name(),
-                    "label": "Hunar-Qwen",
-                }
-                merged_sources = list(web_sources or [])
-                seen_src = {s.get("url") for s in merged_sources if isinstance(s, dict)}
-                for ev in qwen_out.get("rag_evidence") or []:
-                    u = ev.get("url")
-                    if u and u not in seen_src:
-                        seen_src.add(u)
-                        merged_sources.append({"title": ev.get("title") or u, "url": u})
-                state["sources"] = merged_sources
-                state["llm_error"] = False
-                state["offline"] = False
-                return state
-    except Exception:
-        pass
 
     if web_future is not None:
         try:
@@ -737,41 +752,35 @@ def node_respond(state):
         "follow-up questions, e.g. what the user already told you):\n"
         f"{history}"
     )
-    # If Qwen already ran and failed/returned empty, go straight to local HunarML
-    # instead of re-calling Qwen a second time and burning another full HTTP timeout.
-    if qwen_attempted:
-        try:
-            from hunar_ml.generator import LABEL, MODEL_ID, PROVIDER_ID, generate_text
+    try:
+        from .llm import ask_llm_with_source, llm_error_stamp
 
-            text = generate_text(state["text"], system=system, role=llm_role)
-            if text:
-                provider, model, label = PROVIDER_ID, MODEL_ID, LABEL
-            else:
-                provider = model = label = None
-            stamp_before = stamp_after = None
-        except Exception:
-            text, provider, model, label = None, None, None, None
-            stamp_before = stamp_after = None
-    else:
+        stamp_before = llm_error_stamp()
+        llm_kwargs = {"system": system, "role": llm_role}
+        if requested_model:
+            llm_kwargs["model_override"] = requested_model
+        if thinking_level != "medium":
+            llm_kwargs["thinking_level"] = thinking_level
         try:
-            from .llm import ask_llm_with_source, llm_error_stamp
+            text, provider, model, label = ask_llm_with_source(
+                state["text"], **llm_kwargs)
+        except TypeError:
+            text, provider, model, label = ask_llm_with_source(
+                state["text"], system=system, role=llm_role)
+        stamp_after = llm_error_stamp()
+    except Exception:
+        text, provider, model, label = None, None, None, None
+        stamp_before = stamp_after = None
 
-            stamp_before = llm_error_stamp()
-            llm_kwargs = {"system": system, "role": llm_role}
-            if requested_model:
-                llm_kwargs["model_override"] = requested_model
-            if thinking_level != "medium":
-                llm_kwargs["thinking_level"] = thinking_level
-            try:
-                text, provider, model, label = ask_llm_with_source(
-                    state["text"], **llm_kwargs)
-            except TypeError:
-                text, provider, model, label = ask_llm_with_source(
-                    state["text"], system=system, role=llm_role)
-            stamp_after = llm_error_stamp()
-        except Exception:
-            text, provider, model, label = None, None, None, None
-            stamp_before = stamp_after = None
+    # Reject unmocked local corpus fallback so live users never get raw corpus dumps.
+    if provider == "hunar_ml":
+        state["reply"] = _HUNAR_OFFLINE_REPLY
+        state["answered_by"] = None
+        state["sources"] = []
+        state["llm_error"] = False
+        state["offline"] = True
+        return state
+
     if text:
         state["reply"] = text
         state["answered_by"] = {"provider": provider, "model": model,
@@ -947,8 +956,14 @@ def _looks_like_setup_answer(stage, text):
     instead of being swallowed by it. The replace-or-keep
     confirmation and the sticky waits (cv_confirmation /
     weak_performance_offer / handoff_confirmation) are untouched:
-    they already fall through for non-answers and keep their row.
+    They already fall through for non-answers and keep their row.
     """
+    if (
+        is_obvious_greeting(text)
+        or is_topic_tutor_question(text)
+        or is_role_topic_question(text)
+    ):
+        return False
     if stage == "mode":
         return (_mode_from_text(text) is not None
                 or bool(_extract_named_goal(text)))
@@ -1276,84 +1291,64 @@ def run_chat(user, text, session=None, model=None, thinking_level="medium"):
             return {"reply": reply, "intent": INTENT_ROADMAP,
                     "roadmap": None, "answered_by": None,
                     "confirmation": None, "options": None}
-    # A roadmap EDIT in chat ("change milestone 2 title to X") is
-    # checked before intent routing: the supervisor classifies such
-    # a message GENERAL (no roadmap verb in it), so the roadmap node
-    # would never see it. _try_roadmap_edit returns None when the
-    # message is not an edit (or there is no roadmap to edit), and
-    # normal routing then runs untouched.
-    try:
-        from agents.roadmap import _try_roadmap_edit
+    # A roadmap EDIT / action command / link conversion is skipped for casual greetings.
+    if not is_obvious_greeting(text):
+        try:
+            from agents.roadmap import _try_roadmap_edit
 
-        edit_reply = _try_roadmap_edit(user, text, state["language"])
-    except Exception:
-        edit_reply = None
-    if edit_reply is not None:
-        _models.log_agent(user, "supervisor", "route", INTENT_ROADMAP)
-        return {"reply": edit_reply, "intent": INTENT_ROADMAP,
-                "roadmap": None, "answered_by": None,
-                "confirmation": None, "options": None}
-    # An ACTION command about something that already exists
-    # ("rename the second topic", "mark today's tasks done", "set
-    # my goal to X") is handled by the action layer (agents/
-    # actions.py) — the pattern parser offline, or the provider's
-    # tool calling when one is configured. handle_command returns
-    # None when the message is not a command, and normal routing
-    # then runs untouched. It runs AFTER the roadmap interview /
-    # confirmation checks above, so a build ask or a "Keep old"
-    # answer never lands here as an action.
-    # Cheap gate first: a plain question or tutor question is never
-    # a command, so it skips the action layer entirely — the old
-    # code ran try_llm_command (a full LLM tool call with all 30
-    # tool schemas) for EVERY message, including tutor questions,
-    # before the supervisor and respond calls even started. The
-    # gate is skipped when an action confirmation / clarification
-    # is waiting, so "yes" still answers it.
-    try:
-        from agents.actions import (
-            get_pending_action, handle_command, looks_command_shaped,
-        )
-
-        action_result = None
-        if looks_command_shaped(text) \
-                or get_pending_action(user) is not None:
-            action_result = handle_command(user, text, state["language"])
-    except Exception:
-        action_result = None
-    if action_result is not None:
-        action_reply, action_intent = action_result
-        _models.log_agent(user, "supervisor", "route", action_intent)
-        from .chat_brain import build_chat_actions
-        return {"reply": action_reply, "intent": action_intent,
-                "roadmap": None, "answered_by": None,
-                "confirmation": None, "options": None,
-                "actions": build_chat_actions(user, action_intent, text),
-                "llm_error": False, "offline": False}
-    # Convert a pasted link, YouTube video, or outline text directly into a Hunar roadmap.
-    try:
-        from .chat_brain import build_chat_actions, looks_like_roadmap_conversion
-
-        if looks_like_roadmap_conversion(text):
-            from .roadmap import convert_external_to_roadmap
-
-            conv_reply, conv_rm = convert_external_to_roadmap(
-                user, text, state["language"]
+            edit_reply = _try_roadmap_edit(user, text, state["language"])
+        except Exception:
+            edit_reply = None
+        if edit_reply is not None:
+            _models.log_agent(user, "supervisor", "route", INTENT_ROADMAP)
+            return {"reply": edit_reply, "intent": INTENT_ROADMAP,
+                    "roadmap": None, "answered_by": None,
+                    "confirmation": None, "options": None}
+        try:
+            from agents.actions import (
+                get_pending_action, handle_command, looks_command_shaped,
             )
-            if conv_reply is not None:
-                _models.log_agent(user, "roadmap", "convert", "external_source")
-                return {
-                    "reply": conv_reply,
-                    "intent": INTENT_ROADMAP,
-                    "roadmap": _roadmap_json(conv_rm),
-                    "answered_by": None,
-                    "confirmation": None,
-                    "options": None,
-                    "actions": build_chat_actions(user, INTENT_ROADMAP, text, roadmap=conv_rm),
-                    "llm_error": False,
-                    "offline": False,
-                }
-    except Exception:
-        pass
+
+            action_result = None
+            if looks_command_shaped(text) \
+                    or get_pending_action(user) is not None:
+                action_result = handle_command(user, text, state["language"])
+        except Exception:
+            action_result = None
+        if action_result is not None:
+            action_reply, action_intent = action_result
+            _models.log_agent(user, "supervisor", "route", action_intent)
+            from .chat_brain import build_chat_actions
+            return {"reply": action_reply, "intent": action_intent,
+                    "roadmap": None, "answered_by": None,
+                    "confirmation": None, "options": None,
+                    "actions": build_chat_actions(user, action_intent, text),
+                    "llm_error": False, "offline": False}
+        # Convert a pasted link, YouTube video, or outline text directly into a Hunar roadmap.
+        try:
+            from .chat_brain import build_chat_actions, looks_like_roadmap_conversion
+
+            if looks_like_roadmap_conversion(text):
+                from .roadmap import convert_external_to_roadmap
+
+                conv_reply, conv_rm = convert_external_to_roadmap(
+                    user, text, state["language"]
+                )
+                if conv_reply is not None:
+                    _models.log_agent(user, "roadmap", "convert", "external_source")
+                    return {
+                        "reply": conv_reply,
+                        "intent": INTENT_ROADMAP,
+                        "roadmap": _roadmap_json(conv_rm),
+                        "answered_by": None,
+                        "confirmation": None,
+                        "options": None,
+                        "actions": build_chat_actions(user, INTENT_ROADMAP, text, roadmap=conv_rm),
+                        "llm_error": False,
+                        "offline": False,
+                    }
+        except Exception:
+            pass
 
     # Normal routing: the LangGraph StateGraph first (same nodes,
     # same order, with the checkpointer remembering the turn); when

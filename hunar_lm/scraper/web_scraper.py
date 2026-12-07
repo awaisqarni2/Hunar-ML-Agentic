@@ -113,6 +113,33 @@ WIKIPEDIA_TARGETS: list[tuple[str, str, str]] = [
     ("cpp_dsa", "Data structure", "Data_structure"),
     ("cpp_dsa", "Algorithm", "Algorithm"),
     ("interview_prep", "Systems design", "Systems_design"),
+    # Management, Strategy, Operations & Finance
+    ("management", "Management", "Management"),
+    ("product_manager", "Product management", "Product_management"),
+    ("project_manager", "Project management", "Project_management"),
+    ("agile", "Agile software development", "Agile_software_development"),
+    ("agile", "Scrum (software development)", "Scrum_(software_development)"),
+    ("management", "Strategic management", "Strategic_management"),
+    ("management", "Lean Six Sigma", "Lean_Six_Sigma"),
+    ("supply_chain", "Supply chain management", "Supply_chain_management"),
+    ("finance", "Financial modeling", "Financial_modeling"),
+    ("finance", "Corporate finance", "Corporate_finance"),
+    ("accounting", "Financial accounting", "Financial_accounting"),
+    # Marketing, Sales, SEO & CRM
+    ("marketing", "Digital marketing", "Digital_marketing"),
+    ("seo", "Search engine optimization", "Search_engine_optimization"),
+    ("marketing", "Content marketing", "Content_marketing"),
+    ("marketing", "Copywriting", "Copywriting"),
+    ("sales", "Sales", "Sales"),
+    ("crm", "Customer relationship management", "Customer_relationship_management"),
+    ("negotiation", "Negotiation", "Negotiation"),
+    # Communication, Soft Skills & Design
+    ("communication", "Public speaking", "Public_speaking"),
+    ("soft_skills", "Emotional intelligence", "Emotional_intelligence"),
+    ("soft_skills", "Critical thinking", "Critical_thinking"),
+    ("technical_writing", "Technical writing", "Technical_writing"),
+    ("design", "Graphic design", "Graphic_design"),
+    ("video_editing", "Video editing", "Video_editing"),
 ]
 
 # Official docs & educational pages (parsed cleanly via HTMLParser).
@@ -162,7 +189,14 @@ OFFICIAL_DOC_TARGETS: list[tuple[str, str, str, str, str]] = [
     ("flutter", "Flutter Official Docs", "https://docs.flutter.dev/get-started/learn-flutter", "Flutter / Google", "CC BY 4.0"),
     ("python", "Python Functions & Control Flow", "https://docs.python.org/3/tutorial/controlflow.html", "Python Software Foundation", "PSF License"),
     ("python", "Python Errors & Exceptions", "https://docs.python.org/3/tutorial/errors.html", "Python Software Foundation", "PSF License"),
+    ("python", "Python Classes & OOP", "https://docs.python.org/3/tutorial/classes.html", "Python Software Foundation", "PSF License"),
     ("cloud", "AWS Well-Architected Overview", "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html", "AWS Docs", "Apache-2.0"),
+    ("agile", "Atlassian Agile Coach", "https://www.atlassian.com/agile", "Atlassian", "Public Educational"),
+    ("seo", "Google Search Central SEO Starter Guide", "https://developers.google.com/search/docs/fundamentals/seo-starter-guide", "Google Search Central", "CC BY 4.0"),
+    ("marketing", "HubSpot Marketing Resources", "https://blog.hubspot.com/marketing", "HubSpot", "Public Educational"),
+    ("sales", "HubSpot Sales Resources", "https://blog.hubspot.com/sales", "HubSpot", "Public Educational"),
+    ("ui_ux", "W3C Web Accessibility Introduction", "https://www.w3.org/WAI/fundamentals/accessibility-intro/", "W3C WAI", "W3C Document License"),
+    ("ui_ux", "Figma Learn Design Basics", "https://help.figma.com/hc/en-us/categories/360002051613", "Figma Help Center", "Public Educational"),
 ]
 
 
@@ -516,20 +550,24 @@ def run_scraper(max_workers: int = 8) -> dict[str, Any]:
         for entry in scraped_entries:
             fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
-    # Build cleaned unified KB v3 from existing 100 KB roadmaps + freshly scraped docs
-    if str(BACKEND_DIR) not in sys.path:
-        sys.path.insert(0, str(BACKEND_DIR))
-    from knowledge.kb_build import build_kb  # noqa: E402
+    # Build deeply researched Top 100 Skills unified KB + freshly scraped docs
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from hunar_lm.data.curricula import build_top100_roadmaps  # noqa: E402
 
-    raw_roadmaps, kb_report = build_kb()
+    raw_roadmaps = build_top100_roadmaps(scraped_docs=scraped_entries)
     cleaned_roadmaps = [clean_kb_roadmap(rm, scraped_docs=scraped_entries) for rm in raw_roadmaps]
 
     kb_payload = {
-        "version": "3.0",
+        "version": "4.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "roadmap_count": len(cleaned_roadmaps),
         "scraped_web_doc_count": len(scraped_entries),
-        "source_report": kb_report,
+        "source_report": {
+            "total_roadmaps": len(cleaned_roadmaps),
+            "domains": sorted({r.get("category", "General") for r in raw_roadmaps}),
+            "scraped_ok": sum(1 for r in manifest_rows if r["status"] == "ok"),
+        },
         "roadmaps": cleaned_roadmaps,
     }
     VERIFIED_KB_JSON.write_text(json.dumps(kb_payload, ensure_ascii=False, indent=2), encoding="utf-8")

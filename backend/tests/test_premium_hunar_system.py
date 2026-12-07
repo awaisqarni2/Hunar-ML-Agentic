@@ -429,11 +429,12 @@ def test_serving_code_has_gpu_lock_and_json_error_handler():
     assert "gpu_lock" in model_src
     assert "JSONResponse" in model_src
 
-    nb = json.loads((ROOT / "model.ipynb").read_text(encoding="utf-8"))
-    cell11 = "".join(nb["cells"][-1]["source"])
-    ast.parse(cell11, filename="cell_11")
-    assert "_GPU_LOCK" in cell11
-    assert "JSONResponse" in cell11
+    for nb_file in ("model.ipynb", "mode-collab.ipynb"):
+        nb = json.loads((ROOT / nb_file).read_text(encoding="utf-8"))
+        cell11 = "".join(nb["cells"][-1]["source"])
+        ast.parse(cell11, filename=f"{nb_file}_cell_11")
+        assert "_GPU_LOCK" in cell11
+        assert "JSONResponse" in cell11
 
 
 def test_clean_model_text_preserves_code_newlines_and_verified_parenthesized_urls():
@@ -533,9 +534,32 @@ def test_qwen_client_retries_once_on_transient_urlerror(monkeypatch):
 
 
 def test_schedule_math_deterministic_english_and_roman_urdu(monkeypatch):
+    from hunar_lm.serve.qwen_client import QwenUnavailable
+    from hunar_ml.llama_client import clear_qwen_health_cache
+
     monkeypatch.delenv("HUNAR_QWEN_BASE_URL", raising=False)
     monkeypatch.delenv("HUNAR_LM_SERVER_URL", raising=False)
+    clear_qwen_health_cache()
 
+    with pytest.raises(QwenUnavailable):
+        run_qwen_agent_turn(
+            "And how many hours per week would that take?",
+            user_profile={"goal": "Frontend Developer", "level": "Beginner", "skills": [], "daily_minutes": 60},
+            allow_live_scrape=False,
+        )
+
+    class ScheduleSpyClient:
+        def __init__(self):
+            self.calls = []
+
+        def chat(self, messages, *, tools=None, temperature=0.2, max_tokens=600):
+            self.calls.append({"messages": messages, "tools": tools, "max_tokens": max_tokens})
+            return {
+                "text": "Model answer using the verified schedule numbers.",
+                "tool_calls": [],
+            }
+
+    spy = ScheduleSpyClient()
     out_en = run_qwen_agent_turn(
         "And how many hours per week would that take?",
         history=[
@@ -543,19 +567,25 @@ def test_schedule_math_deterministic_english_and_roman_urdu(monkeypatch):
             {"role": "assistant", "content": "Your 84-day roadmap at 60 minutes per day covers 4 phases."},
         ],
         user_profile={"goal": "Frontend Developer", "level": "Beginner", "skills": [], "daily_minutes": 60},
+        client=spy,
         allow_live_scrape=False,
     )
     assert out_en["tool_calls"] == []
-    assert "7 hours per week" in out_en["reply"]
-    assert "84 hours" in out_en["reply"] or "84 total study hours" in out_en["reply"]
+    assert out_en["reply"] == "Model answer using the verified schedule numbers."
+    sys_en = spy.calls[-1]["messages"][0]["content"]
+    assert "weekly_hours=7 hours/week" in sys_en
+    assert "total_hours=84 hours" in sys_en
 
     out_ur = run_qwen_agent_turn(
         "Hafte mein kitne ghante lagayenge agar 90 minutes per day aur 60 days ka plan ho?",
         user_profile={"goal": "ML Engineer", "level": "Beginner", "skills": [], "daily_minutes": 90},
+        client=spy,
         allow_live_scrape=False,
     )
-    assert "10.5 hours/week" in out_ur["reply"]
-    assert "90 hours" in out_ur["reply"]
+    sys_ur = spy.calls[-1]["messages"][0]["content"]
+    assert "weekly_hours=10.5 hours/week" in sys_ur
+    assert "total_hours=90 hours" in sys_ur
+    assert out_ur["reply"] == "Model answer using the verified schedule numbers."
 
 
 def test_direct_mentor_code_request_auto_completes_missing_code_fence():
@@ -633,42 +663,96 @@ def test_v2_dataset_has_general_mentor_slice_and_no_generic_mcq_fillers():
 
 
 def test_casual_greetings_english_and_roman_urdu_never_hijack_or_attach_random_sources(monkeypatch):
+    from agents.conversation import set_conversation_state
     from agents.supervisor import classify_intent as supervisor_classify_intent
     from hunar_ml.intent import classify_intent
+    from hunar_ml.llama_client import clear_qwen_health_cache
+    from roadmaps.models import PendingRoadmapRequest
 
-    for greeting in ("how are you", "ap kesy ho", "kya haal hai", "aoa", "shukriya"):
+    for greeting in (
+        "hi how are you",
+        "hi, how are you?",
+        "hello there how are you doing",
+        "salam ap kesy ho",
+        "aoa bhai kya haal hai",
+        "how are you",
+        "ap kesy ho",
+        "shukriya",
+    ):
         assert classify_intent(greeting) == "GENERAL"
         assert supervisor_classify_intent(greeting) == "GENERAL"
     assert supervisor_classify_intent(
         "Write a short Python snippet to split a dataset into train and test sets using scikit-learn and explain why we stratify."
     ) == "GENERAL"
 
-    monkeypatch.delenv("HUNAR_QWEN_BASE_URL", raising=False)
-    monkeypatch.delenv("HUNAR_LM_SERVER_URL", raising=False)
+    class GreetingSpyClient:
+        def __init__(self):
+            self.calls = []
 
+        def chat(self, messages, *, tools=None, temperature=0.15, max_tokens=110):
+            self.calls.append({"messages": messages, "tools": tools, "max_tokens": max_tokens})
+            user_txt = messages[-1]["content"].lower()
+            if "salam" in user_txt or "kesy" in user_txt:
+                return {"text": "Wa alaikum assalam! Main bilkul theek hoon, shukriya.", "tool_calls": []}
+            return {"text": "Hello! I'm doing great, how can I help with your learning today?", "tool_calls": []}
+
+    spy = GreetingSpyClient()
     out_en = run_qwen_agent_turn(
-        "how are you",
+        "hi how are you",
         user_profile={"goal": "AI Engineer", "level": "Beginner", "skills": [], "daily_minutes": 60},
+        client=spy,
         allow_live_scrape=False,
     )
     assert out_en["tool_calls"] == []
     assert out_en["rag_evidence"] == []
     assert out_en["verified_urls"] == []
-    assert "kya" not in out_en["reply"].lower()
-    assert "roman urdu" not in out_en["reply"].lower()
-    assert "how can i help" in out_en["reply"].lower()
+    assert spy.calls[-1]["tools"] is None
+    assert spy.calls[-1]["max_tokens"] <= 120
 
     out_ur = run_qwen_agent_turn(
-        "ap kesy ho",
+        "salam ap kesy ho",
         user_profile={"goal": "AI Engineer", "level": "Beginner", "skills": [], "daily_minutes": 60},
+        client=spy,
         allow_live_scrape=False,
     )
     assert out_ur["tool_calls"] == []
     assert out_ur["rag_evidence"] == []
     assert out_ur["verified_urls"] == []
-    assert "0.0% complete" not in out_ur["reply"]
-    assert "missed tasks" not in out_ur["reply"].lower()
-    assert "alhamdulillah" in out_ur["reply"].lower()
+    assert "alhamdulillah" in out_ur["reply"].lower() or "wa alaikum assalam" in out_ur["reply"].lower()
+
+    # Full run_chat anti-hijack + strict offline check even with sticky roadmap state
+    user, _api = _make_auth_user("no_hijack_user")
+    PendingRoadmapRequest.objects.create(
+        user=user, goal="AI Engineer", duration_days=84, daily_minutes=60, awaiting="mode",
+    )
+    set_conversation_state(user, active_agent="roadmap", awaiting="roadmap_mode")
+
+    clear_qwen_health_cache()
+    monkeypatch.setenv("HUNAR_QWEN_BASE_URL", "http://127.0.0.1:59999")
+    for msg in ("hi how are you", "ap kesy ho", "What is gradient descent?"):
+        res = run_chat(user, msg)
+        assert res["intent"] == "GENERAL"
+        assert res["reply"] == "Hunar is offline... Try Later"
+        assert res["offline"] is True
+        assert res["answered_by"] is None
+        assert res["sources"] == []
+        assert res["options"] is None
+        assert "Industry Standard" not in res["reply"]
+        assert "From Hunar's local evidence" not in res["reply"]
+
+    # Also strict offline reply when HUNAR_QWEN_BASE_URL is completely unset
+    monkeypatch.delenv("HUNAR_QWEN_BASE_URL", raising=False)
+    monkeypatch.delenv("HUNAR_LM_SERVER_URL", raising=False)
+    unset_res = run_chat(user, "hi how are you")
+    assert unset_res["intent"] == "GENERAL"
+    assert unset_res["reply"] == "Hunar is offline... Try Later"
+    assert unset_res["offline"] is True
+    assert unset_res["answered_by"] is None
+    assert unset_res["sources"] == []
+
+    # Explicit setup choice still advances pending roadmap setup normally
+    mode_res = run_chat(user, "Industry Standard")
+    assert mode_res["intent"] == "ROADMAP"
 
 
 def test_parallel_rag_and_relevance_filter(monkeypatch):
@@ -702,9 +786,21 @@ def test_parallel_rag_and_relevance_filter(monkeypatch):
     assert any(item.get("source_name") == "Live Web" for item in merged)
 
 
-def test_v3_dataset_scale_and_roman_urdu_coverage():
+def test_top100_kb_and_english_qwen3_dataset_scale():
+    kb = json.loads((ROOT / "hunar_lm" / "data" / "verified_kb_v3.json").read_text(encoding="utf-8"))
+    assert kb["roadmap_count"] == 100
+    categories = {r.get("category") for r in kb["roadmaps"]}
+    assert categories >= {"Tech & Programming", "Management & Business", "Marketing & Sales", "Communication & Soft Skills", "Design & Creative"}
+
+    py_rm = next(r for r in kb["roadmaps"] if r["id"] == "python_developer")
+    assert len(py_rm["phases"]) == 5
+    py_text = json.dumps(py_rm)
+    for term in ("snake_case", "mutability", "Dictionaries and sets", "Functions and scope", "Object-Oriented Programming", "Django", "NumPy"):
+        assert term in py_text
+
     stats = json.loads((ROOT / "hunar_lm" / "data" / "dataset_stats.json").read_text(encoding="utf-8"))
-    assert stats["total_samples"] >= 7500
-    assert stats["language_counts"]["ur_rom"] >= 1800
-    assert stats["task_counts"]["bilingual_conversation"] >= 800
+    assert stats["total_samples"] >= 6500
+    assert stats["language_counts"]["en"] >= 6500
+    assert stats["language_counts"].get("ur_rom", 0) == 0
+    assert stats["unique_tracks"] >= 100
     assert stats["validation"]["error_count"] == 0

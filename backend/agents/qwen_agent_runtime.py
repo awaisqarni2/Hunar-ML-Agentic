@@ -14,7 +14,13 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from hunar_ml.llama_client import _default_qwen_timeout, qwen_base_url, qwen_model_name
+from hunar_ml.llama_client import (
+    _default_qwen_timeout,
+    mark_qwen_unreachable,
+    qwen_base_url,
+    qwen_health_status,
+    qwen_model_name,
+)
 from hunar_ml.rag import (
     extract_verified_urls,
     filter_relevant_evidence,
@@ -32,7 +38,7 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from hunar_lm.data.build_qwen_dataset import HUNAR_TOOLS, SYSTEM_PROMPT  # noqa: E402
-from hunar_lm.serve.qwen_client import HunarQwenClient  # noqa: E402
+from hunar_lm.serve.qwen_client import HunarQwenClient, QwenUnavailable  # noqa: E402
 
 _ROMAN_URDU_MARKERS = {
     "assalam", "walaikum", "salam", "aoa", "wslm", "mujhe", "mjhe", "mera", "meri", "mere",
@@ -67,24 +73,33 @@ _SCHEDULE_MATH_RE = re.compile(
     re.IGNORECASE,
 )
 
-_CASUAL_GREETING_TURN_RE = re.compile(
-    r"^\s*(?:"
-    r"hi+|hello+|hey+|hlo+|yo+|sup+|"
+_GREETING_PHRASE = (
+    r"(?:"
+    r"hi+|hello+|hey+|hlo+|yo+|sup+|greetings|"
     r"how\s+(?:are|r)\s+(?:you|u)(?:\s+today|\s+doing)?|"
+    r"how(?:'s|\s+is)\s+it\s+going|"
     r"what(?:'s|\s+is)\s+up|"
     r"who\s+are\s+you|what\s+can\s+you\s+do|"
     r"good\s+(?:morning|afternoon|evening|night)|"
     r"thanks?(?:\s+you|\s+a\s+lot)?|thank\s+you(?:\s+so\s+much)?|"
     r"bye+|goodbye|see\s+you|"
-    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum|"
+    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum(?:\s+assalam)?|"
     r"(?:ap|aap)\s+(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen|h)|"
     r"(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen)|"
     r"(?:kya|kia)\s+(?:haal|hal)(?:\s+(?:hai|h|hain|chaal))?|"
     r"(?:sab\s+)?(?:theek|thik)\s+(?:ho|hai|hain)|"
     r"shukriya|jazakallah|allah\s+hafiz|khuda\s+hafiz"
-    r")[\s?!.,]*$",
+    r")"
+)
+_GREETING_ADDRESS = r"(?:\s+(?:hunar|there|bhai|yaar|yar|sir|bro|friend))?"
+_CASUAL_GREETING_TURN_RE = re.compile(
+    rf"^\s*{_GREETING_PHRASE}{_GREETING_ADDRESS}(?:[\s,!?.-]+{_GREETING_PHRASE}{_GREETING_ADDRESS}){{0,3}}[\s?!.,]*$",
     re.IGNORECASE,
 )
+
+
+def _is_casual_greeting(text: str) -> bool:
+    return bool(_CASUAL_GREETING_TURN_RE.match(str(text or "").strip()))
 
 _ROMAN_URDU_POLISH_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bPareshan na ho raha hai\b", re.IGNORECASE), "Pareshan na hon"),
@@ -112,40 +127,6 @@ _ROMAN_URDU_STYLE_HINT = (
     "Use natural phrasing like 'Wa alaikum assalam', 'Alhamdulillah main bilkul theek hoon', 'Pareshan na hon', "
     "and 'Aap ko pehle ... seekhna chahiye'. Never repeat the user's question verbatim or invent awkward Urdu words."
 )
-
-
-def _casual_greeting_reply(text: str, user_profile: dict[str, Any] | None) -> str | None:
-    raw = str(text or "").strip()
-    if not raw or not _CASUAL_GREETING_TURN_RE.match(raw):
-        return None
-    low = raw.lower()
-    goal = str((user_profile or {}).get("goal") or "").strip()
-    goal_bit_en = f" Your current focus is **{goal}**." if goal else ""
-    goal_bit_ur = f" Aap ka current goal **{goal}** set hai." if goal else ""
-
-    if _is_roman_urdu(raw):
-        if any(w in low for w in ("shukriya", "jazakallah")):
-            return f"Koi baat nahi, khushi hui madad karke!{goal_bit_ur} Jab bhi kisi topic, code, ya roadmap mein help chahiye ho zaroor poochein."
-        if any(w in low for w in ("allah hafiz", "khuda hafiz")):
-            return "Allah Hafiz! Apni daily practice jaari rakhein, phir baat hogi."
-        return (
-            f"Wa alaikum assalam! Alhamdulillah main bilkul theek hoon, shukriya poochne ke liye.{goal_bit_ur} "
-            "Bataiye aaj main aap ki kya madad karoon — coding concept, career roadmap, ya kisi topic ki practice?"
-        )
-
-    if any(w in low for w in ("thank", "thanks")):
-        return f"You're welcome!{goal_bit_en} Let me know whenever you want help with a concept, code snippet, or your roadmap."
-    if any(w in low for w in ("bye", "goodbye", "see you")):
-        return "Goodbye! Keep up the steady daily practice, and reach out whenever you're ready for the next step."
-    if "who are you" in low or "what can you do" in low:
-        return (
-            f"I'm **Hunar**, your AI career coach.{goal_bit_en} "
-            "I can build personalized roadmaps (skipping skills you already know), teach technical concepts with code examples and verified docs, and track your topic quizzes."
-        )
-    return (
-        f"I'm doing well, thank you for asking!{goal_bit_en} "
-        "How can I help you today — a personalized roadmap, coding help, or clarifying a technical topic?"
-    )
 
 
 def _is_roman_urdu(text: str) -> bool:
@@ -439,7 +420,41 @@ def run_qwen_agent_turn(
     allow_live_scrape: bool = False,
     force_direct_mentor: bool = False,
 ) -> dict[str, Any]:
-    """Execute one full Hunar-Qwen RAG + tool-calling + grounded-reply turn."""
+    """Execute one full Hunar-Qwen RAG + tool-calling + grounded-reply turn (no canned bypasses)."""
+    live_mode = client is None
+    base_url = ""
+    active_client = client
+    if active_client is None:
+        base_url = qwen_base_url()
+        if not base_url:
+            raise QwenUnavailable("HUNAR_QWEN_BASE_URL is not configured.")
+        status = qwen_health_status(timeout=3.0, use_cache=True)
+        if not status.get("reachable"):
+            raise QwenUnavailable("Hunar-Qwen server is unreachable.")
+        active_client = HunarQwenClient(
+            base_url=base_url,
+            model=qwen_model_name(),
+            timeout=_default_qwen_timeout(),
+        )
+
+    def _call_chat(msgs: list[dict[str, Any]], *, tools: Any, temperature: float, max_tokens: int) -> dict[str, Any]:
+        try:
+            return active_client.chat(
+                msgs,
+                tools=tools,
+                temperature=temperature,
+                max_tokens=max_tokens,
+            )
+        except QwenUnavailable:
+            if live_mode:
+                mark_qwen_unreachable(base_url)
+            raise
+        except Exception as exc:
+            if live_mode:
+                mark_qwen_unreachable(base_url)
+                raise QwenUnavailable(str(exc)) from exc
+            raise
+
     if user is not None:
         db_prof, db_prog = _django_user_context(user)
         user_profile = user_profile or db_prof
@@ -450,17 +465,38 @@ def run_qwen_agent_turn(
     track_hint = str((user_profile or {}).get("goal") or "").lower().replace(" ", "_") or None
     is_urdu = _is_roman_urdu(user_message)
 
-    # Instant (<10ms) language-matched response for casual greetings/small talk with ZERO noisy source pills
-    if client is None:
-        greeting_reply = _casual_greeting_reply(user_message, user_profile)
-        if greeting_reply is not None:
-            return {
-                "reply": greeting_reply,
-                "tool_calls": [],
-                "rag_evidence": [],
-                "verified_urls": [],
-            }
+    # Fast real-model greeting path: skip RAG/tools/scraping, tiny prompt, low max_tokens (~1-2s).
+    if _is_casual_greeting(user_message):
+        goal = str((user_profile or {}).get("goal") or "General").strip() or "General"
+        lang_hint = _ROMAN_URDU_STYLE_HINT if is_urdu else "Reply ONLY in clear, natural English."
+        sys_msg = (
+            f"You are Hunar, a warm, concise AI career mentor. Learner goal: {goal}. "
+            f"{lang_hint} Reply naturally in 1-2 friendly sentences."
+        )
+        messages: list[dict[str, Any]] = [{"role": "system", "content": sys_msg}]
+        for turn in (history or [])[-2:]:
+            if not isinstance(turn, dict):
+                continue
+            t_role = "user" if str(turn.get("role") or "").lower() == "user" else "assistant"
+            t_content = str(turn.get("content") or "").strip()
+            if t_content:
+                messages.append({"role": t_role, "content": t_content[:200]})
+        messages.append({"role": "user", "content": user_message})
+        resp = _call_chat(messages, tools=None, temperature=0.15, max_tokens=110)
+        final_text = str((resp or {}).get("text") or "").strip()
+        cleaned = clean_model_text(final_text, {"urls": []})
+        if is_urdu:
+            cleaned = _polish_roman_urdu(cleaned)
+        if not cleaned.strip():
+            raise QwenUnavailable("Empty reply from Hunar-Qwen.")
+        return {
+            "reply": cleaned,
+            "tool_calls": [],
+            "rag_evidence": [],
+            "verified_urls": [],
+        }
 
+    is_schedule_math = _is_schedule_math_question(user_message)
     evidence = retrieve_with_live_web(
         user_message,
         track=track_hint,
@@ -471,46 +507,41 @@ def run_qwen_agent_turn(
 
     # When local RAG doesn't have strong matches for a real query, run parallel RAG + live web scraping
     if (
-        client is None
+        live_mode
         and not allow_live_scrape
         and len(relevant_evidence) < 2
         and os.environ.get("HUNAR_ML_OFFLINE") != "1"
-        and not _is_schedule_math_question(user_message)
+        and not is_schedule_math
     ):
         live_merged = retrieve_with_live_web(
             user_message,
             track=track_hint,
             top_k=4,
             allow_live_scrape=True,
-            live_timeout=4.5,
+            live_timeout=3.0,
         )
         relevant_evidence = filter_relevant_evidence(user_message, live_merged) or live_merged[:2]
         evidence = live_merged
 
     allowed_urls = extract_verified_urls(evidence)
-
-    # Deterministic schedule math avoids 3B arithmetic hallucinations on weekly/total hour questions
-    if client is None and _is_schedule_math_question(user_message):
+    schedule_note = ""
+    if is_schedule_math:
         daily_mins, target_days = _extract_schedule_numbers(user_message, history, user_profile)
-        return {
-            "reply": _build_schedule_math_reply(daily_mins, target_days, roman_urdu=is_urdu),
-            "tool_calls": [],
-            "rag_evidence": [],
-            "verified_urls": [],
-        }
-
-    active_client = client
-    if active_client is None:
-        base_url = qwen_base_url()
-        if not base_url:
-            raise RuntimeError("HUNAR_QWEN_BASE_URL is not configured.")
-        active_client = HunarQwenClient(
-            base_url=base_url,
-            model=qwen_model_name(),
-            timeout=_default_qwen_timeout(),
+        weekly_hours = round((daily_mins * 7) / 60.0, 1)
+        schedule_note = (
+            f"\nVerified arithmetic reference: daily_minutes={daily_mins}, "
+            f"weekly_hours={weekly_hours:g} hours/week"
         )
+        if target_days:
+            total_hours = round((daily_mins * target_days) / 60.0, 1)
+            schedule_note += f", target_days={target_days}, total_hours={total_hours:g} hours"
+        schedule_note += ". Use these exact figures in your reply."
 
-    use_agent_tools = (not force_direct_mentor) and ((client is not None) or _needs_agent_tools(user_message))
+    use_agent_tools = (
+        (not force_direct_mentor)
+        and (not is_schedule_math)
+        and ((not live_mode) or _needs_agent_tools(user_message))
+    )
 
     if not use_agent_tools:
         # Direct Mentor Mode: clean structured explanations, runnable code,
@@ -530,7 +561,7 @@ def run_qwen_agent_turn(
             rag_note = "\n" + format_rag_context(relevant_evidence[:3])
 
         messages: list[dict[str, Any]] = [
-            {"role": "system", "content": f"{MENTOR_SYSTEM_PROMPT}\n{prof_summary}\n{lang_hint}{rag_note}"},
+            {"role": "system", "content": f"{MENTOR_SYSTEM_PROMPT}\n{prof_summary}{schedule_note}\n{lang_hint}{rag_note}"},
         ]
         for turn in (history or [])[-4:]:
             if not isinstance(turn, dict):
@@ -541,15 +572,15 @@ def run_qwen_agent_turn(
                 messages.append({"role": t_role, "content": t_content[:400]})
         messages.append({"role": "user", "content": user_message})
         is_code = _is_code_request(user_message)
-        resp = active_client.chat(
+        resp = _call_chat(
             messages,
             tools=None,
-            temperature=0.2,
-            max_tokens=550 if is_code else 380,
+            temperature=0.15,
+            max_tokens=480 if is_code else 320,
         )
         final_text = str(resp.get("text") or "").strip()
         if is_code and "```" not in final_text:
-            code_followup = active_client.chat(
+            code_followup = _call_chat(
                 messages
                 + [
                     {"role": "assistant", "content": final_text},
@@ -568,6 +599,8 @@ def run_qwen_agent_turn(
         cleaned = clean_model_text(final_text, {"urls": sorted(allowed_urls)})
         if is_urdu:
             cleaned = _polish_roman_urdu(cleaned)
+        if not cleaned.strip():
+            raise QwenUnavailable("Empty reply from Hunar-Qwen.")
         return {
             "reply": cleaned,
             "tool_calls": [],
@@ -598,7 +631,7 @@ def run_qwen_agent_turn(
     final_text = ""
 
     for _step in range(max_tool_steps + 1):
-        resp = active_client.chat(messages, tools=HUNAR_TOOLS, temperature=0.25, max_tokens=768)
+        resp = _call_chat(messages, tools=HUNAR_TOOLS, temperature=0.2, max_tokens=512)
         calls = resp.get("tool_calls") or []
         final_text = str(resp.get("text") or "").strip()
 
@@ -638,6 +671,8 @@ def run_qwen_agent_turn(
     cleaned = clean_model_text(final_text, {"urls": sorted(allowed_urls)})
     if is_urdu:
         cleaned = _polish_roman_urdu(cleaned)
+    if not cleaned.strip():
+        raise QwenUnavailable("Empty reply from Hunar-Qwen.")
     return {
         "reply": cleaned,
         "tool_calls": executed_tools,

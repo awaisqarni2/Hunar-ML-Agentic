@@ -16,6 +16,7 @@ import urllib.request
 from typing import Any
 
 _TOOL_CALL_BLOCK_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
+_THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
 
 class QwenUnavailable(RuntimeError):
@@ -23,8 +24,8 @@ class QwenUnavailable(RuntimeError):
 
 
 def parse_qwen_tool_calls(text: str) -> tuple[str, list[dict[str, Any]]]:
-    """Extract Hermes <tool_call>{...}</tool_call> blocks and return (clean_text, calls)."""
-    raw = str(text or "")
+    """Strip any <think> traces, extract <tool_call>{...}</tool_call>, and return (clean_text, calls)."""
+    raw = _THINK_BLOCK_RE.sub("", str(text or "")).strip()
     calls: list[dict[str, Any]] = []
     for match in _TOOL_CALL_BLOCK_RE.finditer(raw):
         try:
@@ -61,7 +62,7 @@ class HunarQwenClient:
     def __init__(
         self,
         base_url: str,
-        model: str = "hunar-qwen-3b",
+        model: str = "hunar-qwen3-4b",
         timeout: int = 30,
     ) -> None:
         self.base_url = str(base_url or "").strip().rstrip("/")

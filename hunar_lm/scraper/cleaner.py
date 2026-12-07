@@ -224,6 +224,7 @@ def clean_kb_roadmap(
             m["description"] = _clean_bi(
                 m.get("description") or f"Build practical skills in {mod_title} through guided concepts and exercises."
             )
+            m["how_to_learn"] = clean_text(m.get("how_to_learn") or _en_text(m["description"]))
             m["why_it_matters"] = _clean_bi(m.get("why_it_matters") or f"{mod_title} is essential for {roadmap_title}.")
             m["project"] = _clean_bi(m.get("project") or f"Build a small practical {mod_title} project.")
             m["assessment"] = _clean_bi(m.get("assessment") or f"Complete the {mod_title} concept check and exercise.")
@@ -252,8 +253,10 @@ def clean_kb_roadmap(
                 t = dict(topic)
                 t["title"] = _clean_bi(t.get("title") or mod_title)
                 t_title = _en_text(t["title"])
+                t_details = clean_text(t.get("details") or "")
+                t["details"] = t_details
                 t["description"] = _clean_bi(
-                    t.get("description") or f"Learn {t_title} inside {mod_title} and apply it with hands-on practice."
+                    t.get("description") or t_details or f"Learn {t_title} inside {mod_title} and apply it with hands-on practice."
                 )
                 t["completion_criteria"] = _clean_bi(
                     t.get("completion_criteria") or f"Can explain and apply {t_title} in practice."

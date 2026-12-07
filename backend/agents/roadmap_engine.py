@@ -3881,6 +3881,7 @@ def build_roadmap(user, days=None, goal=None, reason="",
                         profile=profile,
                         total_days=total_days,
                         daily_minutes=daily_minutes,
+                        user_prompt=custom_requirements or "",
                         research=research,
                     )
             except Exception:

@@ -59,9 +59,10 @@ def _match_kb_roadmap(goal: str) -> dict[str, Any] | None:
     return best_rm if best_score >= 1 else None
 
 SYSTEM_BLUEPRINT_PROMPT = (
-    "You are Hunar, a Multi-Agent Career Coach. Build personalized roadmaps "
-    "(Phases -> Modules -> Topics) skipping already known skills and citing ONLY "
-    "verified URLs from the RAG candidates. Output valid JSON only."
+    "You are Hunar, a Multi-Agent Career Coach. Build detailed, personalized roadmaps "
+    "(Phases -> Modules with how_to_learn -> Detailed Main Topics with title, details, est_minutes) "
+    "tailored to the learner's profile, bio, prompt goals, and daily time while skipping already known skills "
+    "and citing ONLY verified URLs from the RAG candidates. Output valid JSON only."
 )
 
 SYSTEM_WORKSPACE_PROMPT = (
@@ -145,6 +146,7 @@ def build_qwen_custom_template(
     profile: Any,
     total_days: int = 84,
     daily_minutes: int = 60,
+    user_prompt: str = "",
     research: dict[str, Any] | None = None,
     allow_live_scrape: bool = True,
     chat_fn: Callable[..., dict[str, Any] | None] | None = None,
@@ -161,6 +163,8 @@ def build_qwen_custom_template(
     known_skills = list(getattr(profile, "skills", None) or [])
     weaknesses = list(getattr(profile, "identified_weaknesses", None) or [])
     level = str(getattr(profile, "level", "") or "Beginner").strip()
+    user_bio = str(getattr(profile, "about", "") or "").strip()
+    custom_focus = str(user_prompt or "").strip()
 
     evidence, allowed_urls = _gather_rag_and_urls(
         f"{goal} roadmap skills modules",
@@ -176,10 +180,16 @@ def build_qwen_custom_template(
             p_title = p["title"].get("en", "") if isinstance(p.get("title"), dict) else str(p.get("title") or "Phase")
             for mod in (p.get("modules") or [])[:4]:
                 m_title = mod["title"].get("en", "") if isinstance(mod.get("title"), dict) else str(mod.get("title") or "")
-                t_titles = [
-                    t["title"].get("en", "") if isinstance(t.get("title"), dict) else str(t.get("title") or "")
-                    for t in (mod.get("topics") or [])[:5]
-                ]
+                mod_how = _clip_clean(str(mod.get("how_to_learn") or ""), 160)
+                t_parts = []
+                for t in (mod.get("topics") or [])[:5]:
+                    if isinstance(t, dict):
+                        tt = t["title"].get("en", "") if isinstance(t.get("title"), dict) else str(t.get("title") or "")
+                        td = _clip_clean(str(t.get("details") or ""), 100)
+                        if tt:
+                            t_parts.append(f"{tt} ({td})" if td else tt)
+                    elif isinstance(t, str) and t.strip():
+                        t_parts.append(t.strip())
                 mod_urls = [
                     str(r.get("url") or "").strip()
                     for r in (mod.get("docs") or []) + (mod.get("videos") or [])
@@ -187,9 +197,10 @@ def build_qwen_custom_template(
                 ]
                 for u in mod_urls[:2]:
                     allowed_urls.add(u)
+                how_seg = f" | how_to_learn: {mod_how}" if mod_how else ""
                 rag_lines.append(
-                    f"- {p_title} | {mod.get('id', 'm')}: {m_title} "
-                    f"(topics: {', '.join(t for t in t_titles if t)}; url: {mod_urls[0] if mod_urls else 'none'})"
+                    f"- {p_title} | {mod.get('id', 'm')}: {m_title}{how_seg} | "
+                    f"topics: {'; '.join(t_parts)} | urls: {', '.join(mod_urls[:2]) if mod_urls else 'none'}"
                 )
 
     for idx, item in enumerate(evidence[:6], start=1):
@@ -204,30 +215,34 @@ def build_qwen_custom_template(
         return None
 
     weak_note = f" | FocusWeaknesses={json.dumps(weaknesses[:4])}" if weaknesses else ""
-    user_prompt = (
-        "Generate a personalized 5-level roadmap blueprint JSON for this learner.\n"
+    bio_line = f"UserDescription: {user_bio}\n" if user_bio else ""
+    focus_line = f"UserPrompt: {custom_focus}\n" if custom_focus else ""
+    bp_prompt = (
+        "Generate a detailed, personalized roadmap blueprint JSON for this learner.\n"
         f"Profile: Goal={goal} | Level={level} | DailyMinutes={int(daily_minutes)} | "
         f"TargetDays={int(total_days)} | KnownSkills={json.dumps(known_skills)}{weak_note}\n"
-        "Skip modules the learner already knows and use ONLY URLs from the RAG candidates below:\n"
+        f"{bio_line}{focus_line}"
+        "Skip modules the learner already knows, include concrete how_to_learn guidance and detailed topics per module, "
+        "and use ONLY URLs from the RAG candidates below:\n"
         + "\n".join(rag_lines)
     )
 
     chat_messages = [
         {"role": "system", "content": SYSTEM_BLUEPRINT_PROMPT},
-        {"role": "user", "content": user_prompt},
+        {"role": "user", "content": bp_prompt},
     ]
     if chat_fn is None:
         resp = active_chat(
             chat_messages,
             temperature=0.15,
-            max_tokens=1600,
-            timeout=90,
+            max_tokens=2600,
+            timeout=110,
         )
     else:
         resp = active_chat(
             chat_messages,
             temperature=0.15,
-            max_tokens=1600,
+            max_tokens=2600,
         )
     if not resp or not resp.get("text"):
         return None
@@ -263,27 +278,30 @@ def build_qwen_custom_template(
             subtopics = []
             for t in mod.get("topics") or []:
                 if isinstance(t, dict) and str(t.get("title") or "").strip():
-                    subtopics.append(
-                        {
-                            "title": str(t["title"]).strip(),
-                            "minutes": max(15, int(t.get("est_minutes") or 30)),
-                        }
-                    )
+                    st_entry: dict[str, Any] = {
+                        "title": str(t["title"]).strip(),
+                        "minutes": max(15, int(t.get("est_minutes") or 30)),
+                    }
+                    if str(t.get("details") or "").strip():
+                        st_entry["details"] = str(t["details"]).strip()
+                    subtopics.append(st_entry)
                 elif isinstance(t, str) and t.strip():
                     subtopics.append({"title": t.strip(), "minutes": 30})
             raw_hours = int(mod.get("est_hours") or 0)
             est_hours = raw_hours if raw_hours >= 4 else max(4, min(12, len(subtopics) + 3 + p_idx))
             total_mins = max(sum(st["minutes"] for st in subtopics), est_hours * 45)
+            mod_how = str(mod.get("how_to_learn") or "").strip()
             items.append(
                 {
                     "title": m_title,
-                    "description": f"Learn and practice {m_title} with structured concepts, drills, and a diagnostic mastery check.",
+                    "description": mod_how or f"Learn and practice {m_title} with structured concepts, drills, and a diagnostic mastery check.",
+                    "how_to_learn": mod_how,
                     "minutes": max(60, total_mins),
                     "video_title": f"{m_title} Tutorial",
                     "video_channel": "Verified Study Guide",
                     "doc_title": f"{m_title} Documentation",
                     "doc_url": doc_url,
-                    "practice": f"Complete guided exercises and a 70%+ mastery quiz on {m_title}.",
+                    "practice": mod_how or f"Complete guided exercises and a 70%+ mastery quiz on {m_title}.",
                     "subtopics": subtopics or [{"title": f"{m_title} Core Concepts", "minutes": 45}],
                     "activities": ["read", "practice", "quiz", "project"],
                 }

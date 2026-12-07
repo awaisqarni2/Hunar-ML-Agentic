@@ -11,3 +11,5 @@ frontend/node_modules/
 .vscode/*
 model_kaggle_output.ipynb
 *_kaggle_output.ipynb
+hunar-7bit-cell-output.ipynb
+*-cell-output.ipynb

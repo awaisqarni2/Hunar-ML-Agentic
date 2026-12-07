@@ -30,22 +30,27 @@ _EXPLICIT_ROADMAP_BUILD_RE = re.compile(
     r"(?<![a-z-])\b(?:roadmap\s+for|make\s+my\s+plan\s+to\s+become)\b",
     re.IGNORECASE,
 )
-_CASUAL_GREETING_RE = re.compile(
-    r"^\s*(?:"
-    r"hi+|hello+|hey+|hlo+|yo+|sup+|"
+_GREETING_PHRASE = (
+    r"(?:"
+    r"hi+|hello+|hey+|hlo+|yo+|sup+|greetings|"
     r"how\s+(?:are|r)\s+(?:you|u)(?:\s+today|\s+doing)?|"
+    r"how(?:'s|\s+is)\s+it\s+going|"
     r"what(?:'s|\s+is)\s+up|"
     r"who\s+are\s+you|what\s+can\s+you\s+do|"
     r"good\s+(?:morning|afternoon|evening|night)|"
     r"thanks?(?:\s+you|\s+a\s+lot)?|thank\s+you(?:\s+so\s+much)?|"
     r"bye+|goodbye|see\s+you|"
-    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum|"
+    r"salam+|as+alam(?:\s*o\s*alaikum|\s*u\s*alaikum|\s*alaikum)?|aoa|wslm|wa\s*alaikum(?:\s+assalam)?|"
     r"(?:ap|aap)\s+(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen|h)|"
     r"(?:kesy|kaisy|kaise|kese)\s+(?:ho|hain|hen)|"
     r"(?:kya|kia)\s+(?:haal|hal)(?:\s+(?:hai|h|hain|chaal))?|"
     r"(?:sab\s+)?(?:theek|thik)\s+(?:ho|hai|hain)|"
     r"shukriya|jazakallah|allah\s+hafiz|khuda\s+hafiz"
-    r")[\s?!.,]*$",
+    r")"
+)
+_GREETING_ADDRESS = r"(?:\s+(?:hunar|there|bhai|yaar|yar|sir|bro|friend))?"
+_CASUAL_GREETING_RE = re.compile(
+    rf"^\s*{_GREETING_PHRASE}{_GREETING_ADDRESS}(?:[\s,!?.-]+{_GREETING_PHRASE}{_GREETING_ADDRESS}){{0,3}}[\s?!.,]*$",
     re.IGNORECASE,
 )
 _GENERAL_QA_OR_CODING_RE = re.compile(

@@ -39,11 +39,42 @@ def qwen_base_url() -> str:
 
 
 def qwen_model_name() -> str:
-    return os.environ.get("HUNAR_QWEN_MODEL", "hunar-qwen-3b").strip() or "hunar-qwen-3b"
+    return os.environ.get("HUNAR_QWEN_MODEL", "hunar-qwen3-4b").strip() or "hunar-qwen3-4b"
 
 
 _HEALTH_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
 _HEALTH_TTL_SECONDS = 20.0
+
+
+def clear_qwen_health_cache() -> None:
+    """Reset the cached Qwen health status (used by tests and reconnect flows)."""
+    _HEALTH_CACHE.clear()
+
+
+def mark_qwen_unreachable(base_url: str | None = None) -> None:
+    """Cache an unreachable state for _HEALTH_TTL_SECONDS so follow-up calls fail fast."""
+    target = (base_url or qwen_base_url()).strip()
+    if not target:
+        return
+    parsed = urlparse(target)
+    host = (parsed.hostname or "").lower()
+    mode = (
+        "kaggle_tunnel"
+        if ("trycloudflare.com" in host or "ngrok" in host)
+        else ("local_ollama" if host in {"localhost", "127.0.0.1", "0.0.0.0"} else "custom_server")
+    )
+    _HEALTH_CACHE[target] = (
+        time.monotonic(),
+        {
+            "configured": True,
+            "reachable": False,
+            "mode": mode,
+            "model": qwen_model_name(),
+            "host": host or None,
+            "latency_ms": None,
+            "active_engine": "Hunar offline (Qwen unreachable)",
+        },
+    )
 
 
 def qwen_health_status(timeout: float = 6.0, use_cache: bool = True) -> dict[str, Any]:
