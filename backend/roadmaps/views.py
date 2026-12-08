@@ -6,6 +6,8 @@ update/replan (also built synchronously, same way). Every query
 filters by request.user, so a cross-user id simply returns 404.
 Receives: the authenticated, unlocked user. Returns: roadmap JSON.
 """
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -1942,7 +1944,10 @@ class VideoChoiceView(APIView):
             choice.save(update_fields=["video_id", "changed_count", "chosen_at"])
         # Apply the chosen video length to matching pending learn tasks.
         from tasks.models import DailyTask
-        new_minutes = max(int((match.get("duration_seconds") or 0) / 60 * 1.3), 1)
+        from agents.scheduler import apply_video_duration_and_repack
+
+        dur_secs = int(match.get("duration_seconds") or 0)
+        new_minutes = max(int((dur_secs / 60) * 1.3), 1)
         updated = 0
         for task in DailyTask.objects.filter(user=request.user, status="Pending"):
             if match.get("topic_title") and match["topic_title"].lower() in task.title.lower():
@@ -1950,5 +1955,337 @@ class VideoChoiceView(APIView):
                 task.minutes = task.est_minutes
                 task.save(update_fields=["est_minutes", "minutes"])
                 updated += 1
-        return Response({"chosen_video_id": video_id, "tasks_updated": updated,
-                         "effect": f"Video chosen: {new_minutes} min planned."})
+
+        repacked_days = None
+        extras = dict(roadmap.extras or {})
+        details_map = dict(extras.get("module_details") or {})
+        if details_map:
+            mods_for_pack = []
+            for m_id_k, m_val in details_map.items():
+                mods_for_pack.append({
+                    "id": m_id_k,
+                    "title": m_val.get("title") or m_id_k,
+                    "topics": m_val.get("topics") or [],
+                    "est_hours": m_val.get("est_hours") or 6,
+                })
+            rp = apply_video_duration_and_repack(
+                mods_for_pack,
+                target_id=target_id,
+                video_duration_minutes=max(5, dur_secs / 60.0),
+            )
+            repacked_days = rp["new_total_days"]
+            extras["repacked_schedule"] = {
+                "total_days": repacked_days,
+                "delta_days": rp["delta_days"],
+                "daily_minutes": rp["daily_minutes"],
+            }
+            roadmap.extras = extras
+            roadmap.save(update_fields=["extras"])
+
+        return Response({
+            "chosen_video_id": video_id,
+            "tasks_updated": updated,
+            "repacked_days": repacked_days,
+            "effect": f"Video chosen: {new_minutes} min planned.",
+        })
+
+
+class ModuleDetailV2View(APIView):
+    """POST/GET /roadmaps/<id>/modules/<mid>/details/ — queue or read single-worker Stage-B module details."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def get(self, request, roadmap_id, mid):
+        from .module_queue import get_module_job_status
+
+        get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+        return Response(get_module_job_status(roadmap_id, mid))
+
+    def post(self, request, roadmap_id, mid):
+        from .module_queue import enqueue_module_details
+        from chat.models import AgentLog
+
+        rm = get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+        daily_mins = int((request.data or {}).get("daily_minutes") or 60)
+        sync_mode = bool((request.data or {}).get("sync", False))
+        AgentLog.objects.create(
+            user=request.user,
+            agent="roadmap",
+            event_type="module_details_enqueue",
+            detail=f"roadmap={rm.id}|module={mid}",
+        )
+        job = enqueue_module_details(
+            rm.id,
+            mid,
+            request.user.id,
+            daily_minutes=daily_mins,
+            sync_for_test=sync_mode,
+        )
+        return Response(job, status=status.HTTP_202_ACCEPTED if not sync_mode else status.HTTP_200_OK)
+
+
+class ModuleDetailStreamView(APIView):
+    """GET /roadmaps/<id>/modules/<mid>/details/stream/ — SSE progress with polling-compatible JSON payloads."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def get(self, request, roadmap_id, mid):
+        import json as _json
+        import time as _time
+        from django.http import StreamingHttpResponse
+        from .module_queue import get_module_job_status
+
+        get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+
+        def _events():
+            for _ in range(12):
+                st = get_module_job_status(roadmap_id, mid)
+                yield f"data: {_json.dumps(st)}\n\n"
+                if st.get("status") in ("done", "failed", "cancelled", "idle"):
+                    break
+                _time.sleep(0.25)
+
+        return StreamingHttpResponse(_events(), content_type="text/event-stream")
+
+
+class ModuleDetailCancelView(APIView):
+    """POST /roadmaps/<id>/modules/<mid>/details/cancel/ — cancel queued/processing module or Detail All."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def post(self, request, roadmap_id, mid):
+        from .module_queue import cancel_module_job
+
+        rm = get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+        return Response(cancel_module_job(rm.id, mid, user_id=request.user.id))
+
+
+class RoadmapDetailAllView(APIView):
+    """POST /roadmaps/<id>/details/all/ — queue all un-detailed modules on single worker (cancellable)."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def post(self, request, roadmap_id):
+        from .module_queue import enqueue_detail_all
+        from chat.models import AgentLog
+
+        rm = get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+        daily_mins = int((request.data or {}).get("daily_minutes") or 60)
+        sync_mode = bool((request.data or {}).get("sync", False))
+        AgentLog.objects.create(
+            user=request.user,
+            agent="roadmap",
+            event_type="detail_all_enqueue",
+            detail=f"roadmap={rm.id}",
+        )
+        jobs = enqueue_detail_all(rm.id, request.user.id, daily_minutes=daily_mins, sync_for_test=sync_mode)
+        return Response({"queued": len(jobs), "jobs": jobs}, status=status.HTTP_202_ACCEPTED if not sync_mode else status.HTTP_200_OK)
+
+
+class TopicLessonView(APIView):
+    """GET /roadmaps/<id>/topics/<tid>/lesson/ — level-adaptive lesson, 3 videos, docs & 3 MCQs."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def get(self, request, roadmap_id, tid):
+        from pathlib import Path
+        import sys
+
+        repo_root = Path(__file__).resolve().parents[2]
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
+
+        from agents import _models as _agent_models
+        from hunar_lm.rag.cache import MultiLayerCache
+        from hunar_lm.rag.index import OfflineRAGIndex
+        from tools.tavily_tool import web_search_with_fallback
+
+        rm = get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+        prof = _agent_models.get_profile(request.user)
+        level = str(getattr(prof, "level", "") or request.query_params.get("level") or "Beginner")
+
+        topic_title = str(tid).replace("_", " ").strip()
+        module_title = rm.title
+        docs = []
+        videos = []
+
+        # Search module_details and milestone items for the matching topic id or slug
+        details_map = dict((rm.extras or {}).get("module_details") or {})
+        for m_val in details_map.values():
+            for t in m_val.get("topics") or []:
+                if str(t.get("id") or "") == str(tid) or str(t.get("title") or "").lower().replace(" ", "_") == str(tid).lower():
+                    topic_title = str(t.get("title") or topic_title)
+                    module_title = str(m_val.get("title") or module_title)
+                    break
+
+        for ms in rm.milestones.all():
+            for idx, it in enumerate(ms.items or []):
+                if not isinstance(it, dict):
+                    continue
+                if f"{ms.id}:{idx}" == str(tid) or str(it.get("id") or "") == str(tid) or str(it.get("title") or "").lower().replace(" ", "_") == str(tid).lower():
+                    topic_title = str(it.get("title") or topic_title)
+                    module_title = ms.title
+                    if it.get("doc_url"):
+                        docs.append({"title": f"{topic_title} Official Reference", "url": it["doc_url"]})
+
+        videos = _offered_videos(rm, "topic", str(tid))[:3]
+
+        cache = MultiLayerCache()
+        cached_lesson = cache.get_content("topic_lesson", f"{rm.id}:{tid}")
+        if cached_lesson:
+            payload = dict(cached_lesson["data"])
+            payload["cached"] = True
+            payload["as_of"] = cached_lesson["as_of"]
+            return Response(payload)
+
+        rag = OfflineRAGIndex()
+        search_res = web_search_with_fallback(f"{topic_title} {rm.title} tutorial", max_results=3, cache=cache, rag_index=rag)
+        snippets = search_res.get("data") if isinstance(search_res.get("data"), list) else []
+        lead_text = str(snippets[0].get("content") or "")[:240] if snippets else (
+            f"{topic_title} is a core practical building block in {module_title} for {rm.title}."
+        )
+        for s in snippets[:2]:
+            if s.get("url"):
+                docs.append({"title": s.get("title") or "Reference Guide", "url": s["url"]})
+
+        mcqs = [
+            {
+                "id": "q1",
+                "question": f"What is the primary purpose of {topic_title} in {rm.title}?",
+                "options": [
+                    f"Implement core {topic_title} workflows reliably",
+                    "Bypass all input validation and error checks",
+                    "Hardcode static credentials in frontend files",
+                    "Skip testing before production deployment",
+                ],
+                "correct_index": 0,
+                "explanation": f"{topic_title} builds reliable core execution within {module_title}.",
+                "reexplain": f"Think of {topic_title} in simple words: it gives your code a clear, predictable rule before handling bigger steps.",
+            },
+            {
+                "id": "q2",
+                "question": f"Which common mistake should beginners avoid when learning {topic_title}?",
+                "options": [
+                    "Testing small examples step by step",
+                    "Skipping small verification checks on edge cases",
+                    "Reading official documentation signatures",
+                    "Practicing one focused exercise after reading",
+                ],
+                "correct_index": 1,
+                "explanation": "Skipping small edge-case checks leads to silent bugs later in the module.",
+                "reexplain": f"When trying {topic_title}, always test one tiny working example first instead of guessing a huge block at once.",
+            },
+            {
+                "id": "q3",
+                "question": f"What is the recommended next step after studying {topic_title}?",
+                "options": [
+                    "Memorize syntax without writing code",
+                    "Apply it in a small hands-on exercise and pass the quick check",
+                    "Jump directly to unrelated advanced topics",
+                    "Ignore prerequisites cleanly",
+                ],
+                "correct_index": 1,
+                "explanation": "Applying one practical exercise cements understanding before advancing.",
+                "reexplain": f"Practice one 15-minute mini exercise on {topic_title} right after reading to lock it in.",
+            },
+        ]
+        payload = {
+            "roadmap_id": rm.id,
+            "topic_id": str(tid),
+            "topic": topic_title,
+            "module": module_title,
+            "goal": rm.title,
+            "level": level,
+            "what_it_is": lead_text,
+            "why_it_matters": f"Mastering {topic_title} at the {level} level prevents common mistakes inside {module_title}.",
+            "example": f"# Practice focus ({level}):\n# Verify {topic_title} with one small reproducible example.",
+            "common_mistake": f"Trying to memorize syntax in {topic_title} without running a small test case.",
+            "next_step": f"Run one quick practice task on {topic_title}, then complete the 3-question check below.",
+            "videos": videos,
+            "docs": docs[:3],
+            "mcqs": mcqs,
+            "offline": bool(search_res.get("offline", False)),
+            "as_of": search_res.get("as_of") or timezone.localdate().isoformat(),
+        }
+        cache.set_content("topic_lesson", f"{rm.id}:{tid}", payload)
+        return Response(payload)
+
+
+class TopicQuizAnswerView(APIView):
+    """POST /roadmaps/<id>/topics/<tid>/quiz/answer/ — score 3 MCQs in Python, re-explain misses & save mastery."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def post(self, request, roadmap_id, tid):
+        from chat.models import AgentLog
+        from hunar_lm.rag.cache import MultiLayerCache
+
+        rm = get_object_or_404(Roadmap, id=roadmap_id, user=request.user)
+        answers = (request.data or {}).get("answers")
+        if not isinstance(answers, list) or len(answers) != 3:
+            return Response(
+                {"detail": "Provide exactly 3 answers as integers [0..3]."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        cache = MultiLayerCache()
+        cached_lesson = cache.get_content("topic_lesson", f"{rm.id}:{tid}")
+        if not cached_lesson:
+            # Generate deterministic lesson first so MCQs exist even before GET lesson in tests
+            TopicLessonView().get(request, roadmap_id, tid)
+            cached_lesson = cache.get_content("topic_lesson", f"{rm.id}:{tid}")
+
+        mcqs = (cached_lesson or {}).get("data", {}).get("mcqs") or []
+        correct_count = 0
+        breakdown = []
+        for idx, user_ans in enumerate(answers):
+            q_obj = mcqs[idx] if idx < len(mcqs) else {"correct_index": 0, "explanation": "Review core concept.", "reexplain": "Focus on one simple example first."}
+            expected_idx = int(q_obj.get("correct_index", 0))
+            is_correct = str(user_ans).isdigit() and int(user_ans) == expected_idx
+            if is_correct:
+                correct_count += 1
+            entry = {
+                "question_index": idx,
+                "submitted": user_ans,
+                "correct_index": expected_idx,
+                "is_correct": is_correct,
+                "explanation": q_obj.get("explanation") or "",
+            }
+            if not is_correct:
+                entry["reexplain"] = q_obj.get("reexplain") or f"In simpler words: {q_obj.get('explanation', '')}"
+            breakdown.append(entry)
+
+        score_pct = int(round((correct_count / 3.0) * 100))
+        mastery_status = "mastered" if score_pct >= 70 else "needs_review"
+
+        extras = dict(rm.extras or {})
+        mastery = dict(extras.get("topic_mastery") or {})
+        mastery[str(tid)] = {
+            "score": score_pct,
+            "correct": correct_count,
+            "total": 3,
+            "status": mastery_status,
+            "updated_at": timezone.now().isoformat(),
+        }
+        extras["topic_mastery"] = mastery
+        rm.extras = extras
+        rm.save(update_fields=["extras"])
+
+        AgentLog.objects.create(
+            user=request.user,
+            agent="teacher",
+            event_type="topic_quiz_scored",
+            detail=f"roadmap={rm.id}|score={score_pct}|status={mastery_status}",
+        )
+        return Response(
+            {
+                "roadmap_id": rm.id,
+                "topic_id": str(tid),
+                "correct": correct_count,
+                "total": 3,
+                "score": score_pct,
+                "passed": score_pct >= 70,
+                "mastery_status": mastery_status,
+                "results": breakdown,
+            }
+        )

@@ -25,8 +25,10 @@ class RoadmapsConfig(AppConfig):
             return
         try:
             from .worker import recover_stuck_generations
+            from .module_queue import recover_stuck_module_jobs
 
             recover_stuck_generations(resume=False)
+            recover_stuck_module_jobs()
         except Exception:
             pass
 

@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-12-08T03:52:11Z",
+  "elapsed_seconds": 320.33,
+  "offline": false,
+  "retry_low_coverage": true,
+  "source_kb": "C:\\Users\\Software Engineer\\Desktop\\Hunar-ML-Agentic\\hunar_lm\\data\\verified_kb_v3.json",
+  "source_kb_sha256": "C8F598BE9C82615F621B12303F7B532D47FE71ACEA8E40E17CA718588266B205",
+  "source_kb_unchanged": true,
+  "output_kb": "C:\\Users\\Software Engineer\\Desktop\\Hunar-ML-Agentic\\hunar_lm\\data\\verified_kb_v4_media.json",
+  "pilot_tracks_count": 10,
+  "pilot_tracks": [
+    "python_developer",
+    "frontend_developer",
+    "backend_developer",
+    "data_analyst",
+    "machine_learning_engineer",
+    "ai_engineer",
+    "devops_engineer",
+    "cyber_security",
+    "ux_design_research",
+    "digital_marketing"
+  ],
+  "modules_total": 41,
+  "modules_video_buckets": {
+    "3": 33,
+    "2": 8,
+    "1": 0,
+    "0": 0
+  },
+  "topics_total": 90,
+  "topics_video_buckets": {
+    "3": 59,
+    "2": 28,
+    "1": 2,
+    "0": 1
+  },
+  "docs_per_module": {
+    "total_verified_docs": 154,
+    "min": 3,
+    "avg": 3.76,
+    "modules_with_ge_2_docs": 41
+  },
+  "link_verification": {
+    "video": {
+      "checked": 360,
+      "alive": 358,
+      "dead": 2,
+      "dead_link_rate": 0.0056
+    },
+    "doc": {
+      "checked": 154,
+      "alive": 154,
+      "dead": 0,
+      "dead_link_rate": 0.0
+    },
+    "overall": {
+      "checked": 514,
+      "alive": 512,
+      "dead": 2,
+      "dead_link_rate": 0.0039
+    }
+  },
+  "transcript_stats": {
+    "attempted": 148,
+    "available": 25,
+    "unavailable": 123,
+    "transcript_disabled": 0,
+    "no_english_transcript": 2,
+    "rate_limited": 121,
+    "other_unavailable": 0,
+    "cleared_untyped_misses": 370,
+    "cache_summary": {
+      "cached_total": 40,
+      "cached_available": 38,
+      "cached_disabled": 0,
+      "cached_no_english": 2,
+      "cached_other_unavail": 0
+    }
+  },
+  "failures_count": 2,
+  "sample_failures": [
+    "dead_video:https://www.youtube.com/watch?v=MswxJw-8PvE:<urlopen error _ssl.c:1067: The handshake operation timed out>",
+    "dead_video:https://www.youtube.com/watch?v=97rbAj1-m_I:http_401"
+  ],
+  "per_track_breakdown": {
+    "python_developer": {
+      "title": "Python Developer",
+      "modules_video_buckets": {
+        "3": 3,
+        "2": 2,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 12,
+        "2": 2,
+        "1": 0,
+        "0": 0
+      },
+      "min_docs_per_module": 3,
+      "avg_docs_per_module": 3.6
+    },
+    "frontend_developer": {
+      "title": "Frontend Web Developer",
+      "modules_video_buckets": {
+        "3": 4,
+        "2": 0,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 4,
+        "2": 5,
+        "1": 0,
+        "0": 0
+      },
+      "min_docs_per_module": 3,
+      "avg_docs_per_module": 3.75
+    },
+    "backend_developer": {
+      "title": "Backend Web Developer",
+      "modules_video_buckets": {
+        "3": 4,
+        "2": 0,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 7,
+        "2": 2,
+        "1": 0,
+        "0": 0
+      },
+      "min_docs_per_module": 4,
+      "avg_docs_per_module": 4.0
+    },
+    "ai_engineer": {
+      "title": "AI Engineer",
+      "modules_video_buckets": {
+        "3": 3,
+        "2": 1,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 6,
+        "2": 2,
+        "1": 0,
+        "0": 0
+      },
+      "min_docs_per_module": 4,
+      "avg_docs_per_module": 4.0
+    },
+    "machine_learning_engineer": {
+      "title": "Machine Learning Engineer",
+      "modules_video_buckets": {
+        "3": 4,
+        "2": 0,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 5,
+        "2": 5,
+        "1": 0,
+        "0": 0
+      },
+      "min_docs_per_module": 4,
+      "avg_docs_per_module": 4.0
+    },
+    "data_analyst": {
+      "title": "Data Analyst",
+      "modules_video_buckets": {
+        "3": 3,
+        "2": 1,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 7,
+        "2": 1,
+        "1": 0,
+        "0": 0
+      },
+      "min_docs_per_module": 4,
+      "avg_docs_per_module": 4.0
+    },
+    "devops_engineer": {
+      "title": "DevOps & CI/CD Engineer",
+      "modules_video_buckets": {
+        "3": 3,
+        "2": 1,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 4,
+        "2": 2,
+        "1": 1,
+        "0": 1
+      },
+      "min_docs_per_module": 3,
+      "avg_docs_per_module": 3.5
+    },
+    "cyber_security": {
+      "title": "Cyber Security Specialist",
+      "modules_video_buckets": {
+        "3": 3,
+        "2": 1,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 3,
+        "2": 5,
+        "1": 0,
+        "0": 0
+      },
+      "min_docs_per_module": 3,
+      "avg_docs_per_module": 3.25
+    },
+    "digital_marketing": {
+      "title": "Digital Marketing (Full-Funnel Growth)",
+      "modules_video_buckets": {
+        "3": 3,
+        "2": 1,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 6,
+        "2": 2,
+        "1": 0,
+        "0": 0
+      },
+      "min_docs_per_module": 3,
+      "avg_docs_per_module": 3.5
+    },
+    "ux_design_research": {
+      "title": "UX Design & User Research",
+      "modules_video_buckets": {
+        "3": 3,
+        "2": 1,
+        "1": 0,
+        "0": 0
+      },
+      "topics_video_buckets": {
+        "3": 5,
+        "2": 2,
+        "1": 1,
+        "0": 0
+      },
+      "min_docs_per_module": 4,
+      "avg_docs_per_module": 4.0
+    }
+  }
+}

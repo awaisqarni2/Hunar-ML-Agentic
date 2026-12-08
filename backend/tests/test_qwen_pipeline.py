@@ -130,7 +130,7 @@ def test_kaggle_and_colab_notebooks_valid_and_complete():
         (c["cell_type"], c["source"]) for c in k_nb["cells"]
     ]
 
-    # Verify every code cell in the Kaggle notebook parses cleanly (11 code cells).
+    # Verify every code cell in the Kaggle notebook parses cleanly (12 code cells).
     for idx, cell in enumerate(nb["cells"]):
         if cell["cell_type"] != "code":
             continue
@@ -139,7 +139,7 @@ def test_kaggle_and_colab_notebooks_valid_and_complete():
             if not line.lstrip().startswith(("!", "%"))
         )
         ast.parse(code, filename=f"model.ipynb#cell-{idx}")
-    assert len([c for c in nb["cells"] if c["cell_type"] == "code"]) == 11
+    assert len([c for c in nb["cells"] if c["cell_type"] == "code"]) == 12
 
     kaggle_text = "\n".join("".join(c["source"]) for c in nb["cells"])
     for required in (

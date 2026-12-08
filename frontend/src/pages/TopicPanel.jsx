@@ -47,6 +47,10 @@ export default function TopicPanel({ panel, goal, roadmapId, onClose, onStatusCh
   const [videoChoices, setVideoChoices] = useState([]);
   const [chosenVideoId, setChosenVideoId] = useState(null);
   const [videoNote, setVideoNote] = useState('');
+  const [v2Lesson, setV2Lesson] = useState(null);
+  const [mcqAnswers, setMcqAnswers] = useState({});
+  const [mcqResult, setMcqResult] = useState(null);
+  const [mcqBusy, setMcqBusy] = useState(false);
 
   // Close on Escape.
   useEffect(() => {
@@ -55,6 +59,39 @@ export default function TopicPanel({ panel, goal, roadmapId, onClose, onStatusCh
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  useEffect(() => {
+    const tid = panel?.data?.id || panel?.itemIndex;
+    if (!roadmapId || !panel || panel.kind !== 'topic' || tid === undefined || tid === null) {
+      setV2Lesson(null);
+      return;
+    }
+    setMcqAnswers({});
+    setMcqResult(null);
+    const topicSlug = panel?.milestoneId != null && panel?.itemIndex != null
+      ? `${panel.milestoneId}:${panel.itemIndex}`
+      : String(tid);
+    api.get(`/roadmaps/${roadmapId}/topics/${encodeURIComponent(topicSlug)}/lesson/`)
+      .then((res) => { if (res?.data) setV2Lesson(res.data); })
+      .catch(() => setV2Lesson(null));
+  }, [roadmapId, panel?.kind, panel?.milestoneId, panel?.itemIndex, panel?.data?.id]);
+
+  async function submitMcqQuiz(e) {
+    e.preventDefault();
+    if (!roadmapId || !v2Lesson) return;
+    const picked = [0, 1, 2].map((i) => Number(mcqAnswers[i] ?? 0));
+    setMcqBusy(true);
+    try {
+      const res = await api.post(
+        `/roadmaps/${roadmapId}/topics/${encodeURIComponent(v2Lesson.topic_id || '0')}/quiz/answer/`,
+        { answers: picked },
+      );
+      setMcqResult(res.data);
+    } catch {
+      // Keep UI responsive offline/on error
+    } finally {
+      setMcqBusy(false);
+    }
+  }
   const topicObj = panel?.kind === 'topic' ? panel.data : null;
   const isSub = panel?.subtopicIndex != null && panel?.subtopicIndex !== undefined
     && (topicObj?.subtopic || topicObj?.subtopic_index != null);
@@ -442,6 +479,48 @@ export default function TopicPanel({ panel, goal, roadmapId, onClose, onStatusCh
                 <ol className="subtopics">
                   {topicQuestions.map((q, i) => <li key={i}>{q}</li>)}
                 </ol>
+              </div>
+            )}
+
+            {/* Adaptive 3-MCQ Quick Check (V2 Topic Lesson) */}
+            {v2Lesson && Array.isArray(v2Lesson.mcqs) && v2Lesson.mcqs.length > 0 && (
+              <div className="tp-section">
+                <h3>📝 3-Question Check ({v2Lesson.level || 'Beginner'})</h3>
+                {v2Lesson.common_mistake && (
+                  <p className="sub"><b>Common mistake:</b> {v2Lesson.common_mistake}</p>
+                )}
+                <form onSubmit={submitMcqQuiz} className="space-y-3">
+                  {v2Lesson.mcqs.map((q, qi) => (
+                    <div key={q.id || qi} style={{ marginBottom: 10 }}>
+                      <p style={{ fontWeight: 600, fontSize: 13 }}>{qi + 1}. {q.question}</p>
+                      {(q.options || []).map((opt, oi) => (
+                        <label key={oi} style={{ display: 'block', fontSize: 12, cursor: 'pointer', marginTop: 3 }}>
+                          <input
+                            type="radio"
+                            name={`mcq-${qi}`}
+                            checked={Number(mcqAnswers[qi] ?? -1) === oi}
+                            onChange={() => setMcqAnswers((prev) => ({ ...prev, [qi]: oi }))}
+                            style={{ marginRight: 6 }}
+                          />
+                          {opt}
+                        </label>
+                      ))}
+                    </div>
+                  ))}
+                  <button type="submit" className="btn btn-sm" disabled={mcqBusy}>
+                    {mcqBusy ? 'Scoring…' : 'Submit 3-MCQ Check'}
+                  </button>
+                </form>
+                {mcqResult && (
+                  <div style={{ marginTop: 10, padding: 10, borderRadius: 8, background: 'rgba(16,185,129,0.08)' }}>
+                    <b>Score: {mcqResult.score}% ({mcqResult.correct}/3) — {mcqResult.mastery_status}</b>
+                    {(mcqResult.results || []).map((r, ri) => (
+                      <p key={ri} style={{ fontSize: 12, marginTop: 4 }}>
+                        Q{ri + 1}: {r.is_correct ? '✓ Correct' : `✗ ${r.reexplain || r.explanation}`}
+                      </p>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 

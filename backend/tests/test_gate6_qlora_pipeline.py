@@ -137,8 +137,12 @@ def test_gate6_sft_config_t4_fp16_and_neftune_off():
     assert kw["bf16"] is False
     assert "neftune_noise_alpha" not in kw
     assert kw["max_seq_length"] == 3072
-    assert kw["save_steps"] == 200
-    assert kw["eval_steps"] == 200
+    assert kw["save_steps"] == 100
+    assert kw["eval_steps"] == 100
+    assert kw["num_train_epochs"] == 1
+    assert kw["learning_rate"] == 1e-4
+    assert kw["load_best_model_at_end"] is True
+    assert kw["padding_free"] is False
 
 
 def test_gate6_checkpoint_discovery_and_secret_safety(tmp_path, monkeypatch):
@@ -164,10 +168,17 @@ def test_gate6_checkpoint_discovery_and_secret_safety(tmp_path, monkeypatch):
 
 def test_gate6_standalone_demo_cases_cover_4_required_scenarios_and_notebook_ready():
     kinds = [c["kind"] for c in STANDALONE_DEMO_CASES]
-    assert kinds == ["outline_brief", "module_topics", "topic_teach_and_mcq", "abstain"]
+    assert kinds == [
+        "clarify",
+        "outline_brief",
+        "module_topics",
+        "topic_teach_and_mcq",
+        "general_qa",
+        "abstain",
+    ]
 
     abstain_res = validate_demo_case_output(
-        STANDALONE_DEMO_CASES[3],
+        STANDALONE_DEMO_CASES[5],
         "<think>internal</think>I don't have reliable info on this offline; connect to the internet for a better answer.",
     )
     assert abstain_res["passed"] is True

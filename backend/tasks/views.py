@@ -535,3 +535,84 @@ class CheckInResolveView(APIView):
         except Exception:
             pass
         return Response(CheckInSerializer(checkin).data)
+
+
+class TrackerTodayView(APIView):
+    """GET /tracker/today/ — Today's plan day (from start_date + working days), tasks + carry-over capped at daily_minutes + forecast."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def get(self, request):
+        from agents import _models as _agent_models
+        from .forecast import compute_user_forecast, count_working_days_between, normalize_working_days
+        from .services import assign_tasks
+
+        today = timezone.localdate()
+        active_rm = _agent_models.active_roadmap(request.user)
+        if active_rm is None:
+            return Response(
+                {
+                    "has_roadmap": False,
+                    "today_date": today.isoformat(),
+                    "plan_day": 0,
+                    "daily_minutes": 60,
+                    "today_tasks": [],
+                    "carried_over_tasks": [],
+                    "total_minutes_planned": 0,
+                    "forecast": None,
+                }
+            )
+
+        settings_row = _agent_models.get_settings(request.user)
+        daily_budget = max(15, int(getattr(settings_row, "daily_minutes", 60) or 60))
+        working_days = normalize_working_days(getattr(settings_row, "working_days", None))
+        start_date = getattr(active_rm, "start_date", None) or getattr(active_rm.created_at, "date", lambda: today)()
+        plan_day = max(1, count_working_days_between(start_date, today, working_days))
+
+        # Ensure Today's slice has assigned tasks if active roadmap exists
+        if not DailyTask.objects.filter(user=request.user, date=today).exists():
+            try:
+                assign_tasks(request.user, days_ahead=7)
+            except Exception:
+                pass
+
+        today_rows = list(
+            DailyTask.objects.filter(user=request.user, date=today).filter(
+                Q(milestone__isnull=True) | Q(milestone__roadmap=active_rm)
+            ).order_by("id")
+        )
+        carry_candidates = list(
+            DailyTask.objects.filter(
+                user=request.user,
+                status=DailyTask.Status.PENDING,
+                date__gte=today - _timedelta(days=CARRY_OVER_WINDOW_DAYS),
+                date__lt=today,
+            ).filter(
+                Q(milestone__isnull=True) | Q(milestone__roadmap=active_rm)
+            ).order_by("date", "id")
+        )
+
+        used_mins = sum(int(getattr(t, "est_minutes", None) or t.minutes or 0) for t in today_rows)
+        carried_capped = []
+        for ct in carry_candidates:
+            m = int(getattr(ct, "est_minutes", None) or ct.minutes or 30)
+            if used_mins + m <= daily_budget:
+                carried_capped.append(ct)
+                used_mins += m
+
+        forecast = compute_user_forecast(request.user, today=today)
+        return Response(
+            {
+                "has_roadmap": True,
+                "roadmap_id": active_rm.id,
+                "roadmap_title": active_rm.title,
+                "today_date": today.isoformat(),
+                "start_date": start_date.isoformat() if hasattr(start_date, "isoformat") else str(start_date),
+                "plan_day": plan_day,
+                "daily_minutes": daily_budget,
+                "today_tasks": DailyTaskSerializer(today_rows, many=True).data,
+                "carried_over_tasks": DailyTaskSerializer(carried_capped, many=True).data,
+                "total_minutes_planned": used_mins,
+                "forecast": forecast,
+            }
+        )

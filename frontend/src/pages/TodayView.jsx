@@ -43,6 +43,7 @@ export default function TodayView({
   // (GET /tasks/carryover/). Shown when Today opens if any exist.
   const [carryOverTasks, setCarryOverTasks] = useState([]);
   const [showCarryOver, setShowCarryOver] = useState(false);
+  const [v2Today, setV2Today] = useState(null);
   const carryOverCheckedRef = useRef(false);
 
   const today = todayStr();
@@ -50,6 +51,9 @@ export default function TodayView({
 
   function load(quiet) {
     if (!quiet) setLoading(true);
+    api.get('/tracker/today/')
+      .then((res) => { if (res?.data) setV2Today(res.data); })
+      .catch(() => {});
     api.get('/tasks/week/')
       .then((r) => {
         const rmExists = r.data?.has_roadmap !== false;
@@ -516,6 +520,23 @@ export default function TodayView({
               </div>
             );
           })}
+
+          {v2Today && v2Today.forecast && (
+            <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <strong className="text-sm text-slate-100">
+                  Day {v2Today.plan_day} • {v2Today.roadmap_title || 'Active Plan'}
+                </strong>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 text-xs font-semibold">
+                  {v2Today.forecast.completion_percent}% done • Streak {v2Today.forecast.streak}d
+                </span>
+              </div>
+              <p className="text-xs text-slate-400">
+                Forecast remaining: Best {v2Today.forecast.confidence_band?.best?.days ?? '-'}d • Likely {v2Today.forecast.confidence_band?.likely?.days ?? '-'}d • Worst {v2Today.forecast.confidence_band?.worst?.days ?? '-'}d
+                {Array.isArray(v2Today.carried_over_tasks) && v2Today.carried_over_tasks.length > 0 ? ` • ${v2Today.carried_over_tasks.length} carried over` : ''}
+              </p>
+            </div>
+          )}
 
           {todaysTasks.length > 0 && (
             <p className="text-xs text-slate-500">

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from hunar_lm.prompts import get_prompt
+
 
 @dataclass(frozen=True)
 class Qwen3QLoRAConfig:
@@ -20,22 +22,34 @@ class Qwen3QLoRAConfig:
     repo_dir: str = "/kaggle/working/hunar_repo"
     gguf_tmp_dir: str = "/tmp/hunar_qwen3_1_7b_gguf"
 
-    # Token budget & training schedule (measured Gate 5 train max ~2.7k est tokens -> 3072 default, 4096 cap)
+    # Token budget & training schedule (V2 L1/L6 fixes: noisy Tavily context -> 3072-4096, 1 epoch default, eval/save every 100 steps)
     max_seq_length: int = 3072
     max_seq_length_cap: int = 4096
     per_device_train_batch_size: int = 2
     gradient_accumulation_steps: int = 8  # effective batch = 16
     per_device_eval_batch_size: int = 2
     eval_max_samples: int = 256
-    num_train_epochs: int = 2
-    learning_rate: float = 1.5e-4
+    eval_test_samples: int = 320  # L3: >= 300 stratified held-out test samples
+    outline_max_new_tokens: int = 1500  # L3: prevent JSON truncation on long outlines
+    num_train_epochs: int = 1  # L1: 1 epoch default (configurable 1-2) to avoid overfitting
+    learning_rate: float = 1e-4  # L1: lower LR to stabilize eval_loss
     warmup_ratio: float = 0.05
     weight_decay: float = 0.02
     lr_scheduler_type: str = "cosine"
     max_grad_norm: float = 1.0
-    neftune_noise_alpha: float | None = None  # Explicitly OFF per Gate 6 directive
+    neftune_noise_alpha: float | None = None  # L7: Explicitly OFF
     optim: str = "adamw_8bit"
     seed: int = 42
+
+    # L1/L6 Overfitting guard & T4 attention safety
+    load_best_model_at_end: bool = True
+    metric_for_best_model: str = "eval_loss"
+    greater_is_better: bool = False
+    early_stopping_patience: int = 3
+    early_stopping_threshold: float = 0.005
+    padding_free: bool = False  # L6: explicit switch when flash-attn is absent on T4
+    fail_on_seq_overflow: bool = True  # L6: fail fast if any sample exceeds effective max_seq_length
+    lang_roman_urdu: bool = False  # L8: Roman Urdu stays OFF
 
     # LoRA adapters (Unsloth fast kernel requires lora_dropout=0.0)
     lora_r: int = 32
@@ -53,16 +67,17 @@ class Qwen3QLoRAConfig:
 
     # Checkpointing, logging, and Hugging Face resume
     logging_steps: int = 25
-    eval_steps: int = 200
-    save_steps: int = 200
-    save_total_limit: int = 2
+    eval_steps: int = 100
+    save_steps: int = 100
+    save_total_limit: int = 3
     resume_from_hf: bool = True
     enable_thinking: bool = False
     quantization_method: str = "q4_k_m"
+    gguf_min_size_mb: float = 700.0  # L4: Q4_K_M of 1.7B must be >= 700 MB
     hf_secret_names: tuple[str, ...] = ("HF_FULL_ACCESS", "HF_WRITE_TOKEN", "HF_TOKEN")
     expected_t4_hours_note: str = (
-        "Expect ~3-6 hours on Kaggle T4 for 2 epochs (~1,450 steps at 11,589 samples / batch 16); "
-        "checkpoints save every 200 steps locally and push to Hugging Face for cross-session resume."
+        "Expect ~2-4 hours on Kaggle T4 for 1 epoch (configurable 1-2 epochs); eval & save run every 100 steps "
+        "with load_best_model_at_end=True and early stopping on eval_loss, pushing checkpoints to HF."
     )
     pinned_packages: tuple[str, ...] = field(
         default=(
@@ -79,43 +94,50 @@ class Qwen3QLoRAConfig:
     )
 
 
-STANDALONE_SYSTEM_PROMPT = (
-    "You are Hunar, an offline-capable AI Career Coach running on Qwen3-1.7B. "
-    "Follow the user's skill level, known skills, learner bio, and daily minutes. "
-    "Ground all technical structure and facts strictly in the retrieved context chunks ([ctx:<id>]) "
-    "and tool results. Never output raw URLs, invented video titles, or chain-of-thought reasoning tags; "
-    "use exact placeholders ([[video:<id>]], [[doc:<id>]]) from context. "
-    "If context or connectivity is unavailable, abstain honestly. Use Day 1..N pacing, never calendar dates."
-)
+STANDALONE_SYSTEM_PROMPT = get_prompt("core", compact=True)
 
 STANDALONE_DEMO_CASES: list[dict] = [
     {
-        "name": "1_outline_brief",
+        "name": "1_typo_vague_clarify",
+        "kind": "clarify",
+        "messages": [
+            {"role": "system", "content": STANDALONE_SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": (
+                    "Normalised Goal Hint: build personalised roadmap for ai enginer -> AI Engineer (confidence=0.62, profile missing level/daily_minutes).\n"
+                    "User: build personalised roadmap for ai enginer"
+                ),
+            },
+        ],
+    },
+    {
+        "name": "2_unseen_goal_outline",
         "kind": "outline_brief",
         "messages": [
             {"role": "system", "content": STANDALONE_SYSTEM_PROMPT},
             {
                 "role": "user",
                 "content": (
-                    "Learner Profile: Goal=Backend Web Developer | Level=Beginner | KnownSkills=HTML, CSS | "
-                    "DailyMinutes=60 | TargetDays=84 | Bio=Final-year student targeting practical portfolio readiness.\n"
+                    "Learner Profile: Goal=DuckDB & Parquet Analytics Engineer | Level=Intermediate | KnownSkills=SQL, Python | "
+                    "DailyMinutes=60 | TargetDays=56 | Bio=Data practitioner building local-first columnar lakehouses.\n"
                     "Mode: ONLINE\n"
                     "Retrieved Context Pack:\n"
-                    "[ctx:c1] Python & FastAPI Backend Foundations: HTTP REST APIs, Pydantic validation, async routes.\n"
-                    "[ctx:c2] SQL & Relational Databases: PostgreSQL schema design, indexes, joins, transactions.\n"
-                    "[ctx:c3] Auth, Testing & Deployment: JWT auth, pytest API tests, Docker containers.\n"
+                    "[ctx:c1] DuckDB executes columnar vectorized SQL directly over partitioned Parquet and Iceberg tables without loading into a separate server.\n"
+                    "[ctx:c2] Predicate pushdown, projection pruning, and Arrow zero-copy pipelines cut analytical scan latency on laptop hardware.\n"
+                    "[ctx:c3] Testing analytical SQL pipelines with dbt-duckdb and reproducible Parquet benchmarks ensures schema safety.\n"
                     "Verified Placeholder Resources:\n"
-                    "[[doc:d1]]: FastAPI Official Tutorial & SQL Reference\n"
-                    "[[video:v1]] (slot=best_overall, duration=28m): Backend Architecture Crash Course\n"
-                    "[[video:v2]] (slot=quick_overview, duration=10m): REST API Core Concepts\n"
-                    "[[video:v3]] (slot=deep_dive, duration=54m): PostgreSQL + Auth Deep Dive\n\n"
+                    "[[doc:d1]]: DuckDB Parquet & Arrow Official Guide\n"
+                    "[[video:v1]] (slot=best_overall, duration=26m): DuckDB Columnar Engine Crash Course\n"
+                    "[[video:v2]] (slot=quick_overview, duration=11m): Querying Parquet Zero-Copy\n"
+                    "[[video:v3]] (slot=deep_dive, duration=48m): Local Lakehouse with DuckDB + dbt\n\n"
                     "Task: Build a fast phase-and-module roadmap outline first (no detailed topic lists yet)."
                 ),
             },
         ],
     },
     {
-        "name": "2_module_details_fake_pack",
+        "name": "3_module_details_tavily_pack",
         "kind": "module_topics",
         "expected_est_hours": 8,
         "messages": [
@@ -125,11 +147,11 @@ STANDALONE_DEMO_CASES: list[dict] = [
                 "content": (
                     "Module Entry: id=py_fastapi_mod2 | title=FastAPI Routing & Validation | "
                     "goal=Backend Web Developer | est_hours=8 | Bio=Career switcher studying 60 min/day.\n"
-                    "Mode: OFFLINE (stored data as of 2026-12-01)\n"
+                    "Mode: ONLINE (Tavily search & extract chunks)\n"
                     "Retrieved Context Pack:\n"
-                    "[ctx:c1] Path parameters, query parameters, status codes, and APIRouter modular routing in FastAPI.\n"
-                    "[ctx:c2] Pydantic BaseModel request bodies, field validators, response_model serialization, and 422 errors.\n"
-                    "[ctx:c3] Dependency injection (Depends) for DB sessions, JWT auth guards, and pytest TestClient verification.\n"
+                    "[ctx:c1] [FastAPI Docs - fastapi.tiangolo.com] Cookie Consent Banner... Path parameters, query parameters, status codes, and APIRouter modular routing organize REST endpoints.\n"
+                    "[ctx:c2] [Pydantic v2 Guide - docs.pydantic.dev] Pydantic BaseModel validates request bodies at runtime, raises 422 errors, and filters secrets via response_model.\n"
+                    "[ctx:c3] [RealPython FastAPI Testing] Use Depends() dependency injection for DB sessions and pytest TestClient to assert status codes and schemas.\n"
                     "Verified Placeholder Resources:\n"
                     "[[doc:d1]]: FastAPI Routing & Pydantic Documentation\n"
                     "[[video:v1]] (slot=best_overall, duration=24m): FastAPI Pydantic & Dependency Injection\n"
@@ -141,14 +163,14 @@ STANDALONE_DEMO_CASES: list[dict] = [
         ],
     },
     {
-        "name": "3_topic_lesson_and_3_mcqs",
+        "name": "4_level_lesson_and_3_mcqs",
         "kind": "topic_teach_and_mcq",
         "messages": [
             {"role": "system", "content": STANDALONE_SYSTEM_PROMPT},
             {
                 "role": "user",
                 "content": (
-                    "Goal=Backend Web Developer | Module=FastAPI Routing & Validation | Topic=Pydantic Request Validation\n"
+                    "Goal=Backend Web Developer | Level=Beginner | Module=FastAPI Routing & Validation | Topic=Pydantic Request Validation\n"
                     "Mode: ONLINE\n"
                     "Retrieved Context Pack:\n"
                     "[ctx:c1] Pydantic BaseModel validates incoming JSON payloads at runtime and raises HTTP 422 errors automatically when types or constraints fail.\n"
@@ -158,7 +180,7 @@ STANDALONE_DEMO_CASES: list[dict] = [
                     "[[video:v1]] (slot=best_overall, duration=20m): Pydantic v2 Validation Walkthrough\n"
                     "[[video:v2]] (slot=quick_overview, duration=8m): BaseModel in 8 Minutes\n"
                     "[[video:v3]] (slot=deep_dive, duration=42m): Custom Validators and Serialization\n\n"
-                    "User: Teach me Pydantic Request Validation simply with What it is, Why it matters, Worked Example, "
+                    "User: Teach me Pydantic Request Validation simply for a Beginner with What it is, Why it matters, Worked Example, "
                     "Common Mistake, Next Step, Recommended Resources ([[video:...]], [[doc:...]] only), Follow-up Suggestions, "
                     "and finish with a valid JSON block containing exactly 3 diagnostic MCQs grounded in [ctx:c1] and [ctx:c2]."
                 ),
@@ -166,7 +188,26 @@ STANDALONE_DEMO_CASES: list[dict] = [
         ],
     },
     {
-        "name": "4_offline_abstain",
+        "name": "5_general_qa_web_context",
+        "kind": "general_qa",
+        "messages": [
+            {"role": "system", "content": STANDALONE_SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": (
+                    "Mode: ONLINE\n"
+                    "Retrieved Context Pack:\n"
+                    "[ctx:c1] [Python Packaging User Guide - packaging.python.org] uv resolves and installs Python dependencies in milliseconds with lockfiles and isolated virtual environments.\n"
+                    "[ctx:c2] [PEP 621 / pyproject.toml] Standard Python projects declare dependencies cleanly in pyproject.toml rather than hand-edited setup.py scripts.\n"
+                    "Verified Placeholder Resources:\n"
+                    "[[doc:d1]]: Python Packaging Guide - pyproject.toml & Lockfiles\n\n"
+                    "User: Briefly compare uv lockfiles vs manual requirements.txt using the sources above."
+                ),
+            },
+        ],
+    },
+    {
+        "name": "6_offline_abstain",
         "kind": "abstain",
         "messages": [
             {"role": "system", "content": STANDALONE_SYSTEM_PROMPT},

@@ -1,0 +1,37 @@
+{
+  "total_records": 169,
+  "unique_urls": 213,
+  "duplicate_url_hits": 0,
+  "empty_result_queries": 7,
+  "avg_content_chars": 1026.2,
+  "credits_used_this_run": 0,
+  "by_split": {
+    "test": 18,
+    "train": 126,
+    "unseen": 6,
+    "val": 19
+  },
+  "by_provider": {
+    "ddgs": 18,
+    "empty": 7,
+    "existing_scrape": 144
+  },
+  "roadmaps_covered": 45,
+  "results_per_roadmap_sample": {
+    "python_developer": 21,
+    "cyber_security": 19,
+    "frontend": 15,
+    "ml_engineer": 13,
+    "flutter_developer": 12,
+    "backend": 11,
+    "devops": 10,
+    "ai_engineer": 9,
+    "python": 8,
+    "unseen_duckdb_lakehouse": 8,
+    "unseen_ebpf_observability": 8,
+    "unseen_dbt_semantic_layer": 8,
+    "sql_databases": 7,
+    "data_analyst": 5,
+    "qa": 5
+  }
+}

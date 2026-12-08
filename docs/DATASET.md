@@ -21,3 +21,13 @@ Every source added to training must record source name, license, URL or origin, 
 - **Retrieval Isolation:** Train samples use ONLY `train` roadmaps and non-held-out docs; zero held-out KB text or held-out docs appear in the train pool.
 - **Exact & MinHash Prompt Deduplication:** Cross-split exact duplicates and MinHash/Jaccard (`>= 0.85`) near-duplicate user prompts are removed (`val` against `train`; `test` against `train` + `val`).
 - **Hard Build Gate:** `build_qwen_dataset.py` fails immediately if `assert_no_leakage` finds any track overlap, held-out KB leakage, exact overlap, or MinHash near-duplicate overlap. Per-split task counts and leakage counts are saved to `hunar_lm/data/dataset_stats.json`.
+
+## Hunar V2 Unstructured-Context SFT Release (2026-12-08, Gate G6)
+
+- **Total Validated Samples:** `24,049` English-only (`en: 24,049`, `ur_rom: 0`, `general_mentor_coding: 752`), split strictly by roadmap (`train: 20,532`, `val: 1,704`, `test: 1,813` across `147` unique tracks including `12` held-out test tracks and `10` held-out val tracks).
+- **Web & Scraped Corpus Sources:** `169` split-isolated records in `hunar_lm/data/tavily_corpus/raw_corpus.jsonl` (`144` existing Wikipedia/technical doc scrapes `CC BY-SA`/permissive + `18` `ddgs` search snippets + `7` empty queries) covering `45` roadmaps and `213` unique URLs. Tavily's LLM-generated `answer` field is NEVER requested (`include_answer=False`) or stored.
+- **Train/Serve Parity Guarantees:** Every sample uses `get_prompt("core", compact=True)` from `hunar_lm/prompts/registry.py` (`prompt_registry_verified: true`) and noisy `[ctx:c1]..[ctx:cN]` context packs formatted through `hunar_lm.rag.context_pack.build_context_pack`.
+- **Anti-Overfitting & Grounding (`v2_builders.py`):** Evidence alignment filter (`align_items_to_context`), web boilerplate/truncation/distractor noise augmentation (`augment_raw_results`), `~30%` unseen simulation, `42.11%` `general_qa` abstention, `27.27%` `rag_abstention`, and offline fallback sequences.
+- **Deduplication & Token Bounds:** Intra-train MinHash + exact deduplication (`24,470` -> `21,149` before cross-split pass: `3,059` exact, `262` near-dup) followed by cross-split exact & MinHash (`0.85`). Estimated token range: `min=339`, `median=783`, `p95=1,456`, `p99=1,601`, `max=1,807` (real Qwen3 tokenizer overflow check runs in Kaggle Cell 5).
+- **Generalization Passage Set (`passage_qa_general`):** `90` post-dedup team-authored technical/QA grounding & abstention examples covering BM25, PostgreSQL B-tree/GIN, HTTP idempotency, TLS 1.3, Git, Docker, CAP, OAuth PKCE, Parquet, CORS, SQLite WAL, A/B testing, WCAG 2.2, and out-of-scope abstention (`100%` self-written, zero external LLM distillation).
+

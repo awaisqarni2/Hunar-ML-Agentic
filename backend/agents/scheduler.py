@@ -15,6 +15,7 @@ Pure Python — no Django, no LLM — fast and deterministically unit-testable.
 """
 from collections import deque
 import math
+import re
 
 VALID_TASK_TYPES = frozenset({
     "learn", "practice", "build", "review", "quiz", "interview-prep",
@@ -357,3 +358,273 @@ def schedule_roadmap_days(phases, daily_minutes=60, review_every=6):
         "module_ranges": module_ranges,
         "tasks": flat_tasks,
     }
+
+
+def pack_module_topics_into_days(
+    modules: list[dict],
+    daily_minutes: int = 60,
+    *,
+    start_global_day: int = 1,
+    review_cadence: int = 6,
+) -> dict:
+    """Deterministically pack V2 Stage-A/B modules & topics into module-local D1, D2... + global day_index.
+
+    Rules:
+    - Never split a topic below 15 minutes; split larger ones as "(Part 1/2)".
+    - Build day title by joining distinct topic names (e.g. "Basic Syntax, Data Types").
+    - Insert a review day every ~6 learning days and a checkpoint day at each phase end.
+    - Un-detailed modules render as placeholders sized deterministically by `est_hours`.
+    - Zero calendar dates anywhere in output.
+    """
+    budget = max(15, min(480, int(daily_minutes or 60)))
+    global_day = max(1, int(start_global_day or 1))
+    learning_days_since_review = 0
+
+    all_days: list[dict] = []
+    module_views: list[dict] = []
+
+    def _split_for_budget(topic_title: str, mins: int, ttype: str) -> list[tuple[str, int, str]]:
+        m = max(5, int(mins or 30))
+        if m <= budget or m < 30:
+            return [(topic_title, min(m, budget), ttype)]
+        chunk = max(15, budget)
+        n_parts = int(math.ceil(m / chunk))
+        per = max(15, int(math.ceil(m / n_parts)))
+        out_parts = []
+        rem = m
+        for p in range(1, n_parts + 1):
+            take = min(per, rem, budget)
+            if rem - take < 15 and rem - take > 0:
+                take = min(budget, rem)
+            rem = max(0, rem - take)
+            out_parts.append((f"{topic_title} (Part {p}/{n_parts})", max(15, take), ttype))
+            if rem <= 0:
+                break
+        return out_parts
+
+    total_mods = len(modules or [])
+    for m_idx, raw_mod in enumerate(modules or []):
+        mod = dict(raw_mod or {})
+        mod_id = str(mod.get("id") or f"m{m_idx + 1}")
+        mod_title = str(mod.get("title") or f"Module {m_idx + 1}").strip()
+        phase_num = int(mod.get("phase_number") or 1)
+        est_hours = max(1, int(round(float(mod.get("est_hours") or 4))))
+        raw_topics = list(mod.get("topics") or [])
+
+        local_days: list[dict] = []
+        local_day_num = 1
+
+        if not raw_topics:
+            # Un-detailed Stage-A outline module -> deterministic placeholder span by est_hours
+            placeholder_days = max(1, int(math.ceil((est_hours * 60) / budget)))
+            start_g = global_day
+            for pd in range(placeholder_days):
+                d_label = f"D{local_day_num}"
+                day_entry = {
+                    "module_id": mod_id,
+                    "module_title": mod_title,
+                    "phase_number": phase_num,
+                    "day_label": d_label,
+                    "local_day_number": local_day_num,
+                    "day_index": global_day,
+                    "title": f"{mod_title} — Planned Study (Part {pd + 1}/{placeholder_days})" if placeholder_days > 1 else f"{mod_title} — Planned Study",
+                    "kind": "placeholder",
+                    "is_placeholder": True,
+                    "total_minutes": min(budget, est_hours * 60),
+                    "topics": [],
+                }
+                local_days.append(day_entry)
+                all_days.append(day_entry)
+                local_day_num += 1
+                global_day += 1
+            module_views.append({
+                **mod,
+                "id": mod_id,
+                "title": mod_title,
+                "detailed": False,
+                "day_start": start_g,
+                "day_end": global_day - 1,
+                "day_count": len(local_days),
+                "days": local_days,
+            })
+            continue
+
+        # Detailed Stage-B module -> pack topics strictly within daily_minutes budget
+        cur_items: list[dict] = []
+        cur_used = 0
+        mod_start_g = global_day
+
+        def _flush_local_day(kind: str = "study"):
+            nonlocal cur_items, cur_used, local_day_num, global_day, learning_days_since_review
+            if not cur_items:
+                return
+            joined_names = ", ".join(
+                dict.fromkeys(
+                    re.sub(r"\s*\(Part\s+\d+/\d+\)$", "", it["title"]).strip()
+                    for it in cur_items
+                )
+            )
+            day_entry = {
+                "module_id": mod_id,
+                "module_title": mod_title,
+                "phase_number": phase_num,
+                "day_label": f"D{local_day_num}",
+                "local_day_number": local_day_num,
+                "day_index": global_day,
+                "title": joined_names[:140],
+                "kind": kind,
+                "is_placeholder": False,
+                "total_minutes": cur_used,
+                "topics": cur_items,
+            }
+            local_days.append(day_entry)
+            all_days.append(day_entry)
+            local_day_num += 1
+            global_day += 1
+            if kind == "study":
+                learning_days_since_review += 1
+            cur_items = []
+            cur_used = 0
+
+            if learning_days_since_review >= review_cadence:
+                rev_mins = min(budget, max(15, int(round(budget * 0.75))))
+                rev_entry = {
+                    "module_id": mod_id,
+                    "module_title": mod_title,
+                    "phase_number": phase_num,
+                    "day_label": f"D{local_day_num}",
+                    "local_day_number": local_day_num,
+                    "day_index": global_day,
+                    "title": f"Spaced Review — {mod_title}",
+                    "kind": "review",
+                    "is_placeholder": False,
+                    "total_minutes": rev_mins,
+                    "topics": [{"title": f"Review & Recall: {mod_title}", "est_minutes": rev_mins, "type": "review"}],
+                }
+                local_days.append(rev_entry)
+                all_days.append(rev_entry)
+                local_day_num += 1
+                global_day += 1
+                learning_days_since_review = 0
+
+        for t_idx, raw_t in enumerate(raw_topics):
+            t_dict = raw_t if isinstance(raw_t, dict) else {"title": str(raw_t)}
+            t_title = str(t_dict.get("title") or f"Topic {t_idx + 1}").strip()
+            t_mins = max(5, int(t_dict.get("est_minutes") or t_dict.get("minutes") or 30))
+            t_type = str(t_dict.get("type") or "learn").strip().lower()
+            for part_title, part_mins, part_type in _split_for_budget(t_title, t_mins, t_type):
+                if cur_used + part_mins > budget and cur_items:
+                    _flush_local_day("study")
+                entry_t = dict(t_dict)
+                entry_t["title"] = part_title
+                entry_t["est_minutes"] = part_mins
+                entry_t["type"] = part_type
+                cur_items.append(entry_t)
+                cur_used += part_mins
+                if cur_used >= budget:
+                    _flush_local_day("study")
+
+        _flush_local_day("study")
+
+        # Phase-end checkpoint day when next module enters a new phase or at final module
+        next_phase = int((modules[m_idx + 1] or {}).get("phase_number") or phase_num) if m_idx + 1 < total_mods else None
+        if next_phase is None or next_phase != phase_num:
+            cp_mins = min(budget, max(20, budget))
+            cp_entry = {
+                "module_id": mod_id,
+                "module_title": mod_title,
+                "phase_number": phase_num,
+                "day_label": f"D{local_day_num}",
+                "local_day_number": local_day_num,
+                "day_index": global_day,
+                "title": f"Phase {phase_num} Checkpoint Project",
+                "kind": "checkpoint",
+                "is_placeholder": False,
+                "total_minutes": cp_mins,
+                "topics": [{"title": f"Phase {phase_num} Checkpoint Build", "est_minutes": cp_mins, "type": "build"}],
+            }
+            local_days.append(cp_entry)
+            all_days.append(cp_entry)
+            local_day_num += 1
+            global_day += 1
+            learning_days_since_review = 0
+
+        module_views.append({
+            **mod,
+            "id": mod_id,
+            "title": mod_title,
+            "detailed": True,
+            "day_start": mod_start_g,
+            "day_end": global_day - 1,
+            "day_count": len(local_days),
+            "days": local_days,
+        })
+
+    return {
+        "total_days": len(all_days),
+        "daily_minutes": budget,
+        "days": all_days,
+        "modules": module_views,
+    }
+
+
+def repack_after_module_expand(
+    modules: list[dict],
+    expanded_module_index: int,
+    daily_minutes: int = 60,
+) -> dict:
+    """Preserve earlier module days and deterministically re-pack from `expanded_module_index` onward."""
+    idx = max(0, min(len(modules), int(expanded_module_index)))
+    prev_pack = pack_module_topics_into_days(modules, daily_minutes=daily_minutes)
+    prefix_mods = list(modules[:idx])
+    suffix_mods = list(modules[idx:])
+
+    prefix_pack = pack_module_topics_into_days(prefix_mods, daily_minutes=daily_minutes, start_global_day=1)
+    next_day = prefix_pack["total_days"] + 1
+    suffix_pack = pack_module_topics_into_days(suffix_mods, daily_minutes=daily_minutes, start_global_day=next_day)
+
+    combined_days = list(prefix_pack["days"]) + list(suffix_pack["days"])
+    combined_modules = list(prefix_pack["modules"]) + list(suffix_pack["modules"])
+    return {
+        "previous_total_days": prev_pack["total_days"],
+        "new_total_days": len(combined_days),
+        "delta_days": len(combined_days) - prev_pack["total_days"],
+        "daily_minutes": prefix_pack["daily_minutes"],
+        "days": combined_days,
+        "modules": combined_modules,
+    }
+
+
+def apply_video_duration_and_repack(
+    modules: list[dict],
+    target_id: str,
+    video_duration_minutes: float,
+    daily_minutes: int = 60,
+) -> dict:
+    """Update matching topic/module est_minutes = max(ceil(video_mins * 1.3), original) and re-pack."""
+    updated_mods = []
+    expanded_idx = 0
+    matched = False
+    new_video_mins = max(5, int(math.ceil(float(video_duration_minutes or 0) * 1.3)))
+    target_low = str(target_id or "").strip().lower()
+
+    for m_idx, raw_m in enumerate(modules or []):
+        mod = dict(raw_m or {})
+        topics = [dict(t) if isinstance(t, dict) else {"title": str(t)} for t in (mod.get("topics") or [])]
+        mod_hit = str(mod.get("id") or "").lower() == target_low
+        for t in topics:
+            t_id = str(t.get("id") or "").lower()
+            t_title = str(t.get("title") or "").lower()
+            if mod_hit or (target_low and (t_id == target_low or target_low in t_title)):
+                orig = int(t.get("est_minutes") or t.get("minutes") or 30)
+                t["est_minutes"] = max(new_video_mins, orig)
+                if not matched:
+                    expanded_idx = m_idx
+                    matched = True
+        mod["topics"] = topics
+        updated_mods.append(mod)
+
+    res = repack_after_module_expand(updated_mods, expanded_idx, daily_minutes=daily_minutes)
+    res["applied_minutes"] = new_video_mins
+    res["matched"] = matched
+    return res

@@ -20,17 +20,11 @@ from hunar_lm.data.gate5_validators import (
     validate_topic_mcq,
     validate_topic_teach,
 )
+from hunar_lm.prompts import get_prompt
 
 OFFLINE_STAMP_DATE = "2026-12-01"
 
-SYSTEM_QWEN3_CORE = (
-    "You are Hunar, an offline-capable AI Career Coach running on Qwen3-1.7B. "
-    "Follow the user's skill level, known skills, learner bio, and daily minutes. "
-    "Ground all technical structure and facts strictly in the retrieved context chunks ([ctx:<id>]) "
-    "and tool results. Never output raw URLs, invented video titles, or chain-of-thought reasoning tags; "
-    "use exact placeholders ([[video:<id>]], [[doc:<id>]]) from context. "
-    "If context or connectivity is unavailable, abstain honestly. Use Day 1..N pacing, never calendar dates."
-)
+SYSTEM_QWEN3_CORE = get_prompt("core", compact=True)
 
 OUTLINE_BRIEF_PROMPTS = [
     "Build a fast phase-and-module roadmap outline first (no detailed topic lists yet).",
@@ -696,7 +690,9 @@ def _synthesize_atomic_topics(
         seed_items.append((ft, fd, ftype, cid))
         t_idx += 1
 
-    # Ensure unique normalized titles and include at least one build/practice step at the tail
+    # Ensure unique normalized titles and guarantee >= 6 unique topics when grounded (4 when partial)
+    min_needed = 4 if is_partial else 6
+    max_allowed = 5 if is_partial else 8
     deduped: list[tuple[str, str, str, str]] = []
     seen_t: set[str] = set()
     for title, det, ttype, cid in seed_items:
@@ -704,20 +700,41 @@ def _synthesize_atomic_topics(
         if norm and norm not in seen_t:
             seen_t.add(norm)
             deduped.append((title, det, ttype, cid))
-        if len(deduped) >= (5 if is_partial else 8):
+        if len(deduped) >= max_allowed:
             break
+
+    # Backfill unique grounded topics if raw KB module had fewer than min_needed distinct entries
+    fb_idx = 0
+    while len(deduped) < min_needed and fb_idx < len(fallback_templates):
+        ft, fd, ftype = fallback_templates[fb_idx]
+        norm = " ".join(re.findall(r"[a-z0-9]+", ft.lower()))
+        if norm and norm not in seen_t:
+            seen_t.add(norm)
+            deduped.append((ft, fd, ftype, chunks[fb_idx % len(chunks)]["id"]))
+        fb_idx += 1
+
+    extra_n = 1
+    while len(deduped) < min_needed:
+        ft = f"{mod_title} Applied Exercise {extra_n}"
+        norm = " ".join(re.findall(r"[a-z0-9]+", ft.lower()))
+        if norm not in seen_t:
+            seen_t.add(norm)
+            deduped.append((ft, f"Implement practical exercise {extra_n} for {mod_title} in {goal}.", "practice", chunks[extra_n % len(chunks)]["id"]))
+        extra_n += 1
 
     # Ensure trailing build/review/quiz anchor if space
     if len(deduped) < (5 if is_partial else 7):
         cid = chunks[-1]["id"]
-        deduped.append(
-            (
-                f"{mod_title} Capstone Checkpoint",
-                f"Verify end-to-end {mod_title} execution via a practical check.",
-                "build",
-                cid,
+        cap_t = f"{mod_title} Capstone Checkpoint"
+        if " ".join(re.findall(r"[a-z0-9]+", cap_t.lower())) not in seen_t:
+            deduped.append(
+                (
+                    cap_t,
+                    f"Verify end-to-end {mod_title} execution via a practical check.",
+                    "build",
+                    cid,
+                )
             )
-        )
     if not any(t[2] in {"practice", "build"} for t in deduped):
         t0, d0, _, c0 = deduped[-1]
         deduped[-1] = (t0, d0, "practice", c0)
@@ -1167,15 +1184,7 @@ def build_tool_sequence_samples(
     if not triples:
         return samples
 
-    tool_system = (
-        SYSTEM_QWEN3_CORE
-        + "\nAvailable tools: search_hunar_kb(query, track, top_k); generate_outline(goal, known_skills, level, daily_minutes, target_days); "
-        "generate_module_detail(roadmap_id, module_id); get_module_details(roadmap_id, module_id, refresh); "
-        "refresh_module(module_id); get_topic_lesson(topic_id, module_id); youtube_search_rank(topic, goal, max_results); "
-        "fetch_page(query, url); news_search(query); show_videos(target_type, target_id, video_ids); "
-        "choose_video(target_type, target_id, video_id); evaluate_quiz_and_adapt(topic_id, score, missed_concepts); "
-        "get_user_progress(roadmap_id); recommend_next_activity(roadmap_id)."
-    )
+    tool_system = SYSTEM_QWEN3_CORE
 
     for idx in range(target_count):
         rm, mod, top = triples[idx % len(triples)]

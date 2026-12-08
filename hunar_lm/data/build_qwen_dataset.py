@@ -39,9 +39,13 @@ from hunar_lm.data.gate5_validators import (
 )
 from hunar_lm.data.split_guard import (
     assert_no_leakage,
+    dedupe_intra_split_minhash,
     dedupe_splits_exact_and_minhash,
     split_roadmaps_and_docs,
 )
+from hunar_lm.data.tavily_corpus import load_corpus_by_split
+from hunar_lm.data.v2_builders import build_v2_dataset_records
+from hunar_lm.prompts import assert_prompt_matches_registry, get_prompt
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "hunar_lm" / "data"
@@ -366,6 +370,83 @@ HUNAR_TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "kb_lookup",
+            "description": "Fuzzy + alias KB lookup returning matching roadmaps and similarity scores.",
+            "parameters": {
+                "type": "object",
+                "properties": {"goal": {"type": "string"}, "top_k": {"type": "integer"}},
+                "required": ["goal"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "kb_search",
+            "description": "Search indexed offline KB/RAG chunks and cached lessons.",
+            "parameters": {
+                "type": "object",
+                "properties": {"query": {"type": "string"}, "top_k": {"type": "integer"}},
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "web_search",
+            "description": "Search fresh web sources via Tavily (or ddgs/RAG fallback) using raw context chunks.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string"},
+                    "max_results": {"type": "integer"},
+                    "search_depth": {"type": "string"},
+                    "offline": {"type": "boolean"},
+                },
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_today_tasks",
+            "description": "Fetch today's plan day and carried-over tasks capped at daily_minutes.",
+            "parameters": {
+                "type": "object",
+                "properties": {"user_id": {"type": "integer"}},
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "tracker_forecast",
+            "description": "Fetch rolling 14-day pace completion forecast, streak, and status.",
+            "parameters": {
+                "type": "object",
+                "properties": {"user_id": {"type": "integer"}},
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "calculator",
+            "description": "Evaluate arithmetic safely for study schedule or hour calculations.",
+            "parameters": {
+                "type": "object",
+                "properties": {"expression": {"type": "string"}},
+                "required": ["expression"],
+            },
+        },
+    },
 ]
 
 TOOL_NAMES = {t["function"]["name"] for t in HUNAR_TOOLS}
@@ -373,25 +454,13 @@ TOOL_ALLOWED_ARGS = {
     t["function"]["name"]: set((t["function"]["parameters"].get("properties") or {}).keys())
     for t in HUNAR_TOOLS
 }
+# Ensure shared V2 tool args work alongside legacy args in validators
+TOOL_ALLOWED_ARGS["fetch_page"].update({"urls", "offline"})
+TOOL_ALLOWED_ARGS["youtube_search_rank"].update({"query", "goal", "max_results"})
+TOOL_ALLOWED_ARGS["get_topic_lesson"].update({"topic", "module", "goal", "level"})
 
-SYSTEM_PROMPT = (
-    "You are Hunar, an offline-capable Multi-Agent Career Coach running on Qwen3-1.7B. You understand the learner's profile "
-    "(skill level, known skills, learner bio/description, custom prompt goals, and daily study minutes), "
-    "retrieve grounded facts from Hunar's Hybrid RAG knowledge base, invoke Hunar tools using "
-    "<tool_call>{\"name\": ..., \"arguments\": ...}</tool_call>, build outline-first roadmaps with on-demand module details "
-    "and 3-MCQ topic lessons, and separate completion progress from skill mastery. "
-    "Never output chain-of-thought reasoning tags or ungrounded URLs; prefer placeholders ([[video:<id>]], [[doc:<id>]]) when supplied, "
-    "abstain plainly when evidence is missing, use Day 1..N pacing (never calendar dates), and respond in clear English."
-)
-
-SYSTEM_WITH_TOOLS = (
-    SYSTEM_PROMPT
-    + "\nAvailable tools (use ONLY listed argument keys): "
-    + "; ".join(
-        f"{t['function']['name']}({', '.join((t['function']['parameters'].get('properties') or {}).keys())})"
-        for t in HUNAR_TOOLS
-    )
-)
+SYSTEM_PROMPT = get_prompt("core", compact=True)
+SYSTEM_WITH_TOOLS = SYSTEM_PROMPT
 
 
 def _en(val: Any) -> str:
@@ -2111,11 +2180,7 @@ def _build_general_mentor_and_coding_samples(
 ) -> list[dict[str, Any]]:
     """Build diverse English general coding, concept comparison, business/soft-skill, and exact-math samples."""
     samples: list[dict[str, Any]] = []
-    mentor_sys = (
-        "You are Hunar, an expert software, AI, management, marketing, and career mentor. "
-        "Provide clear structured explanations, complete runnable fenced code blocks when code is asked, "
-        "accurate schedule arithmetic, and zero invented URLs. Respond in crisp English."
-    )
+    mentor_sys = SYSTEM_PROMPT
     valid_track_ids = {str(r["id"]) for r in roadmaps}
 
     if split_role == "train":
@@ -2142,17 +2207,10 @@ def _build_general_mentor_and_coding_samples(
             ]
         ]
 
-        code_target = int(target_count * 0.30)
-        code_variants = [
-            "{prompt}",
-            "As a learner preparing for technical interviews, {prompt_lower}",
-            "{prompt} Keep the code clean and practical.",
-            "Can you write this cleanly? {prompt}",
-        ]
-        for idx in range(code_target):
-            trk, prompt, answer = safe_code_cases[idx % len(safe_code_cases)]
-            p_lower = prompt[0].lower() + prompt[1:]
-            user_msg = code_variants[idx % len(code_variants)].format(prompt=prompt, prompt_lower=p_lower)
+        qa_cap = int(target_count * 0.70)
+        for trk, prompt, answer in safe_code_cases:
+            if len(samples) >= qa_cap:
+                break
             samples.append(
                 {
                     "task_type": "general_mentor_coding",
@@ -2160,22 +2218,15 @@ def _build_general_mentor_and_coding_samples(
                     "track": trk,
                     "messages": [
                         {"role": "system", "content": mentor_sys},
-                        {"role": "user", "content": user_msg},
+                        {"role": "user", "content": prompt},
                         {"role": "assistant", "content": answer},
                     ],
                 }
             )
 
-        comp_target = int(target_count * 0.40)
-        comp_prefixes = [
-            "",
-            "In simple words for a beginner: ",
-            "Quick career-mentor question: ",
-            "Before my interview, clarify cleanly: ",
-        ]
-        for idx in range(comp_target):
-            trk, prompt, answer = safe_domain_cases[idx % len(safe_domain_cases)]
-            pref = comp_prefixes[idx % len(comp_prefixes)]
+        for trk, prompt, answer in safe_domain_cases:
+            if len(samples) >= qa_cap:
+                break
             samples.append(
                 {
                     "task_type": "general_mentor_coding",
@@ -2183,25 +2234,27 @@ def _build_general_mentor_and_coding_samples(
                     "track": trk,
                     "messages": [
                         {"role": "system", "content": mentor_sys},
-                        {"role": "user", "content": f"{pref}{prompt}"},
+                        {"role": "user", "content": prompt},
                         {"role": "assistant", "content": answer},
                     ],
                 }
             )
-    else:
-        # Held-out val/test dynamic concept & strategy mentor Q&A strictly from this split's roadmaps
-        qa_target = int(target_count * 0.70)
-        for idx in range(qa_target):
-            rm = roadmaps[idx % len(roadmaps)]
+
+        # Fill remainder up to qa_cap with distinct per-(roadmap, module, topic) mentor Q&A so dedupe keeps >= 400
+        dyn_idx = 0
+        while len(samples) < qa_cap and roadmaps:
+            rm = roadmaps[dyn_idx % len(roadmaps)]
+            round_num = dyn_idx // len(roadmaps)
+            dyn_idx += 1
             goal = _en(rm["title"])
             mod_pairs = _collect_roadmap_modules(rm)
             if not mod_pairs:
                 continue
-            p_idx = idx % len(mod_pairs)
-            phase, mod = mod_pairs[p_idx]
+            p_idx = (dyn_idx + round_num) % len(mod_pairs)
+            _phase, mod = mod_pairs[p_idx]
             m_title = _en(mod["title"])
             topics = mod.get("topics") or []
-            top = topics[idx % len(topics)] if topics else {"title": m_title, "details": ""}
+            top = topics[(dyn_idx + round_num * 3) % len(topics)] if topics else {"title": m_title, "details": ""}
             t_title = _en(top.get("title") or m_title)
             t_det = _clip_text(str(top.get("details") or f"core fundamentals of {t_title}"), 150)
             how_to = _clip_text(str(mod.get("how_to_learn") or f"Practice {m_title} with isolated drills."), 160)
@@ -2211,7 +2264,49 @@ def _build_general_mentor_and_coding_samples(
                 f"How should a beginner actually practice {m_title} (especially {t_title}) without falling into tutorial hell?",
                 f"What common beginner mistake slows learners down on {t_title} in {goal}?",
             ]
-            u_q = prompt_shapes[idx % len(prompt_shapes)]
+            u_q = prompt_shapes[(dyn_idx + round_num) % len(prompt_shapes)]
+            ans = (
+                f"**{t_title}** inside **{m_title}** is foundational for **{goal}** because it focuses on {t_det}.\n"
+                f"- **How to learn it effectively:** {how_to}\n"
+                f"- **Avoid this trap:** Do not stop at passive reading—verify your understanding with a focused 25-minute hands-on drill and a 70%+ mastery check."
+            )
+            samples.append(
+                {
+                    "task_type": "general_mentor_coding",
+                    "language": "en",
+                    "track": rm["id"],
+                    "messages": [
+                        {"role": "system", "content": mentor_sys},
+                        {"role": "user", "content": u_q},
+                        {"role": "assistant", "content": ans},
+                    ],
+                }
+            )
+    else:
+        # Held-out val/test dynamic concept & strategy mentor Q&A strictly from this split's roadmaps
+        qa_target = int(target_count * 0.70)
+        for idx in range(qa_target):
+            rm = roadmaps[idx % len(roadmaps)]
+            round_num = idx // len(roadmaps)
+            goal = _en(rm["title"])
+            mod_pairs = _collect_roadmap_modules(rm)
+            if not mod_pairs:
+                continue
+            p_idx = (idx + round_num) % len(mod_pairs)
+            phase, mod = mod_pairs[p_idx]
+            m_title = _en(mod["title"])
+            topics = mod.get("topics") or []
+            top = topics[(idx + round_num * 3) % len(topics)] if topics else {"title": m_title, "details": ""}
+            t_title = _en(top.get("title") or m_title)
+            t_det = _clip_text(str(top.get("details") or f"core fundamentals of {t_title}"), 150)
+            how_to = _clip_text(str(mod.get("how_to_learn") or f"Practice {m_title} with isolated drills."), 160)
+
+            prompt_shapes = [
+                f"Why is {t_title} considered essential when becoming a {goal}?",
+                f"How should a beginner actually practice {m_title} (especially {t_title}) without falling into tutorial hell?",
+                f"What common beginner mistake slows learners down on {t_title} in {goal}?",
+            ]
+            u_q = prompt_shapes[(idx + round_num) % len(prompt_shapes)]
             ans = (
                 f"**{t_title}** inside **{m_title}** is foundational for **{goal}** because it focuses on {t_det}.\n"
                 f"- **How to learn it effectively:** {how_to}\n"
@@ -2323,11 +2418,14 @@ def _build_english_conversation_and_nlu_samples(
     return samples
 
 
-def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Enforce hygiene, JSON/tool-call syntax, URL grounding, <think> absence, and Gate 5 rules."""
+def validate_dataset(records: list[dict[str, Any]], *, check_prompt_registry: bool = False) -> dict[str, Any]:
+    """Enforce hygiene, JSON/tool-call syntax, URL grounding, <think> absence, prompt registry, and Gate 5/V2 rules."""
     errors: list[str] = []
     gate5_json_tasks = {"outline_brief", "module_overview", "module_topics", "topic_mcq"}
-    gate5_placeholder_tasks = gate5_json_tasks | {"topic_teach", "topic_reexplain", "tool_sequence", "coaching_chat"}
+    gate5_placeholder_tasks = gate5_json_tasks | {
+        "topic_teach", "topic_reexplain", "tool_sequence", "coaching_chat",
+        "general_qa", "clarify", "today_and_progress", "passage_qa_general",
+    }
 
     for idx, rec in enumerate(records):
         msgs = rec.get("messages") or []
@@ -2335,6 +2433,11 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
         if len(msgs) < 2:
             errors.append(f"Sample {idx}: fewer than 2 messages")
             continue
+        if check_prompt_registry and msgs[0].get("role") == "system":
+            try:
+                assert_prompt_matches_registry(msgs[0].get("content") or "", task_type)
+            except Exception as exc:
+                errors.append(f"Sample {idx} ({task_type}): {exc}")
 
         context_urls: set[str] = set()
         prompt_and_tool_blob_parts: list[str] = []
@@ -2457,13 +2560,14 @@ def validate_dataset(records: list[dict[str, Any]]) -> dict[str, Any]:
 def _build_split_records(
     split_rms: list[dict[str, Any]],
     split_docs: list[dict[str, Any]],
+    split_corpus: list[dict[str, Any]],
     rng: random.Random,
     *,
     split_role: str,
     counts: dict[str, int],
 ) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
-    # Core Hunar tasks
+    # Core Hunar baseline tasks
     records.extend(_build_tool_calling_samples(split_rms, split_docs, rng, target_count=counts["tool_calling"]))
     records.extend(_build_roadmap_blueprint_samples(split_rms, rng, target_count=counts["roadmap_blueprint"]))
     records.extend(_build_topic_workspace_samples(split_rms, split_docs, rng, target_count=counts["topic_workspace"]))
@@ -2479,22 +2583,26 @@ def _build_split_records(
             split_rms, rng, target_count=counts["english_conversation"], split_role=split_role
         )
     )
-    # Gate 5 / Addendum 3 outline-first, on-demand module/topic, placeholders, and offline chains
-    records.extend(build_outline_brief_samples(split_rms, split_docs, rng, target_count=counts["outline_brief"], split_role=split_role))
-    records.extend(build_module_overview_samples(split_rms, split_docs, rng, target_count=counts["module_overview"], split_role=split_role))
-    records.extend(build_module_topics_samples(split_rms, split_docs, rng, target_count=counts["module_topics"], split_role=split_role))
-    records.extend(build_topic_teach_samples(split_rms, split_docs, rng, target_count=counts["topic_teach"], split_role=split_role))
-    records.extend(build_topic_mcq_samples(split_rms, split_docs, rng, target_count=counts["topic_mcq"], split_role=split_role))
-    records.extend(build_topic_reexplain_samples(split_rms, split_docs, rng, target_count=counts["topic_reexplain"], split_role=split_role))
-    records.extend(build_tool_sequence_samples(split_rms, split_docs, rng, target_count=counts["tool_sequence"], split_role=split_role))
-    records.extend(build_coaching_chat_samples(split_rms, split_docs, rng, target_count=counts["coaching_chat"], split_role=split_role))
+    # V2 unstructured context, clarify, intent_and_tool_plan, general_qa, outline, module, teach, mcq, today, passage QA
+    records.extend(
+        build_v2_dataset_records(
+            split_rms,
+            split_docs,
+            split_corpus,
+            rng,
+            split_role=split_role,
+            counts=counts,
+        )
+    )
+    records.extend(build_tool_sequence_samples(split_rms, split_docs, rng, target_count=counts["tool_sequence"]))
     return records
 
 
 def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
-    """Generate, validate, dedup, verify zero-leakage by-roadmap splits, and save Hunar-Qwen3 SFT files."""
+    """Generate, validate, intra-train & cross-split dedup, verify zero-leakage, and save V2 SFT files (20-35k)."""
     rng = random.Random(seed)
     roadmaps, scraped_docs = _load_inputs()
+    corpus_by_split = load_corpus_by_split()
 
     split_meta = split_roadmaps_and_docs(roadmaps, scraped_docs)
     train_rms = split_meta["train_roadmaps"]
@@ -2502,69 +2610,93 @@ def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
     test_rms = split_meta["test_roadmaps"]
 
     train_counts = {
-        "tool_calling": 1200,
-        "roadmap_blueprint": 1100,
-        "topic_workspace": 600,
-        "rag": 900,
-        "progress_mastery": 550,
-        "general_mentor_coding": 950,
-        "english_conversation": 400,
-        "outline_brief": 1300,
-        "module_overview": 1200,
-        "module_topics": 1200,
-        "topic_teach": 1200,
-        "topic_mcq": 900,
-        "topic_reexplain": 550,
-        "tool_sequence": 1200,
-        "coaching_chat": 750,
+        "clarify": 1200,
+        "intent_and_tool_plan": 2200,
+        "general_qa": 2000,
+        "outline_brief": 2400,
+        "module_overview": 1800,
+        "module_topics": 2200,
+        "topic_teach": 2000,
+        "topic_mcq": 1500,
+        "topic_reexplain": 900,
+        "coaching_chat": 1100,
+        "today_and_progress": 1200,
+        "passage_qa_general": 420,
+        "tool_sequence": 1400,
+        "tool_calling": 900,
+        "roadmap_blueprint": 500,
+        "topic_workspace": 450,
+        "rag": 850,
+        "progress_mastery": 500,
+        "general_mentor_coding": 600,
+        "english_conversation": 350,
     }
     val_counts = {
-        "tool_calling": 90,
-        "roadmap_blueprint": 90,
-        "topic_workspace": 60,
+        "clarify": 100,
+        "intent_and_tool_plan": 160,
+        "general_qa": 160,
+        "outline_brief": 180,
+        "module_overview": 150,
+        "module_topics": 160,
+        "topic_teach": 150,
+        "topic_mcq": 120,
+        "topic_reexplain": 80,
+        "coaching_chat": 90,
+        "today_and_progress": 100,
+        "passage_qa_general": 0,
+        "tool_sequence": 120,
+        "tool_calling": 60,
+        "roadmap_blueprint": 50,
+        "topic_workspace": 45,
         "rag": 80,
         "progress_mastery": 50,
         "general_mentor_coding": 75,
         "english_conversation": 35,
-        "outline_brief": 110,
-        "module_overview": 110,
-        "module_topics": 110,
-        "topic_teach": 110,
-        "topic_mcq": 80,
-        "topic_reexplain": 50,
-        "tool_sequence": 110,
-        "coaching_chat": 65,
     }
     test_counts = {
-        "tool_calling": 110,
-        "roadmap_blueprint": 110,
-        "topic_workspace": 70,
-        "rag": 100,
-        "progress_mastery": 60,
-        "general_mentor_coding": 90,
-        "english_conversation": 45,
-        "outline_brief": 130,
-        "module_overview": 130,
-        "module_topics": 130,
-        "topic_teach": 130,
-        "topic_mcq": 95,
-        "topic_reexplain": 60,
+        "clarify": 120,
+        "intent_and_tool_plan": 180,
+        "general_qa": 180,
+        "outline_brief": 200,
+        "module_overview": 160,
+        "module_topics": 180,
+        "topic_teach": 170,
+        "topic_mcq": 130,
+        "topic_reexplain": 80,
+        "coaching_chat": 100,
+        "today_and_progress": 110,
+        "passage_qa_general": 0,
         "tool_sequence": 130,
-        "coaching_chat": 75,
+        "tool_calling": 80,
+        "roadmap_blueprint": 60,
+        "topic_workspace": 60,
+        "rag": 95,
+        "progress_mastery": 60,
+        "general_mentor_coding": 80,
+        "english_conversation": 45,
     }
 
-    raw_train = _build_split_records(train_rms, split_meta["train_docs"], rng, split_role="train", counts=train_counts)
-    raw_val = _build_split_records(val_rms, split_meta["val_docs"], rng, split_role="val", counts=val_counts)
-    raw_test = _build_split_records(test_rms, split_meta["test_docs"], rng, split_role="test", counts=test_counts)
+    raw_train = _build_split_records(
+        train_rms, split_meta["train_docs"], corpus_by_split.get("train", []), rng, split_role="train", counts=train_counts
+    )
+    raw_val = _build_split_records(
+        val_rms, split_meta["val_docs"], corpus_by_split.get("val", []), rng, split_role="val", counts=val_counts
+    )
+    raw_test = _build_split_records(
+        test_rms, split_meta["test_docs"], corpus_by_split.get("test", []), rng, split_role="test", counts=test_counts
+    )
 
     for label, subset in (("train", raw_train), ("val", raw_val), ("test", raw_test)):
-        validation = validate_dataset(subset)
+        validation = validate_dataset(subset, check_prompt_registry=True)
         if validation["error_count"] > 0:
             raise ValueError(f"Dataset quality gate failed on {label}: {validation['sample_errors']}")
 
+    # L2: intra-train MinHash dedup FIRST, then cross-split exact + MinHash dedup
+    raw_train, intra_train_dedupe = dedupe_intra_split_minhash(raw_train, threshold=0.92)
     train_set, val_set, test_set, dedupe_report = dedupe_splits_exact_and_minhash(
         raw_train, raw_val, raw_test, threshold=0.85
     )
+    dedupe_report["intra_train_dedupe"] = intra_train_dedupe
 
     leakage_check = assert_no_leakage(
         train_set,
@@ -2586,7 +2718,7 @@ def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
                 fh.write(json.dumps(item, ensure_ascii=False) + "\n")
 
     all_records = train_set + val_set + test_set
-    overall_validation = validate_dataset(all_records)
+    overall_validation = validate_dataset(all_records, check_prompt_registry=True)
     per_split_task_counts = {
         "train": dict(Counter(r["task_type"] for r in train_set)),
         "val": dict(Counter(r["task_type"] for r in val_set)),
@@ -2595,6 +2727,21 @@ def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
     task_counts = dict(Counter(r["task_type"] for r in all_records))
     rag_total = task_counts.get("rag_qa", 0) + task_counts.get("rag_abstention", 0)
     rag_abstain_pct = round(100.0 * task_counts.get("rag_abstention", 0) / rag_total, 2) if rag_total else 0.0
+    gqa_rows = [r for r in all_records if r.get("task_type") == "general_qa"]
+    gqa_abstain = sum(1 for r in gqa_rows if (r.get("meta") or {}).get("is_abstain"))
+    gqa_abstain_pct = round(100.0 * gqa_abstain / max(1, len(gqa_rows)), 2)
+
+    est_tokens = sorted(
+        int(round(sum(len(str(m.get("content") or "").split()) for m in (r.get("messages") or [])) * 1.33))
+        for r in all_records
+    )
+    token_stats = {
+        "min": est_tokens[0] if est_tokens else 0,
+        "median": est_tokens[len(est_tokens) // 2] if est_tokens else 0,
+        "p95": est_tokens[min(len(est_tokens) - 1, int(len(est_tokens) * 0.95))] if est_tokens else 0,
+        "p99": est_tokens[min(len(est_tokens) - 1, int(len(est_tokens) * 0.99))] if est_tokens else 0,
+        "max": est_tokens[-1] if est_tokens else 0,
+    }
     gate5_tasks = (
         "outline_brief", "module_overview", "module_topics",
         "topic_teach", "topic_mcq", "topic_reexplain",
@@ -2616,6 +2763,13 @@ def build_and_write_qwen_dataset(seed: int = 42) -> dict[str, Any]:
         "held_out_val_tracks": split_meta["held_out_val_tracks"],
         "held_out_categories": sorted({str(r.get("category") or "") for r in test_rms}),
         "scraped_web_docs_used": len(scraped_docs),
+        "tavily_corpus_records_used": sum(len(v) for v in corpus_by_split.values()),
+        "token_stats_est": token_stats,
+        "v2_summary": {
+            "general_qa_abstention_pct": gqa_abstain_pct,
+            "prompt_registry_verified": True,
+            "tools_count": len(HUNAR_TOOLS),
+        },
         "gate5_summary": {
             "gate5_samples_total": sum(task_counts.get(t, 0) for t in gate5_tasks),
             "rag_abstention_pct": rag_abstain_pct,

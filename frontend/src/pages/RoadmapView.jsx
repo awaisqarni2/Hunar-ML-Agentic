@@ -368,6 +368,8 @@ export default function RoadmapView({
   const [mastery, setMastery] = useState(null);
   // Selected phase index in the left phase sidebar ({ roadmapId, idx }), defaults to current working phase
   const [selectedPhase, setSelectedPhase] = useState(null);
+  const [v2QueueBusy, setV2QueueBusy] = useState(false);
+  const [v2ModuleJobs, setV2ModuleJobs] = useState({});
 
   async function loadPersonalized() {
     try {
@@ -1892,6 +1894,83 @@ export default function RoadmapView({
               />
               <div className="rm-phases">
                 {phases.length === 0 && <p className="empty">This roadmap has no milestones yet.</p>}
+                {selectedPhaseObj && (
+                  <div className="card" style={{ marginBottom: 14 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
+                      <div>
+                        <b style={{ fontSize: 14 }}>Stage-B Module Details & Day Plan (Date-Free)</b>
+                        <p className="sub" style={{ margin: '2px 0 0' }}>
+                          Expand any module for ordered topics (`D1`, `D2`...) or run Detail All on the single worker.
+                        </p>
+                      </div>
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        <button
+                          type="button"
+                          className="btn btn-sm"
+                          disabled={v2QueueBusy || !shown?.id}
+                          onClick={async () => {
+                            if (!shown?.id) return;
+                            setV2QueueBusy(true);
+                            try {
+                              await api.post(`/roadmaps/${shown.id}/details/all/`, {});
+                            } finally {
+                              setV2QueueBusy(false);
+                            }
+                          }}
+                        >
+                          Detail all
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          disabled={!shown?.id}
+                          onClick={() => shown?.id && api.post(`/roadmaps/${shown.id}/modules/all/details/cancel/`, {}).catch(() => {})}
+                        >
+                          Cancel queue
+                        </button>
+                      </div>
+                    </div>
+                    <div style={{ display: 'grid', gap: 8 }}>
+                      {(selectedPhaseObj.modules || []).map((mod, mIdx) => {
+                        const mid = String(mod.module_id || mod.id || `m_${mIdx}`);
+                        const liveJob = v2ModuleJobs[mid];
+                        const storedDetail = shown?.extras?.module_details?.[mid] || liveJob?.details;
+                        return (
+                          <div key={mid} style={{ padding: 10, border: '1px solid var(--border, #1e293b)', borderRadius: 10 }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                              <div>
+                                <b>M{mIdx + 1} {mod.title}</b>
+                                {mod.brief_explanation && <p className="sub" style={{ margin: '2px 0 0' }}>{mod.brief_explanation}</p>}
+                              </div>
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-sm"
+                                onClick={async () => {
+                                  if (!shown?.id) return;
+                                  const res = await api.post(`/roadmaps/${shown.id}/modules/${encodeURIComponent(mid)}/details/`, { sync: true });
+                                  const st = await api.get(`/roadmaps/${shown.id}/modules/${encodeURIComponent(mid)}/details/`);
+                                  setV2ModuleJobs((prev) => ({ ...prev, [mid]: { ...(res?.data || {}), ...(st?.data || {}) } }));
+                                }}
+                              >
+                                {liveJob?.status === 'processing' ? 'Researching…' : 'Get details'}
+                              </button>
+                            </div>
+                            {storedDetail && Array.isArray(storedDetail.days) && storedDetail.days.length > 0 && (
+                              <div style={{ marginTop: 8, paddingLeft: 10 }}>
+                                {storedDetail.days.map((d) => (
+                                  <div key={d.day_index} style={{ fontSize: 12, marginTop: 3 }}>
+                                    <code>{d.day_label}</code> — <span>{d.title}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {selectedPhaseObj && (
                   <PhaseSection
                     key={`${shown?.id ?? 'rm'}-${selectedPhaseObj.phase_number ?? activePhaseIdx}`}

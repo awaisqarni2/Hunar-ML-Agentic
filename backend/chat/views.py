@@ -394,3 +394,91 @@ class VoiceTranscribeView(APIView):
                 status=status.HTTP_503_SERVICE_UNAVAILABLE,
             )
         return Response({"text": text}, status=status.HTTP_200_OK)
+
+
+class ChatMessageV2View(APIView):
+    """POST /chat/message/ — V2 Understand -> Plan -> Clarify -> Chat/Graph pipeline."""
+
+    permission_classes = [IsAuthenticated, IsUnlocked]
+
+    def post(self, request):
+        from pathlib import Path
+        import sys
+
+        repo_root = Path(__file__).resolve().parents[2]
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
+
+        from hunar_lm.understand import understand_message
+        from tools.tavily_tool import check_online
+
+        serializer = ChatInputSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        text = serializer.validated_data["text"].strip()
+        session_id = serializer.validated_data.get("session_id")
+        session = (
+            _own_session_or_404(request.user, session_id)
+            if session_id is not None
+            else get_default_session(request.user)
+        )
+
+        # Read profile safely (strictly user-scoped)
+        profile_dict = {}
+        try:
+            from agents import _models as _agent_models
+
+            prof = _agent_models.profile_for(request.user)
+            if prof is not None:
+                profile_dict = {
+                    "goal": getattr(prof, "goal", ""),
+                    "level": getattr(prof, "level", ""),
+                    "daily_minutes": getattr(prof, "daily_minutes", None),
+                }
+        except Exception:
+            pass
+
+        u_res = understand_message(text, profile=profile_dict)
+        is_online = check_online(timeout=1.5)
+        as_of = timezone.localdate().isoformat()
+
+        # Log event only (never raw chat text, PINs, or API keys)
+        AgentLog.objects.create(
+            user=request.user,
+            agent="understand",
+            event_type="clarify" if u_res.get("needs_clarification") else "route",
+            detail=f"intent={u_res.get('intent')}|conf={u_res.get('confidence')}",
+        )
+
+        if u_res.get("needs_clarification"):
+            Message.objects.create(user=request.user, role=Message.Role.USER, text=text, session=session)
+            reply = u_res["clarification_question"]
+            Message.objects.create(user=request.user, role=Message.Role.ASSISTANT, text=reply, session=session)
+            return Response(
+                {
+                    "reply": reply,
+                    "intent": u_res["intent"],
+                    "confidence": u_res["confidence"],
+                    "normalized_text": u_res["normalized_text"],
+                    "needs_clarification": True,
+                    "clarification_question": u_res["clarification_question"],
+                    "choices": u_res["choices"],
+                    "kb_matches": u_res.get("kb_matches") or [],
+                    "online": is_online,
+                    "offline": not is_online,
+                    "as_of": as_of,
+                    "session_id": session.id,
+                    "roadmap": None,
+                },
+                status=status.HTTP_201_CREATED,
+            )
+
+        # Delegate clear, confirmed messages to the proven ChatView flow seamlessly
+        resp = ChatView().post(request)
+        if isinstance(resp.data, dict):
+            resp.data["intent"] = resp.data.get("intent") or u_res["intent"]
+            resp.data["confidence"] = u_res["confidence"]
+            resp.data["needs_clarification"] = False
+            resp.data["choices"] = []
+            resp.data["online"] = is_online
+            resp.data["as_of"] = as_of
+        return resp

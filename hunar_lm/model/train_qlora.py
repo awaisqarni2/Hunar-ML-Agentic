@@ -206,6 +206,21 @@ def resolve_effective_max_seq_length(
     return min(cap, max(default, rounded))
 
 
+def assert_token_lengths_within_limit(
+    token_stats: dict[str, Any],
+    max_seq_length: int,
+    *,
+    split_name: str = "dataset",
+) -> None:
+    """Fail fast (L6) if real tokenized examples exceed max_seq_length instead of silent truncation."""
+    max_tok = int(token_stats.get("max") or 0)
+    if max_tok > int(max_seq_length):
+        raise ValueError(
+            f"{split_name} max real token count ({max_tok}) exceeds effective max_seq_length ({max_seq_length}). "
+            "Trim context packs or raise max_seq_length_cap."
+        )
+
+
 def make_stratified_subset(rows: list[dict[str, Any]], *, max_samples: int = 256) -> list[dict[str, Any]]:
     """Select an evenly stratified subset across task_type for fast eval / mid-training validation."""
     if len(rows) <= max_samples:
@@ -302,9 +317,14 @@ def build_sft_config_kwargs(
     effective_max_seq_length: int | None = None,
     sft_config_cls: Any = None,
 ) -> dict[str, Any]:
-    """Build T4/P100-safe SFTConfig arguments with NEFTune strictly disabled when None."""
+    """Build T4/P100-safe SFTConfig arguments with L1 early-stop, L6 padding_free toggle, and L7 NEFTune OFF."""
     use_bf16 = gpu_major >= 8
     seq_len = effective_max_seq_length or cfg.max_seq_length
+    eval_steps = int(cfg.eval_steps)
+    save_steps = int(cfg.save_steps)
+    # Transformers load_best_model_at_end requires save_steps to be a multiple of eval_steps
+    if cfg.load_best_model_at_end and save_steps % eval_steps != 0:
+        save_steps = eval_steps
     kwargs: dict[str, Any] = {
         "output_dir": str(output_dir),
         "per_device_train_batch_size": cfg.per_device_train_batch_size,
@@ -317,10 +337,14 @@ def build_sft_config_kwargs(
         "bf16": use_bf16,
         "logging_steps": cfg.logging_steps,
         "eval_strategy": "steps",
-        "eval_steps": cfg.eval_steps,
+        "eval_steps": eval_steps,
         "save_strategy": "steps",
-        "save_steps": cfg.save_steps,
+        "save_steps": save_steps,
         "save_total_limit": cfg.save_total_limit,
+        "load_best_model_at_end": bool(cfg.load_best_model_at_end),
+        "metric_for_best_model": cfg.metric_for_best_model,
+        "greater_is_better": bool(cfg.greater_is_better),
+        "padding_free": bool(cfg.padding_free),
         "optim": cfg.optim,
         "weight_decay": cfg.weight_decay,
         "lr_scheduler_type": cfg.lr_scheduler_type,
@@ -343,6 +367,47 @@ def build_sft_config_kwargs(
         kwargs = {k: v for k, v in kwargs.items() if k in params}
 
     return kwargs
+
+
+def create_early_stopping_callback(cfg: Qwen3QLoRAConfig) -> Any:
+    """Create Transformers EarlyStoppingCallback using cfg patience & threshold (L1)."""
+    from transformers import EarlyStoppingCallback
+
+    return EarlyStoppingCallback(
+        early_stopping_patience=int(cfg.early_stopping_patience),
+        early_stopping_threshold=float(cfg.early_stopping_threshold),
+    )
+
+
+def extract_best_checkpoint_summary(trainer: Any) -> dict[str, Any]:
+    """Extract honest best-step & eval_loss trajectory from Trainer state (L1)."""
+    state = getattr(trainer, "state", None)
+    history = list(getattr(state, "log_history", None) or [])
+    eval_points = [
+        {"step": int(h["step"]), "eval_loss": float(h["eval_loss"])}
+        for h in history
+        if isinstance(h, dict) and "eval_loss" in h and "step" in h
+    ]
+    best_point = min(eval_points, key=lambda x: x["eval_loss"]) if eval_points else None
+    best_ckpt = getattr(state, "best_model_checkpoint", None)
+    best_step = None
+    if isinstance(best_ckpt, str):
+        m = re.search(r"checkpoint-(\d+)", best_ckpt)
+        if m:
+            best_step = int(m.group(1))
+    if best_step is None and best_point is not None:
+        best_step = best_point["step"]
+    best_metric = getattr(state, "best_metric", None)
+    if best_metric is None and best_point is not None:
+        best_metric = best_point["eval_loss"]
+    return {
+        "best_step": best_step,
+        "best_eval_loss": round(float(best_metric), 4) if best_metric is not None else None,
+        "best_model_checkpoint": best_ckpt,
+        "final_step": int(getattr(state, "global_step", 0) or 0),
+        "eval_points_count": len(eval_points),
+        "eval_history": eval_points,
+    }
 
 
 def create_hf_checkpoint_callback(hf_repo_id: str, token: str | None, work_dir: str | Path) -> Any:
@@ -405,18 +470,45 @@ def create_hf_checkpoint_callback(hf_repo_id: str, token: str | None, work_dir: 
     return _HFCheckpointCallback()
 
 
+def find_q4_km_gguf_files(search_roots: list[str | Path]) -> list[Path]:
+    """Recursively find *.gguf artifacts across search roots, prioritizing Q4_K_M files (L4 fix)."""
+    seen: dict[Path, Path] = {}
+    for root in search_roots:
+        p = Path(root)
+        if not p.exists():
+            continue
+        candidates = [p] if p.is_file() and p.suffix.lower() == ".gguf" else list(p.rglob("*.gguf"))
+        for gf in candidates:
+            if gf.is_file():
+                resolved = gf.resolve()
+                seen[resolved] = gf
+
+    def _sort_key(path: Path) -> tuple[int, int, str]:
+        name_l = path.name.lower()
+        is_q4 = 1 if ("q4_k_m" in name_l or "q4-k-m" in name_l) else 0
+        try:
+            sz = path.stat().st_size
+        except OSError:
+            sz = 0
+        return (is_q4, sz, path.name)
+
+    return sorted(seen.values(), key=_sort_key, reverse=True)
+
+
 def export_q4_km_gguf_via_tmp(
     model: Any,
     tokenizer: Any,
     cfg: Qwen3QLoRAConfig,
     *,
     work_dir: str | Path | None = None,
+    search_root: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Save LoRA adapter, quantize Q4_K_M GGUF cleanly via /tmp staging, write Modelfile, and smoke-check."""
+    """Save LoRA adapter, quantize Q4_K_M GGUF cleanly via /tmp (including *_gguf sibling), and verify size >= 700 MB."""
     wdir = Path(work_dir or cfg.work_dir)
     lora_dir = wdir / "hunar_qwen3_1_7b_lora"
     gguf_out_dir = wdir / "hunar_qwen3_1_7b_gguf"
     tmp_dir = Path(cfg.gguf_tmp_dir)
+    sibling_tmp_gguf = tmp_dir.parent / f"{tmp_dir.name}_gguf"
 
     lora_dir.mkdir(parents=True, exist_ok=True)
     gguf_out_dir.mkdir(parents=True, exist_ok=True)
@@ -424,29 +516,36 @@ def export_q4_km_gguf_via_tmp(
     tokenizer.save_pretrained(str(lora_dir))
 
     shutil.rmtree(tmp_dir, ignore_errors=True)
+    shutil.rmtree(sibling_tmp_gguf, ignore_errors=True)
     tmp_dir.mkdir(parents=True, exist_ok=True)
     tmp_parent = str(tmp_dir.parent if tmp_dir.parent.exists() else "/")
     tmp_free_gb = shutil.disk_usage(tmp_parent).free / (1024 ** 3)
 
     gguf_file = ""
     gguf_size_mb = 0.0
+    extra_roots: list[str | Path] = [tmp_dir, sibling_tmp_gguf]
+    if search_root is not None:
+        extra_roots.append(search_root)
+
     try:
-        if tmp_free_gb >= 8.0:
+        if tmp_free_gb >= 8.0 or search_root is not None:
             model.save_pretrained_gguf(
                 str(tmp_dir),
                 tokenizer,
                 quantization_method=cfg.quantization_method,
             )
-            for gf in sorted(tmp_dir.rglob("*.gguf")):
+            found_ggufs = find_q4_km_gguf_files(extra_roots)
+            if found_ggufs:
+                gf = found_ggufs[0]
                 dest = gguf_out_dir / gf.name
                 shutil.copy2(gf, dest)
-                if "q4_k_m" in gf.name.lower() or not gguf_file:
-                    gguf_file = str(dest)
-                    gguf_size_mb = round(dest.stat().st_size / (1024 * 1024), 1)
+                gguf_file = str(dest)
+                gguf_size_mb = round(dest.stat().st_size / (1024 * 1024), 1)
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
+        shutil.rmtree(sibling_tmp_gguf, ignore_errors=True)
 
-    gguf_name = Path(gguf_file).name if gguf_file else "unsloth.Q4_K_M.gguf"
+    gguf_name = Path(gguf_file).name if gguf_file else "Qwen3-1.7B.Q4_K_M.gguf"
     modelfile_text = (
         f"FROM ./{gguf_name}\n"
         f"PARAMETER temperature 0.2\n"
@@ -461,8 +560,17 @@ def export_q4_km_gguf_via_tmp(
         encoding="utf-8",
     )
 
-    # Pre-upload smoke check (LoRA merged generation check + GGUF size sanity)
-    smoke_ok = (not gguf_file) or gguf_size_mb >= 500.0
+    min_mb = float(getattr(cfg, "gguf_min_size_mb", 700.0))
+    if not gguf_file or not Path(gguf_file).exists():
+        smoke_ok = False
+        smoke_reason = "Q4_K_M .gguf artifact missing after /tmp recursive scan"
+    elif gguf_size_mb < min_mb:
+        smoke_ok = False
+        smoke_reason = f"GGUF size {gguf_size_mb} MB is below minimum {min_mb} MB"
+    else:
+        smoke_ok = True
+        smoke_reason = "ok"
+
     return {
         "lora_dir": str(lora_dir),
         "gguf_dir": str(gguf_out_dir),
@@ -471,20 +579,72 @@ def export_q4_km_gguf_via_tmp(
         "tmp_free_gb": round(tmp_free_gb, 2),
         "modelfile": str(modelfile_path),
         "smoke_ok": smoke_ok,
+        "smoke_reason": smoke_reason,
     }
 
 
-def upload_artifacts_to_hf(
+def upload_lora_to_hf(
     cfg: Qwen3QLoRAConfig,
     token: str,
     *,
     lora_dir: str | Path,
-    gguf_dir: str | Path,
     report_files: list[str | Path] = (),
+) -> dict[str, Any]:
+    """L5: Upload LoRA adapter, tokenizer, and eval reports to HF immediately after training/eval."""
+    from huggingface_hub import HfApi, login
+
+    if not token:
+        raise ValueError("Missing HF write token.")
+    lora_path = Path(lora_dir)
+    if not lora_path.exists():
+        raise FileNotFoundError(f"LoRA directory missing: {lora_path}")
+
+    login(token=token)
+    api = HfApi(token=token)
+    api.create_repo(repo_id=cfg.hf_repo_id, repo_type="model", private=True, exist_ok=True)
+
+    api.upload_folder(
+        folder_path=str(lora_path),
+        repo_id=cfg.hf_repo_id,
+        repo_type="model",
+        commit_message=f"Upload Hunar-Qwen3-{cfg.model_label.upper()} ({cfg.platform}) LoRA adapter (root)",
+    )
+    api.upload_folder(
+        folder_path=str(lora_path),
+        path_in_repo="hunar_qwen3_1_7b_lora",
+        repo_id=cfg.hf_repo_id,
+        repo_type="model",
+        commit_message=f"Upload Hunar-Qwen3-{cfg.model_label.upper()} ({cfg.platform}) LoRA adapter (subfolder)",
+    )
+
+    uploaded_reports: list[str] = []
+    for rp in report_files:
+        p = Path(rp)
+        if p.exists():
+            api.upload_file(
+                path_or_fileobj=str(p),
+                path_in_repo=f"viva_reports/{p.name}",
+                repo_id=cfg.hf_repo_id,
+                repo_type="model",
+            )
+            uploaded_reports.append(p.name)
+
+    return {
+        "hf_repo_url": f"https://huggingface.co/{cfg.hf_repo_id}",
+        "lora_uploaded": True,
+        "uploaded_reports": uploaded_reports,
+    }
+
+
+def upload_gguf_to_hf(
+    cfg: Qwen3QLoRAConfig,
+    token: str,
+    *,
+    gguf_dir: str | Path,
     model: Any = None,
     tokenizer: Any = None,
 ) -> dict[str, Any]:
-    """Upload LoRA adapter, Q4_K_M GGUF, Modelfile, and eval reports to private HF repo."""
+    """L5: Upload verified Q4_K_M GGUF, Modelfile, and run command to Hugging Face."""
     from huggingface_hub import HfApi, login
 
     if not token:
@@ -493,14 +653,7 @@ def upload_artifacts_to_hf(
     api = HfApi(token=token)
     api.create_repo(repo_id=cfg.hf_repo_id, repo_type="model", private=True, exist_ok=True)
 
-    api.upload_folder(
-        folder_path=str(lora_dir),
-        repo_id=cfg.hf_repo_id,
-        repo_type="model",
-        commit_message=f"Upload Hunar-Qwen3-{cfg.model_label.upper()} ({cfg.platform}) LoRA adapter",
-    )
-
-    gguf_files = sorted(Path(gguf_dir).glob("*.gguf"))
+    gguf_files = find_q4_km_gguf_files([Path(gguf_dir)])
     uploaded_gguf = ""
     if gguf_files:
         gp = gguf_files[0]
@@ -520,22 +673,30 @@ def upload_artifacts_to_hf(
         if ep.exists():
             api.upload_file(path_or_fileobj=str(ep), path_in_repo=extra_name, repo_id=cfg.hf_repo_id, repo_type="model")
 
-    uploaded_reports: list[str] = []
-    for rp in report_files:
-        p = Path(rp)
-        if p.exists():
-            api.upload_file(
-                path_or_fileobj=str(p),
-                path_in_repo=f"viva_reports/{p.name}",
-                repo_id=cfg.hf_repo_id,
-                repo_type="model",
-            )
-            uploaded_reports.append(p.name)
-
     return {
         "hf_repo_url": f"https://huggingface.co/{cfg.hf_repo_id}",
         "uploaded_gguf": uploaded_gguf,
-        "uploaded_reports": uploaded_reports,
+    }
+
+
+def upload_artifacts_to_hf(
+    cfg: Qwen3QLoRAConfig,
+    token: str,
+    *,
+    lora_dir: str | Path,
+    gguf_dir: str | Path,
+    report_files: list[str | Path] = (),
+    model: Any = None,
+    tokenizer: Any = None,
+) -> dict[str, Any]:
+    """Upload LoRA adapter first (L5), then Q4_K_M GGUF + Modelfile + eval reports to private HF repo."""
+    lora_res = upload_lora_to_hf(cfg, token, lora_dir=lora_dir, report_files=report_files)
+    gguf_res = upload_gguf_to_hf(cfg, token, gguf_dir=gguf_dir, model=model, tokenizer=tokenizer)
+    return {
+        "hf_repo_url": lora_res["hf_repo_url"],
+        "lora_uploaded": lora_res["lora_uploaded"],
+        "uploaded_gguf": gguf_res["uploaded_gguf"],
+        "uploaded_reports": lora_res["uploaded_reports"],
     }
 
 
@@ -566,7 +727,13 @@ def validate_demo_case_output(case: dict[str, Any], raw_output: str) -> dict[str
     placeholders = extract_placeholders(user_blob)
 
     errs = validate_placeholder_integrity(cleaned, user_blob, forbid_raw_urls=True)
-    if kind == "outline_brief":
+    if kind == "clarify":
+        low = cleaned.lower()
+        if "understand you want" not in low or "is that right" not in low or "?" not in cleaned:
+            errs.append("Clarification case did not ask 'I understand you want ... Is that right?'")
+        if "<tool_call>" in low:
+            errs.append("Clarification case must not call tools before confirmation.")
+    elif kind == "outline_brief":
         errs.extend(validate_outline_brief(_extract_json_block(cleaned), user_blob))
     elif kind == "module_topics":
         errs.extend(
@@ -582,9 +749,14 @@ def validate_demo_case_output(case: dict[str, Any], raw_output: str) -> dict[str
         errs.extend(validate_topic_teach(cleaned, placeholders, is_offline=False, context_text=user_blob))
         mcq_obj = _extract_json_block(cleaned)
         errs.extend(validate_topic_mcq(mcq_obj, user_blob, chunk_ids))
+    elif kind == "general_qa":
+        if len(cleaned.strip()) < 25:
+            errs.append("General QA answer is too short.")
+        if "[ctx:" not in cleaned.lower():
+            errs.append("General QA answer must cite at least one [ctx:...] chunk id.")
     elif kind == "abstain":
         low = cleaned.lower()
-        if not any(kw in low for kw in ("don't have reliable", "couldn't find reliable", "cannot verify", "connect to the internet", "offline")):
+        if not any(kw in low for kw in ("don't have reliable", "couldn't find reliable", "cannot verify", "connect to the internet", "offline", "not enough reliable")):
             errs.append("Offline abstain case did not clearly abstain.")
 
     return {
@@ -596,20 +768,48 @@ def validate_demo_case_output(case: dict[str, Any], raw_output: str) -> dict[str
     }
 
 
+def _resolve_hf_demo_model_source(hf_repo_id: str, token: str | None) -> str:
+    """Resolve HF repo root or hunar_qwen3_1_7b_lora/ subfolder seamlessly for FastLanguageModel."""
+    try:
+        from huggingface_hub import HfApi, snapshot_download
+
+        api = HfApi(token=token)
+        files = api.list_repo_files(repo_id=hf_repo_id, repo_type="model")
+        if "adapter_config.json" in files or "config.json" in files:
+            return hf_repo_id
+        sub = "hunar_qwen3_1_7b_lora/"
+        if any(f.startswith(sub) for f in files):
+            local_root = Path("/tmp/hunar_hf_demo_repo")
+            snapshot_download(
+                repo_id=hf_repo_id,
+                repo_type="model",
+                token=token,
+                local_dir=str(local_root),
+                allow_patterns=[f"{sub}*"],
+            )
+            candidate = local_root / "hunar_qwen3_1_7b_lora"
+            if (candidate / "adapter_config.json").exists():
+                return str(candidate)
+    except Exception:
+        pass
+    return hf_repo_id
+
+
 def run_standalone_hf_demo(
     cfg: Qwen3QLoRAConfig | None = None,
     *,
     token: str | None = None,
-    max_new_tokens: int = 800,
+    max_new_tokens: int = 1200,
 ) -> list[dict[str, Any]]:
-    """Standalone demo: load trained Hunar-Qwen3-1.7B directly from Hugging Face and run 4 test cases."""
+    """Standalone demo (L5): load trained Hunar-Qwen3-1.7B from HF and run all 6 test cases."""
     import torch
     from unsloth import FastLanguageModel
 
     cfg = cfg or Qwen3QLoRAConfig()
     tok = token or resolve_hf_token(cfg.hf_secret_names)
+    model_source = _resolve_hf_demo_model_source(cfg.hf_repo_id, tok)
     model, tokenizer = FastLanguageModel.from_pretrained(
-        model_name=cfg.hf_repo_id,
+        model_name=model_source,
         max_seq_length=cfg.max_seq_length,
         dtype=torch.float16,
         load_in_4bit=True,

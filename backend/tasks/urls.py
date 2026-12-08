@@ -14,6 +14,7 @@ from .views import (
     TrackerForecastView,
     TrackerReplanView,
     TrackerTaskCompleteView,
+    TrackerTodayView,
 )
 
 urlpatterns = [
@@ -26,6 +27,8 @@ urlpatterns = [
     path("tasks/<int:task_id>/", TaskDetailView.as_view(), name="task_detail"),
     path("tasks/<int:task_id>/complete/", TaskCompleteView.as_view(),
          name="task_complete"),
+    path("tracker/today/", TrackerTodayView.as_view(),
+         name="tracker_today"),
     path("tracker/forecast/", TrackerForecastView.as_view(),
          name="tracker_forecast"),
     path("tracker/tasks/<int:task_id>/complete/",

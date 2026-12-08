@@ -290,11 +290,34 @@ export default function ChatView({
                   </div>
                 </div>
               )}
+              {index === messages.length - 1 && msg.choices && msg.choices.length > 0 && (
+                <div className="pt-1">
+                  <p className="text-[10px] font-semibold tracking-wide uppercase text-emerald-400 pb-1.5">Choose one to confirm</p>
+                  <div className="flex flex-wrap gap-2">
+                    {msg.choices.map((ch) => (
+                      <button
+                        key={ch}
+                        type="button"
+                        disabled={sending}
+                        onClick={() => onSendQuickPrompt(ch)}
+                        className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold transition cursor-pointer"
+                      >
+                        {ch}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {msg.status === 'ai-unavailable' && (
                 <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 w-fit">AI unavailable</span>
               )}
-              {msg.status === 'offline' && (
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/30 text-slate-300 w-fit">Offline</span>
+              {(msg.status === 'offline' || msg.offline) && (
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 border border-slate-500/30 text-slate-300 w-fit">
+                  Offline{msg.as_of ? `: stored data as of ${msg.as_of}` : ''}
+                </span>
+              )}
+              {msg.online === true && !msg.offline && (
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 w-fit">Online</span>
               )}
             </div>
           );

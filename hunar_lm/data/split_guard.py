@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import zlib
 from collections import defaultdict
 from typing import Any
 
@@ -82,7 +83,7 @@ def extract_user_prompt(sample: dict[str, Any]) -> str:
 
 
 def prompt_shingles(text: str, k: int = 3) -> set[int]:
-    """Hashed 64-bit word k-shingles (falling back to bigrams/unigrams for short prompts)."""
+    """Fast deterministic word k-shingles via C-accelerated crc32 + 64-bit mix."""
     tokens = normalize_prompt(text).split()
     if not tokens:
         return set()
@@ -93,9 +94,12 @@ def prompt_shingles(text: str, k: int = 3) -> set[int]:
             else tokens
         )
     else:
-        grams = (" ".join(tokens[i : i + k]) for i in range(len(tokens) - k + 1))
+        # Uniform stride cap at 120 shingles keeps long context packs fast while preserving near-dup sensitivity
+        n_g = len(tokens) - k + 1
+        step = max(1, n_g // 120)
+        grams = (" ".join(tokens[i : i + k]) for i in range(0, n_g, step))
     return {
-        int.from_bytes(hashlib.blake2b(g.encode("utf-8"), digest_size=8).digest(), "big") & _MOD_MASK
+        ((zlib.crc32(g.encode("utf-8")) * 0x9E3779B1) ^ len(g)) & _MOD_MASK
         for g in grams
     }
 
@@ -404,3 +408,60 @@ def assert_no_leakage(
     if not result["passed"]:
         raise ValueError(f"Leakage gate FAILED: {result}")
     return result
+
+
+def dedupe_intra_split_minhash(
+    rows: list[dict[str, Any]],
+    *,
+    threshold: float = 0.88,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """L2: Remove exact and MinHash near-duplicate user prompts inside a single split (e.g. train)."""
+    kept: list[dict[str, Any]] = []
+    seen_exact: set[str] = set()
+    lsh_buckets: dict[tuple[int, int], list[tuple[tuple[int, ...], set[int]]]] = defaultdict(list)
+    exact_dropped = 0
+    minhash_dropped = 0
+
+    for row in rows:
+        raw_p = extract_user_prompt(row)
+        norm_p = normalize_prompt(raw_p)
+        if not norm_p:
+            continue
+        if norm_p in seen_exact:
+            exact_dropped += 1
+            continue
+
+        sh = prompt_shingles(raw_p)
+        sig = minhash_signature(sh)
+        checked: set[int] = set()
+        is_near = False
+        for key in _lsh_bands(sig):
+            bucket = lsh_buckets.get(key)
+            if not bucket:
+                continue
+            for cand_sig, cand_sh in bucket[:32]:
+                cid = id(cand_sh)
+                if cid in checked:
+                    continue
+                checked.add(cid)
+                if _sig_similarity(sig, cand_sig) >= (threshold - 0.12) and jaccard_similarity(sh, cand_sh) >= threshold:
+                    is_near = True
+                    break
+            if is_near:
+                break
+
+        if is_near:
+            minhash_dropped += 1
+            continue
+
+        seen_exact.add(norm_p)
+        for key in _lsh_bands(sig):
+            lsh_buckets[key].append((sig, sh))
+        kept.append(row)
+
+    return kept, {
+        "input_count": len(rows),
+        "kept_count": len(kept),
+        "exact_dropped": exact_dropped,
+        "minhash_dropped": minhash_dropped,
+    }

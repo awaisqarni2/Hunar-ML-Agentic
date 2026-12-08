@@ -33,6 +33,12 @@ from tools.tool_registry import validate_tool_call
 import os
 import re
 
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from hunar_lm.prompts import get_prompt
+
 _ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
@@ -112,15 +118,8 @@ _ROMAN_URDU_POLISH_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bek thayeen add karke\b", re.IGNORECASE), "saath mila kar"),
 ]
 
-# Keep MENTOR_SYSTEM_PROMPT purely in English so English queries never trigger Roman Urdu phrasing.
-MENTOR_SYSTEM_PROMPT = (
-    "You are Hunar, an expert software & AI career mentor.\n"
-    "Rules:\n"
-    "1. Answer clearly and directly with concise Markdown and properly indented runnable code blocks when code is requested.\n"
-    "2. When the user asks for code or a snippet, ALWAYS include a complete runnable fenced code block (```python ... ```) with helpful comments.\n"
-    "3. Never invent, guess, or fabricate URLs. Cite ONLY verified URLs explicitly provided in RAG context.\n"
-    "4. Use the learner's profile context and conversation history accurately (including daily study time math)."
-)
+# Single-registry compact prompt for Qwen3-1.7B runtime (matches SFT training byte-for-byte)
+MENTOR_SYSTEM_PROMPT = get_prompt("core", compact=True)
 
 _ROMAN_URDU_STYLE_HINT = (
     "Reply ONLY in natural, polite Pakistani Roman Urdu (keep technical terms in English). "
