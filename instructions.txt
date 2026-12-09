@@ -1,0 +1,408 @@
+# TASK: Fix and upgrade Hunar-LM (Qwen3-4B + RAG + scraper/ranker tools), offline-capable,
+# with outline-first roadmap generation, module-by-module detail, topic teaching with 3 MCQs
+
+## 0. Read first, then plan
+Read the repo before editing: hunar_lm/data/{build_qwen_dataset.py, verified_kb_v3.json,
+curricula/*, core_samples.py, README.md, dataset_stats.json}, hunar_lm/scraper/{web_scraper.py,
+cleaner.py}, hunar_lm/serve/{qwen_client.py, client.py}, hunar_lm/eval/eval_hunar_qwen.py,
+hunar_lm/kaggle/hunar_qwen_qlora.ipynb, the two root notebooks (model.ipynb = Kaggle,
+mode-collab.ipynb = Colab; keep them identical apart from platform/paths/HF repo), and the
+Django side (agents/graph.py, roadmap.py, roadmap_schema.py, tracker.py, ARCHITECTURE.md,
+ROADMAP_BUILD.md). EXTEND; do not rewrite from scratch. Write a short plan first, record
+decisions in docs/DECISIONS.md, ask me only if blocked. Never claim a number you did not measure.
+
+## 1. Hard constraints
+- No external AI APIs at runtime or for data generation (no OpenAI/Anthropic/Gemini/Groq/Tavily,
+  no distilling other LLMs' output). Allowed: public human-written datasets, our KB, our own
+  scraping (ddgs, trafilatura, yt-dlp, youtube-transcript-api, RSS), templates and Python.
+- Base model: unsloth/Qwen3-4B-Instruct-2507 (QLoRA, as in the notebooks). NOTE: "Qwen2.5-4B"
+  does not exist; do not use it. Fallback model for slow laptops: Qwen3-1.7B (or Qwen2.5-3B)
+  trained with the same pipeline via a MODEL_LABEL switch. Decide by the Gate 1 benchmark.
+- Training: Kaggle free (T4/P100) or Colab free. Resumable checkpoints (save_steps, push the
+  LoRA to the HF repo after each run), fp16 on T4 (no bf16), enable_thinking=False for Qwen3.
+- Inference target: ThinkPad T450 (i5-5300U, 2 cores, AVX2, 8 GB RAM, no GPU), fully offline,
+  GGUF Q4_K_M (also test Q5/Q3) via prebuilt llama.cpp llama-server or Ollama. Total RAM budget
+  for Django + frontend + model + scraper < 7 GB. The viva must work with Wi-Fi OFF.
+- Remove the Cloudflare/trycloudflare tunnel from the viva path (Cell 11). Keep it only as an
+  optional "remote GPU" mode. Default serving = local GGUF on the laptop.
+- No secrets in code/notebooks/logs (remove placeholder tokens, read HF token from secrets/env).
+  AgentLog stores events only, never chat text, keys or PINs. Every network call has a timeout.
+- Keep existing Django rules: JWT + IsUnlocked, user-scoped queries, 404 on cross-user access,
+  roadmap has NO calendar dates (only Day 1, Day 2...), SmartLocal fallback, tests stay green.
+
+## 2. Principle: the model learns the PATTERN of using context, not the roadmaps
+The model must produce a good roadmap/lesson for goals it never saw in training, because it
+learned to read retrieved context and follow the structure. Therefore:
+- Facts (module names, topics, URLs, videos, numbers) come from retrieval/tools, verified by Python.
+- The model writes structure-following text, ordering, explanations, coaching, MCQs.
+- The model NEVER writes URLs, video titles, view counts or dates; it writes placeholders
+  ([[video:<id>]], [[doc:<id>]]) and Python substitutes verified data. The post-processor strips
+  any URL not present in tool results.
+- Knowledge chain (fixed order): (1) live web via scraper/ranker if online -> (2) local RAG
+  (KB + cached scraped pages) -> (3) if still nothing, say plainly "I don't have reliable info
+  on this offline; connect to the internet for a better answer". Never guess. Offline answers
+  carry a visible note "offline: based on stored data as of <date>".
+
+## 3. FIX LIST (do these first, in this order)
+F1. Train/test leakage: today all 119 test tracks also appear in train and 226/529 test prompts
+    are word-for-word in train. Rebuild the split BY ROADMAP/TRACK: hold out ~10% of roadmaps
+    (min 10) entirely from train and val; also dedupe prompts across splits (exact + near-dup
+    via MinHash). A tracks-leak assertion must fail the dataset build if any held-out track
+    appears in train, and also if a held-out roadmap's KB text is in the train retrieval pool.
+    Report dataset_stats.json with per-split task counts and the leakage check result.
+F2. Videos are empty (0/401 modules, 0/815 topics). Build the video pipeline (section 6) and
+    fill the KB; add a coverage report. Docs: only 102 unique URLs; expand to >= 2 verified
+    docs per module (official docs, MDN, vendor docs, reputable tutorials) using the scraper,
+    link-verified (HEAD/oEmbed), stamped verified_at.
+F3. Roman Urdu: the data is English-only but eval still scores roman_urdu_match_rate. Decision
+    (record in DECISIONS.md): ship English-only v1 and REMOVE that metric, behind a flag
+    LANG_ROMAN_URDU=false; leave the language-tag hook so Roman Urdu can be added later. If I
+    say otherwise later, add reviewed bilingual samples.
+F4. Viva offline: build a local serve path (section 9), a viva-mode self-test script that
+    checks model loads, RAG works, tools degrade gracefully with the network off, and prints a
+    pass/fail table.
+F5. Speed: benchmark Qwen3-4B Q4_K_M on the T450 (first-token latency for a 600-token prompt,
+    tokens/s, RAM). Targets: >= 4 tokens/s and first token < 8 s. If missed, benchmark the
+    1.7B fallback and make it the default; report both honestly. Add prompt-cache reuse for the
+    fixed system prompt, n_threads=3-4, mmap, ctx 4096, short outputs, per-module small calls.
+F6. Repo hygiene: delete __pycache__ and the stale Gemma and from-scratch pretraining
+    artifacts (or move to archive/ with a README), update README/DATASET.md, add .gitignore,
+    dedupe the two notebooks via a shared script (notebooks call repo functions, not 300-line
+    inline cells), pin library versions that worked.
+F7. Eval honesty: all metrics computed on the held-out-by-roadmap test set; add an
+    "unseen-roadmap" suite (section 10). Keep the "base model vs fine-tuned vs fine-tuned+RAG"
+    comparison.
+
+## 4. NEW FEATURE A: Outline first, then module by module
+Roadmap generation is a multi-call pipeline. Never one giant call (4B context + speed).
+Step 1 OUTLINE (one call): input = goal, profile (known skills, level, daily minutes, target
+days) + retrieved context (closest KB roadmaps + fresh web/job-skill chunks, <= ~1500 tokens).
+Output (grammar-constrained JSON): {title, phases:[{id,title,objective,outcome,
+checkpoint_project, modules:[{id,title,one_line,difficulty,est_hours,prerequisites[],
+must_have}]}]}. Names only, no details. Python validates (no empty phase, no duplicate ids,
+prerequisites exist, est_hours sane, known skills dropped but a quick "verify" module kept),
+and repairs via retry (<= 2) with the validation error fed back.
+Step 2 MODULE DETAIL LOOP (one call per module, like "one notebook cell per module"):
+for each module in order, run tools to gather context for THAT module only:
+  kb_search(module title + goal) -> web_search/fetch_page (online) -> youtube_search_rank ->
+  doc ranker; build a <= 1500-token context pack with chunk ids. Then the model writes the
+  module JSON: {why_it_matters, how_to_learn, topics:[{id,title,details,est_minutes,type,
+  keywords,completion_criteria}] in strict sequence beginner -> advanced, with each topic
+  depending only on earlier ones, project, assessment, outcomes}. Topics must be grounded in
+  the context pack (each topic lists source chunk ids). Python validates schema, order (no
+  topic references a later one), minutes (5-120), no URLs outside the pack; retry <= 2; if it
+  still fails, fall back to the KB/template module and flag it "stored template".
+  Pass a running summary of previous modules (<= 150 tokens) so the sequence stays coherent
+  and nothing is duplicated.
+Step 3 (Python only): attach 3 videos per module and per topic (section 6), schedule Day 1..N
+  (no dates), validate the whole roadmap, save through the existing async RoadmapGeneration
+  queue. Progress steps: Understanding goal -> Outline -> Module 1/N ... Module N/N -> Ranking
+  videos -> Scheduling -> Done, with per-module notes. Roadmap edits need explicit user
+  confirmation and show a diff first. Resume from the last finished module after a crash.
+Step 4 (optional, only after core works): a cheap Python "reviewer" checks coverage vs the
+  retrieved job-skill list and the KB reference roadmaps, and patches gaps with one extra
+  module-detail call.
+
+## 5. NEW FEATURE B: Teach any topic (tool-using tutor)
+Intent: user asks "teach me X", "explain X", "X kya hai", "best video for X".
+Flow: router -> tools -> context pack -> model -> post-processor.
+1. Tools: kb_search; if online, web_search + fetch_page + youtube_search_rank; if offline,
+   RAG only. Context pack <= 1500 tokens with chunk ids.
+2. Model writes a SHORT lesson from context only: what it is, why it matters, a simple
+   worked example (code if relevant, from the context), common mistake, next step.
+3. Python attaches: best 3 videos (section 6, placeholders filled), 1-2 docs, and the sources.
+4. Model writes exactly 3 MCQs from the lesson text: {question, 4 options, correct index,
+   one-line explanation}. Python validates: 3 questions, 4 distinct options, one correct,
+   the correct answer is supported by the context chunk (keyword/overlap check), no duplicate
+   questions; otherwise regenerate (<= 2) or return fewer with a note. Then the chat asks the
+   user to answer, scores it in Python, gives feedback, and writes mastery to the tracker via
+   evaluate_quiz_and_adapt (existing tool). Wrong answers lead to a re-explain of that concept
+   and a recommended easier video.
+5. If nothing reliable is found online or in RAG: reply "I couldn't find reliable information
+   on this; please connect to the internet or try a more specific topic". No invention.
+Casual coaching: informal, short, encouraging chat (motivation, study habits, "I'm stuck",
+"what next"), uses tools for facts and progress, never shames missed work, offers carry-over.
+Always 2-3 follow-up suggestions.
+
+## 6. Scraper + ranker (replace the empty videos; no API keys)
+- Search: ddgs (default), optional SearXNG; page text: trafilatura; YouTube: yt-dlp
+  ("ytsearchN:", metadata, chapters) and youtube-transcript-api/yt-dlp subtitles; news via RSS.
+  Random delays, retries with backoff, robots.txt for pages, SQLite cache with TTL by topic
+  volatility, resumable batch build, never raise into the agent: tools return
+  {ok, data, source_urls, fetched_at, error}. SCRAPER.md notes scraping can break/ToS risk.
+- Candidates per topic/module: 15-25; metadata for all; transcripts only for the top ~8 by a
+  cheap pre-score; full scoring on those.
+- Score (pure Python, explainable, tested): recency (full within 12 months, decay by topic
+  volatility), popularity (log10 views, like ratio, views/day), channel trust (whitelist,
+  clickbait penalty), transcript analysis (BM25/TF-IDF coverage of the topic's keywords,
+  keyword density per minute, structure: chapters/steps/examples/code, filler/repetition,
+  pace, duration fit for level). Return score breakdown + one-line why.
+- Select exactly 3 DISTINCT videos per module and per topic with a diversity-aware selector
+  (MMR): best_overall, quick_overview (short), deep_dive (long/high coverage); different
+  channels when possible; no near-duplicates; topic may reuse a module's course video only as a
+  chapter link (&t=SECONDS); cap reuse across the KB. Fewer than 3 if quality is below the
+  threshold (never pad). Link-verify every URL (oEmbed/HEAD), stamp verified_at.
+- Store in KB as recommendations[{slot, video_id, url, title, channel, language, published,
+  views, duration, chapter_start_seconds?, transcript_score, rank_score, score_breakdown, why,
+  verified_at}]. User choice: UserVideoChoice model; choosing a video sets the learn task
+  est_minutes = max(duration*1.3, original) and the scheduler/forecast re-pack days.
+- Offline: serve from cache with "as of <verified_at>". Online: refresh stale entries in the
+  background. Coverage report: % modules/topics with 3, 2, 1, 0 videos; dead-link rate.
+
+## 7. Training data (rebuild build_qwen_dataset.py; all generated by our code)
+Keep the existing task types and ADD context-grounded ones. Chat format stays Qwen3 messages
+with tool_call/tool roles. Loss on assistant tokens only (train_on_responses_only).
+Targets (tune counts, but keep the proportions meaningful): ~25-40k samples total.
+1. outline: (goal, profile, retrieved context) -> outline JSON. Ground truth = the KB roadmap's
+   phases/module names, reshaped per profile (known skills dropped, weeks/minutes scaled).
+2. module_detail: (outline slot, previous-modules summary, context pack) -> module JSON.
+   Ground truth = KB module/topics. CRITICAL pattern-learning augmentations:
+   - Build the context pack from SCRAPED/KB chunks the way the live retriever would (same code),
+     including 1-3 distractor chunks from other modules, and vary chunk order/length.
+   - "Unseen simulation": for each training roadmap, sometimes REMOVE that roadmap's own KB
+     entry from the retrieval pool and use only scraped/doc chunks, so the model learns to
+     compose from context instead of recalling.
+   - Context-dropout: some samples have partial context -> model writes what is supported and
+     marks the rest "stored template / needs more info".
+   - Abstention: context missing -> the model calls a tool or says it cannot find reliable info.
+3. teach_topic: (topic, context pack) -> lesson + placeholders; and quiz generation:
+   (lesson) -> 3 MCQs JSON. Include wrong-answer follow-ups ("re-explain this concept").
+4. tool_calling: keep, and add the new tools (youtube_search_rank, fetch_page, news_search,
+   show_videos, choose_video, generate_outline, generate_module_detail). Include sequences:
+   call -> result -> second call -> final answer; offline results ({"ok":false,"error":
+   "offline"}) -> fall back to kb_search -> answer with the offline note or abstain.
+5. coaching/informal chat: short motivational, stuck-learner, schedule-change, "I missed 3
+   days" samples built from templates with varied phrasing (no shaming, offer carry-over).
+6. rag_qa and rag_abstention: keep and enlarge; >= 20% abstention.
+Also blend ~300-500 open human-written tool-use/chat examples (license-checked) for
+generalisation. Validate every sample (schema, placeholders only, no URLs outside the context
+or tool result, topics ordered, MCQ rules). Dedup (exact + MinHash). Split by roadmap (F1).
+Hold out 10+ roadmaps and ALSO some entire domains if possible, to test real generalisation.
+
+## 8. Training (update the notebooks; keep them thin and resumable)
+- Notebook cells call repo functions (hunar_lm/model/train_qlora.py etc.). One config file
+  (MODEL_LABEL = 4b | 1.7b, LR, r=32, alpha=32, epochs, seq len 4096) so Kaggle and Colab are
+  the same code. Train 2-3 epochs on the larger set (watch val loss; stop on overfit), save the
+  LoRA to HF each epoch, resume from checkpoint. Log train/val loss curves and the eval table.
+- Export: merge LoRA -> GGUF Q4_K_M (+ Q5_K_M/Q3_K_M for the speed test) via the /tmp staging
+  already in the notebook; verify the GGUF with a short llama.cpp smoke test and the tool-call
+  parser before uploading. Provide the Ollama Modelfile and a llama-server launch script.
+- Use grammar-constrained decoding (GBNF/JSON schema) for outline, module, MCQ and tool-call
+  outputs at serve time, so structure is valid by construction.
+
+## 9. Serving and app integration
+- hunar_lm/serve: LocalProvider (HTTP to llama-server/Ollama), health check, streaming,
+  timeout, concurrency lock (1 request at a time on the T450), prompt cache.
+- Connectivity check (cached, short timeout). Mode banner in the UI: Online (live data) /
+  Offline (stored data as of <date>). The same pipeline runs in both modes; only the tools'
+  data source changes. Online fresh data is merged into the local cache so the next offline run
+  benefits.
+- Router (small TF-IDF + logistic regression classifier, plus the model's own tool call as a
+  second opinion): intents CHAT, TEACH_TOPIC, FIND_VIDEO, FIND_RESOURCE, NEWS, NEW_ROADMAP,
+  EDIT_ROADMAP, TASK/PROGRESS. A freshness detector decides when live data is required
+  (latest, today, news, price, version, this year, trending).
+- Django: provider order = Local Hunar-LM -> (optional) remote GPU endpoint -> SmartLocal
+  templates. If the model is down or output fails validation, SmartLocal keeps the app working.
+  Admin "LLM Providers" tab shows model name, quantization, tokens/s, status.
+- Update the roadmap agent to the outline -> module loop (section 4) inside the existing async
+  RoadmapGeneration queue (max 1 concurrent build on the T450), with cancel and crash resume.
+- Frontend: outline appears first (phases/modules names), then each module fills in live with
+  its 3 video cards; teach-topic reply shows lesson, 3 videos, sources, and an interactive
+  3-MCQ card; online/offline badge.
+
+## 10. Evaluation (report real numbers in docs/HUNAR_LM.md)
+Run on the held-out-by-roadmap set and an "unseen goals" suite of >= 30 goals that are not in the KB (write them
+by hand: niche skills, blended goals, new tools):
+- outline: schema-valid rate, prerequisite-order violations, coverage vs reference skills.
+- module detail: schema-valid, topic order correctness, grounding rate (topics supported by
+  context chunks), invented-URL rate (must be 0 after post-processing), duplicate-topic rate.
+- teach: groundedness, MCQ validity rate, MCQ-answer-supported rate, hallucination checks.
+- tools: right tool + valid args, correct offline fallback, abstention-when-unknown rate.
+- ranker: precision@1 and any-good@3 on 30 hand-labelled topics, dead-link rate < 2%.
+- baselines: base Qwen zero-shot, base + RAG, fine-tuned + RAG, SmartLocal.
+- T450 speed table: first token, tokens/s, RAM, time per module, full-roadmap time offline.
+- Viva self-test passes with the network off.
+
+## 11. Work order (stop after each gate, show results and tests)
+Gate 1: benchmark on the T450 (4B vs 1.7B, Q-levels); fix F4/F5 serve path; viva self-test skeleton.
+Gate 2: F1 split fix + F6 cleanup + leakage assertions; regenerate dataset_stats.json.
+Gate 3: scraper + ranker + selector + link verifier; fill videos/docs for 10 roadmaps first,
+        coverage report; then run resumably for all 100.
+Gate 4: tool registry, router, freshness, connectivity, offline fallback chain (stub model).
+Gate 5: new dataset builders (outline, module_detail, teach, MCQ, coaching, tool sequences);
+        validators; build the new train/val/test.
+Gate 6: training notebooks (Kaggle + Colab), train, evaluate, export GGUF, re-benchmark on T450.
+Gate 7: Django/agent integration (outline -> module loop, teach flow, MCQ card, video choice),
+        frontend, async queue, offline viva rehearsal.
+Gate 8: final evaluation report, docs (ARCHITECTURE, ROADMAP_BUILD, CONTRACT, SCRAPER, DATASET,
+        HUNAR_LM), final report: what changed, proven vs unproven, decisions.
+Rules: small verified steps, tests after each, never invent sources, every external call with a
+timeout, no secrets in code.
+
+# ADDENDUM 3: Outline first, module details on demand ("Get details" button), searchable topics
+
+## A. Product flow (this overrides section 4 "module detail loop" of the main prompt)
+1. OUTLINE (fast, one model call). User gives a goal. Hunar answers with the big picture:
+   phases -> modules, each module with a brief explanation (2-3 sentences: what it is, why it
+   matters for this goal, what you can do after it), est_hours, difficulty, prerequisites,
+   must-have/optional. No topics yet. The user sees this in seconds.
+2. GET DETAILS (on demand, per module). Every module card in the UI has a button
+   "Get details". Nothing is researched for a module until the user presses it. On press, a
+   background job runs deep research for THAT module only (8-20 s offline, longer online),
+   shows live progress, then fills the card with:
+   a) a brief overview: "What is it" + "How to learn it" (short paragraphs, from context);
+   b) the ordered topic list, beginner -> advanced, each topic a searchable, teachable unit;
+   c) a module project, a self-check, outcomes, and 3 videos for the module (section 6 of the
+      main prompt).
+3. TOPIC CLICK (also on demand). Clicking any topic sends it to the model's teach flow
+   (main prompt section 5): tools -> lesson -> 3 videos -> docs -> 3 MCQs. Same pipeline as a
+   chat question like "teach me <topic>".
+The user can leave and return; a module stays "detailed" once built (cached), and can be
+refreshed ("Refresh details") when online.
+
+## B. Module states and caching
+States per module: outline_only -> researching -> detailed | failed | stale.
+Store details in a ModuleDetail row (roadmap, module_id, status, overview, topics JSON,
+sources JSON, research_summary, mode online|offline, built_at, source_versions, version).
+- Reuse: if the same (module title + goal-hash) was detailed before for any user and is
+  fresh (TTL by topic volatility), reuse it instantly and say so ("from saved research, as of
+  <date>"); the user can still press "Refresh" when online.
+- At most 1 module build at a time on the T450 (queue extras); user-scoped, cross-user 404;
+  cancel supported; crash recovery marks stuck rows failed and allows retry.
+- "Detail all modules" is a secondary button that queues the remaining modules one by one
+  (low priority, can be cancelled), for users who want the whole roadmap offline.
+
+## C. Module deep-research pipeline (runs when "Get details" is pressed)
+Steps shown live (store in ModuleDetail.steps with notes): Understanding module -> Searching
+my stored knowledge -> Searching the web (skipped offline) -> Reading sources -> Ranking
+videos -> Writing overview -> Building topic list -> Checking order -> Done.
+1. Context gathering (Python tools, in this order):
+   - kb_search + RAG over KB and cached scraped pages (always).
+   - If online: web_search (ddgs) with 6-10 varied queries ("<module> roadmap", "<module> for
+     <goal> syllabus", "<module> learning path", "what to learn in <module> beginner to
+     advanced", "<module> common mistakes", job-skill queries for the goal), fetch_page
+     (trafilatura) on the best 5-8 pages, and youtube_search_rank for the module.
+     Also look for how successful learners structure this module (courses' syllabi, roadmap
+     pages, "how I learned X" posts) and record the evidence.
+   - Merge and de-duplicate chunks, rank by relevance/trust/freshness, and build a context
+     pack of <= ~1800 tokens with chunk ids. If the context is larger, run a map step: summarise
+     each source into 3-5 bullet facts with Python-extracted keywords, then pack the bullets.
+2. Overview call (model, one short call): input = module outline entry + user profile +
+   context pack. Output JSON: {what_is_it, how_to_learn, prerequisites_note}. Rules: only
+   facts supported by the pack; no URLs, titles or numbers; if the pack is empty, do not write
+   it, go to the fallback chain (section G).
+3. Topic-list call (model, grammar-constrained JSON): input = same pack + overview. Output
+   topics[ {id, title, details, est_minutes(5-120), type(learn|practice|build|review|quiz),
+   level(beginner|intermediate|advanced), keywords[3-6], prerequisite_topic_ids[],
+   source_chunk_ids[], completion_criteria} ] in strict sequence beginner -> advanced.
+4. Python validation and repair (retry <= 2 with the error fed back, then fall back to the
+   KB/template topics marked "stored template"): schema; 6-14 topics per module (config);
+   no duplicate or near-duplicate titles; prerequisites only point to EARLIER topics; levels
+   non-decreasing overall; every topic has >= 1 source chunk id that exists in the pack;
+   est_minutes sane and the sum is within 0.7-1.4x of the module est_hours; at least one
+   practice or build topic per module; no URLs outside the pack.
+5. Attach 3 videos per module and per topic (main prompt section 6 selector), docs, then save
+   ModuleDetail and update the module's est_hours and the roadmap schedule (section E).
+
+## D. "Searchable, teachable topic" rules (so the topic click works)
+A topic is valid only if the model can teach it from retrieved context. Enforce in validation:
+- One concept or one skill per topic, taught in a 15-60 minute lesson; a title that is a
+  clear search phrase ("Python list comprehensions", not "Advanced stuff" or "Miscellaneous").
+- Self-contained: the title plus keywords alone must give a good retrieval query. Store a
+  canonical search_query and keywords per topic; the topic click runs the teach flow with
+  that query + module + goal as context.
+- Not too big (split anything that needs more than 60 minutes of teaching) and not too small
+  (merge trivial items).
+- Includes a "how to know you learned it" line (completion_criteria) used later for the MCQs.
+- Topic IDs are stable (module_id + slug) so progress, video choices and mastery attach to them.
+Topic click behaviour: open the Topic panel, run the teach flow (retrieve -> lesson -> 3
+videos -> doc -> 3 MCQs), cache the lesson per (topic, mode) so the second click is instant,
+and write MCQ results to the tracker as mastery for that topic. The user can also ask follow-up
+questions about that topic in chat with the topic as pinned context.
+
+## E. Scheduling with lazy details (Day 1, Day 2, no dates)
+- At outline time, create one placeholder task per module sized by est_hours, so Day numbers
+  and total_days exist immediately ("Module 3: Day 12-18").
+- When a module is detailed, replace its placeholder with real topic tasks and re-pack ONLY
+  the days from that module onwards (deterministic Python). Show the user the effect
+  ("Details added: Module 3 now has 9 topics, plan moved from 84 to 87 days").
+- Tasks of un-detailed modules stay visible as "details not loaded yet".
+- The Tracker/forecast treat placeholders by est_hours until replaced; completion percent uses
+  minutes, so replacing placeholders never causes a sudden jump (normalise or show a note).
+- If the user already marked a placeholder done, keep it done after expansion (mark all its
+  topics done) and say so.
+
+## F. Model behaviour and training data changes (extends sections 7 and 8)
+Add or reshape these task types, all from our own code, split by roadmap as in fix F1:
+1. outline_brief: (goal, profile, context) -> phases/modules with brief explanations
+   (what it is, why it matters for THIS goal, what you can do after). Explanations must
+   differ per module and reflect the user's level and goal.
+2. module_overview: (module entry, context pack) -> {what_is_it, how_to_learn,
+   prerequisites_note}, grounded in the pack.
+3. module_topics: (module entry, overview, context pack) -> ordered topic JSON as in C.3.
+   Ground truth from the KB modules, but reshape it: reorder chunks, drop the module's own KB
+   entry from the retrieval pool in ~30% of samples ("unseen simulation") so the model learns
+   to compose from scraped/doc chunks; add distractor chunks; vary pack size; include samples
+   with partial context (write what is supported, mark gaps) and empty context (abstain/tool).
+4. topic_teach and topic_mcq as in the main prompt, now triggered with module + goal context.
+5. tool sequences for the new tools: get_module_details(roadmap_id, module_id),
+   get_topic_lesson(topic_id), refresh_module(module_id), plus offline error results leading
+   to RAG fallback and the offline note.
+Keep Qwen3 chat format, loss on assistant tokens only, grammar-constrained JSON at serve time.
+Also add an "unseen goals" eval: >= 30 goals/modules not in the KB at all (new tools, niche
+skills); measure topic order, grounding rate, duplicates and teachability (below).
+
+## G. Fallback chain (online -> RAG -> honest "I don't know")
+1. Online: live web + RAG merged, results cached.
+2. Offline or web failure: RAG over KB + cache only; show "Offline: built from stored data as
+   of <date>; connect to the internet for live research" on the module card.
+3. RAG also empty/weak (relevance below a threshold): do not invent topics. Show "I don't have
+   reliable information on this module offline. Connect to the internet and press Get details
+   again." and keep the module as outline_only.
+4. Model down or validation fails twice: use the KB/SmartLocal template topics, flagged
+   "stored template".
+
+## H. API (IsAuthenticated + IsUnlocked, user-scoped)
+POST /roadmaps/<id>/modules/<mid>/details/       -> 202 + ModuleDetail row (idempotent; returns
+                                                    the cached row if fresh; ?refresh=1 when online)
+GET  /roadmaps/<id>/modules/<mid>/details/       -> status, steps, overview, topics, sources
+GET  /roadmaps/<id>/modules/<mid>/details/stream/ -> SSE progress (polling fallback)
+POST /roadmaps/<id>/modules/<mid>/details/cancel/
+POST /roadmaps/<id>/details/all/                 -> queue remaining modules (cancellable)
+GET  /roadmaps/<id>/topics/<tid>/lesson/         -> lesson + 3 videos + docs + 3 MCQs (cached)
+POST /roadmaps/<id>/topics/<tid>/quiz/answer/    -> score in Python, mastery to tracker
+Throttle: 20 module builds per user per hour; module builds share the one-at-a-time queue.
+
+## I. Frontend (React + Vite, plain CSS)
+- Outline view: phases as sections; each module is a card with title, brief explanation,
+  difficulty, est hours, must-have badge, and the "Get details" button. States: outline only,
+  researching (live step list with notes, percent, cancel), detailed (check mark), failed
+  (retry), offline-stored note.
+- Detailed card expands inline: "What is it", "How to learn it", then the topics in order with
+  level badges and minutes, the project/self-check, and 3 module video cards. Every topic is a
+  clickable row that opens the Topic panel (lesson, 3 videos, doc, 3 MCQs, "Ask a question").
+- Show the schedule effect when details load; "Detail all modules" and "Refresh details"
+  buttons; online/offline badge; no dates anywhere on the roadmap page.
+- Chat: asking "give details of module 3" or "teach me <topic>" triggers the same flows and
+  links back to the card.
+
+## J. Tests and evaluation
+- Module pipeline with fake LM/scraper: online, offline, empty-context abstention, invalid JSON
+  retry, template fallback, cancel, crash recovery, one-at-a-time queue, cache reuse, refresh.
+- Validators: prerequisite order, topic count bounds, minutes vs est_hours, topic title
+  quality (not too vague, no duplicates), source ids exist, no invented URLs.
+- Scheduler: placeholder replacement re-packs only later days, total days update, completion
+  percent stays consistent, done placeholders stay done, zero dates in output.
+- API: 202/idempotency, throttle, cross-user 404, SSE order; Topic lesson cache and quiz scoring.
+- Quality metrics on the held-out and unseen-goal suites (real numbers in docs/HUNAR_LM.md):
+  topic-order violations, grounding rate, duplicate rate, teachability pass rate (topic has
+  retrievable context and a valid 3-MCQ lesson), invented-URL rate = 0, time per module on
+  the T450 (offline and online).
+
+## K. Work order
+Gate A: ModuleDetail model, states, queue, API, scheduler re-pack, validators (stub model).
+Gate B: module research pipeline (tools + context pack + map step) and fallback chain.
+Gate C: dataset builders for outline_brief, module_overview, module_topics, topic tasks, tool
+        sequences; retrain; evaluate on unseen goals.
+Gate D: frontend states, Topic panel, schedule-effect message; viva offline rehearsal
+        (Wi-Fi off, press Get details on 3 modules, click 3 topics, answer MCQs).
